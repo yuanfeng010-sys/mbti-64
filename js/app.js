@@ -8,11 +8,13 @@
   const PROFILES = window.MBTI_PROFILES;
   const QUESTIONS_GENERAL = window.MBTI_QUESTIONS_GENERAL;
   const QUESTIONS_GAY = window.MBTI_QUESTIONS_GAY;
+  const EXTRA_GENERAL = window.MBTI_EXTRA_GENERAL || [];
+  const EXTRA_GAY = window.MBTI_EXTRA_GAY || [];
   const AGE_PACKS = window.MBTI_AGE_PACKS;
   const TIEBREAKERS = window.MBTI_TIEBREAKERS;
   const MM = window.MBTI_MATCHMAKER;
 
-  const STORAGE_KEY = 'mbti64_progress_v3';
+  const STORAGE_KEY = 'mbti64_progress_v4';
   const PROFILE_KEY = 'mbti64_user_profile_v2';
   const THEME_KEY = 'mbti64_theme';
 
@@ -551,42 +553,137 @@
     });
   }
 
-  // ==================== AGE-ADAPTIVE & DIMENSION-CLUSTERED QUIZ ENGINE ====================
-  function buildQuestionSet(persona, mode, ageId) {
-    const baseBank = persona === 'gay' ? QUESTIONS_GAY : QUESTIONS_GENERAL;
+  // ==================== STRATIFIED RANDOM SAMPLER (660+ POOL + EXACT 10/5 ADULT QUOTA) ====================
+  function shuffleArray(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function getMasterPool(persona, ageId) {
+    const isGay = persona === 'gay';
+    const baseBank = isGay ? QUESTIONS_GAY : QUESTIONS_GENERAL;
+    const extraBank = isGay ? EXTRA_GAY : EXTRA_GENERAL;
     const ageObj = MM.getAgeMeta(ageId, CONFIG);
-    const packKey = ageObj.pack;
-    const modeKey = persona === 'gay' ? 'gay' : 'general';
+    const packKey = ageObj.pack; // 'young' | 'prime' | 'mature'
+    const modeKey = isGay ? 'gay' : 'general';
     const overrides = (AGE_PACKS[modeKey] && AGE_PACKS[modeKey][packKey]) || {};
 
-    const adapted = baseBank.map((q) => {
+    const adaptedBase = baseBank.map((q) => {
       const ov = overrides[q.id];
-      return ov ? { ...q, tag: ov.tag, text: ov.text } : { ...q };
+      return ov ? { ...q, tag: ov.tag, text: ov.text, isAgeAdapted: true } : { ...q, isAgeAdapted: false };
+    });
+    const adaptedExtra = extraBank.map((q) => ({ ...q, isAgeAdapted: false }));
+    return adaptedBase.concat(adaptedExtra);
+  }
+
+  function buildQuestionSet(persona, mode, ageId, savedQuestionIds = null) {
+    const masterPool = getMasterPool(persona, ageId);
+
+    // 若从断点续答恢复，按上次随机抽好的题目 ID 序列精确还原
+    if (Array.isArray(savedQuestionIds) && savedQuestionIds.length > 0) {
+      const byId = new Map(masterPool.map((q) => [q.id, q]));
+      const restored = savedQuestionIds.map((id) => byId.get(id)).filter(Boolean);
+      const expectedTotal = mode === '60' ? 60 : 120;
+      if (restored.length === expectedTotal) return restored;
+    }
+
+    const dimsOrder = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
+    const isQuick = mode === '60';
+    const targetPerPole = isQuick ? 5 : 10; // 每维正反向各 5（60题）或各 10（120题）
+    const targetAdult = isQuick ? 5 : 10;   // 精确成人/亲密话题配额：60题=5个，120题=10个
+
+    // 1. 分层随机抽取精确数量的成人/亲密话题（尽量覆盖不同维度且平衡正反）
+    const adultPool = masterPool.filter((q) => q.adult);
+    const pickedAdults = [];
+    const adultBucketCounts = {};
+    const shuffledDims = shuffleArray(dimsOrder);
+
+    // 先按打乱后的维度轮询抽取，避免某个维度堆太多成人题
+    const adultByDimDir = {};
+    adultPool.forEach((q) => {
+      const key = `${q.dim}_${q.dir}`;
+      if (!adultByDimDir[key]) adultByDimDir[key] = [];
+      adultByDimDir[key].push(q);
+    });
+    Object.keys(adultByDimDir).forEach((k) => {
+      adultByDimDir[k] = shuffleArray(adultByDimDir[k]);
     });
 
-    const filtered = mode === '60' ? adapted.filter((q) => q.q60) : adapted;
-
-    // 同维度微聚组：把每一幕内的题目按 EI -> SN -> TF -> JP -> AO -> HC 聚成 2~4 题连贯微组，
-    // 防止每题乱跳打断思考语境，大幅提高前后回答一致性！
-    const dimsOrder = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
-    const stageCount = 5;
-    const perStage = filtered.length / stageCount;
-    const clustered = [];
-    for (let s = 0; s < stageCount; s++) {
-      const slice = filtered.slice(s * perStage, (s + 1) * perStage);
-      dimsOrder.forEach((dim) => {
-        const items = slice.filter((q) => q.dim === dim);
-        // 组内按正向/反向交替排布，既连贯又避免惯性连点
-        const pos = items.filter((q) => q.dir === 1);
-        const neg = items.filter((q) => q.dir === -1);
-        const maxLen = Math.max(pos.length, neg.length);
-        for (let i = 0; i < maxLen; i++) {
-          if (pos[i]) clustered.push(pos[i]);
-          if (neg[i]) clustered.push(neg[i]);
+    // 轮询抽取：先每个维度拿 1 个正向/反向交替，直到凑满 targetAdult（5 或 10）
+    let round = 0;
+    while (pickedAdults.length < targetAdult && round < 6) {
+      const dirPref = round % 2 === 0 ? 1 : -1;
+      for (const dim of shuffleArray(shuffledDims)) {
+        if (pickedAdults.length >= targetAdult) break;
+        const primaryKey = `${dim}_${dirPref}`;
+        const fallbackKey = `${dim}_${-dirPref}`;
+        const bucket = (adultByDimDir[primaryKey] && adultByDimDir[primaryKey].length > 0)
+          ? primaryKey
+          : (adultByDimDir[fallbackKey] && adultByDimDir[fallbackKey].length > 0)
+          ? fallbackKey
+          : null;
+        if (bucket && (adultBucketCounts[bucket] || 0) < Math.min(2, targetPerPole)) {
+          const item = adultByDimDir[bucket].pop();
+          pickedAdults.push(item);
+          adultBucketCounts[bucket] = (adultBucketCounts[bucket] || 0) + 1;
         }
+      }
+      round++;
+    }
+
+    // 2. 为 12 个 (dim, dir) 桶随机抽取其余非成人题，严格保证每维正反向 1:1 配平
+    const finalBuckets = {};
+    dimsOrder.forEach((dim) => {
+      [1, -1].forEach((dir) => {
+        const key = `${dim}_${dir}`;
+        const chosenAdult = pickedAdults.filter((q) => q.dim === dim && q.dir === dir);
+        const remainingNeed = targetPerPole - chosenAdult.length;
+
+        const nonAdultCandidates = masterPool.filter((q) => !q.adult && q.dim === dim && q.dir === dir);
+        const ageCandidates = shuffleArray(nonAdultCandidates.filter((q) => q.isAgeAdapted));
+        const generalCandidates = shuffleArray(nonAdultCandidates.filter((q) => !q.isAgeAdapted));
+
+        // 18-24 / 35+ 优先保留 1-2 道年龄专属题，其余全部从大题库随机抽选
+        const ageQuota = Math.min(ageCandidates.length, isQuick ? 1 : 2, remainingNeed);
+        const pickedNonAdult = [
+          ...ageCandidates.slice(0, ageQuota),
+          ...shuffleArray([...ageCandidates.slice(ageQuota), ...generalCandidates]).slice(0, remainingNeed - ageQuota),
+        ];
+
+        finalBuckets[key] = shuffleArray([...chosenAdult, ...pickedNonAdult]);
+      });
+    });
+
+    // 3. 分配进 5 幕：每幕内各维度随机排序并保持 2~4 题同维微聚组（每幕正反严格平衡）
+    const stageCount = 5;
+    const perPolePerStage = targetPerPole / stageCount; // 60题=1, 120题=2
+    const assembled = [];
+
+    for (let s = 0; s < stageCount; s++) {
+      const stageDims = shuffleArray(dimsOrder);
+      stageDims.forEach((dim) => {
+        const posSlice = finalBuckets[`${dim}_1`].slice(s * perPolePerStage, (s + 1) * perPolePerStage);
+        const negSlice = finalBuckets[`${dim}_-1`].slice(s * perPolePerStage, (s + 1) * perPolePerStage);
+        const cluster = [];
+        const startPos = Math.random() < 0.5;
+        for (let i = 0; i < perPolePerStage; i++) {
+          if (startPos) {
+            if (posSlice[i]) cluster.push(posSlice[i]);
+            if (negSlice[i]) cluster.push(negSlice[i]);
+          } else {
+            if (negSlice[i]) cluster.push(negSlice[i]);
+            if (posSlice[i]) cluster.push(posSlice[i]);
+          }
+        }
+        assembled.push(...cluster);
       });
     }
-    return clustered;
+
+    return assembled;
   }
 
   function saveProgress() {
@@ -598,6 +695,7 @@
         occId: state.occId,
         agePref: state.agePref,
         nickname: state.nickname,
+        questionIds: state.questions.map((q) => q.id),
         currentIndex: state.currentIndex,
         answers: state.answers,
         updatedAt: Date.now(),
@@ -643,7 +741,7 @@
       state.occId = resumeData.occId || state.occId;
       state.agePref = resumeData.agePref || state.agePref;
       state.nickname = resumeData.nickname || state.nickname;
-      state.questions = buildQuestionSet(state.persona, state.mode, state.ageId);
+      state.questions = buildQuestionSet(state.persona, state.mode, state.ageId, resumeData.questionIds || null);
       state.answers = resumeData.answers || {};
       state.currentIndex = Math.min(resumeData.currentIndex || 0, state.questions.length - 1);
       renderPersonaAndMode();
@@ -1706,10 +1804,11 @@
     document.title = `${CONFIG.brandName} · ${CONFIG.copy.normalHeroTitle}`;
     els.pauseIcon.textContent = state.carouselPlaying ? '❚❚' : '▶';
 
-    // Purge legacy v1/v2 linear-scoring progress so old saves never collide with v2.1 engine
+    // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 660+ pool engine
     try {
       localStorage.removeItem('mbti64_progress_v1');
       localStorage.removeItem('mbti64_progress_v2');
+      localStorage.removeItem('mbti64_progress_v3');
     } catch (e) {}
 
     loadSavedProfilePrefs();
