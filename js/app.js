@@ -9,20 +9,22 @@
   const QUESTIONS_GENERAL = window.MBTI_QUESTIONS_GENERAL;
   const QUESTIONS_GAY = window.MBTI_QUESTIONS_GAY;
   const AGE_PACKS = window.MBTI_AGE_PACKS;
+  const TIEBREAKERS = window.MBTI_TIEBREAKERS;
   const MM = window.MBTI_MATCHMAKER;
 
-  const STORAGE_KEY = 'mbti64_progress_v2';
+  const STORAGE_KEY = 'mbti64_progress_v3';
   const PROFILE_KEY = 'mbti64_user_profile_v2';
   const THEME_KEY = 'mbti64_theme';
 
+  // 非线性笃定权重（强化“完全是/完全反对”核心本能，大幅减少轻微摇摆互相抵消回 50%）
   const LIKERT_OPTIONS = [
-    { value: 3, label: '完全是', size: 38, color: '#10b981' },
-    { value: 2, label: '大部分是', size: 31, color: '#34d399' },
-    { value: 1, label: '小部分是', size: 24, color: '#6ee7b7' },
-    { value: 0, label: '中立', size: 20, color: '#94a3b8' },
-    { value: -1, label: '小部分反对', size: 24, color: '#c4b5fd' },
-    { value: -2, label: '大部分反对', size: 31, color: '#a78bfa' },
-    { value: -3, label: '完全反对', size: 38, color: '#8b5cf6' },
+    { value: 5,    label: '完全是',     size: 38, color: '#10b981' },
+    { value: 2.5,  label: '大部分是',   size: 31, color: '#34d399' },
+    { value: 1,    label: '小部分是',   size: 24, color: '#6ee7b7' },
+    { value: 0,    label: '中立',       size: 20, color: '#94a3b8' },
+    { value: -1,   label: '小部分反对', size: 24, color: '#c4b5fd' },
+    { value: -2.5, label: '大部分反对', size: 31, color: '#a78bfa' },
+    { value: -5,   label: '完全反对',   size: 38, color: '#8b5cf6' },
   ];
 
   const HERO_ROSTER = {
@@ -73,6 +75,13 @@
     lastStageId: 1,
     isAdvancing: false,
 
+    // Adaptive Tie-Breaker runtime
+    tieBreakerQueue: [],
+    tbIndex: 0,
+    tbAnswers: {}, // { [tbId]: +1 | -1 }
+    ambiguousDims: [],
+    isTbAdvancing: false,
+
     result: null,
     resultPlanOverride: null,
     isSharedView: false,
@@ -94,6 +103,7 @@
     views: {
       landing: $('view-landing'),
       quiz: $('view-quiz'),
+      tiebreaker: $('view-tiebreaker'),
       analyzing: $('view-analyzing'),
       result: $('view-result'),
     },
@@ -146,6 +156,24 @@
     prevQuestionBtn: $('prevQuestionBtn'),
     nextQuestionBtn: $('nextQuestionBtn'),
 
+    // Tie-Breaker
+    tbBackQuizBtn: $('tbBackQuizBtn'),
+    tbCounter: $('tbCounter'),
+    tbThemeToggleBtn: $('tbThemeToggleBtn'),
+    tbIntroText: $('tbIntroText'),
+    tbProgressFill: $('tbProgressFill'),
+    tbCard: $('tbCard'),
+    tbDimBadge: $('tbDimBadge'),
+    tbTagChip: $('tbTagChip'),
+    tbPromptText: $('tbPromptText'),
+    tbOptABtn: $('tbOptABtn'),
+    tbOptATitle: $('tbOptATitle'),
+    tbOptADesc: $('tbOptADesc'),
+    tbOptBBtn: $('tbOptBBtn'),
+    tbOptBTitle: $('tbOptBTitle'),
+    tbOptBDesc: $('tbOptBDesc'),
+    tbPrevBtn: $('tbPrevBtn'),
+
     // Result
     resultHomeBtn: $('resultHomeBtn'),
     switchSkinBtn: $('switchSkinBtn'),
@@ -162,7 +190,9 @@
     resultKeywords: $('resultKeywords'),
     resultQuote: $('resultQuote'),
     resultTestMeta: $('resultTestMeta'),
+    calibrationBanner: $('calibrationBanner'),
     dimensionsList: $('dimensionsList'),
+    balancedNote: $('balancedNote'),
     resultSuffixChip: $('resultSuffixChip'),
     resultSuffixDesc: $('resultSuffixDesc'),
     resultSuffixAdvice: $('resultSuffixAdvice'),
@@ -521,11 +551,11 @@
     });
   }
 
-  // ==================== AGE-ADAPTIVE QUIZ ENGINE ====================
+  // ==================== AGE-ADAPTIVE & DIMENSION-CLUSTERED QUIZ ENGINE ====================
   function buildQuestionSet(persona, mode, ageId) {
     const baseBank = persona === 'gay' ? QUESTIONS_GAY : QUESTIONS_GENERAL;
     const ageObj = MM.getAgeMeta(ageId, CONFIG);
-    const packKey = ageObj.pack; // 'young' | 'prime' | 'mature'
+    const packKey = ageObj.pack;
     const modeKey = persona === 'gay' ? 'gay' : 'general';
     const overrides = (AGE_PACKS[modeKey] && AGE_PACKS[modeKey][packKey]) || {};
 
@@ -534,7 +564,29 @@
       return ov ? { ...q, tag: ov.tag, text: ov.text } : { ...q };
     });
 
-    return mode === '60' ? adapted.filter((q) => q.q60) : adapted;
+    const filtered = mode === '60' ? adapted.filter((q) => q.q60) : adapted;
+
+    // 同维度微聚组：把每一幕内的题目按 EI -> SN -> TF -> JP -> AO -> HC 聚成 2~4 题连贯微组，
+    // 防止每题乱跳打断思考语境，大幅提高前后回答一致性！
+    const dimsOrder = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
+    const stageCount = 5;
+    const perStage = filtered.length / stageCount;
+    const clustered = [];
+    for (let s = 0; s < stageCount; s++) {
+      const slice = filtered.slice(s * perStage, (s + 1) * perStage);
+      dimsOrder.forEach((dim) => {
+        const items = slice.filter((q) => q.dim === dim);
+        // 组内按正向/反向交替排布，既连贯又避免惯性连点
+        const pos = items.filter((q) => q.dir === 1);
+        const neg = items.filter((q) => q.dir === -1);
+        const maxLen = Math.max(pos.length, neg.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (pos[i]) clustered.push(pos[i]);
+          if (neg[i]) clustered.push(neg[i]);
+        }
+      });
+    }
+    return clustered;
   }
 
   function saveProgress() {
@@ -579,6 +631,10 @@
     state.isSharedView = false;
     state.resultPlanOverride = null;
     state.mmUnlocked = false;
+    state.tieBreakerQueue = [];
+    state.tbIndex = 0;
+    state.tbAnswers = {};
+    state.ambiguousDims = [];
 
     if (resumeData) {
       state.persona = resumeData.persona || 'male';
@@ -681,7 +737,7 @@
 
       els.prevQuestionBtn.disabled = state.currentIndex === 0;
       els.nextQuestionBtn.disabled = !hasAnswer;
-      els.nextQuestionBtn.textContent = state.currentIndex === total - 1 ? '查看 64 型完整结果 ✨' : '下一题 →';
+      els.nextQuestionBtn.textContent = state.currentIndex === total - 1 ? '完成主测 · 进入精准定型 ✨' : '下一题 →';
 
       if (stage.id > state.lastStageId) {
         state.lastStageId = stage.id;
@@ -726,8 +782,21 @@
     }, 250);
   }
 
-  // ==================== SCORING & RESULT COMPUTATION ====================
-  function computeResult() {
+  // ==================== NON-LINEAR SCORING & ADAPTIVE TIE-BREAKER ENGINE ====================
+  function scoreToPct(rawTotal, maxPossible, rawTieBias = 0) {
+    const max = Math.max(1, maxPossible);
+    const z = Math.max(-1, Math.min(1, rawTotal / max));
+    // 温和 S 型置信映射（tanh）：清晰偏向自然拉开，真正接近 0 的模糊区间保持敏感可检出
+    const k = 1.45;
+    const curved = Math.tanh(z * k) / Math.tanh(k);
+    let pct = Math.round(((curved + 1) / 2) * 100);
+    if (pct === 50) {
+      pct = (rawTotal + rawTieBias) >= 0 ? 51 : 49;
+    }
+    return Math.max(4, Math.min(96, pct));
+  }
+
+  function computeBaseDimStats() {
     const dims = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
     const totals = {};
     const maxPossible = {};
@@ -736,16 +805,43 @@
     state.questions.forEach((q) => {
       const ans = state.answers[q.id] ?? 0;
       totals[q.dim] += ans * q.dir;
-      maxPossible[q.dim] += 3;
+      maxPossible[q.dim] += 5; // 对应最大笃定权重 ±5
+    });
+
+    const prelimPct = {};
+    dims.forEach((d) => {
+      prelimPct[d] = scoreToPct(totals[d], maxPossible[d]);
+    });
+    return { dims, totals, maxPossible, prelimPct };
+  }
+
+  function computeResult() {
+    const { dims, totals, maxPossible } = computeBaseDimStats();
+
+    // 融合「强制二选一」决胜追问得分（每道二选一施加决定性权重，3 道奇数题绝不抵消回 50%）
+    const tbSums = {};
+    dims.forEach((d) => { tbSums[d] = 0; });
+    state.tieBreakerQueue.forEach((item) => {
+      const pick = state.tbAnswers[item.id];
+      if (pick === 1 || pick === -1) {
+        tbSums[item.dim] += pick;
+      }
     });
 
     const pctPos = {};
+    const balancedDims = [];
     dims.forEach((d) => {
-      const max = maxPossible[d] || 1;
-      const ratio = (totals[d] + max) / (2 * max);
-      let pct = Math.round(ratio * 100);
-      if (pct === 50) pct = totals[d] >= 0 ? 51 : 49;
-      pctPos[d] = Math.max(4, Math.min(96, pct));
+      const baseMax = maxPossible[d];
+      const hasTb = state.ambiguousDims.includes(d);
+      const tbUnitWeight = baseMax * 0.16; // 按 60/120 题等比自适应缩放
+      const combinedTotal = totals[d] + (hasTb ? tbSums[d] * tbUnitWeight : 0);
+      const combinedMax = baseMax + (hasTb ? 3 * tbUnitWeight * 0.55 : 0);
+      const finalPct = scoreToPct(combinedTotal, combinedMax, tbSums[d] * 0.01);
+      pctPos[d] = finalPct;
+      const dominantPct = Math.max(finalPct, 100 - finalPct);
+      if (dominantPct <= 57) {
+        balancedDims.push(d);
+      }
     });
 
     const baseType = `${pctPos.EI >= 50 ? 'E' : 'I'}${pctPos.SN >= 50 ? 'N' : 'S'}${pctPos.TF >= 50 ? 'T' : 'F'}${pctPos.JP >= 50 ? 'J' : 'P'}`;
@@ -761,6 +857,9 @@
       occId: state.occId,
       agePref: state.agePref,
       nickname: state.nickname,
+      tbCount: state.tieBreakerQueue.length,
+      tbDims: state.ambiguousDims.slice(),
+      balancedDims,
       scores: {
         E: pctPos.EI, I: 100 - pctPos.EI,
         N: pctPos.SN, S: 100 - pctPos.SN,
@@ -775,6 +874,93 @@
   }
 
   function finishQuiz() {
+    // 扫描 6 个维度：落在 41%–59% 边缘模糊带的维度自动进入「强制二选一决胜追问」
+    const { dims, prelimPct } = computeBaseDimStats();
+    const ambiguous = dims.filter((d) => prelimPct[d] >= 41 && prelimPct[d] <= 59);
+
+    if (ambiguous.length > 0 && TIEBREAKERS) {
+      const bank = state.persona === 'gay' ? TIEBREAKERS.gay : TIEBREAKERS.general;
+      const queue = [];
+      ambiguous.forEach((d) => {
+        if (bank[d]) queue.push(...bank[d]);
+      });
+
+      if (queue.length > 0) {
+        state.ambiguousDims = ambiguous;
+        state.tieBreakerQueue = queue;
+        state.tbIndex = 0;
+        state.tbAnswers = {};
+
+        const dimLabels = ambiguous.map((d) => d.split('').join('/')).join('、');
+        els.tbIntroText.textContent = `检测到 ${dimLabels} 共 ${ambiguous.length} 个维度接近 50% 边缘带！接下来只需完成 ${queue.length} 道「强制二选一」情境题，即可彻底消除模糊、精准锁定你的人格。`;
+        switchView('tiebreaker');
+        renderTieBreaker();
+        showToast(`🎯 触发 ${queue.length} 题边缘维度定型校准`, '#34d399');
+        return;
+      }
+    }
+
+    // 全部 6 维高置信度清晰明确，直接进入揭晓
+    state.ambiguousDims = [];
+    state.tieBreakerQueue = [];
+    finalizeAndShowResult();
+  }
+
+  function renderTieBreaker(animate = false) {
+    const item = state.tieBreakerQueue[state.tbIndex];
+    const total = state.tieBreakerQueue.length;
+    if (!item) return;
+
+    const updateDOM = () => {
+      els.tbCounter.textContent = `${state.tbIndex + 1} / ${total}`;
+      els.tbProgressFill.style.width = `${Math.max(6, (state.tbIndex / total) * 100)}%`;
+      els.tbDimBadge.textContent = TIEBREAKERS.dimNames[item.dim] || item.dim;
+      els.tbTagChip.textContent = item.tag;
+      els.tbPromptText.textContent = item.prompt;
+
+      els.tbOptATitle.textContent = item.optionA.title;
+      els.tbOptADesc.textContent = item.optionA.desc;
+      els.tbOptBTitle.textContent = item.optionB.title;
+      els.tbOptBDesc.textContent = item.optionB.desc;
+
+      const picked = state.tbAnswers[item.id];
+      els.tbOptABtn.setAttribute('aria-checked', String(picked === item.optionA.pole));
+      els.tbOptBBtn.setAttribute('aria-checked', String(picked === item.optionB.pole));
+      els.tbPrevBtn.disabled = state.tbIndex === 0;
+    };
+
+    if (animate) {
+      els.tbCard.classList.add('anim-out');
+      setTimeout(() => {
+        updateDOM();
+        els.tbCard.classList.remove('anim-out');
+      }, 150);
+    } else {
+      updateDOM();
+    }
+  }
+
+  function handleTieBreakerPick(pole) {
+    if (state.isTbAdvancing) return;
+    const item = state.tieBreakerQueue[state.tbIndex];
+    state.tbAnswers[item.id] = pole;
+
+    els.tbOptABtn.setAttribute('aria-checked', String(pole === item.optionA.pole));
+    els.tbOptBBtn.setAttribute('aria-checked', String(pole === item.optionB.pole));
+
+    state.isTbAdvancing = true;
+    setTimeout(() => {
+      state.isTbAdvancing = false;
+      if (state.tbIndex < state.tieBreakerQueue.length - 1) {
+        state.tbIndex += 1;
+        renderTieBreaker(true);
+      } else {
+        finalizeAndShowResult();
+      }
+    }, 240);
+  }
+
+  function finalizeAndShowResult() {
     clearProgress();
     state.result = computeResult();
     state.resultPlanOverride = null;
@@ -783,8 +969,8 @@
     setTimeout(() => {
       renderResultScreen();
       switchView('result');
-      showToast(`已生成你的 ${state.result.fullCode} 完整报告 ✨`, PROFILES.groups[PROFILES.types[state.result.baseType].group].accent);
-    }, 1500);
+      showToast(`已精准锁定你的 ${state.result.fullCode} 完整报告 ✨`, PROFILES.groups[PROFILES.types[state.result.baseType].group].accent);
+    }, 1450);
   }
 
   // ==================== RESULT SCREEN RENDERING ====================
@@ -834,19 +1020,28 @@
       els.resultKeywords.appendChild(chip);
     });
 
-    // 6-Dimension Energy Bars
+    // 6-Dimension Energy Bars + Calibration Status & Balanced Badges
+    if (res.tbCount && res.tbCount > 0) {
+      els.calibrationBanner.textContent = `🎯 精准定型完成：已针对 ${res.tbDims.map((d) => d.split('').join('/')).join('、')} 边缘维度完成 ${res.tbCount} 题二选一决胜校准`;
+    } else {
+      els.calibrationBanner.textContent = '✦ 高置信一次定型：你的 6 个人格维度倾向非常清晰明确';
+    }
+
     const barSpecs = [
-      { left: 'E 外向', right: '内向 I', leftPct: res.scores.E, color: '#38bdf8' },
-      { left: 'N 直觉', right: '实感 S', leftPct: res.scores.N, color: '#a78bfa' },
-      { left: 'T 思考', right: '情感 F', leftPct: res.scores.T, color: '#34d399' },
-      { left: 'J 判断', right: '知觉 P', leftPct: res.scores.J, color: '#fbbf24' },
-      { left: 'A 果断', right: '纠结 O', leftPct: res.scores.A, color: '#f472b6' },
-      { left: 'H 温暖', right: '高冷 C', leftPct: res.scores.H, color: '#60a5fa' },
+      { dim: 'EI', left: 'E 外向', right: '内向 I', leftPct: res.scores.E, color: '#38bdf8' },
+      { dim: 'SN', left: 'N 直觉', right: '实感 S', leftPct: res.scores.N, color: '#a78bfa' },
+      { dim: 'TF', left: 'T 思考', right: '情感 F', leftPct: res.scores.T, color: '#34d399' },
+      { dim: 'JP', left: 'J 判断', right: '知觉 P', leftPct: res.scores.J, color: '#fbbf24' },
+      { dim: 'AO', left: 'A 果断', right: '纠结 O', leftPct: res.scores.A, color: '#f472b6' },
+      { dim: 'HC', left: 'H 温暖', right: '高冷 C', leftPct: res.scores.H, color: '#60a5fa' },
     ];
+    const balancedSet = new Set(res.balancedDims || []);
     els.dimensionsList.innerHTML = '';
     barSpecs.forEach((spec) => {
       const rightPct = 100 - spec.leftPct;
       const leftDom = spec.leftPct >= 50;
+      const isBalanced = balancedSet.has(spec.dim) || Math.max(spec.leftPct, rightPct) <= 56;
+      const balPill = isBalanced ? '<span class="dim-balanced-pill">⚖️ 平衡双修</span>' : '';
       const fillWidth = Math.abs(spec.leftPct - 50);
       const fillStyle = leftDom
         ? `right: 50%; width: ${fillWidth}%; background: ${spec.color};`
@@ -856,8 +1051,8 @@
       row.className = 'dim-row';
       row.innerHTML = `
         <div class="dim-row-labels">
-          <span class="dim-side ${leftDom ? 'dominant' : ''}">${spec.left} <strong>${spec.leftPct}%</strong></span>
-          <span class="dim-side ${!leftDom ? 'dominant' : ''}"><strong>${rightPct}%</strong> ${spec.right}</span>
+          <span class="dim-side ${leftDom ? 'dominant' : ''}">${spec.left} <strong>${spec.leftPct}%</strong>${leftDom ? balPill : ''}</span>
+          <span class="dim-side ${!leftDom ? 'dominant' : ''}">${!leftDom ? balPill : ''}<strong>${rightPct}%</strong> ${spec.right}</span>
         </div>
         <div class="dim-bar-track">
           <div class="dim-bar-fill" style="${fillStyle}"></div>
@@ -866,6 +1061,14 @@
       `;
       els.dimensionsList.appendChild(row);
     });
+
+    const detectedBal = barSpecs.filter((s) => balancedSet.has(s.dim) || Math.max(s.leftPct, 100 - s.leftPct) <= 56);
+    if (detectedBal.length > 0) {
+      els.balancedNote.textContent = `⚖️ 说明：你在 ${detectedBal.map((s) => s.dim.split('').join('/')).join('、')} 维度呈现罕见的「平衡双修」特质——代表你在不同工作与生活场景里可以灵活切换两面，并非测不准。`;
+      els.balancedNote.classList.remove('hidden');
+    } else {
+      els.balancedNote.classList.add('hidden');
+    }
 
     // Suffix & Complete Free Portrait
     els.resultSuffixChip.textContent = `-${res.suffix} · ${suffixObj.short}`;
@@ -1222,7 +1425,28 @@
       showToast(next === 'dark' ? '已切换 OLED 纯黑主题' : '已切换高亮浅色主题', next === 'dark' ? '#a78bfa' : '#fbbf24');
     };
     els.quizThemeToggleBtn.addEventListener('click', toggleTheme);
+    els.tbThemeToggleBtn.addEventListener('click', toggleTheme);
     els.resultThemeToggleBtn.addEventListener('click', toggleTheme);
+
+    // Tie-Breaker Controls
+    els.tbBackQuizBtn.addEventListener('click', () => {
+      switchView('quiz');
+      renderQuestion();
+    });
+    els.tbOptABtn.addEventListener('click', () => {
+      const item = state.tieBreakerQueue[state.tbIndex];
+      if (item) handleTieBreakerPick(item.optionA.pole);
+    });
+    els.tbOptBBtn.addEventListener('click', () => {
+      const item = state.tieBreakerQueue[state.tbIndex];
+      if (item) handleTieBreakerPick(item.optionB.pole);
+    });
+    els.tbPrevBtn.addEventListener('click', () => {
+      if (state.tbIndex > 0) {
+        state.tbIndex -= 1;
+        renderTieBreaker(false);
+      }
+    });
 
     // Carousel
     els.peekLeftBtn.addEventListener('click', () => { state.heroIdx -= 1; renderCarousel(true); resetCarouselTimer(); });
@@ -1481,6 +1705,12 @@
     els.brandTitleText.textContent = CONFIG.brandName;
     document.title = `${CONFIG.brandName} · ${CONFIG.copy.normalHeroTitle}`;
     els.pauseIcon.textContent = state.carouselPlaying ? '❚❚' : '▶';
+
+    // Purge legacy v1/v2 linear-scoring progress so old saves never collide with v2.1 engine
+    try {
+      localStorage.removeItem('mbti64_progress_v1');
+      localStorage.removeItem('mbti64_progress_v2');
+    } catch (e) {}
 
     loadSavedProfilePrefs();
     applyTheme(state.theme);

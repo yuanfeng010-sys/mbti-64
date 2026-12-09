@@ -232,6 +232,68 @@
       </footer>
     </section>
 
+    <!-- ==================== VIEW 2.5: ADAPTIVE TIE-BREAKER (FORCED CHOICE A/B) ==================== -->
+    <section id="view-tiebreaker" class="view" aria-label="边缘维度精准定型追问" hidden>
+      <header class="top-bar">
+        <button id="tbBackQuizBtn" type="button" class="liquid-glass icon-pill-btn">
+          <span>← 返回修改</span>
+        </button>
+        <div class="quiz-stage-center">
+          <span class="quiz-stage-title">🎯 边缘维度精准定型</span>
+          <span id="tbCounter" class="quiz-counter">1 / 3</span>
+        </div>
+        <button id="tbThemeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换纯黑与亮色主题">
+          <span class="theme-icon-sync" aria-hidden="true">☀</span>
+        </button>
+      </header>
+
+      <div class="tb-intro-banner liquid-glass">
+        <span class="tb-intro-badge">自适应防摇摆校准</span>
+        <p id="tbIntroText" class="tb-intro-text">检测到部分维度处于 50% 左右边缘模糊带，请通过以下「强制二选一」情境题一锤定音。</p>
+      </div>
+
+      <div class="progress-wrap tb-progress-wrap">
+        <div class="progress-track">
+          <div id="tbProgressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="tb-main">
+        <article id="tbCard" class="tb-card">
+          <div class="question-header">
+            <span id="tbDimBadge" class="question-tag">E 外向 vs I 内向</span>
+            <span id="tbTagChip" class="question-mode-chip">二选一决胜</span>
+          </div>
+
+          <h2 id="tbPromptText" class="tb-prompt-text"></h2>
+
+          <div class="tb-choices" role="radiogroup" aria-label="强制二选一选项">
+            <button id="tbOptABtn" type="button" class="tb-choice-card" role="radio" aria-checked="false">
+              <div class="tb-choice-top">
+                <span class="tb-choice-letter letter-a">A</span>
+                <strong id="tbOptATitle" class="tb-choice-title"></strong>
+              </div>
+              <p id="tbOptADesc" class="tb-choice-desc"></p>
+            </button>
+
+            <div class="tb-vs-divider" aria-hidden="true"><span>OR · 必须二选一</span></div>
+
+            <button id="tbOptBBtn" type="button" class="tb-choice-card" role="radio" aria-checked="false">
+              <div class="tb-choice-top">
+                <span class="tb-choice-letter letter-b">B</span>
+                <strong id="tbOptBTitle" class="tb-choice-title"></strong>
+              </div>
+              <p id="tbOptBDesc" class="tb-choice-desc"></p>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <footer class="quiz-footer">
+        <button id="tbPrevBtn" type="button" class="liquid-glass nav-pill-btn" disabled>← 上一道追问</button>
+      </footer>
+    </section>
+
     <!-- ==================== VIEW 3: ANALYZING TRANSITION ==================== -->
     <section id="view-analyzing" class="view analyzing-view" aria-label="人格解析中" hidden>
       <div class="analyzing-orb-wrap">
@@ -342,7 +404,9 @@
             <h2 id="dimsHeading" class="card-title">六维能量分布</h2>
             <span id="resultTestMeta" class="card-meta">120 题精准版</span>
           </div>
+          <div id="calibrationBanner" class="calibration-banner"></div>
           <div id="dimensionsList" class="dims-list"></div>
+          <p id="balancedNote" class="balanced-note hidden"></p>
         </section>
 
         <!-- 64-Type Suffix Deep Dive -->
@@ -655,6 +719,7 @@
   <script src="data/questions-general.js"></script>
   <script src="data/questions-gay.js"></script>
   <script src="data/questions-age-packs.js"></script>
+  <script src="data/tiebreakers.js"></script>
   <script src="data/profiles.js"></script>
   <script src="js/matchmaker.js"></script>
   <script src="js/poster.js"></script>
