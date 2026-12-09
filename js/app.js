@@ -1,5 +1,5 @@
 /**
- * MBTI 64 · 核心交互与算分引擎
+ * MBTI 64 v2.0 · 核心交互、分龄题库组卷、红娘匹配、推荐码与赞赏控制引擎
  */
 (function () {
   'use strict';
@@ -8,11 +8,13 @@
   const PROFILES = window.MBTI_PROFILES;
   const QUESTIONS_GENERAL = window.MBTI_QUESTIONS_GENERAL;
   const QUESTIONS_GAY = window.MBTI_QUESTIONS_GAY;
+  const AGE_PACKS = window.MBTI_AGE_PACKS;
+  const MM = window.MBTI_MATCHMAKER;
 
-  const STORAGE_KEY = 'mbti64_progress_v1';
+  const STORAGE_KEY = 'mbti64_progress_v2';
+  const PROFILE_KEY = 'mbti64_user_profile_v2';
   const THEME_KEY = 'mbti64_theme';
 
-  // 7 级量表权重与视觉映射
   const LIKERT_OPTIONS = [
     { value: 3, label: '完全是', size: 38, color: '#10b981' },
     { value: 2, label: '大部分是', size: 31, color: '#34d399' },
@@ -23,7 +25,6 @@
     { value: -3, label: '完全反对', size: 38, color: '#8b5cf6' },
   ];
 
-  // 首屏轮播精选角色列表（Plan A 与 Plan B 各自展示最具代表性的高辨识度角色）
   const HERO_ROSTER = {
     normal: [
       { code: 'INTJ', suffix: 'AC', tag: '果断 · 高冷' },
@@ -52,32 +53,39 @@
 
   const state = {
     theme: document.documentElement.dataset.theme || 'dark',
-    persona: 'male', // 'male' | 'female' | 'gay'
-    mode: '120',     // '60' | '120'
-    view: 'landing', // 'landing' | 'quiz' | 'analyzing' | 'result'
+    persona: 'male',
+    mode: '120',
+    ageId: '25-34',
+    occId: 'tech',
+    agePref: 'any',
+    nickname: '',
+    referrer: null, // decoded referral object { code, baseType, suffix, fullCode, persona, ageId, occId, nickname }
+
+    view: 'landing',
     heroIdx: 0,
     carouselPlaying: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     carouselTimer: null,
     toastTimer: null,
 
-    // Quiz runtime
     questions: [],
     currentIndex: 0,
-    answers: {}, // { [questionId]: number (-3..3) }
+    answers: {},
     lastStageId: 1,
     isAdvancing: false,
 
-    // Result runtime
     result: null,
-    resultPlanOverride: null, // allow toggling Plan A / Plan B on result screen
+    resultPlanOverride: null,
     isSharedView: false,
+    mmUnlocked: false,
+    dualCompat: null,
+    posterMode: 'single', // 'single' | 'dual'
     posterTheme: 'dark',
   };
 
-  // ==================== DOM REFERENCES ====================
   const $ = (id) => document.getElementById(id);
 
   const els = {
+    appShell: $('appShell'),
     auroraPrimary: $('auroraPrimary'),
     dynamicIsland: $('dynamicIsland'),
     islandDot: $('islandDot'),
@@ -96,8 +104,11 @@
     openGalleryBtn: $('openGalleryBtn'),
     pauseCarouselBtn: $('pauseCarouselBtn'),
     pauseIcon: $('pauseIcon'),
-    themeToggleBtn: $('themeToggleBtn'),
-    themeIcon: $('themeIcon'),
+    referrerBanner: $('referrerBanner'),
+    referrerMiniImg: $('referrerMiniImg'),
+    referrerBannerTitle: $('referrerBannerTitle'),
+    referrerBannerSub: $('referrerBannerSub'),
+    clearReferrerBtn: $('clearReferrerBtn'),
     carouselStage: $('carouselStage'),
     peekLeftBtn: $('peekLeftBtn'),
     peekRightBtn: $('peekRightBtn'),
@@ -117,6 +128,7 @@
     personaHint: $('personaHint'),
     segThumb: $('segThumb'),
     startQuizBtn: $('startQuizBtn'),
+    openRefCodeLandingBtn: $('openRefCodeLandingBtn'),
 
     // Quiz
     quizBackHomeBtn: $('quizBackHomeBtn'),
@@ -146,6 +158,7 @@
     resultEggBadge: $('resultEggBadge'),
     resultNameLine: $('resultNameLine'),
     resultTagline: $('resultTagline'),
+    resultProfileChips: $('resultProfileChips'),
     resultKeywords: $('resultKeywords'),
     resultQuote: $('resultQuote'),
     resultTestMeta: $('resultTestMeta'),
@@ -160,13 +173,80 @@
     resultBlindSpots: $('resultBlindSpots'),
     loveTitle: $('loveTitle'),
     resultLoveStyle: $('resultLoveStyle'),
-    idealMatchesRow: $('idealMatchesRow'),
+
+    // Dual Match
+    dualMatchCard: $('dualMatchCard'),
+    changeRefCodeBtn: $('changeRefCodeBtn'),
+    dualMeImg: $('dualMeImg'),
+    dualMeCode: $('dualMeCode'),
+    dualMeSub: $('dualMeSub'),
+    dualOtherImg: $('dualOtherImg'),
+    dualOtherCode: $('dualOtherCode'),
+    dualOtherSub: $('dualOtherSub'),
+    dualScoreNum: $('dualScoreNum'),
+    dualTierTitle: $('dualTierTitle'),
+    dualSubBars: $('dualSubBars'),
+    dualOtherDimsWrap: $('dualOtherDimsWrap'),
+    dualOtherDimsTitle: $('dualOtherDimsTitle'),
+    dualOtherDimsGrid: $('dualOtherDimsGrid'),
+    dualVerdict: $('dualVerdict'),
+    dualDatingTip: $('dualDatingTip'),
+    generateDualPosterBtn: $('generateDualPosterBtn'),
+
+    // Referral Box
+    myRefCodeDisplay: $('myRefCodeDisplay'),
+    copyMyRefCodeBtn: $('copyMyRefCodeBtn'),
+    copyInviteLinkBtn: $('copyInviteLinkBtn'),
+    enterFriendCodeFromResultBtn: $('enterFriendCodeFromResultBtn'),
+
+    // Matchmaker
+    mmOrientationTag: $('mmOrientationTag'),
+    mmInnerContent: $('mmInnerContent'),
+    mmLockVeil: $('mmLockVeil'),
+    mmStageLine: $('mmStageLine'),
+    mmTopMatches: $('mmTopMatches'),
+    mmCareersRow: $('mmCareersRow'),
+    mmCareerReason: $('mmCareerReason'),
+    mmIdealAge: $('mmIdealAge'),
+    mmMindsetTip: $('mmMindsetTip'),
+    mmCautionText: $('mmCautionText'),
+    unlockMatchmakerBtn: $('unlockMatchmakerBtn'),
+
+    // Reward
+    rewardCardBanner: $('rewardCardBanner'),
+    openRewardBtn: $('openRewardBtn'),
+    rewardDialog: $('rewardDialog'),
+    rewardDialogTitle: $('rewardDialogTitle'),
+    rewardDialogSub: $('rewardDialogSub'),
+    rewardTiersGrid: $('rewardTiersGrid'),
+    rewardReplyBox: $('rewardReplyBox'),
+    rewardQrImg: $('rewardQrImg'),
+    rewardSkipBtn: $('rewardSkipBtn'),
+
+    // Actions
     copyShareLinkBtn: $('copyShareLinkBtn'),
     retakeTestBtn: $('retakeTestBtn'),
     generatePosterBtn: $('generatePosterBtn'),
 
-    // Dialogs
+    // Profile & Occ & Ref Dialogs
+    profileDialog: $('profileDialog'),
+    ageOptionsGrid: $('ageOptionsGrid'),
+    openOccPickerBtn: $('openOccPickerBtn'),
+    selectedOccDisplay: $('selectedOccDisplay'),
+    agePrefGrid: $('agePrefGrid'),
+    nicknameInput: $('nicknameInput'),
+    confirmStartQuizBtn: $('confirmStartQuizBtn'),
+    occDialog: $('occDialog'),
+    occGrid: $('occGrid'),
+    refCodeDialog: $('refCodeDialog'),
+    refCodeInput: $('refCodeInput'),
+    refNicknameInput: $('refNicknameInput'),
+    refErrorText: $('refErrorText'),
+    confirmRefCodeBtn: $('confirmRefCodeBtn'),
+
+    // Poster & Gallery Dialogs
     posterDialog: $('posterDialog'),
+    posterDialogTitle: $('posterDialogTitle'),
     posterLoading: $('posterLoading'),
     posterPreviewImg: $('posterPreviewImg'),
     downloadPosterBtn: $('downloadPosterBtn'),
@@ -193,7 +273,7 @@
     els.dynamicIsland.classList.add('visible');
     state.toastTimer = setTimeout(() => {
       els.dynamicIsland.classList.remove('visible');
-    }, 2400);
+    }, 2600);
   }
 
   function applyTheme(theme) {
@@ -202,10 +282,12 @@
     const metaScheme = document.querySelector('meta[name="color-scheme"]');
     if (metaScheme) metaScheme.content = theme;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.content = theme === 'dark' ? '#08080d' : '#f2f3f8';
+    if (metaTheme) metaTheme.content = theme === 'dark' ? '#000000' : '#ffffff';
 
+    document.querySelectorAll('.theme-chip').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setTheme === theme));
+    });
     const icon = theme === 'dark' ? '☀' : '☾';
-    els.themeIcon.textContent = icon;
     document.querySelectorAll('.theme-icon-sync').forEach((el) => {
       el.textContent = icon;
     });
@@ -236,11 +318,51 @@
 
   function switchView(nextView) {
     state.view = nextView;
+    els.appShell.classList.toggle('wide-mode', nextView === 'result');
     Object.entries(els.views).forEach(([key, node]) => {
       node.hidden = key !== nextView;
     });
     window.scrollTo({ top: 0, behavior: 'instant' });
     syncAurora();
+  }
+
+  // ==================== PROFILE & REFERRER PERSISTENCE ====================
+  function loadSavedProfilePrefs() {
+    try {
+      const raw = localStorage.getItem(PROFILE_KEY);
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (p.ageId) state.ageId = p.ageId;
+      if (p.occId) state.occId = p.occId;
+      if (p.agePref) state.agePref = p.agePref;
+      if (p.nickname) state.nickname = p.nickname;
+    } catch (e) {}
+  }
+
+  function saveProfilePrefs() {
+    try {
+      localStorage.setItem(PROFILE_KEY, JSON.stringify({
+        ageId: state.ageId,
+        occId: state.occId,
+        agePref: state.agePref,
+        nickname: state.nickname,
+      }));
+    } catch (e) {}
+  }
+
+  function renderReferrerBanner() {
+    if (!state.referrer) {
+      els.referrerBanner.classList.add('hidden');
+      return;
+    }
+    const ref = state.referrer;
+    const refPlan = ref.persona === 'gay' ? 'planB' : 'planA';
+    const refProfile = PROFILES.types[ref.baseType];
+    const who = ref.nickname ? `「${ref.nickname} · ${ref.fullCode}」` : `「${ref.fullCode} ${refProfile.name}」`;
+    els.referrerMiniImg.src = getAssetPath(refPlan, ref.baseType);
+    els.referrerBannerTitle.textContent = `💌 来自好友 ${who} 的邀请`;
+    els.referrerBannerSub.textContent = '测完立即揭晓你和 TA 的红娘契合度与双人海报';
+    els.referrerBanner.classList.remove('hidden');
   }
 
   // ==================== LANDING & 3D CAROUSEL ====================
@@ -300,7 +422,6 @@
       apply();
     }
 
-    // Indicator dots
     els.carouselDots.innerHTML = '';
     list.forEach((item, i) => {
       const dot = document.createElement('button');
@@ -334,11 +455,9 @@
       startX = e.touches[0].clientX;
       deltaX = 0;
     }, { passive: true });
-
     els.carouselStage.addEventListener('touchmove', (e) => {
       deltaX = e.touches[0].clientX - startX;
     }, { passive: true });
-
     els.carouselStage.addEventListener('touchend', () => {
       if (Math.abs(deltaX) > 36) {
         state.heroIdx += deltaX < 0 ? 1 : -1;
@@ -348,22 +467,89 @@
     });
   }
 
-  // ==================== QUIZ ENGINE & STORAGE ====================
-  function buildQuestionSet(persona, mode) {
-    const bank = persona === 'gay' ? QUESTIONS_GAY : QUESTIONS_GENERAL;
-    return mode === '60' ? bank.filter((q) => q.q60) : bank.slice();
+  // ==================== 18+ PROFILE & OCCUPATION SHEETS ====================
+  function renderProfileDialogUI() {
+    els.ageOptionsGrid.innerHTML = '';
+    CONFIG.ageGroups.forEach((ag) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'age-chip-btn';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(ag.id === state.ageId));
+      btn.innerHTML = `<strong>${ag.label}</strong><span>${ag.sub}</span>`;
+      btn.addEventListener('click', () => {
+        state.ageId = ag.id;
+        renderProfileDialogUI();
+      });
+      els.ageOptionsGrid.appendChild(btn);
+    });
+
+    const occ = MM.getOccMeta(state.occId, CONFIG);
+    els.selectedOccDisplay.textContent = `${occ.icon} ${occ.label}`;
+
+    els.agePrefGrid.innerHTML = '';
+    CONFIG.agePrefs.forEach((pf) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pref-chip-btn';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(pf.id === state.agePref));
+      btn.textContent = pf.label;
+      btn.addEventListener('click', () => {
+        state.agePref = pf.id;
+        renderProfileDialogUI();
+      });
+      els.agePrefGrid.appendChild(btn);
+    });
+
+    els.nicknameInput.value = state.nickname || '';
+  }
+
+  function renderOccDialogGrid() {
+    els.occGrid.innerHTML = '';
+    CONFIG.occupations.forEach((occ) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `occ-option-btn${occ.id === state.occId ? ' selected' : ''}`;
+      btn.innerHTML = `<span>${occ.icon}</span><span>${occ.label}</span>`;
+      btn.addEventListener('click', () => {
+        state.occId = occ.id;
+        renderProfileDialogUI();
+        els.occDialog.close();
+      });
+      els.occGrid.appendChild(btn);
+    });
+  }
+
+  // ==================== AGE-ADAPTIVE QUIZ ENGINE ====================
+  function buildQuestionSet(persona, mode, ageId) {
+    const baseBank = persona === 'gay' ? QUESTIONS_GAY : QUESTIONS_GENERAL;
+    const ageObj = MM.getAgeMeta(ageId, CONFIG);
+    const packKey = ageObj.pack; // 'young' | 'prime' | 'mature'
+    const modeKey = persona === 'gay' ? 'gay' : 'general';
+    const overrides = (AGE_PACKS[modeKey] && AGE_PACKS[modeKey][packKey]) || {};
+
+    const adapted = baseBank.map((q) => {
+      const ov = overrides[q.id];
+      return ov ? { ...q, tag: ov.tag, text: ov.text } : { ...q };
+    });
+
+    return mode === '60' ? adapted.filter((q) => q.q60) : adapted;
   }
 
   function saveProgress() {
     try {
-      const payload = {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
         persona: state.persona,
         mode: state.mode,
+        ageId: state.ageId,
+        occId: state.occId,
+        agePref: state.agePref,
+        nickname: state.nickname,
         currentIndex: state.currentIndex,
         answers: state.answers,
         updatedAt: Date.now(),
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      }));
     } catch (e) {}
   }
 
@@ -392,16 +578,21 @@
   function startQuiz(resumeData = null) {
     state.isSharedView = false;
     state.resultPlanOverride = null;
+    state.mmUnlocked = false;
 
     if (resumeData) {
       state.persona = resumeData.persona || 'male';
       state.mode = resumeData.mode || '120';
-      state.questions = buildQuestionSet(state.persona, state.mode);
+      state.ageId = resumeData.ageId || state.ageId;
+      state.occId = resumeData.occId || state.occId;
+      state.agePref = resumeData.agePref || state.agePref;
+      state.nickname = resumeData.nickname || state.nickname;
+      state.questions = buildQuestionSet(state.persona, state.mode, state.ageId);
       state.answers = resumeData.answers || {};
       state.currentIndex = Math.min(resumeData.currentIndex || 0, state.questions.length - 1);
       renderPersonaAndMode();
     } else {
-      state.questions = buildQuestionSet(state.persona, state.mode);
+      state.questions = buildQuestionSet(state.persona, state.mode, state.ageId);
       state.answers = {};
       state.currentIndex = 0;
       clearProgress();
@@ -455,15 +646,16 @@
     const q = state.questions[state.currentIndex];
     const total = state.questions.length;
     const stage = getStageInfo(state.currentIndex, total);
+    const ageLabel = MM.getAgeMeta(state.ageId, CONFIG).label;
 
     const updateDOM = () => {
       els.quizStageTitle.textContent = stage.title;
       els.quizCounter.textContent = `${state.currentIndex + 1} / ${total}`;
       els.questionTag.textContent = state.persona === 'gay' ? `✨ ${q.tag}` : q.tag;
-      els.questionModeChip.textContent = state.mode === '60' ? '快速 60 题' : '精准 120 题';
+      els.questionModeChip.textContent = `${ageLabel} · ${state.mode === '60' ? '快速版' : '精准版'}`;
       els.questionText.textContent = q.text;
 
-      const pct = ((state.currentIndex) / total) * 100;
+      const pct = (state.currentIndex / total) * 100;
       els.quizProgressFill.style.width = `${Math.max(2, pct)}%`;
 
       const stageIdx = stage.id - 1;
@@ -489,7 +681,7 @@
 
       els.prevQuestionBtn.disabled = state.currentIndex === 0;
       els.nextQuestionBtn.disabled = !hasAnswer;
-      els.nextQuestionBtn.textContent = state.currentIndex === total - 1 ? '查看 64 型结果 ✨' : '下一题 →';
+      els.nextQuestionBtn.textContent = state.currentIndex === total - 1 ? '查看 64 型完整结果 ✨' : '下一题 →';
 
       if (stage.id > state.lastStageId) {
         state.lastStageId = stage.id;
@@ -515,7 +707,6 @@
     state.answers[q.id] = opt.value;
     saveProgress();
 
-    // Instant visual feedback
     els.likertScale.querySelectorAll('.likert-option').forEach((btn) => {
       btn.setAttribute('aria-checked', String(Number(btn.dataset.val) === opt.value));
     });
@@ -523,7 +714,6 @@
     els.likertSelectedLabel.classList.add('active');
     els.nextQuestionBtn.disabled = false;
 
-    // Gentle auto-advance
     state.isAdvancing = true;
     setTimeout(() => {
       state.isAdvancing = false;
@@ -533,18 +723,15 @@
       } else {
         finishQuiz();
       }
-    }, 260);
+    }, 250);
   }
 
-  // ==================== SCORING & 64-TYPE COMPUTATION ====================
+  // ==================== SCORING & RESULT COMPUTATION ====================
   function computeResult() {
     const dims = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
     const totals = {};
     const maxPossible = {};
-    dims.forEach((d) => {
-      totals[d] = 0;
-      maxPossible[d] = 0;
-    });
+    dims.forEach((d) => { totals[d] = 0; maxPossible[d] = 0; });
 
     state.questions.forEach((q) => {
       const ans = state.answers[q.id] ?? 0;
@@ -552,51 +739,39 @@
       maxPossible[q.dim] += 3;
     });
 
-    // Convert each dimension to left-pole percentage (50%..99% or 1%..50%)
-    // Note on pole mapping:
-    // EI: + => E, - => I
-    // SN: + => N, - => S (display S left, N right or E left I right)
     const pctPos = {};
     dims.forEach((d) => {
       const max = maxPossible[d] || 1;
-      const ratio = (totals[d] + max) / (2 * max); // 0..1
+      const ratio = (totals[d] + max) / (2 * max);
       let pct = Math.round(ratio * 100);
-      // Avoid exact 50% ambiguity by nudging slightly using tie-breaker
       if (pct === 50) pct = totals[d] >= 0 ? 51 : 49;
       pctPos[d] = Math.max(4, Math.min(96, pct));
     });
 
-    const letterE = pctPos.EI >= 50 ? 'E' : 'I';
-    const letterN = pctPos.SN >= 50 ? 'N' : 'S';
-    const letterT = pctPos.TF >= 50 ? 'T' : 'F';
-    const letterJ = pctPos.JP >= 50 ? 'J' : 'P';
-    const letterA = pctPos.AO >= 50 ? 'A' : 'O';
-    const letterH = pctPos.HC >= 50 ? 'H' : 'C';
+    const baseType = `${pctPos.EI >= 50 ? 'E' : 'I'}${pctPos.SN >= 50 ? 'N' : 'S'}${pctPos.TF >= 50 ? 'T' : 'F'}${pctPos.JP >= 50 ? 'J' : 'P'}`;
+    const suffix = `${pctPos.AO >= 50 ? 'A' : 'O'}${pctPos.HC >= 50 ? 'H' : 'C'}`;
 
-    const baseType = `${letterE}${letterN}${letterT}${letterJ}`;
-    const suffix = `${letterA}${letterH}`;
-
-    return {
+    const res = {
       baseType,
       suffix,
       fullCode: `${baseType}-${suffix}`,
       persona: state.persona,
       mode: state.mode,
+      ageId: state.ageId,
+      occId: state.occId,
+      agePref: state.agePref,
+      nickname: state.nickname,
       scores: {
-        E: pctPos.EI,
-        I: 100 - pctPos.EI,
-        N: pctPos.SN,
-        S: 100 - pctPos.SN,
-        T: pctPos.TF,
-        F: 100 - pctPos.TF,
-        J: pctPos.JP,
-        P: 100 - pctPos.JP,
-        A: pctPos.AO,
-        O: 100 - pctPos.AO,
-        H: pctPos.HC,
-        C: 100 - pctPos.HC,
+        E: pctPos.EI, I: 100 - pctPos.EI,
+        N: pctPos.SN, S: 100 - pctPos.SN,
+        T: pctPos.TF, F: 100 - pctPos.TF,
+        J: pctPos.JP, P: 100 - pctPos.JP,
+        A: pctPos.AO, O: 100 - pctPos.AO,
+        H: pctPos.HC, C: 100 - pctPos.HC,
       },
     };
+    res.myRefCode = MM.encodeReferralCode(res, CONFIG);
+    return res;
   }
 
   function finishQuiz() {
@@ -608,11 +783,11 @@
     setTimeout(() => {
       renderResultScreen();
       switchView('result');
-      showToast(`已生成你的 ${state.result.fullCode} 报告 ✨`, PROFILES.groups[PROFILES.types[state.result.baseType].group].accent);
-    }, 1550);
+      showToast(`已生成你的 ${state.result.fullCode} 完整报告 ✨`, PROFILES.groups[PROFILES.types[state.result.baseType].group].accent);
+    }, 1500);
   }
 
-  // ==================== RESULT VIEW RENDERING ====================
+  // ==================== RESULT SCREEN RENDERING ====================
   function renderResultScreen() {
     const res = state.result;
     if (!res) return;
@@ -624,6 +799,8 @@
     const copy = isGay ? base.gay : base.normal;
     const suffixCopy = isGay ? suffixObj.gay : suffixObj.normal;
     const activePlan = getActivePlan();
+    const ageObj = MM.getAgeMeta(res.ageId, CONFIG);
+    const occObj = MM.getOccMeta(res.occId, CONFIG);
 
     document.body.dataset.persona = res.persona;
     syncAurora(base.group);
@@ -636,10 +813,17 @@
     els.resultEggBadge.classList.toggle('hidden', activePlan !== 'planB');
     els.switchSkinBtn.textContent = activePlan === 'planB' ? '切回 Plan A' : '试看 Plan B ✨';
 
-    els.resultNameLine.textContent = `${base.name} · ${suffixCopy.badge}`;
+    const nickPrefix = res.nickname ? `${res.nickname} · ` : '';
+    els.resultNameLine.textContent = `${nickPrefix}${base.name} · ${suffixCopy.badge}`;
     els.resultTagline.textContent = copy.tagline;
     els.resultQuote.textContent = `“${copy.quote}”`;
     els.resultTestMeta.textContent = res.mode === '60' ? '快速 60 题版' : '精准 120 题版';
+
+    // Age + Occupation chips
+    els.resultProfileChips.innerHTML = `
+      <span class="meta-chip">${ageObj.label}</span>
+      <span class="meta-chip">${occObj.icon} ${occObj.label}</span>
+    `;
 
     // Keywords
     els.resultKeywords.innerHTML = '';
@@ -659,7 +843,6 @@
       { left: 'A 果断', right: '纠结 O', leftPct: res.scores.A, color: '#f472b6' },
       { left: 'H 温暖', right: '高冷 C', leftPct: res.scores.H, color: '#60a5fa' },
     ];
-
     els.dimensionsList.innerHTML = '';
     barSpecs.forEach((spec) => {
       const rightPct = 100 - spec.leftPct;
@@ -684,14 +867,12 @@
       els.dimensionsList.appendChild(row);
     });
 
-    // Suffix section
+    // Suffix & Complete Free Portrait
     els.resultSuffixChip.textContent = `-${res.suffix} · ${suffixObj.short}`;
     els.resultSuffixDesc.textContent = suffixCopy.desc;
     els.resultSuffixAdvice.textContent = suffixCopy.advice;
-
-    // Portrait section
     els.resultSummary.textContent = copy.summary;
-    els.resultVibeChip.textContent = isGay && copy.vibe ? copy.vibe : `${base.en}`;
+    els.resultVibeChip.textContent = isGay && copy.vibe ? copy.vibe : base.en;
 
     if (isGay) {
       els.normalInsightsBlock.classList.add('hidden');
@@ -704,76 +885,261 @@
     }
     els.resultLoveStyle.textContent = copy.loveStyle;
 
-    // Ideal matches
-    els.idealMatchesRow.innerHTML = '';
-    copy.idealMatch.forEach((mCode) => {
-      const mProfile = PROFILES.types[mCode];
-      const card = document.createElement('div');
-      card.className = 'match-card';
-      card.innerHTML = `
-        <img src="${getAssetPath(activePlan, mCode)}" alt="${mCode}" loading="lazy" />
-        <div>
-          <div class="match-code">${mCode}</div>
-          <div class="match-name">${mProfile.name}</div>
-        </div>
-      `;
-      els.idealMatchesRow.appendChild(card);
-    });
+    // Personal Referral Code Box
+    els.myRefCodeDisplay.textContent = res.myRefCode;
+
+    // Render Dual Compatibility Card if Referrer Exists
+    renderDualCompatibilitySection();
+
+    // Render AI Matchmaker Report (Share-to-Unlock bonus card)
+    renderMatchmakerSection();
+
+    // Reward card visibility (strictly on Result page only!)
+    els.rewardCardBanner.classList.toggle('hidden', !CONFIG.reward.enabled);
   }
 
-  // ==================== SHARE LINK ENCODE / DECODE ====================
-  function buildShareUrl() {
+  function renderDualCompatibilitySection() {
     const res = state.result;
-    const base = CONFIG.shareUrl || `${window.location.origin}${window.location.pathname}`;
+    if (!res || !state.referrer) {
+      state.dualCompat = null;
+      els.dualMatchCard.classList.add('hidden');
+      return;
+    }
+
+    const ref = state.referrer;
+    const compat = MM.computeDualCompatibility(res, ref, CONFIG, PROFILES);
+    state.dualCompat = compat;
+
+    const myPlan = getActivePlan();
+    const otherPlan = ref.persona === 'gay' ? 'planB' : 'planA';
+
+    els.dualMeImg.src = getAssetPath(myPlan, res.baseType);
+    els.dualMeCode.textContent = res.fullCode;
+    els.dualMeSub.textContent = res.nickname || '你';
+
+    els.dualOtherImg.src = getAssetPath(otherPlan, ref.baseType);
+    els.dualOtherCode.textContent = ref.fullCode;
+    els.dualOtherSub.textContent = ref.nickname || '推荐好友';
+
+    els.dualScoreNum.textContent = `${compat.totalScore}%`;
+    els.dualTierTitle.textContent = compat.tierTitle;
+
+    els.dualSubBars.innerHTML = compat.subScores.map((s) => `
+      <div class="dual-sub-item">
+        <div class="dual-sub-head"><span>${s.label}</span><strong>${s.score}%</strong></div>
+        <div class="dual-sub-track"><div class="dual-sub-fill" style="width:${s.score}%; background:${s.color};"></div></div>
+      </div>
+    `).join('');
+
+    // Render referrer's 6-dimension scores if carried in the invite link
+    if (ref.scores) {
+      const rs = ref.scores;
+      const who = ref.nickname || ref.fullCode;
+      els.dualOtherDimsTitle.textContent = `${who} 的六维各项分数`;
+      const items = [
+        { k: rs.E >= 50 ? 'E 外向' : 'I 内向', v: Math.max(rs.E, rs.I), c: '#38bdf8' },
+        { k: rs.N >= 50 ? 'N 直觉' : 'S 实感', v: Math.max(rs.N, rs.S), c: '#a78bfa' },
+        { k: rs.T >= 50 ? 'T 思考' : 'F 情感', v: Math.max(rs.T, rs.F), c: '#34d399' },
+        { k: rs.J >= 50 ? 'J 判断' : 'P 知觉', v: Math.max(rs.J, rs.P), c: '#fbbf24' },
+        { k: rs.A >= 50 ? 'A 果断' : 'O 纠结', v: Math.max(rs.A, rs.O), c: '#f472b6' },
+        { k: rs.H >= 50 ? 'H 温暖' : 'C 高冷', v: Math.max(rs.H, rs.C), c: '#60a5fa' },
+      ];
+      els.dualOtherDimsGrid.innerHTML = items.map((it) => `
+        <div class="other-dim-pill">
+          <span>${it.k}</span>
+          <strong style="color:${it.c}">${it.v}%</strong>
+        </div>
+      `).join('');
+      els.dualOtherDimsWrap.classList.remove('hidden');
+    } else {
+      els.dualOtherDimsWrap.classList.add('hidden');
+    }
+
+    els.dualVerdict.textContent = compat.verdict;
+    els.dualDatingTip.textContent = compat.datingTip;
+    els.dualMatchCard.classList.remove('hidden');
+  }
+
+  function renderMatchmakerSection() {
+    const res = state.result;
+    const report = MM.buildMatchmakerReport(res, CONFIG, PROFILES);
+    const activePlan = getActivePlan();
+
+    els.mmOrientationTag.textContent = res.persona === 'gay' ? '✨ Gay 红娘' : '专属红娘';
+    els.mmStageLine.textContent = `基于你的档案：${report.userStageLabel} · ${report.orientationLabel}`;
+
+    els.mmTopMatches.innerHTML = report.topMatches.map((m) => `
+      <div class="mm-top-item">
+        <img src="${getAssetPath(activePlan, m.baseType)}" alt="${m.fullCode}" loading="lazy" />
+        <div class="mm-top-code">${m.fullCode}</div>
+        <div class="mm-top-name">${m.name}</div>
+        <div class="mm-top-score">契合 ${m.score}%</div>
+      </div>
+    `).join('');
+
+    els.mmCareersRow.innerHTML = report.recommendedCareers.map((c) => `
+      <span class="mm-career-chip">${c.icon} ${c.label.split(' / ')[0]}</span>
+    `).join('');
+    els.mmCareerReason.textContent = report.careerReason;
+    els.mmIdealAge.textContent = report.idealAgeText;
+    els.mmMindsetTip.innerHTML = report.mindsetTip.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    els.mmCautionText.textContent = `代表类型 ${report.cautionType}（${report.cautionName}）：${report.cautionReason}`;
+
+    els.mmInnerContent.classList.toggle('locked', !state.mmUnlocked);
+    els.mmLockVeil.classList.toggle('unlocked', state.mmUnlocked);
+  }
+
+  // ==================== SHARE LINKS & REFERRAL URLS ====================
+  function getBaseUrl() {
+    return CONFIG.shareUrl || `${window.location.origin}${window.location.pathname}`;
+  }
+
+  function buildInviteUrl() {
+    const res = state.result;
+    const rs = [res.scores.E, res.scores.N, res.scores.T, res.scores.J, res.scores.A, res.scores.H].join('-');
+    const params = new URLSearchParams({ ref: res.myRefCode, rs });
+    if (res.nickname) params.set('rn', res.nickname);
+    return `${getBaseUrl()}?${params.toString()}`;
+  }
+
+  function buildShareResultUrl() {
+    const res = state.result;
     const s = [res.scores.E, res.scores.N, res.scores.T, res.scores.J, res.scores.A, res.scores.H].join('-');
     const params = new URLSearchParams({
       r: res.fullCode,
       p: res.persona,
       m: res.mode,
+      a: res.ageId,
+      o: res.occId,
       s,
     });
-    return `${base}?${params.toString()}`;
+    if (res.nickname) params.set('n', res.nickname);
+    return `${getBaseUrl()}?${params.toString()}`;
   }
 
-  function tryLoadSharedResultFromUrl() {
+  async function copyInviteBundle(unlockAfter = false) {
+    const res = state.result;
+    const base = PROFILES.types[res.baseType];
+    const url = buildInviteUrl();
+    const who = res.nickname ? `我是 ${res.nickname}，` : '';
+    const msg = `${who}刚测出我的 MBTI 64 型是 ${res.fullCode}（${base.name}）✨ 推荐码：${res.myRefCode}，点开测测你和我有多配 👉 ${url}`;
+
+    try {
+      await navigator.clipboard.writeText(msg);
+      showToast('已复制专属邀请文案，发给好友即可测双人契合度！', '#34d399');
+    } catch (e) {
+      showToast(`你的推荐码：${res.myRefCode}（已为你解锁）`, '#a78bfa');
+    }
+
+    if (unlockAfter && !state.mmUnlocked) {
+      setTimeout(() => {
+        state.mmUnlocked = true;
+        renderMatchmakerSection();
+        showToast('✨ 专属红娘天菜报告已全部解锁！', '#f472b6');
+      }, 650);
+    }
+  }
+
+  function parseInitialUrl() {
     const params = new URLSearchParams(window.location.search);
+
+    // 1. Check incoming Referrer invite (?ref=ENTP-AC-G10&rs=78-82-64-32-74-30&rn=林风)
+    const refParam = params.get('ref');
+    if (refParam) {
+      const decoded = MM.decodeReferralCode(refParam, CONFIG, params.get('rn') || '');
+      if (decoded) {
+        const rawRs = (params.get('rs') || '').split('-').map((n) => parseInt(n, 10));
+        if (rawRs.length === 6 && rawRs.every((n) => !Number.isNaN(n) && n >= 1 && n <= 99)) {
+          decoded.scores = {
+            E: rawRs[0], I: 100 - rawRs[0],
+            N: rawRs[1], S: 100 - rawRs[1],
+            T: rawRs[2], F: 100 - rawRs[2],
+            J: rawRs[3], P: 100 - rawRs[3],
+            A: rawRs[4], O: 100 - rawRs[4],
+            H: rawRs[5], C: 100 - rawRs[5],
+          };
+        }
+        state.referrer = decoded;
+        if (decoded.persona === 'gay') {
+          state.persona = 'gay';
+        }
+      }
+    }
+
+    // 2. Check direct shared result (?r=ENFP-OH&...)
     const r = params.get('r');
-    if (!r || !/^[EI][NS][TF][JP]-[AO][HC]$/.test(r)) return false;
+    if (r && /^[EI][NS][TF][JP]-[AO][HC]$/.test(r)) {
+      const [baseType, suffix] = r.split('-');
+      const p = params.get('p');
+      const persona = p === 'gay' || p === 'female' ? p : 'male';
+      const mode = params.get('m') === '60' ? '60' : '120';
+      const ageId = params.get('a') || '25-34';
+      const occId = params.get('o') || 'tech';
+      const nickname = (params.get('n') || '').slice(0, 8);
+      const rawS = (params.get('s') || '').split('-').map((n) => parseInt(n, 10));
+      const valid = rawS.length === 6 && rawS.every((n) => !Number.isNaN(n) && n >= 1 && n <= 99);
 
-    const [baseType, suffix] = r.split('-');
-    const p = params.get('p');
-    const persona = p === 'gay' || p === 'female' ? p : 'male';
-    const mode = params.get('m') === '60' ? '60' : '120';
-    const rawS = (params.get('s') || '').split('-').map((n) => parseInt(n, 10));
-    const valid = rawS.length === 6 && rawS.every((n) => !Number.isNaN(n) && n >= 1 && n <= 99);
+      const e = valid ? rawS[0] : (baseType[0] === 'E' ? 72 : 28);
+      const n = valid ? rawS[1] : (baseType[1] === 'N' ? 76 : 24);
+      const t = valid ? rawS[2] : (baseType[2] === 'T' ? 68 : 32);
+      const j = valid ? rawS[3] : (baseType[3] === 'J' ? 70 : 30);
+      const a = valid ? rawS[4] : (suffix[0] === 'A' ? 71 : 29);
+      const h = valid ? rawS[5] : (suffix[1] === 'H' ? 74 : 26);
 
-    const e = valid ? rawS[0] : (baseType[0] === 'E' ? 72 : 28);
-    const n = valid ? rawS[1] : (baseType[1] === 'N' ? 76 : 24);
-    const t = valid ? rawS[2] : (baseType[2] === 'T' ? 68 : 32);
-    const j = valid ? rawS[3] : (baseType[3] === 'J' ? 70 : 30);
-    const a = valid ? rawS[4] : (suffix[0] === 'A' ? 71 : 29);
-    const h = valid ? rawS[5] : (suffix[1] === 'H' ? 74 : 26);
+      state.persona = persona;
+      state.mode = mode;
+      state.ageId = ageId;
+      state.occId = occId;
+      state.nickname = nickname;
+      state.isSharedView = true;
+      state.result = {
+        baseType, suffix, fullCode: r, persona, mode, ageId, occId, agePref: 'any', nickname,
+        scores: { E: e, I: 100 - e, N: n, S: 100 - n, T: t, F: 100 - t, J: j, P: 100 - j, A: a, O: 100 - a, H: h, C: 100 - h },
+      };
+      state.result.myRefCode = MM.encodeReferralCode(state.result, CONFIG);
+      renderResultScreen();
+      switchView('result');
+      return true;
+    }
+    return false;
+  }
 
-    state.persona = persona;
-    state.mode = mode;
-    state.isSharedView = true;
-    state.result = {
-      baseType,
-      suffix,
-      fullCode: r,
-      persona,
-      mode,
-      scores: { E: e, I: 100 - e, N: n, S: 100 - n, T: t, F: 100 - t, J: j, P: 100 - j, A: a, O: 100 - a, H: h, C: 100 - h },
-    };
-    renderResultScreen();
-    switchView('result');
-    return true;
+  // ==================== REWARD MODAL (5 TIERS) ====================
+  function renderRewardModal() {
+    const rw = CONFIG.reward;
+    els.rewardDialogTitle.textContent = rw.title;
+    els.rewardDialogSub.textContent = rw.subtitle;
+    els.rewardQrImg.src = rw.qrImage;
+    els.rewardSkipBtn.textContent = `🫶 ${rw.skipLabel}`;
+
+    els.rewardTiersGrid.innerHTML = '';
+    rw.tiers.forEach((tier, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'reward-tier-btn';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(idx === 0));
+      btn.innerHTML = `
+        <span class="reward-tier-left"><span>${tier.emoji}</span><span>${tier.name}</span></span>
+        <span class="reward-tier-price">${tier.price}</span>
+      `;
+      btn.addEventListener('click', () => {
+        els.rewardTiersGrid.querySelectorAll('.reward-tier-btn').forEach((b, i) => {
+          b.setAttribute('aria-checked', String(i === idx));
+        });
+        els.rewardReplyBox.textContent = tier.reply;
+      });
+      els.rewardTiersGrid.appendChild(btn);
+    });
+    els.rewardReplyBox.textContent = rw.tiers[0].reply;
   }
 
   // ==================== POSTER & GALLERY DIALOGS ====================
-  async function openPosterModal() {
+  async function openPosterModal(posterMode = 'single') {
     if (!state.result) return;
+    state.posterMode = posterMode;
     state.posterTheme = state.theme;
+    els.posterDialogTitle.textContent = posterMode === 'dual' ? '双人同框契合度海报' : '你的 64 型杂志海报';
     document.querySelectorAll('.poster-theme-pill').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.posterTheme === state.posterTheme);
     });
@@ -785,18 +1151,28 @@
     els.posterLoading.classList.remove('hidden');
     els.posterPreviewImg.style.opacity = '0.2';
     try {
-      const dataUrl = await window.MBTI_POSTER.renderPoster({
-        result: state.result,
-        plan: getActivePlan(),
-        posterTheme: state.posterTheme,
-        config: CONFIG,
-        profiles: PROFILES,
-      });
+      const dataUrl = state.posterMode === 'dual' && state.referrer && state.dualCompat
+        ? await window.MBTI_POSTER.renderDualPoster({
+            me: state.result,
+            other: state.referrer,
+            compat: state.dualCompat,
+            myPlan: getActivePlan(),
+            posterTheme: state.posterTheme,
+            config: CONFIG,
+            profiles: PROFILES,
+          })
+        : await window.MBTI_POSTER.renderPoster({
+            result: state.result,
+            plan: getActivePlan(),
+            posterTheme: state.posterTheme,
+            config: CONFIG,
+            profiles: PROFILES,
+          });
       els.posterPreviewImg.src = dataUrl;
       els.posterPreviewImg.style.opacity = '1';
       els.posterLoading.classList.add('hidden');
     } catch (err) {
-      els.posterLoading.textContent = '海报绘制失败，请通过本地服务器或线上链接打开以启用高清导出。';
+      els.posterLoading.textContent = '海报绘制失败，请通过线上链接打开以启用 3× Retina 高清导出。';
     }
   }
 
@@ -815,7 +1191,6 @@
     });
   }
 
-  // Fallback for Safari lacking <dialog closedby="any">
   function setupDialogLightDismissFallback() {
     if ('closedBy' in HTMLDialogElement.prototype) return;
     const outside = (e, dialog) => {
@@ -824,38 +1199,34 @@
     };
     document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
       let pressedOutside = false;
-      dialog.addEventListener('pointerdown', (e) => {
-        pressedOutside = outside(e, dialog);
-      });
-      dialog.addEventListener('pointerup', (e) => {
-        if (pressedOutside && outside(e, dialog)) dialog.close();
-      });
+      dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
+      dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
     });
   }
 
-  // ==================== EVENT BINDINGS & INIT ====================
+  // ==================== EVENT BINDINGS ====================
   function bindEvents() {
-    // Theme toggles across all views
-    const onToggleTheme = () => {
+    // Explicit OLED Pure Black vs Highlight Light theme switches
+    document.querySelectorAll('.theme-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.setTheme;
+        if (target === state.theme) return;
+        applyTheme(target);
+        showToast(target === 'dark' ? '已切换 OLED 纯黑主题' : '已切换高亮浅色主题', target === 'dark' ? '#a78bfa' : '#fbbf24');
+      });
+    });
+
+    const toggleTheme = () => {
       const next = state.theme === 'dark' ? 'light' : 'dark';
       applyTheme(next);
-      showToast(next === 'dark' ? '已切换深色液态玻璃' : '已切换浅色通透玻璃', '#fbbf24');
+      showToast(next === 'dark' ? '已切换 OLED 纯黑主题' : '已切换高亮浅色主题', next === 'dark' ? '#a78bfa' : '#fbbf24');
     };
-    els.themeToggleBtn.addEventListener('click', onToggleTheme);
-    els.quizThemeToggleBtn.addEventListener('click', onToggleTheme);
-    els.resultThemeToggleBtn.addEventListener('click', onToggleTheme);
+    els.quizThemeToggleBtn.addEventListener('click', toggleTheme);
+    els.resultThemeToggleBtn.addEventListener('click', toggleTheme);
 
-    // Carousel controls
-    els.peekLeftBtn.addEventListener('click', () => {
-      state.heroIdx -= 1;
-      renderCarousel(true);
-      resetCarouselTimer();
-    });
-    els.peekRightBtn.addEventListener('click', () => {
-      state.heroIdx += 1;
-      renderCarousel(true);
-      resetCarouselTimer();
-    });
+    // Carousel
+    els.peekLeftBtn.addEventListener('click', () => { state.heroIdx -= 1; renderCarousel(true); resetCarouselTimer(); });
+    els.peekRightBtn.addEventListener('click', () => { state.heroIdx += 1; renderCarousel(true); resetCarouselTimer(); });
     els.pauseCarouselBtn.addEventListener('click', () => {
       state.carouselPlaying = !state.carouselPlaying;
       els.pauseIcon.textContent = state.carouselPlaying ? '❚❚' : '▶';
@@ -863,26 +1234,22 @@
       resetCarouselTimer();
     });
 
-    // Persona segmented control
+    // Persona & Mode
     document.querySelectorAll('.seg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const prevGay = state.persona === 'gay';
         state.persona = btn.dataset.persona;
-        if (prevGay !== (state.persona === 'gay')) {
-          state.heroIdx = 0;
-        }
+        if (prevGay !== (state.persona === 'gay')) state.heroIdx = 0;
         renderPersonaAndMode();
         renderCarousel(true);
         resetCarouselTimer();
-        if (state.persona === 'gay') {
-          showToast('✨ 已解锁 Plan B 全男潮男图鉴与专属题库', '#c084fc');
-        } else {
-          showToast(`已切换「${state.persona === 'male' ? '男' : '女'}」· Plan A 经典版`, '#38bdf8');
-        }
+        showToast(
+          state.persona === 'gay' ? '✨ 已解锁 Plan B 全男潮男图鉴与专属题库' : `已切换「${state.persona === 'male' ? '男' : '女'}」· Plan A 经典版`,
+          state.persona === 'gay' ? '#c084fc' : '#38bdf8'
+        );
       });
     });
 
-    // Test mode selector
     document.querySelectorAll('.mode-tile').forEach((tile) => {
       tile.addEventListener('click', () => {
         state.mode = tile.dataset.mode;
@@ -891,14 +1258,31 @@
       });
     });
 
-    // Start & Resume
-    els.startQuizBtn.addEventListener('click', () => startQuiz(null));
+    // Start Quiz -> Open 18+ Profile Setup Sheet first!
+    els.startQuizBtn.addEventListener('click', () => {
+      renderProfileDialogUI();
+      els.profileDialog.showModal();
+    });
+
+    els.openOccPickerBtn.addEventListener('click', () => {
+      renderOccDialogGrid();
+      els.occDialog.showModal();
+    });
+
+    els.confirmStartQuizBtn.addEventListener('click', () => {
+      state.nickname = els.nicknameInput.value.trim().slice(0, 8);
+      saveProfilePrefs();
+      els.profileDialog.close();
+      startQuiz(null);
+    });
+
+    // Resume Progress
     els.resumeContinueBtn.addEventListener('click', () => {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (saved) startQuiz(saved);
       } catch (e) {
-        startQuiz(null);
+        els.profileDialog.showModal();
       }
     });
     els.resumeDiscardBtn.addEventListener('click', () => {
@@ -906,7 +1290,42 @@
       showToast('已清除未完成进度', '#94a3b8');
     });
 
-    // Quiz Navigation
+    // Referral Code Modal (accessible from both Landing & Result!)
+    const openRefDialog = () => {
+      els.refCodeInput.value = state.referrer ? state.referrer.code : '';
+      els.refNicknameInput.value = state.referrer ? (state.referrer.nickname || '') : '';
+      els.refErrorText.classList.add('hidden');
+      els.refCodeDialog.showModal();
+    };
+    els.openRefCodeLandingBtn.addEventListener('click', openRefDialog);
+    els.enterFriendCodeFromResultBtn.addEventListener('click', openRefDialog);
+    els.changeRefCodeBtn.addEventListener('click', openRefDialog);
+
+    els.confirmRefCodeBtn.addEventListener('click', () => {
+      const decoded = MM.decodeReferralCode(els.refCodeInput.value, CONFIG, els.refNicknameInput.value);
+      if (!decoded) {
+        els.refErrorText.classList.remove('hidden');
+        return;
+      }
+      state.referrer = decoded;
+      els.refCodeDialog.close();
+      renderReferrerBanner();
+      if (state.view === 'result' && state.result) {
+        renderDualCompatibilitySection();
+        els.dualMatchCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(`💘 已算出你与 ${decoded.fullCode} 的契合度：${state.dualCompat.totalScore}%`, '#f472b6');
+      } else {
+        showToast(`💌 已绑定推荐人 ${decoded.fullCode}，测完立看双人契合度`, '#c084fc');
+      }
+    });
+
+    els.clearReferrerBtn.addEventListener('click', () => {
+      state.referrer = null;
+      renderReferrerBanner();
+      showToast('已移除好友推荐绑定', '#94a3b8');
+    });
+
+    // Quiz Nav
     els.quizBackHomeBtn.addEventListener('click', () => {
       switchView('landing');
       checkSavedProgress();
@@ -929,7 +1348,7 @@
       }
     });
 
-    // Result Screen actions
+    // Result Screen Controls
     els.resultHomeBtn.addEventListener('click', () => {
       if (state.isSharedView && window.history.replaceState) {
         window.history.replaceState({}, '', window.location.pathname);
@@ -939,6 +1358,7 @@
       checkSavedProgress();
       renderPersonaAndMode();
       renderCarousel(false);
+      renderReferrerBanner();
       resetCarouselTimer();
     });
 
@@ -946,10 +1366,19 @@
       if (window.history.replaceState) {
         window.history.replaceState({}, '', window.location.pathname);
       }
+      // Make the shared result person automatically the referrer (with their exact 6 scores!) when friend clicks "我也测一次"!
+      if (state.result) {
+        const refObj = MM.decodeReferralCode(state.result.myRefCode, CONFIG, state.result.nickname || '');
+        if (refObj) {
+          refObj.scores = { ...state.result.scores };
+          state.referrer = refObj;
+        }
+      }
       state.isSharedView = false;
       switchView('landing');
       renderPersonaAndMode();
       renderCarousel(false);
+      renderReferrerBanner();
     });
 
     els.switchSkinBtn.addEventListener('click', () => {
@@ -960,32 +1389,49 @@
     });
 
     els.retakeTestBtn.addEventListener('click', () => {
-      if (window.history.replaceState) {
-        window.history.replaceState({}, '', window.location.pathname);
-      }
-      state.isSharedView = false;
-      startQuiz(null);
+      renderProfileDialogUI();
+      els.profileDialog.showModal();
     });
+
+    els.copyMyRefCodeBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(state.result.myRefCode);
+        showToast(`已复制推荐码：${state.result.myRefCode}`, '#34d399');
+      } catch (e) {
+        showToast(`你的推荐码：${state.result.myRefCode}`, '#fbbf24');
+      }
+    });
+
+    els.copyInviteLinkBtn.addEventListener('click', () => copyInviteBundle(true));
+    els.unlockMatchmakerBtn.addEventListener('click', () => copyInviteBundle(true));
 
     els.copyShareLinkBtn.addEventListener('click', async () => {
-      const url = buildShareUrl();
       try {
-        await navigator.clipboard.writeText(url);
-        showToast('分享链接已复制，快发给好友对比吧！', '#34d399');
+        await navigator.clipboard.writeText(buildShareResultUrl());
+        showToast('结果分享链接已复制！好友点开也能直接测契合度', '#34d399');
       } catch (e) {
-        showToast('请直接复制浏览器地址栏链接分享', '#fbbf24');
+        showToast('请直接复制浏览器地址栏分享', '#fbbf24');
       }
     });
 
-    els.generatePosterBtn.addEventListener('click', openPosterModal);
+    // Reward Dialog (Result Screen Only)
+    els.openRewardBtn.addEventListener('click', () => {
+      renderRewardModal();
+      els.rewardDialog.showModal();
+    });
+    els.rewardSkipBtn.addEventListener('click', () => {
+      els.rewardDialog.close();
+      showToast(CONFIG.reward.skipToast, '#fbbf24');
+    });
 
-    // Poster modal controls
+    // Posters
+    els.generatePosterBtn.addEventListener('click', () => openPosterModal('single'));
+    els.generateDualPosterBtn.addEventListener('click', () => openPosterModal('dual'));
+
     document.querySelectorAll('.poster-theme-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.posterTheme = btn.dataset.posterTheme;
-        document.querySelectorAll('.poster-theme-pill').forEach((b) => {
-          b.classList.toggle('active', b === btn);
-        });
+        document.querySelectorAll('.poster-theme-pill').forEach((b) => b.classList.toggle('active', b === btn));
         refreshPosterImage();
       });
     });
@@ -994,33 +1440,31 @@
       if (!els.posterPreviewImg.src) return;
       const a = document.createElement('a');
       a.href = els.posterPreviewImg.src;
-      a.download = `MBTI64-${state.result.fullCode}-${state.posterTheme}.png`;
+      const suffixName = state.posterMode === 'dual' && state.referrer
+        ? `MATCH-${state.result.fullCode}-x-${state.referrer.fullCode}`
+        : state.result.fullCode;
+      a.download = `MBTI64-${suffixName}-${state.posterTheme}.png`;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast('已触发下载，微信内可直接长按海报保存', '#34d399');
+      showToast('已触发下载，微信内请长按海报图片保存到相册', '#34d399');
     });
 
-    // Gallery dialog controls
+    // 16 Character Gallery
     els.openGalleryBtn.addEventListener('click', () => {
       const initPlan = state.persona === 'gay' ? 'planB' : 'planA';
-      document.querySelectorAll('.gallery-plan-pill').forEach((b) => {
-        b.classList.toggle('active', b.dataset.galleryPlan === initPlan);
-      });
+      document.querySelectorAll('.gallery-plan-pill').forEach((b) => b.classList.toggle('active', b.dataset.galleryPlan === initPlan));
       renderGalleryGrid(initPlan);
       els.galleryDialog.showModal();
     });
-
     document.querySelectorAll('.gallery-plan-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.gallery-plan-pill').forEach((b) => {
-          b.classList.toggle('active', b === btn);
-        });
+        document.querySelectorAll('.gallery-plan-pill').forEach((b) => b.classList.toggle('active', b === btn));
         renderGalleryGrid(btn.dataset.galleryPlan);
       });
     });
 
-    // Keyboard support for quiz (1-7 keys + ArrowLeft/Right)
+    // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (state.view !== 'quiz') return;
       if (e.key >= '1' && e.key <= '7') {
@@ -1038,15 +1482,17 @@
     document.title = `${CONFIG.brandName} · ${CONFIG.copy.normalHeroTitle}`;
     els.pauseIcon.textContent = state.carouselPlaying ? '❚❚' : '▶';
 
+    loadSavedProfilePrefs();
     applyTheme(state.theme);
     initLikertScale();
     setupCarouselSwipe();
     setupDialogLightDismissFallback();
     bindEvents();
 
-    if (!tryLoadSharedResultFromUrl()) {
+    if (!parseInitialUrl()) {
       renderPersonaAndMode();
       renderCarousel(false);
+      renderReferrerBanner();
       checkSavedProgress();
       resetCarouselTimer();
     }

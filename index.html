@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#09090f" />
+  <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>MBTI 64 · 探索你的 64 面真实人格</title>
@@ -16,6 +16,8 @@
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="color-scheme"]');
         if (meta) meta.content = theme;
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.content = theme === 'dark' ? '#000000' : '#ffffff';
       } catch (e) {
         document.documentElement.dataset.theme = 'dark';
       }
@@ -24,12 +26,11 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Content-Layer Ambient Aurora Canvas (never glass — atmospheric backdrop) -->
+  <!-- Content-Layer Ambient Aurora Canvas (over True OLED #000000 / Crisp #FFFFFF) -->
   <div class="ambient-stage" aria-hidden="true">
     <div id="auroraPrimary" class="aurora-blob aurora-primary"></div>
     <div id="auroraSecondary" class="aurora-blob aurora-secondary"></div>
     <div id="auroraPrism" class="aurora-blob aurora-prism"></div>
-    <div class="ambient-noise"></div>
   </div>
 
   <!-- Dynamic Island Style Floating Toast -->
@@ -38,26 +39,45 @@
     <span id="islandText" class="island-text"></span>
   </div>
 
-  <main class="app-shell">
+  <main id="appShell" class="app-shell">
     <!-- ==================== VIEW 1: LANDING / FIRST SCREEN ==================== -->
-    <section id="view-landing" class="view view-active" aria-label="测试首页">
+    <section id="view-landing" class="view" aria-label="测试首页">
       <header class="top-bar">
         <div class="liquid-glass brand-pill">
           <span id="brandDot" class="brand-dot"></span>
           <span id="brandTitleText">MBTI 64</span>
         </div>
+
         <div class="top-actions">
           <button id="openGalleryBtn" type="button" class="liquid-glass icon-pill-btn" aria-label="查看16型角色图鉴">
-            <span class="btn-label-sm">16图鉴</span>
+            <span>16图鉴</span>
           </button>
           <button id="pauseCarouselBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="暂停自动轮播" title="暂停或继续角色轮播">
             <span id="pauseIcon" aria-hidden="true">❚❚</span>
           </button>
-          <button id="themeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换深浅色主题" title="切换深浅色液态玻璃">
-            <span id="themeIcon" aria-hidden="true">☀</span>
-          </button>
+          <!-- Explicit OLED Pure Black vs Highlight Light Segmented Switch -->
+          <div class="liquid-glass theme-switch-pill" role="group" aria-label="选择纯黑 OLED 或高亮主题">
+            <button type="button" class="theme-chip" data-set-theme="dark" aria-pressed="true" title="OLED 纯黑主题">
+              <span aria-hidden="true">●</span><span>纯黑</span>
+            </button>
+            <button type="button" class="theme-chip" data-set-theme="light" aria-pressed="false" title="高亮浅色主题">
+              <span aria-hidden="true">☀</span><span>亮色</span>
+            </button>
+          </div>
         </div>
       </header>
+
+      <!-- Active Referrer Invite Banner (auto-shown when arriving via friend's link or code) -->
+      <div id="referrerBanner" class="liquid-glass referrer-banner hidden">
+        <div class="referrer-banner-left">
+          <img id="referrerMiniImg" class="referrer-mini-img" alt="" />
+          <div class="referrer-banner-copy">
+            <strong id="referrerBannerTitle">来自好友的灵魂契合度邀请</strong>
+            <span id="referrerBannerSub">测完立即揭晓你和 TA 的红娘匹配度</span>
+          </div>
+        </div>
+        <button id="clearReferrerBtn" type="button" class="referrer-clear-btn" aria-label="移除推荐人">✕</button>
+      </div>
 
       <!-- Hero 3D Interactive Character Stage -->
       <div class="hero-stage-wrap">
@@ -76,7 +96,6 @@
           </div>
         </div>
 
-        <!-- Character Live Pill & Indicator Dots -->
         <div class="hero-meta">
           <div class="liquid-glass char-pill">
             <strong id="heroCharCode">INTJ-AC</strong>
@@ -94,18 +113,18 @@
         <p id="heroSubtitle" class="hero-subtitle">16 型经典角色 × 4 重进阶亚型 · 7 级精准量表</p>
       </div>
 
-      <!-- Resume Banner (auto-shown if saved progress exists) -->
+      <!-- Resume Banner (auto-shown if unfinished progress exists) -->
       <div id="resumeBanner" class="liquid-glass resume-banner hidden">
         <div class="resume-info">
           <span class="resume-title" id="resumeText">检测到未完成的测试进度</span>
         </div>
         <div class="resume-actions">
           <button id="resumeContinueBtn" type="button" class="resume-btn-primary">继续答题</button>
-          <button id="resumeDiscardBtn" type="button" class="resume-btn-ghost" aria-label="放弃进度">重置</button>
+          <button id="resumeDiscardBtn" type="button" class="resume-btn-ghost">重置</button>
         </div>
       </div>
 
-      <!-- Thumb-Zone Controls -->
+      <!-- Thumb-Zone Functional Controls -->
       <div class="landing-controls">
         <div class="control-block">
           <div class="control-label-row">
@@ -136,7 +155,7 @@
               <span class="mode-name">精准测试</span>
               <span class="mode-badge mode-badge-accent">120 题</span>
             </div>
-            <div class="mode-desc">约 7 分钟 · 推荐深度版</div>
+            <div class="mode-desc">约 7 分钟 · 分龄深度版</div>
           </button>
         </div>
 
@@ -146,6 +165,13 @@
             <path d="M4.5 10h11M11 5.5 15.5 10 11 14.5"/>
           </svg>
         </button>
+
+        <!-- Clean Secondary Row: Referral Code Entry + 18+ Note -->
+        <div class="landing-sub-row">
+          <button id="openRefCodeLandingBtn" type="button" class="text-action-btn">
+            <span>💌 输入好友推荐码 · 测双人契合度</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -156,15 +182,14 @@
           <span>← 首页</span>
         </button>
         <div class="quiz-stage-center">
-          <span id="quizStageTitle" class="quiz-stage-title">第一幕 · 能量场域</span>
+          <span id="quizStageTitle" class="quiz-stage-title">第一幕 · 能量与场域</span>
           <span id="quizCounter" class="quiz-counter">1 / 120</span>
         </div>
-        <button id="quizThemeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换深浅色主题">
+        <button id="quizThemeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换纯黑与亮色主题">
           <span class="theme-icon-sync" aria-hidden="true">☀</span>
         </button>
       </header>
 
-      <!-- Segmented Milestone Progress Bar -->
       <div class="progress-wrap" aria-label="答题进度">
         <div class="progress-track">
           <div id="quizProgressFill" class="progress-fill"></div>
@@ -172,22 +197,20 @@
         <div class="progress-milestones" id="progressMilestones" aria-hidden="true"></div>
       </div>
 
-      <!-- Question Card -->
       <div class="quiz-main">
         <article id="questionCard" class="question-card">
           <div class="question-header">
-            <span id="questionTag" class="question-tag">社交电量</span>
-            <span id="questionModeChip" class="question-mode-chip">精准版</span>
+            <span id="questionTag" class="question-tag">职场协作</span>
+            <span id="questionModeChip" class="question-mode-chip">25–34岁 · 精准版</span>
           </div>
 
           <div class="question-body">
             <h2 id="questionText" class="question-text"></h2>
           </div>
 
-          <!-- 7-Point Likert Glass Scale -->
           <div class="likert-section">
             <div class="likert-feedback">
-              <span id="likertSelectedLabel" class="likert-selected-pill">请凭第一直觉选择</span>
+              <span id="likertSelectedLabel" class="likert-selected-pill">请凭第一直觉点选圆点</span>
             </div>
             <div id="likertScale" class="likert-scale" role="radiogroup" aria-label="七级赞同程度量表"></div>
             <div class="likert-anchors" aria-hidden="true">
@@ -199,7 +222,6 @@
         </article>
       </div>
 
-      <!-- Quiz Bottom Navigation -->
       <footer class="quiz-footer">
         <button id="prevQuestionBtn" type="button" class="liquid-glass nav-pill-btn" disabled>
           ← 上一题
@@ -219,23 +241,23 @@
           <span class="analyzing-glyph">64</span>
         </div>
       </div>
-      <h2 class="analyzing-title">正在汇聚你的 6 维人格图谱</h2>
-      <p id="analyzingSub" class="analyzing-sub">正在计算 16 型主维度与 A/O · H/C 进阶亚型…</p>
+      <h2 class="analyzing-title">正在汇聚你的 64 型人格与红娘图谱</h2>
+      <p id="analyzingSub" class="analyzing-sub">正在结合年龄阶段、职业节奏与 6 维量表计算精准解析…</p>
     </section>
 
-    <!-- ==================== VIEW 4: RESULT SCREEN ==================== -->
+    <!-- ==================== VIEW 4: RESULT SCREEN (COMPLETE & FREE) ==================== -->
     <section id="view-result" class="view result-view" aria-label="测试结果页" hidden>
       <header class="top-bar result-top-bar">
         <button id="resultHomeBtn" type="button" class="liquid-glass icon-pill-btn">← 首页</button>
         <div class="top-actions">
           <button id="switchSkinBtn" type="button" class="liquid-glass icon-pill-btn">切换形象</button>
-          <button id="resultThemeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换深浅色主题">
+          <button id="resultThemeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换纯黑与亮色主题">
             <span class="theme-icon-sync" aria-hidden="true">☀</span>
           </button>
         </div>
       </header>
 
-      <!-- Shared Friend Result Banner (shown when opened via shared URL) -->
+      <!-- Shared Friend Result Banner -->
       <div id="sharedBanner" class="liquid-glass shared-banner hidden">
         <span>这是好友分享给你的人格报告</span>
         <button id="takeOwnTestBtn" type="button" class="shared-cta-mini">我也测一次 →</button>
@@ -257,41 +279,90 @@
           </div>
           <p id="resultNameLine" class="result-name-line">竞选者 · 温柔甜心</p>
           <p id="resultTagline" class="result-tagline"></p>
+          <div id="resultProfileChips" class="profile-meta-chips"></div>
           <div id="resultKeywords" class="keyword-row"></div>
         </div>
       </div>
 
-      <!-- Golden Quote Banner -->
+      <!-- Golden Quote -->
       <blockquote class="result-card quote-card">
         <p id="resultQuote" class="quote-text"></p>
       </blockquote>
 
-      <!-- 6-Dimension Energy Bars -->
-      <section class="result-card" aria-labelledby="dimsHeading">
+      <!-- Dual-Person Compatibility Card (Auto-shown if Referrer Exists!) -->
+      <section id="dualMatchCard" class="result-card dual-match-card hidden" aria-labelledby="dualHeading">
         <div class="card-section-head">
-          <h2 id="dimsHeading" class="card-title">六维能量分布</h2>
-          <span id="resultTestMeta" class="card-meta">120 题精准版</span>
+          <h2 id="dualHeading" class="card-title">💘 双人灵魂契合度报告</h2>
+          <button id="changeRefCodeBtn" type="button" class="mini-link-btn">换个推荐码</button>
         </div>
-        <div id="dimensionsList" class="dims-list"></div>
-      </section>
 
-      <!-- 64-Type Suffix Deep Dive -->
-      <section class="result-card" aria-labelledby="suffixHeading">
-        <div class="card-section-head">
-          <h2 id="suffixHeading" class="card-title">64 型进阶亚型解析</h2>
-          <span id="resultSuffixChip" class="suffix-chip">-OH</span>
+        <div class="dual-stage">
+          <div class="dual-person">
+            <div class="dual-avatar-ring"><img id="dualMeImg" alt="我的角色" /></div>
+            <strong id="dualMeCode">ENFP-OH</strong>
+            <span id="dualMeSub">你</span>
+          </div>
+
+          <div class="dual-score-center">
+            <div id="dualScoreNum" class="dual-score-num">94%</div>
+            <div id="dualTierTitle" class="dual-tier-title">宿命级灵魂天菜 ✨</div>
+          </div>
+
+          <div class="dual-person">
+            <div class="dual-avatar-ring"><img id="dualOtherImg" alt="好友角色" /></div>
+            <strong id="dualOtherCode">INTJ-AC</strong>
+            <span id="dualOtherSub">推荐人</span>
+          </div>
         </div>
-        <p id="resultSuffixDesc" class="card-body-text"></p>
+
+        <div id="dualSubBars" class="dual-sub-bars"></div>
+        <div id="dualOtherDimsWrap" class="dual-other-dims hidden">
+          <div class="dual-other-dims-head">
+            <span id="dualOtherDimsTitle">TA 的六维各项分数</span>
+            <span class="card-meta">点击对比你们的能量分布</span>
+          </div>
+          <div id="dualOtherDimsGrid" class="dual-other-dims-grid"></div>
+        </div>
+        <p id="dualVerdict" class="card-body-text"></p>
         <div class="advice-callout">
-          <span class="advice-label">专属建议</span>
-          <p id="resultSuffixAdvice" class="advice-text"></p>
+          <span class="advice-label">红娘相处支招</span>
+          <p id="dualDatingTip" class="advice-text"></p>
         </div>
+
+        <button id="generateDualPosterBtn" type="button" class="dual-poster-btn">
+          <span>✨ 生成双人同框契合度杂志海报</span>
+        </button>
       </section>
 
-      <!-- Deep Personality Portrait -->
+      <!-- Desktop Bento Grid for Complete Free MBTI 64 Report -->
+      <div class="result-bento-grid">
+        <!-- 6-Dimension Energy Bars -->
+        <section class="result-card" aria-labelledby="dimsHeading">
+          <div class="card-section-head">
+            <h2 id="dimsHeading" class="card-title">六维能量分布</h2>
+            <span id="resultTestMeta" class="card-meta">120 题精准版</span>
+          </div>
+          <div id="dimensionsList" class="dims-list"></div>
+        </section>
+
+        <!-- 64-Type Suffix Deep Dive -->
+        <section class="result-card" aria-labelledby="suffixHeading">
+          <div class="card-section-head">
+            <h2 id="suffixHeading" class="card-title">64 型进阶亚型解析</h2>
+            <span id="resultSuffixChip" class="suffix-chip">-OH</span>
+          </div>
+          <p id="resultSuffixDesc" class="card-body-text"></p>
+          <div class="advice-callout">
+            <span class="advice-label">专属成长建议</span>
+            <p id="resultSuffixAdvice" class="advice-text"></p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Deep Personality Portrait (100% Free & Complete) -->
       <section class="result-card" aria-labelledby="portraitHeading">
         <div class="card-section-head">
-          <h2 id="portraitHeading" class="card-title">人格深度侧写</h2>
+          <h2 id="portraitHeading" class="card-title">完整人格深度侧写</h2>
           <span id="resultVibeChip" class="card-meta"></span>
         </div>
         <p id="resultSummary" class="card-body-text"></p>
@@ -311,29 +382,222 @@
           <h3 id="loveTitle">亲密与关系风格</h3>
           <p id="resultLoveStyle" class="card-body-text"></p>
         </div>
+      </section>
 
-        <div class="match-block">
-          <h3>灵魂拍档推荐</h3>
-          <div id="idealMatchesRow" class="match-grid"></div>
+      <!-- Personal Referral Code & Viral Invite Box -->
+      <section class="result-card ref-share-card" aria-labelledby="refBoxTitle">
+        <div class="card-section-head">
+          <h2 id="refBoxTitle" class="card-title">💌 你的专属推荐码 · 测好友与你有多配</h2>
+          <button id="enterFriendCodeFromResultBtn" type="button" class="mini-link-btn">输入好友推荐码</button>
+        </div>
+        <p class="card-body-text">把推荐码或邀请链接发给好友 / 暧昧对象，对方点开即默认绑定你为推荐人，测完立刻算出你们俩的契合度并生成双人海报！</p>
+        <div class="ref-code-bar">
+          <code id="myRefCodeDisplay" class="ref-code-value">ENFP-OH-G10</code>
+          <div class="ref-code-btns">
+            <button id="copyMyRefCodeBtn" type="button" class="ref-mini-btn">复制码</button>
+            <button id="copyInviteLinkBtn" type="button" class="ref-mini-btn ref-mini-primary">复制邀请文案</button>
+          </div>
         </div>
       </section>
 
-      <!-- Extra Quick Actions -->
+      <!-- AI Matchmaker Report (Bonus Feature — Share to Unlock Smoothly!) -->
+      <section id="matchmakerCard" class="result-card matchmaker-card" aria-labelledby="mmHeading">
+        <div class="card-section-head">
+          <h2 id="mmHeading" class="card-title">💘 专属红娘 · 理想伴侣深度匹配</h2>
+          <span id="mmOrientationTag" class="suffix-chip">综合匹配</span>
+        </div>
+
+        <div class="mm-content-wrap">
+          <div id="mmInnerContent" class="mm-inner locked">
+            <p class="mm-stage-line" id="mmStageLine"></p>
+
+            <h3 class="mm-subhead">Top 3 宿命天菜 64 型推荐</h3>
+            <div id="mmTopMatches" class="mm-top-grid"></div>
+
+            <div class="mm-info-grid">
+              <div class="mm-info-box">
+                <h4>💼 最合拍的理想职业圈层</h4>
+                <div id="mmCareersRow" class="mm-career-chips"></div>
+                <p id="mmCareerReason" class="mm-small-text"></p>
+              </div>
+              <div class="mm-info-box">
+                <h4>⏳ 推荐年龄段与成熟度</h4>
+                <p id="mmIdealAge" class="mm-small-text"></p>
+                <h4 class="mt-3">🧠 64 型心态互补秘籍</h4>
+                <p id="mmMindsetTip" class="mm-small-text"></p>
+              </div>
+            </div>
+
+            <div class="mm-caution-box">
+              <span class="caution-badge">⚡ 易上头但需磨合提醒</span>
+              <p id="mmCautionText" class="mm-small-text"></p>
+            </div>
+          </div>
+
+          <!-- Liquid Glass Share-to-Unlock Veil (Bonus Matchmaker only; core MBTI is 100% open!) -->
+          <div id="mmLockVeil" class="mm-lock-veil">
+            <div class="mm-lock-box">
+              <span class="mm-lock-pill">🎁 免费进阶彩蛋</span>
+              <h3 class="mm-lock-title">分享给 1 位好友 · 立即解锁红娘报告</h3>
+              <p class="mm-lock-desc">综合你的人格、职业节奏、年龄段与 64 型心态，揭晓 Top 3 理想天菜、适配职业圈与感情避雷指南</p>
+              <button id="unlockMatchmakerBtn" type="button" class="cta-primary-btn mm-unlock-btn">
+                <span>🔗 一键复制邀请发给好友 · 立即解锁</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result-Page-Only Voluntary Reward Banner (NEVER shown on landing or quiz!) -->
+      <section id="rewardCardBanner" class="result-card reward-card-banner" aria-label="支持作者">
+        <div class="reward-banner-top">
+          <div>
+            <h2 class="reward-banner-title">☕ 测得准吗？请作者喝点好喝的</h2>
+            <p class="reward-banner-sub">所有报告与高清海报完全免费，打赏随缘～ 一瓶 3 元可乐也能让作者开心半天</p>
+          </div>
+        </div>
+        <button id="openRewardBtn" type="button" class="liquid-glass reward-trigger-btn">
+          <span>🥤 投喂作者（可乐 ¥3 / 薯片 ¥6 / 咖啡 ¥15）</span>
+        </button>
+      </section>
+
+      <!-- Secondary Actions -->
       <div class="result-secondary-actions">
-        <button id="copyShareLinkBtn" type="button" class="liquid-glass secondary-action-btn">复制分享链接</button>
+        <button id="copyShareLinkBtn" type="button" class="liquid-glass secondary-action-btn">复制结果链接</button>
         <button id="retakeTestBtn" type="button" class="liquid-glass secondary-action-btn">重新测试</button>
       </div>
 
       <!-- Sticky Floating Liquid Glass Bottom Action Bar -->
       <div class="result-floating-dock">
         <button id="generatePosterBtn" type="button" class="cta-primary-btn poster-cta-btn">
-          <span>✨ 生成杂志级高清长图海报</span>
+          <span>✨ 生成我的杂志级高清长图海报</span>
         </button>
       </div>
     </section>
   </main>
 
-  <!-- ==================== MODAL 1: MAGAZINE POSTER PREVIEW ==================== -->
+  <!-- ==================== MODAL 1: 18+ PROFILE SETUP SHEET ==================== -->
+  <dialog id="profileDialog" class="glass-dialog" closedby="any" aria-labelledby="profileDialogTitle">
+    <div class="dialog-sheet">
+      <div class="dialog-header">
+        <div>
+          <h1 id="profileDialogTitle" class="dialog-title">定制你的 18+ 专属档案</h1>
+          <p class="dialog-sub">仅限 18 岁及以上成年人 · 系统将按年龄段自动匹配更精准的职场与生活题库</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭档案设置">✕</button>
+        </form>
+      </div>
+
+      <div class="profile-form-body">
+        <div class="form-group">
+          <label class="form-label">1. 选择你的成年人年龄段 <span class="adult-pill">18+ 限定</span></label>
+          <div id="ageOptionsGrid" class="age-grid" role="radiogroup" aria-label="年龄段选择"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">2. 你所在的职业 / 行业领域</label>
+          <button id="openOccPickerBtn" type="button" class="occ-picker-trigger">
+            <span id="selectedOccDisplay">💻 互联网 / 科技 / 研发</span>
+            <span class="picker-arrow">切换 ▾</span>
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">3. 红娘匹配 · 伴侣年龄偏好</label>
+          <div id="agePrefGrid" class="pref-grid" role="radiogroup" aria-label="伴侣年龄偏好"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="nicknameInput">4. 专属昵称（选填 · 用于推荐码与双人海报署名）</label>
+          <input id="nicknameInput" type="text" maxlength="8" placeholder="例如：林风（不填默认显示人格代码）" class="glass-input" />
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button id="confirmStartQuizBtn" type="button" class="cta-primary-btn">
+          <span>确认已满 18 岁 · 立即开始答题 →</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL 2: OCCUPATION PICKER SHEET ==================== -->
+  <dialog id="occDialog" class="glass-dialog" closedby="any" aria-labelledby="occDialogTitle">
+    <div class="dialog-sheet">
+      <div class="dialog-header">
+        <div>
+          <h1 id="occDialogTitle" class="dialog-title">选择你的职业 / 行业</h1>
+          <p class="dialog-sub">用于定制红娘理想伴侣的职业节奏匹配建议</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭职业选择">✕</button>
+        </form>
+      </div>
+      <div id="occGrid" class="occ-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL 3: ENTER REFERRAL CODE SHEET ==================== -->
+  <dialog id="refCodeDialog" class="glass-dialog" closedby="any" aria-labelledby="refCodeDialogTitle">
+    <div class="dialog-sheet">
+      <div class="dialog-header">
+        <div>
+          <h1 id="refCodeDialogTitle" class="dialog-title">输入好友推荐码</h1>
+          <p class="dialog-sub">输入 TA 的推荐码（如 ENTP-AC-G10 或直接输入 ENTP-AC），立刻查看你们的灵魂契合度</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭推荐码弹窗">✕</button>
+        </form>
+      </div>
+
+      <div class="profile-form-body">
+        <div class="form-group">
+          <label class="form-label" for="refCodeInput">好友推荐码</label>
+          <input id="refCodeInput" type="text" maxlength="20" placeholder="例如：ENTP-AC-G10" class="glass-input ref-input-mono" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="refNicknameInput">给 TA 填个备注昵称（选填）</label>
+          <input id="refNicknameInput" type="text" maxlength="8" placeholder="例如：阿泽" class="glass-input" />
+        </div>
+        <p id="refErrorText" class="form-error hidden">推荐码格式不对哦，请输入如 ENTP-AC-G10 或 ENTP-AC</p>
+      </div>
+
+      <div class="dialog-footer">
+        <button id="confirmRefCodeBtn" type="button" class="cta-primary-btn">确认绑定并查看契合度 ✨</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL 4: 5-TIER REWARD / TIP MODAL (RESULT ONLY) ==================== -->
+  <dialog id="rewardDialog" class="glass-dialog" closedby="any" aria-labelledby="rewardDialogTitle">
+    <div class="dialog-sheet reward-sheet">
+      <div class="dialog-header">
+        <div>
+          <h1 id="rewardDialogTitle" class="dialog-title">请作者喝点好喝的 ☕</h1>
+          <p id="rewardDialogSub" class="dialog-sub">所有报告与海报永久免费，心意完全自愿～</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭赞赏弹窗">✕</button>
+        </form>
+      </div>
+
+      <div id="rewardTiersGrid" class="reward-tiers-grid" role="radiogroup" aria-label="选择赞赏档位"></div>
+
+      <p id="rewardReplyBox" class="reward-reply-box">点选上方任意档位，长按下方微信赞赏码即可投喂作者～</p>
+
+      <div class="reward-qr-frame">
+        <img id="rewardQrImg" src="assets/reward-wechat.jpg" alt="林远峰的微信赞赏码" class="reward-qr-img" />
+        <span class="reward-qr-caption">微信内直接长按识别赞赏码 · 零抽成直达作者</span>
+      </div>
+
+      <button id="rewardSkipBtn" type="button" class="reward-skip-btn">
+        🫶 跳过，我最近收入也紧张
+      </button>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL 5: MAGAZINE POSTER PREVIEW (SINGLE & DUAL) ==================== -->
   <dialog id="posterDialog" class="glass-dialog" closedby="any" aria-labelledby="posterDialogTitle">
     <div class="dialog-sheet">
       <div class="dialog-header">
@@ -347,12 +611,12 @@
       </div>
 
       <div class="poster-style-bar">
-        <button type="button" class="poster-theme-pill active" data-poster-theme="dark">深色黑胶质感</button>
-        <button type="button" class="poster-theme-pill" data-poster-theme="light">浅色杂志画报</button>
+        <button type="button" class="poster-theme-pill active" data-poster-theme="dark">OLED 纯黑黑胶</button>
+        <button type="button" class="poster-theme-pill" data-poster-theme="light">高亮浅色画报</button>
       </div>
 
       <div class="poster-preview-box">
-        <div id="posterLoading" class="poster-loading">正在以 3× Retina 精度绘制海报…</div>
+        <div id="posterLoading" class="poster-loading">正在以 3× Retina 精度绘制高清海报…</div>
         <img id="posterPreviewImg" class="poster-preview-img" alt="MBTI 64 杂志高清结果海报" />
       </div>
 
@@ -365,7 +629,7 @@
     </div>
   </dialog>
 
-  <!-- ==================== MODAL 2: 16 CHARACTER GALLERY ==================== -->
+  <!-- ==================== MODAL 6: 16 CHARACTER GALLERY ==================== -->
   <dialog id="galleryDialog" class="glass-dialog" closedby="any" aria-labelledby="galleryDialogTitle">
     <div class="dialog-sheet gallery-sheet">
       <div class="dialog-header">
@@ -390,7 +654,9 @@
   <script src="config.js"></script>
   <script src="data/questions-general.js"></script>
   <script src="data/questions-gay.js"></script>
+  <script src="data/questions-age-packs.js"></script>
   <script src="data/profiles.js"></script>
+  <script src="js/matchmaker.js"></script>
   <script src="js/poster.js"></script>
   <script src="js/app.js"></script>
 </body>
