@@ -1400,6 +1400,12 @@ body[data-persona="gay"] .result-pedestal {
 .result-secondary-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .secondary-action-btn { min-height: 46px; border-radius: 9999px; font-size: 14px; font-weight: 620; cursor: pointer; }
 
+/* Result page: treehole CTA + one-click share row */
+.treehole-cta-btn { width: 100%; min-height: 46px; margin-top: 10px; }
+.share-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.share-btn { padding: 0 6px; font-size: 13px; }
+.share-poster-btn { margin-top: 10px; }
+
 .result-floating-dock {
   position: fixed;
   left: 50%;

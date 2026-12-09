@@ -17,6 +17,8 @@
   const STORAGE_KEY = 'mbti64_progress_v4';
   const PROFILE_KEY = 'mbti64_user_profile_v2';
   const THEME_KEY = 'mbti64_theme';
+  const RESULT_STATS_URL = '/shudong/api/stats/result';
+  const RESULT_COUNTED_KEY = 'mbti64_result_counted_v1';
 
   // 非线性笃定权重（强化“完全是/完全反对”核心本能，大幅减少轻微摇摆互相抵消回 50%）
   const LIKERT_OPTIONS = [
@@ -258,6 +260,11 @@
     // Actions
     copyShareLinkBtn: $('copyShareLinkBtn'),
     retakeTestBtn: $('retakeTestBtn'),
+    goTreeholeBtn: $('goTreeholeBtn'),
+    shareWeiboBtn: $('shareWeiboBtn'),
+    shareWechatBtn: $('shareWechatBtn'),
+    shareDouyinBtn: $('shareDouyinBtn'),
+    shareSystemBtn: $('shareSystemBtn'),
     generatePosterBtn: $('generatePosterBtn'),
 
     // Profile & Occ & Ref Dialogs
@@ -282,6 +289,7 @@
     posterLoading: $('posterLoading'),
     posterPreviewImg: $('posterPreviewImg'),
     downloadPosterBtn: $('downloadPosterBtn'),
+    sharePosterBtn: $('sharePosterBtn'),
     galleryDialog: $('galleryDialog'),
     galleryGrid: $('galleryGrid'),
   };
@@ -733,6 +741,7 @@
     state.tbIndex = 0;
     state.tbAnswers = {};
     state.ambiguousDims = [];
+    try { sessionStorage.removeItem(RESULT_COUNTED_KEY); } catch (e) {}
 
     if (resumeData) {
       state.persona = resumeData.persona || 'male';
@@ -1058,9 +1067,28 @@
     }, 240);
   }
 
+  // 匿名结果计数：每次测完只发分型代码（如 INFP-OH），不带任何个人信息；
+  // 失败静默丢弃，绝不影响结果页；同一次测试只计一次（重测会重新计数）。
+  function recordResultCount(code) {
+    if (!code || !/^[EI][NS][TF][JP]-[AO][HC]$/.test(code)) return;
+    try {
+      if (sessionStorage.getItem(RESULT_COUNTED_KEY)) return;
+      sessionStorage.setItem(RESULT_COUNTED_KEY, '1');
+    } catch (e) { /* 无 sessionStorage 也照发，后端有 60 秒冷却兜底 */ }
+    try {
+      fetch(RESULT_STATS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
+        keepalive: true,
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
   function finalizeAndShowResult() {
     clearProgress();
     state.result = computeResult();
+    recordResultCount(state.result.fullCode);
     state.resultPlanOverride = null;
     switchView('analyzing');
 
@@ -1339,6 +1367,84 @@
         showToast('✨ 专属红娘天菜报告已全部解锁！', '#f472b6');
       }, 650);
     }
+  }
+
+  // ==================== ONE-CLICK SHARE (RESULT PAGE) ====================
+  // Honest limits: no web page can post directly into Douyin/WeChat without
+  // their official platform apps. Weibo has a real web share URL (one click).
+  // WeChat/Douyin go through the phone's system share sheet (navigator.share,
+  // which lists WeChat/Douyin as targets) or the poster PNG download.
+  function buildShareText() {
+    const res = state.result;
+    const base = PROFILES.types[res.baseType];
+    const who = res.nickname ? `我是 ${res.nickname}，` : '';
+    return `${who}刚测出我的 MBTI 64 型是 ${res.fullCode}（${base.name}）✨ 点开测测你是哪型 👉 ${buildShareResultUrl()}`;
+  }
+
+  function shareToWeibo() {
+    const url = `https://service.weibo.com/share/share.php?url=${encodeURIComponent(buildShareResultUrl())}&title=${encodeURIComponent(buildShareText())}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  async function shareToWeChat() {
+    try {
+      await navigator.clipboard.writeText(buildShareText());
+      showToast('分享文案已复制，去微信粘贴发给好友或朋友圈', '#34d399');
+    } catch (e) {
+      showToast('复制失败，请用“复制结果链接”分享', '#fbbf24');
+    }
+  }
+
+  function shareToDouyin() {
+    openPosterModal('single');
+    showToast('海报生成后点下载保存，再去抖音发图文或视频', '#f472b6');
+  }
+
+  async function shareSystem() {
+    const text = buildShareText();
+    const url = buildShareResultUrl();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: '我的 MBTI 64 型结果', text, url });
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('已复制分享文案', '#34d399');
+    } catch (e) {
+      showToast('请用“复制结果链接”分享', '#fbbf24');
+    }
+  }
+
+  function dataUrlToFile(dataUrl, filename) {
+    const [head, b64] = dataUrl.split(',');
+    const mime = (head.match(/:(.*?);/) || [])[1] || 'image/png';
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new File([arr], filename, { type: mime });
+  }
+
+  async function sharePosterFile() {
+    if (!els.posterPreviewImg.src) return;
+    const suffixName = state.posterMode === 'dual' && state.referrer
+      ? `MATCH-${state.result.fullCode}-x-${state.referrer.fullCode}`
+      : state.result.fullCode;
+    const filename = `MBTI64-${suffixName}-${state.posterTheme}.png`;
+    const file = dataUrlToFile(els.posterPreviewImg.src, filename);
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: '我的 MBTI 64 型海报', text: buildShareText() });
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    els.downloadPosterBtn.click();
+    showToast('当前浏览器不支持直接分享图片，已改为下载，保存后去抖音 / 微信发', '#fbbf24');
   }
 
   function parseInitialUrl() {
@@ -1736,6 +1842,13 @@
       }
     });
 
+    // Treehole CTA + one-click share row (result page)
+    els.goTreeholeBtn.addEventListener('click', () => { window.location.href = '/shudong/'; });
+    els.shareWeiboBtn.addEventListener('click', shareToWeibo);
+    els.shareWechatBtn.addEventListener('click', shareToWeChat);
+    els.shareDouyinBtn.addEventListener('click', shareToDouyin);
+    els.shareSystemBtn.addEventListener('click', shareSystem);
+
     // Reward Dialog (Result Screen Only)
     els.openRewardBtn.addEventListener('click', () => {
       renderRewardModal();
@@ -1771,6 +1884,8 @@
       a.remove();
       showToast('已触发下载，微信内请长按海报图片保存到相册', '#34d399');
     });
+
+    els.sharePosterBtn.addEventListener('click', sharePosterFile);
 
     // 16 Character Gallery
     els.openGalleryBtn.addEventListener('click', () => {

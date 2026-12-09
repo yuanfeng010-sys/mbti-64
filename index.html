@@ -8,6 +8,21 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>MBTI 64 · 探索你的 64 面真实人格</title>
+  <meta name="description" content="MBTI 64型免费测试：经典美国样本稀有程度排名，INFJ 最稀有（1.5%），测测你是哪型。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://64mbti.top/" />
+  <meta property="og:site_name" content="64MBTI" />
+  <meta property="og:title" content="MBTI 64型 · 稀有程度排名" />
+  <meta property="og:description" content="INFJ 最稀有（1.5%），ISFJ 最常见（13.8%）。经典美国样本 16型排行 + 64子型总览，测测你是哪型。" />
+  <meta property="og:image" content="https://64mbti.top/assets/ranking/mbti64-rarity-ranking.png" />
+  <meta property="og:image:width" content="935" />
+  <meta property="og:image:height" content="1683" />
+  <meta property="og:image:alt" content="MBTI 64型稀有程度排名：INFJ 1.5% 最稀有，ISFJ 13.8% 最常见" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MBTI 64型 · 稀有程度排名" />
+  <meta name="twitter:description" content="INFJ 最稀有（1.5%），ISFJ 最常见（13.8%）。经典美国样本 16型排行 + 64子型总览，测测你是哪型。" />
+  <meta name="twitter:image" content="https://64mbti.top/assets/ranking/mbti64-rarity-ranking.png" />
+  <meta name="twitter:image:alt" content="MBTI 64型稀有程度排名：INFJ 1.5% 最稀有，ISFJ 13.8% 最常见" />
   <script>
     (function () {
       try {
@@ -534,6 +549,19 @@
         <button id="retakeTestBtn" type="button" class="liquid-glass secondary-action-btn">重新测试</button>
       </div>
 
+      <!-- Treehole CTA -->
+      <button id="goTreeholeBtn" type="button" class="liquid-glass secondary-action-btn treehole-cta-btn">
+        <span>💬 测完了，去树洞说两句 →</span>
+      </button>
+
+      <!-- One-click Share Row -->
+      <div class="share-row" aria-label="分享结果">
+        <button id="shareWeiboBtn" type="button" class="liquid-glass secondary-action-btn share-btn">微博</button>
+        <button id="shareWechatBtn" type="button" class="liquid-glass secondary-action-btn share-btn">微信</button>
+        <button id="shareDouyinBtn" type="button" class="liquid-glass secondary-action-btn share-btn">抖音</button>
+        <button id="shareSystemBtn" type="button" class="liquid-glass secondary-action-btn share-btn">更多分享</button>
+      </div>
+
       <!-- Sticky Floating Liquid Glass Bottom Action Bar -->
       <div class="result-floating-dock">
         <button id="generatePosterBtn" type="button" class="cta-primary-btn poster-cta-btn">
@@ -690,6 +718,9 @@
       <div class="dialog-footer">
         <button id="downloadPosterBtn" type="button" class="cta-primary-btn dialog-download-btn">
           下载高清 PNG 海报
+        </button>
+        <button id="sharePosterBtn" type="button" class="cta-primary-btn dialog-download-btn share-poster-btn">
+          分享海报图（抖音 / 微信）
         </button>
         <p class="dialog-hint">微信 / iOS Safari 如未自动下载，请直接长按上方海报图保存并分享至朋友圈或小红书</p>
       </div>
