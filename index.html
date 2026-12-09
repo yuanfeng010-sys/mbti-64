@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#09090f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MBTI 64 · 探索你的 64 面真实人格</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('mbti64_theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = theme;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Content-Layer Ambient Aurora Canvas (never glass — atmospheric backdrop) -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div id="auroraPrimary" class="aurora-blob aurora-primary"></div>
+    <div id="auroraSecondary" class="aurora-blob aurora-secondary"></div>
+    <div id="auroraPrism" class="aurora-blob aurora-prism"></div>
+    <div class="ambient-noise"></div>
+  </div>
+
+  <!-- Dynamic Island Style Floating Toast -->
+  <div id="dynamicIsland" class="dynamic-island" role="status" aria-live="polite" aria-atomic="true">
+    <span id="islandDot" class="island-dot"></span>
+    <span id="islandText" class="island-text"></span>
+  </div>
+
+  <main class="app-shell">
+    <!-- ==================== VIEW 1: LANDING / FIRST SCREEN ==================== -->
+    <section id="view-landing" class="view view-active" aria-label="测试首页">
+      <header class="top-bar">
+        <div class="liquid-glass brand-pill">
+          <span id="brandDot" class="brand-dot"></span>
+          <span id="brandTitleText">MBTI 64</span>
+        </div>
+        <div class="top-actions">
+          <button id="openGalleryBtn" type="button" class="liquid-glass icon-pill-btn" aria-label="查看16型角色图鉴">
+            <span class="btn-label-sm">16图鉴</span>
+          </button>
+          <button id="pauseCarouselBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="暂停自动轮播" title="暂停或继续角色轮播">
+            <span id="pauseIcon" aria-hidden="true">❚❚</span>
+          </button>
+          <button id="themeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换深浅色主题" title="切换深浅色液态玻璃">
+            <span id="themeIcon" aria-hidden="true">☀</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Hero 3D Interactive Character Stage -->
+      <div class="hero-stage-wrap">
+        <div id="carouselStage" class="carousel-stage" role="region" aria-roledescription="carousel" aria-label="MBTI 3D 角色展示">
+          <button id="peekLeftBtn" type="button" class="peek-card peek-left" aria-label="查看上一个角色">
+            <img id="peekLeftImg" alt="" decoding="async" />
+          </button>
+
+          <button id="peekRightBtn" type="button" class="peek-card peek-right" aria-label="查看下一个角色">
+            <img id="peekRightImg" alt="" decoding="async" />
+          </button>
+
+          <div class="stage-pedestal">
+            <div class="pedestal-glow"></div>
+            <img id="heroAvatarImg" class="hero-avatar-img hero-float" alt="当前展示人格角色" decoding="async" />
+          </div>
+        </div>
+
+        <!-- Character Live Pill & Indicator Dots -->
+        <div class="hero-meta">
+          <div class="liquid-glass char-pill">
+            <strong id="heroCharCode">INTJ-AC</strong>
+            <span class="sep">·</span>
+            <span id="heroCharName">建筑师</span>
+            <span id="heroCharTag" class="char-tag">果断 · 高冷</span>
+          </div>
+          <div id="carouselDots" class="carousel-dots" role="tablist" aria-label="选择展示角色"></div>
+        </div>
+      </div>
+
+      <!-- Hero Typography -->
+      <div class="hero-copy">
+        <h1 id="heroTitle" class="hero-title">探索你的 64 面真实人格</h1>
+        <p id="heroSubtitle" class="hero-subtitle">16 型经典角色 × 4 重进阶亚型 · 7 级精准量表</p>
+      </div>
+
+      <!-- Resume Banner (auto-shown if saved progress exists) -->
+      <div id="resumeBanner" class="liquid-glass resume-banner hidden">
+        <div class="resume-info">
+          <span class="resume-title" id="resumeText">检测到未完成的测试进度</span>
+        </div>
+        <div class="resume-actions">
+          <button id="resumeContinueBtn" type="button" class="resume-btn-primary">继续答题</button>
+          <button id="resumeDiscardBtn" type="button" class="resume-btn-ghost" aria-label="放弃进度">重置</button>
+        </div>
+      </div>
+
+      <!-- Thumb-Zone Controls -->
+      <div class="landing-controls">
+        <div class="control-block">
+          <div class="control-label-row">
+            <span>选择角色形象与题库风格</span>
+            <span id="personaHint" class="persona-hint">Plan A 经典版</span>
+          </div>
+          <div class="seg-track" role="group" aria-label="选择形象与模式">
+            <div id="segThumb" class="seg-thumb" aria-hidden="true"></div>
+            <button type="button" class="seg-btn" data-persona="male" aria-pressed="true">男</button>
+            <button type="button" class="seg-btn" data-persona="female" aria-pressed="false">女</button>
+            <button type="button" class="seg-btn seg-btn-gay" data-persona="gay" aria-pressed="false">
+              <span>Gay</span>
+              <span class="sparkle" aria-hidden="true">✨</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mode-grid" role="group" aria-label="选择测试题量">
+          <button type="button" class="mode-tile" data-mode="60" aria-pressed="false">
+            <div class="mode-tile-top">
+              <span class="mode-name">快速测试</span>
+              <span class="mode-badge">60 题</span>
+            </div>
+            <div class="mode-desc">约 3 分钟 · 轻松出卡</div>
+          </button>
+          <button type="button" class="mode-tile" data-mode="120" aria-pressed="true">
+            <div class="mode-tile-top">
+              <span class="mode-name">精准测试</span>
+              <span class="mode-badge mode-badge-accent">120 题</span>
+            </div>
+            <div class="mode-desc">约 7 分钟 · 推荐深度版</div>
+          </button>
+        </div>
+
+        <button id="startQuizBtn" type="button" class="cta-primary-btn">
+          <span>开启我的人格测试</span>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 10h11M11 5.5 15.5 10 11 14.5"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ SCREEN ==================== -->
+    <section id="view-quiz" class="view" aria-label="答题界面" hidden>
+      <header class="top-bar">
+        <button id="quizBackHomeBtn" type="button" class="liquid-glass icon-pill-btn">
+          <span>← 首页</span>
+        </button>
+        <div class="quiz-stage-center">
+          <span id="quizStageTitle" class="quiz-stage-title">第一幕 · 能量场域</span>
+          <span id="quizCounter" class="quiz-counter">1 / 120</span>
+        </div>
+        <button id="quizThemeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换深浅色主题">
+          <span class="theme-icon-sync" aria-hidden="true">☀</span>
+        </button>
+      </header>
+
+      <!-- Segmented Milestone Progress Bar -->
+      <div class="progress-wrap" aria-label="答题进度">
+        <div class="progress-track">
+          <div id="quizProgressFill" class="progress-fill"></div>
+        </div>
+        <div class="progress-milestones" id="progressMilestones" aria-hidden="true"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="quiz-main">
+        <article id="questionCard" class="question-card">
+          <div class="question-header">
+            <span id="questionTag" class="question-tag">社交电量</span>
+            <span id="questionModeChip" class="question-mode-chip">精准版</span>
+          </div>
+
+          <div class="question-body">
+            <h2 id="questionText" class="question-text"></h2>
+          </div>
+
+          <!-- 7-Point Likert Glass Scale -->
+          <div class="likert-section">
+            <div class="likert-feedback">
+              <span id="likertSelectedLabel" class="likert-selected-pill">请凭第一直觉选择</span>
+            </div>
+            <div id="likertScale" class="likert-scale" role="radiogroup" aria-label="七级赞同程度量表"></div>
+            <div class="likert-anchors" aria-hidden="true">
+              <span class="anchor-agree">完全是</span>
+              <span class="anchor-neutral">中立</span>
+              <span class="anchor-disagree">完全反对</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Quiz Bottom Navigation -->
+      <footer class="quiz-footer">
+        <button id="prevQuestionBtn" type="button" class="liquid-glass nav-pill-btn" disabled>
+          ← 上一题
+        </button>
+        <button id="nextQuestionBtn" type="button" class="liquid-glass nav-pill-btn" disabled>
+          下一题 →
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 3: ANALYZING TRANSITION ==================== -->
+    <section id="view-analyzing" class="view analyzing-view" aria-label="人格解析中" hidden>
+      <div class="analyzing-orb-wrap">
+        <div class="analyzing-ring ring-1"></div>
+        <div class="analyzing-ring ring-2"></div>
+        <div class="analyzing-core">
+          <span class="analyzing-glyph">64</span>
+        </div>
+      </div>
+      <h2 class="analyzing-title">正在汇聚你的 6 维人格图谱</h2>
+      <p id="analyzingSub" class="analyzing-sub">正在计算 16 型主维度与 A/O · H/C 进阶亚型…</p>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULT SCREEN ==================== -->
+    <section id="view-result" class="view result-view" aria-label="测试结果页" hidden>
+      <header class="top-bar result-top-bar">
+        <button id="resultHomeBtn" type="button" class="liquid-glass icon-pill-btn">← 首页</button>
+        <div class="top-actions">
+          <button id="switchSkinBtn" type="button" class="liquid-glass icon-pill-btn">切换形象</button>
+          <button id="resultThemeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换深浅色主题">
+            <span class="theme-icon-sync" aria-hidden="true">☀</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Shared Friend Result Banner (shown when opened via shared URL) -->
+      <div id="sharedBanner" class="liquid-glass shared-banner hidden">
+        <span>这是好友分享给你的人格报告</span>
+        <button id="takeOwnTestBtn" type="button" class="shared-cta-mini">我也测一次 →</button>
+      </div>
+
+      <!-- Hero Breaking-Out 3D Character Card (Way B!) -->
+      <div class="result-hero">
+        <div id="resultGroupPill" class="result-group-pill">外交家阵营 · DIPLOMATS</div>
+        <div class="result-stage-frame">
+          <div id="resultPedestal" class="result-pedestal">
+            <div class="pedestal-glow"></div>
+            <img id="resultAvatarImg" class="result-avatar-img hero-float" alt="专属人格3D形象" />
+          </div>
+        </div>
+        <div class="result-identity">
+          <div class="result-code-row">
+            <h1 id="resultFullCode" class="result-full-code">ENFP-OH</h1>
+            <span id="resultEggBadge" class="result-egg-badge hidden">✨ Plan B 彩蛋</span>
+          </div>
+          <p id="resultNameLine" class="result-name-line">竞选者 · 温柔甜心</p>
+          <p id="resultTagline" class="result-tagline"></p>
+          <div id="resultKeywords" class="keyword-row"></div>
+        </div>
+      </div>
+
+      <!-- Golden Quote Banner -->
+      <blockquote class="result-card quote-card">
+        <p id="resultQuote" class="quote-text"></p>
+      </blockquote>
+
+      <!-- 6-Dimension Energy Bars -->
+      <section class="result-card" aria-labelledby="dimsHeading">
+        <div class="card-section-head">
+          <h2 id="dimsHeading" class="card-title">六维能量分布</h2>
+          <span id="resultTestMeta" class="card-meta">120 题精准版</span>
+        </div>
+        <div id="dimensionsList" class="dims-list"></div>
+      </section>
+
+      <!-- 64-Type Suffix Deep Dive -->
+      <section class="result-card" aria-labelledby="suffixHeading">
+        <div class="card-section-head">
+          <h2 id="suffixHeading" class="card-title">64 型进阶亚型解析</h2>
+          <span id="resultSuffixChip" class="suffix-chip">-OH</span>
+        </div>
+        <p id="resultSuffixDesc" class="card-body-text"></p>
+        <div class="advice-callout">
+          <span class="advice-label">专属建议</span>
+          <p id="resultSuffixAdvice" class="advice-text"></p>
+        </div>
+      </section>
+
+      <!-- Deep Personality Portrait -->
+      <section class="result-card" aria-labelledby="portraitHeading">
+        <div class="card-section-head">
+          <h2 id="portraitHeading" class="card-title">人格深度侧写</h2>
+          <span id="resultVibeChip" class="card-meta"></span>
+        </div>
+        <p id="resultSummary" class="card-body-text"></p>
+
+        <div id="normalInsightsBlock" class="insights-grid">
+          <div class="insight-box">
+            <h3>核心闪光点</h3>
+            <ul id="resultStrengths"></ul>
+          </div>
+          <div class="insight-box">
+            <h3>成长留意点</h3>
+            <ul id="resultBlindSpots"></ul>
+          </div>
+        </div>
+
+        <div class="love-block">
+          <h3 id="loveTitle">亲密与关系风格</h3>
+          <p id="resultLoveStyle" class="card-body-text"></p>
+        </div>
+
+        <div class="match-block">
+          <h3>灵魂拍档推荐</h3>
+          <div id="idealMatchesRow" class="match-grid"></div>
+        </div>
+      </section>
+
+      <!-- Extra Quick Actions -->
+      <div class="result-secondary-actions">
+        <button id="copyShareLinkBtn" type="button" class="liquid-glass secondary-action-btn">复制分享链接</button>
+        <button id="retakeTestBtn" type="button" class="liquid-glass secondary-action-btn">重新测试</button>
+      </div>
+
+      <!-- Sticky Floating Liquid Glass Bottom Action Bar -->
+      <div class="result-floating-dock">
+        <button id="generatePosterBtn" type="button" class="cta-primary-btn poster-cta-btn">
+          <span>✨ 生成杂志级高清长图海报</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL 1: MAGAZINE POSTER PREVIEW ==================== -->
+  <dialog id="posterDialog" class="glass-dialog" closedby="any" aria-labelledby="posterDialogTitle">
+    <div class="dialog-sheet">
+      <div class="dialog-header">
+        <div>
+          <h1 id="posterDialogTitle" class="dialog-title">你的 64 型杂志海报</h1>
+          <p class="dialog-sub">手机端直接长按下方图片即可保存至相册</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭海报预览">✕</button>
+        </form>
+      </div>
+
+      <div class="poster-style-bar">
+        <button type="button" class="poster-theme-pill active" data-poster-theme="dark">深色黑胶质感</button>
+        <button type="button" class="poster-theme-pill" data-poster-theme="light">浅色杂志画报</button>
+      </div>
+
+      <div class="poster-preview-box">
+        <div id="posterLoading" class="poster-loading">正在以 3× Retina 精度绘制海报…</div>
+        <img id="posterPreviewImg" class="poster-preview-img" alt="MBTI 64 杂志高清结果海报" />
+      </div>
+
+      <div class="dialog-footer">
+        <button id="downloadPosterBtn" type="button" class="cta-primary-btn dialog-download-btn">
+          下载高清 PNG 海报
+        </button>
+        <p class="dialog-hint">微信 / iOS Safari 如未自动下载，请直接长按上方海报图保存并分享至朋友圈或小红书</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL 2: 16 CHARACTER GALLERY ==================== -->
+  <dialog id="galleryDialog" class="glass-dialog" closedby="any" aria-labelledby="galleryDialogTitle">
+    <div class="dialog-sheet gallery-sheet">
+      <div class="dialog-header">
+        <div>
+          <h1 id="galleryDialogTitle" class="dialog-title">16 型 3D 角色图鉴</h1>
+          <p class="dialog-sub">切换查看 Plan A 经典版与 Plan B Gay 彩蛋全男图鉴</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭角色图鉴">✕</button>
+        </form>
+      </div>
+
+      <div class="poster-style-bar">
+        <button type="button" class="gallery-plan-pill active" data-gallery-plan="planA">Plan A · 经典混搭</button>
+        <button type="button" class="gallery-plan-pill" data-gallery-plan="planB">Plan B · Gay ✨ 高定</button>
+      </div>
+
+      <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="data/questions-general.js"></script>
+  <script src="data/questions-gay.js"></script>
+  <script src="data/profiles.js"></script>
+  <script src="js/poster.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

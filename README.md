@@ -1,0 +1,48 @@
+# MBTI 64 · 探索你的 64 面真实人格
+
+纯静态 MBTI 人格测试站：16 型经典角色 × 4 重进阶亚型，测出 64 种人格。
+
+在线体验：https://mbti64.duckdns.org
+
+## 功能
+
+- 两种模式：快速测试 60 题 / 精准测试 120 题，7 级量表
+- 六个维度：E/I、S/N、T/F、J/P、A/O、H/C，每维正反向均衡出题
+- 常规模式 + Gay 彩蛋模式（专属题库、Plan B 高定图鉴、专属结果解析）
+- 测完可导出结果海报（Canvas 生成，含二维码与分享文案）
+- 测试进度自动保存在浏览器本地，刷新后可继续
+
+## 使用
+
+纯静态 HTML + CSS + JS + WebP，无需安装、无需构建，任意静态服务器都能托管：
+
+```bash
+# 本地预览
+python3 -m http.server 8000
+# 打开 http://localhost:8000/
+```
+
+或直接部署到 Nginx / Caddy / GitHub Pages 等静态托管。
+
+## 自定义
+
+改 `config.js` 即可自定义站名、海报文案、水印、分享链接、五个测试阶段名称，无需改核心代码。
+
+## 目录结构
+
+```
+index.html          入口页面
+config.js           品牌与分享配置
+css/                样式
+js/                 测试引擎（app.js）、海报生成（poster.js）
+data/               题库与人格档案
+  questions-general.js   常规版题库（120 题）
+  questions-gay.js       Gay 彩蛋版题库（120 题）
+  profiles.js            64 型人格档案
+assets/planA/       常规模式 16 型图鉴
+assets/planB/       Gay 模式 16 型高定图鉴
+```
+
+## 开源协议
+
+MIT License，见 [LICENSE](LICENSE)。
