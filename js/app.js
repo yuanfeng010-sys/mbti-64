@@ -919,6 +919,16 @@
     return assembled;
   }
 
+  // 切语言时题目要跟着变：开测时题目是从题库抄出来的副本，i18n 只改题库
+  // 原件，副本里的中文不会自己变。这里按 id 从当前题库重新取一份，
+  // 顺序、进度、已答答案（按题目 id 存）都不动。
+  function refreshQuestionTexts() {
+    if (!state.questions || state.questions.length === 0) return;
+    const pool = getMasterPool(state.persona, state.ageId);
+    const byId = new Map(pool.map((q) => [q.id, q]));
+    state.questions = state.questions.map((q) => byId.get(q.id) || q);
+  }
+
   function saveProgress() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -3470,7 +3480,7 @@
 
   function rerenderCurrentView() {
     if (els.refCodeDialog && els.refCodeDialog.open) renderRefRelationPicker();
-    if (state.view === 'quiz') { renderQuestion(); }
+    if (state.view === 'quiz') { refreshQuestionTexts(); renderQuestion(); }
     else if (state.view === 'tiebreaker') { renderTieBreaker(); }
     else if (state.view === 'result' && state.result) { renderResultScreen(); }
     else if (state.view === 'articles') { renderArticlesList(); }
