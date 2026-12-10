@@ -39,6 +39,17 @@
     })();
   </script>
   <link rel="stylesheet" href="css/styles.css" />
+  <script defer src="config.js"></script>
+  <script defer src="data/questions-general.js"></script>
+  <script defer src="data/questions-gay.js"></script>
+  <script defer src="data/questions-extra-general.js"></script>
+  <script defer src="data/questions-extra-gay.js"></script>
+  <script defer src="data/questions-age-packs.js"></script>
+  <script defer src="data/tiebreakers.js"></script>
+  <script defer src="data/profiles.js"></script>
+  <script defer src="js/i18n.js"></script>
+  <script defer src="js/matchmaker.js"></script>
+  <script defer src="js/app.js"></script>
 </head>
 <body>
   <!-- Content-Layer Ambient Aurora Canvas (over True OLED #000000 / Crisp #FFFFFF) -->
@@ -58,14 +69,21 @@
     <!-- ==================== VIEW 1: LANDING / FIRST SCREEN ==================== -->
     <section id="view-landing" class="view" aria-label="测试首页">
       <header class="top-bar">
-        <button id="brandHomeBtn" type="button" class="liquid-glass brand-pill" aria-label="回到顶部">
-          <span id="brandDot" class="brand-dot"></span>
+        <button id="brandHomeBtn" type="button" class="brand-pill" data-i18n-skip>
+          <span id="brandDot" class="brand-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path d="M11 11C4 11 1 9 1 4a3 3 0 0 1 3-3c5 0 7 3 7 10Z"/>
+              <path d="M13 11C13 4 15 1 20 1a3 3 0 0 1 3 3c0 5-3 7-10 7Z" opacity=".72"/>
+              <path d="M11 13C11 20 9 23 4 23a3 3 0 0 1-3-3c0-5 3-7 10-7Z" opacity=".72"/>
+              <path d="M13 13C20 13 23 15 23 20a3 3 0 0 1-3 3c-5 0-7-3-7-10Z"/>
+            </svg>
+          </span>
           <span id="brandTitleText">MBTI 64</span>
         </button>
 
-        <div class="top-actions">
+        <div class="top-actions liquid-glass">
           <div class="lang-menu-wrap" data-i18n-skip>
-            <button type="button" class="lang-btn liquid-glass icon-circle-btn" aria-label="Language / 语言" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="lang-btn icon-circle-btn" aria-label="Language / 语言" aria-haspopup="true" aria-expanded="false">
               <span aria-hidden="true">🌐</span>
             </button>
             <div class="lang-menu liquid-glass hidden" role="menu">
@@ -80,19 +98,21 @@
               <button type="button" role="menuitem" class="lang-item" data-lang="es">Español</button>
             </div>
           </div>
-          <button id="openGalleryBtn" type="button" class="liquid-glass icon-pill-btn" aria-label="查看16型角色图鉴">
+          <button id="openGalleryBtn" type="button" class="icon-pill-btn" aria-label="查看16型角色图鉴">
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
             <span>16图鉴</span>
           </button>
-          <button id="openTreeholeBtn" type="button" class="liquid-glass icon-pill-btn" aria-label="去树洞留言板" onclick="window.location.href='/shudong/'">
+          <button id="openTreeholeBtn" type="button" class="icon-pill-btn" aria-label="去树洞留言板" onclick="window.location.href='/shudong/'">
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 8 0 0 1-9 8c-1.5 0-2.7-.2-4-.8L3 21l1.6-4.9A7.4 7.4 0 0 1 3 11.5a9 8 0 0 1 18 0Z"/><path d="M8 10h8m-8 4h5"/></svg>
             <span>树洞</span>
           </button>
-          <button id="pauseCarouselBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="暂停自动轮播" title="暂停或继续角色轮播">
+          <button id="pauseCarouselBtn" type="button" class="icon-circle-btn" aria-label="暂停自动轮播" title="暂停或继续角色轮播">
             <span id="pauseIcon" aria-hidden="true">❚❚</span>
           </button>
-          <!-- Explicit OLED Pure Black vs Highlight Light Segmented Switch -->
-          <div class="liquid-glass theme-switch-pill" role="group" aria-label="选择纯黑 OLED 或高亮主题">
+          <!-- Compact view shows the other theme as the next action. -->
+          <div class="theme-switch-pill" role="group" aria-label="选择纯黑 OLED 或高亮主题">
             <button type="button" class="theme-chip" data-set-theme="dark" aria-pressed="true" title="OLED 纯黑主题">
-              <span aria-hidden="true">●</span><span>纯黑</span>
+              <span aria-hidden="true">☾</span><span>纯黑</span>
             </button>
             <button type="button" class="theme-chip" data-set-theme="light" aria-pressed="false" title="高亮浅色主题">
               <span aria-hidden="true">☀</span><span>亮色</span>
@@ -116,17 +136,25 @@
       <!-- Hero 3D Interactive Character Stage -->
       <div class="hero-stage-wrap">
         <div id="carouselStage" class="carousel-stage" role="region" aria-roledescription="carousel" aria-label="MBTI 3D 角色展示">
+          <svg class="orbit" aria-hidden="true" viewBox="0 0 380 280" fill="none">
+            <ellipse cx="190" cy="143" rx="163" ry="87" transform="rotate(-21 190 143)" stroke="currentColor" stroke-opacity=".36"/>
+            <ellipse cx="190" cy="143" rx="166" ry="115" transform="rotate(15 190 143)" stroke="currentColor" stroke-dasharray="1 6" stroke-linecap="round" stroke-opacity=".6"/>
+            <g fill="currentColor">
+              <path d="M77 48q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10M309 28q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7"/>
+              <circle cx="285" cy="42" r="2.6"/><circle cx="56" cy="95" r="2"/><circle cx="331" cy="83" r="1.6"/>
+            </g>
+          </svg>
           <button id="peekLeftBtn" type="button" class="peek-card peek-left" aria-label="查看上一个角色">
-            <img id="peekLeftImg" alt="" decoding="async" />
+            <img id="peekLeftImg" fetchpriority="low" alt="" decoding="async" />
           </button>
 
           <button id="peekRightBtn" type="button" class="peek-card peek-right" aria-label="查看下一个角色">
-            <img id="peekRightImg" alt="" decoding="async" />
+            <img id="peekRightImg" fetchpriority="low" alt="" decoding="async" />
           </button>
 
           <div class="stage-pedestal">
             <div class="pedestal-glow"></div>
-            <img id="heroAvatarImg" class="hero-avatar-img hero-float" alt="当前展示人格角色" decoding="async" />
+            <img id="heroAvatarImg" src="assets/planA/INTJ.webp" fetchpriority="high" class="hero-avatar-img hero-float" alt="当前展示人格角色" decoding="async" />
           </div>
         </div>
 
@@ -137,7 +165,7 @@
             <span id="heroCharName">建筑师</span>
             <span id="heroCharTag" class="char-tag">果断 · 高冷</span>
           </div>
-          <div id="carouselDots" class="carousel-dots" role="tablist" aria-label="选择展示角色"></div>
+          <div id="carouselDots" class="carousel-dots" role="group" aria-label="选择展示角色"></div>
         </div>
       </div>
 
@@ -223,19 +251,9 @@
           <button type="button" class="lang-btn liquid-glass icon-circle-btn" aria-label="Language / 语言" aria-haspopup="true" aria-expanded="false">
             <span aria-hidden="true">🌐</span>
           </button>
-          <div class="lang-menu liquid-glass hidden" role="menu">
-            <button type="button" role="menuitem" class="lang-item" data-lang="zh-CN">简体中文</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="zh-TW">繁體中文</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="ja">日本語</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="ko">한국어</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="en">English</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="fr">Français</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="de">Deutsch</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="pt">Português</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="es">Español</button>
-          </div>
+          <div class="lang-menu liquid-glass hidden" role="menu"></div>
         </div>
-                <button id="quizThemeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换纯黑与亮色主题">
+        <button id="quizThemeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换纯黑与亮色主题">
           <span class="theme-icon-sync" aria-hidden="true">☀</span>
         </button>
       </header>
@@ -296,19 +314,9 @@
           <button type="button" class="lang-btn liquid-glass icon-circle-btn" aria-label="Language / 语言" aria-haspopup="true" aria-expanded="false">
             <span aria-hidden="true">🌐</span>
           </button>
-          <div class="lang-menu liquid-glass hidden" role="menu">
-            <button type="button" role="menuitem" class="lang-item" data-lang="zh-CN">简体中文</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="zh-TW">繁體中文</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="ja">日本語</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="ko">한국어</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="en">English</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="fr">Français</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="de">Deutsch</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="pt">Português</button>
-            <button type="button" role="menuitem" class="lang-item" data-lang="es">Español</button>
-          </div>
+          <div class="lang-menu liquid-glass hidden" role="menu"></div>
         </div>
-                <button id="tbThemeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换纯黑与亮色主题">
+        <button id="tbThemeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换纯黑与亮色主题">
           <span class="theme-icon-sync" aria-hidden="true">☀</span>
         </button>
       </header>
@@ -382,17 +390,7 @@
             <button type="button" class="lang-btn liquid-glass icon-circle-btn" aria-label="Language / 语言" aria-haspopup="true" aria-expanded="false">
               <span aria-hidden="true">🌐</span>
             </button>
-            <div class="lang-menu liquid-glass hidden" role="menu">
-              <button type="button" role="menuitem" class="lang-item" data-lang="zh-CN">简体中文</button>
-              <button type="button" role="menuitem" class="lang-item" data-lang="zh-TW">繁體中文</button>
-              <button type="button" role="menuitem" class="lang-item" data-lang="ja">日本語</button>
-              <button type="button" role="menuitem" class="lang-item" data-lang="ko">한국어</button>
-              <button type="button" role="menuitem" class="lang-item" data-lang="en">English</button>
-              <button type="button" role="menuitem" class="lang-item" data-lang="fr">Français</button>
-              <button type="button" role="menuitem" class="lang-item" data-lang="de">Deutsch</button>
-              <button type="button" role="menuitem" class="lang-item" data-lang="pt">Português</button>
-              <button type="button" role="menuitem" class="lang-item" data-lang="es">Español</button>
-            </div>
+            <div class="lang-menu liquid-glass hidden" role="menu"></div>
           </div>
           <button id="switchSkinBtn" type="button" class="liquid-glass icon-pill-btn">切换形象</button>
           <button id="resultThemeToggleBtn" type="button" class="liquid-glass icon-circle-btn" aria-label="切换纯黑与亮色主题">
@@ -413,7 +411,7 @@
         <div class="result-stage-frame">
           <div id="resultPedestal" class="result-pedestal">
             <div class="pedestal-glow"></div>
-            <img id="resultAvatarImg" class="result-avatar-img hero-float" alt="专属人格3D形象" />
+            <img id="resultAvatarImg" decoding="async" class="result-avatar-img hero-float" alt="专属人格3D形象" />
           </div>
         </div>
         <div class="result-identity">
@@ -442,7 +440,7 @@
 
         <div class="dual-stage">
           <div class="dual-person">
-            <div class="dual-avatar-ring"><img id="dualMeImg" alt="我的角色" /></div>
+            <div class="dual-avatar-ring"><img id="dualMeImg" loading="lazy" decoding="async" alt="我的角色" /></div>
             <strong id="dualMeCode">ENFP-OH</strong>
             <span id="dualMeSub" data-i18n-skip>你</span>
           </div>
@@ -453,7 +451,7 @@
           </div>
 
           <div class="dual-person">
-            <div class="dual-avatar-ring"><img id="dualOtherImg" alt="好友角色" /></div>
+            <div class="dual-avatar-ring"><img id="dualOtherImg" loading="lazy" decoding="async" alt="好友角色" /></div>
             <strong id="dualOtherCode">INTJ-AC</strong>
             <span id="dualOtherSub" data-i18n-skip>推荐人</span>
           </div>
@@ -746,7 +744,7 @@
       <p id="rewardReplyBox" class="reward-reply-box">点选上方任意档位，长按下方微信赞赏码即可投喂作者～</p>
 
       <div class="reward-qr-frame">
-        <img id="rewardQrImg" src="assets/reward-wechat.jpg" alt="林远峰的微信赞赏码" class="reward-qr-img" />
+        <img id="rewardQrImg" loading="lazy" decoding="async" alt="林远峰的微信赞赏码" class="reward-qr-img" />
         <span class="reward-qr-caption">微信内直接长按识别赞赏码 · 零抽成直达作者</span>
       </div>
 
@@ -793,6 +791,7 @@
 
   <!-- ==================== MODAL 6: 16 CHARACTER GALLERY ==================== -->
   <dialog id="galleryDialog" class="glass-dialog" closedby="any" aria-labelledby="galleryDialogTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
     <div class="dialog-sheet gallery-sheet">
       <div class="dialog-header">
         <div>
@@ -812,18 +811,5 @@
       <div id="galleryGrid" class="gallery-grid"></div>
     </div>
   </dialog>
-
-  <script src="config.js"></script>
-  <script src="data/questions-general.js"></script>
-  <script src="data/questions-gay.js"></script>
-  <script src="data/questions-extra-general.js"></script>
-  <script src="data/questions-extra-gay.js"></script>
-  <script src="data/questions-age-packs.js"></script>
-  <script src="data/tiebreakers.js"></script>
-  <script src="data/profiles.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/matchmaker.js"></script>
-  <script src="js/poster.js"></script>
-  <script src="js/app.js"></script>
 </body>
 </html>

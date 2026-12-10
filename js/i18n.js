@@ -42,6 +42,12 @@
     { code: 'pt', nativeName: 'Português' },
     { code: 'es', nativeName: 'Español' },
   ];
+  // This control has no entry in the shipped UI dictionaries.
+  var BACK_TO_TOP = {
+    'zh-CN': '回到顶部', 'zh-TW': '回到頂部', ja: 'ページ上部に戻る',
+    ko: '맨 위로 이동', en: 'Back to top', fr: 'Retour en haut',
+    de: 'Nach oben', pt: 'Voltar ao topo', es: 'Volver arriba',
+  };
   var LANG_CODES = {};
   LANGS.forEach(function (l) { LANG_CODES[l.code] = true; });
 
@@ -503,12 +509,7 @@
   // This keeps the walk from double-translating overlaid content such as
   // a question tag or a result group pill whose placeholder happens to
   // also be a UI key.
-  var textOriginals = new Map(); // Text node -> original text
-
-  function translateStaticString(s) {
-    var found = lookup(s);
-    return found !== null && found !== undefined ? found : s;
-  }
+  var textOriginals = new WeakMap(); // Text node -> original text
 
   function dictFor(code) {
     return window.MBTI_I18N ? window.MBTI_I18N[code] : null;
@@ -632,6 +633,8 @@
   function syncHtmlLang() {
     try {
       document.documentElement.setAttribute('lang', current);
+      var brand = document.getElementById('brandHomeBtn');
+      if (brand) brand.setAttribute('aria-label', BACK_TO_TOP[current]);
     } catch (e) {}
   }
 
@@ -667,6 +670,11 @@
 
   function bindLangMenus() {
     try {
+      // The landing header owns the native names. Populate other headers once.
+      var menus = document.querySelectorAll('.lang-menu');
+      Array.prototype.forEach.call(menus, function (menu) {
+        if (!menu.childElementCount) menu.replaceChildren(...menus[0].cloneNode(true).children);
+      });
       var btns = document.querySelectorAll('.lang-btn');
       Array.prototype.forEach.call(btns, function (btn) {
         if (btn.dataset.i18nBound) return;
@@ -729,6 +737,7 @@
       syncHtmlLang();
       bindLangMenus();
       syncLangMenus();
+      if (dict) applyStaticText(document);
       return current;
     })();
     return initPromise;

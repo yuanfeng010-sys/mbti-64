@@ -4,6 +4,7 @@
 (function () {
   'use strict';
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const CONFIG = window.MBTI_CONFIG;
   const PROFILES = window.MBTI_PROFILES;
   const QUESTIONS_GENERAL = window.MBTI_QUESTIONS_GENERAL;
@@ -69,8 +70,9 @@
 
     view: 'landing',
     heroIdx: 0,
-    carouselPlaying: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    carouselPlaying: !reducedMotion.matches,
     carouselTimer: null,
+    heroTimer: null,
     toastTimer: null,
 
     questions: [],
@@ -113,7 +115,6 @@
     },
 
     // Landing
-    brandDot: $('brandDot'),
     brandTitleText: $('brandTitleText'),
     brandHomeBtn: $('brandHomeBtn'),
     openGalleryBtn: $('openGalleryBtn'),
@@ -345,7 +346,6 @@
     const g = PROFILES.groups[gCode] || PROFILES.groups.NT;
     els.auroraPrimary.style.background = state.theme === 'dark' ? g.auraDark : g.auraLight;
     document.documentElement.style.setProperty('--accent', state.theme === 'dark' ? g.accent : g.accentLight);
-    els.brandDot.style.background = g.accent;
   }
 
   function getCurrentGroupCode() {
@@ -357,7 +357,27 @@
     return PROFILES.types[item.code].group;
   }
 
+  // Fetch report styles once, ahead of scoring or a direct shared-result view.
+  let resultStyles;
+  function loadResultStyles() {
+    if (!resultStyles) {
+      resultStyles = new Promise((resolve) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'css/result.css';
+        link.onload = resolve;
+        link.onerror = () => {
+          resultStyles = null;
+          resolve();
+        };
+        document.head.appendChild(link);
+      });
+    }
+    return resultStyles;
+  }
+
   function switchView(nextView) {
+    els.appShell.dataset.from = state.view;
     state.view = nextView;
     els.appShell.classList.toggle('wide-mode', nextView === 'result');
     Object.entries(els.views).forEach(([key, node]) => {
@@ -453,36 +473,74 @@
       syncAurora(profile.group);
     };
 
-    if (animate) {
+    clearTimeout(state.heroTimer);
+    if (animate && !reducedMotion.matches) {
       els.heroAvatarImg.classList.add('switching');
-      setTimeout(() => {
+      state.heroTimer = setTimeout(() => {
         apply();
         els.heroAvatarImg.classList.remove('switching');
       }, 145);
     } else {
       apply();
+      els.heroAvatarImg.classList.remove('switching');
     }
 
-    els.carouselDots.innerHTML = '';
+    // Keep focus and hit areas stable when the portrait or locale changes.
     list.forEach((item, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = `carousel-dot${i === state.heroIdx ? ' active' : ''}`;
+      let dot = els.carouselDots.children[i];
+      if (!dot) {
+        dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot';
+        dot.addEventListener('click', () => {
+          state.heroIdx = i;
+          renderCarousel(true);
+          resetCarouselTimer();
+        });
+        els.carouselDots.appendChild(dot);
+      }
+      dot.setAttribute('aria-pressed', String(i === state.heroIdx));
       dot.setAttribute('aria-label', t('查看 ${item.code}', { 'item.code': item.code }));
-      dot.addEventListener('click', () => {
-        state.heroIdx = i;
-        renderCarousel(true);
-        resetCarouselTimer();
-      });
-      els.carouselDots.appendChild(dot);
     });
+  }
+
+  function syncPlayback() {
+    els.pauseIcon.textContent = state.carouselPlaying ? '❚❚' : '▶';
+    els.pauseCarouselBtn.setAttribute('aria-label', state.carouselPlaying ? t('暂停自动轮播') : t('继续自动轮播'));
+    document.body.classList.toggle('paused', !state.carouselPlaying);
+  }
+
+  // Move only the fixed light layer. Never cancel a gesture or write scrollTop.
+  function setupDepth() {
+    const layer = document.querySelector('.ambient-stage');
+    let pending = false;
+    const paint = () => {
+      pending = false;
+      const offset = Math.min(96, Math.max(0, window.scrollY) * 0.14);
+      layer.style.transform = reducedMotion.matches ? '' : `translate3d(0, ${-offset}px, 0)`;
+    };
+    const update = () => {
+      if (pending || reducedMotion.matches) return;
+      pending = true;
+      requestAnimationFrame(paint);
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) {
+        state.carouselPlaying = false;
+        resetCarouselTimer();
+        syncPlayback();
+      }
+      paint();
+    });
+    paint();
   }
 
   function resetCarouselTimer() {
     clearInterval(state.carouselTimer);
     if (!state.carouselPlaying) return;
     state.carouselTimer = setInterval(() => {
-      if (state.view === 'landing') {
+      if (state.view === 'landing' && !document.hidden && !els.galleryDialog.open) {
         state.heroIdx += 1;
         renderCarousel(true);
       }
@@ -735,6 +793,7 @@
   }
 
   function startQuiz(resumeData = null) {
+    loadResultStyles();
     state.isSharedView = false;
     state.resultPlanOverride = null;
     state.mmUnlocked = false;
@@ -820,7 +879,7 @@
       els.questionText.textContent = q.text;
 
       const pct = (state.currentIndex / total) * 100;
-      els.quizProgressFill.style.width = `${Math.max(2, pct)}%`;
+      els.quizProgressFill.style.transform = `scaleX(${Math.max(2, pct) / 100})`;
 
       const stageIdx = stage.id - 1;
       els.progressMilestones.querySelectorAll('.milestone-dot').forEach((d, i) => {
@@ -853,7 +912,7 @@
       }
     };
 
-    if (direction) {
+    if (direction && !reducedMotion.matches) {
       const cls = direction === 'next' ? 'anim-out-left' : 'anim-out-right';
       els.questionCard.classList.add(cls);
       setTimeout(() => {
@@ -1021,7 +1080,7 @@
 
     const updateDOM = () => {
       els.tbCounter.textContent = `${state.tbIndex + 1} / ${total}`;
-      els.tbProgressFill.style.width = `${Math.max(6, (state.tbIndex / total) * 100)}%`;
+      els.tbProgressFill.style.transform = `scaleX(${Math.max(0.06, state.tbIndex / total)})`;
       els.tbDimBadge.textContent = TIEBREAKERS.dimNames[item.dim] || item.dim;
       els.tbTagChip.textContent = item.tag;
       els.tbPromptText.textContent = item.prompt;
@@ -1037,7 +1096,7 @@
       els.tbPrevBtn.disabled = state.tbIndex === 0;
     };
 
-    if (animate) {
+    if (animate && !reducedMotion.matches) {
       els.tbCard.classList.add('anim-out');
       setTimeout(() => {
         updateDOM();
@@ -1091,6 +1150,7 @@
     state.result = computeResult();
     recordResultCount(state.result.fullCode);
     state.resultPlanOverride = null;
+    loadResultStyles();
     switchView('analyzing');
 
     setTimeout(() => {
@@ -1182,7 +1242,7 @@
           <span class="dim-side ${!leftDom ? 'dominant' : ''}">${!leftDom ? balPill : ''}<strong>${rightPct}%</strong> ${spec.right}</span>
         </div>
         <div class="dim-bar-track">
-          <div class="dim-bar-fill" style="${fillStyle}"></div>
+          <div class="dim-bar-fill${leftDom ? ' from-right' : ''}" style="${fillStyle}"></div>
           <div class="dim-bar-midline"></div>
         </div>
       `;
@@ -1300,7 +1360,7 @@
 
     els.mmTopMatches.innerHTML = report.topMatches.map((m) => `
       <div class="mm-top-item">
-        <img src="${getAssetPath(activePlan, m.baseType)}" alt="${m.fullCode}" loading="lazy" />
+        <img src="${getAssetPath(activePlan, m.baseType)}" alt="${m.fullCode}" loading="lazy" decoding="async" />
         <div class="mm-top-code">${m.fullCode}</div>
         <div class="mm-top-name">${m.name}</div>
         <div class="mm-top-score">${t('契合 ${m.score}%', { 'm.score': m.score })}</div>
@@ -1543,6 +1603,25 @@
   }
 
   // ==================== POSTER & GALLERY DIALOGS ====================
+  let posterScript;
+  let posterRequest = 0;
+
+  function loadPoster() {
+    if (!posterScript) {
+      posterScript = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'js/poster.js';
+        script.onload = () => window.MBTI_POSTER ? resolve() : reject();
+        script.onerror = reject;
+        document.head.appendChild(script);
+      }).catch((err) => {
+        posterScript = null; // Allow a retry after a transient load failure.
+        throw err;
+      });
+    }
+    return posterScript;
+  }
+
   async function openPosterModal(posterMode = 'single') {
     if (!state.result) return;
     state.posterMode = posterMode;
@@ -1556,9 +1635,14 @@
   }
 
   async function refreshPosterImage() {
+    const request = ++posterRequest;
+    els.posterLoading.textContent = t('正在以 3× Retina 精度绘制高清海报…');
     els.posterLoading.classList.remove('hidden');
+    els.downloadPosterBtn.disabled = els.sharePosterBtn.disabled = true;
     els.posterPreviewImg.style.opacity = '0.2';
     try {
+      await loadPoster();
+      if (request !== posterRequest) return;
       const dataUrl = state.posterMode === 'dual' && state.referrer && state.dualCompat
         ? await window.MBTI_POSTER.renderDualPoster({
             me: state.result,
@@ -1576,10 +1660,13 @@
             config: CONFIG,
             profiles: PROFILES,
           });
+      if (request !== posterRequest) return;
+      els.downloadPosterBtn.disabled = els.sharePosterBtn.disabled = false;
       els.posterPreviewImg.src = dataUrl;
       els.posterPreviewImg.style.opacity = '1';
       els.posterLoading.classList.add('hidden');
     } catch (err) {
+      if (request !== posterRequest) return;
       els.posterLoading.textContent = t('海报绘制失败，请通过线上链接打开以启用 3× Retina 高清导出。');
     }
   }
@@ -1591,12 +1678,61 @@
       const item = document.createElement('div');
       item.className = 'gallery-item';
       item.innerHTML = `
-        <img src="${getAssetPath(plan, code)}" alt="${code} ${p.name}" loading="lazy" />
+        <img src="${getAssetPath(plan, code)}" alt="${code} ${p.name}" loading="lazy" decoding="async" />
         <div class="gallery-item-code">${code}</div>
         <div class="gallery-item-name">${p.name} · ${p.nickname}</div>
       `;
       els.galleryGrid.appendChild(item);
     });
+  }
+
+  // Dragging starts only on the new grabber. The gallery keeps native scrolling.
+  function setupGallerySheet() {
+    const dialog = els.galleryDialog;
+    const handle = dialog.querySelector('.sheet-handle');
+    let drag = null;
+    let motion = null;
+
+    const reset = () => {
+      drag = null;
+      if (motion) motion.cancel();
+      motion = null;
+      dialog.style.transform = '';
+    };
+    handle.addEventListener('pointerdown', (e) => {
+      if (!e.isPrimary || e.button !== 0 || motion || drag) return;
+      handle.setPointerCapture(e.pointerId);
+      drag = { id: e.pointerId, y: e.clientY, time: e.timeStamp };
+    });
+    handle.addEventListener('pointermove', (e) => {
+      if (!drag || drag.id !== e.pointerId || reducedMotion.matches) return;
+      dialog.style.transform = `translateY(${Math.max(0, e.clientY - drag.y)}px)`;
+    });
+    const finish = (e) => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const dy = e.clientY - drag.y;
+      const close = e.type === 'pointerup' && (dy >= 96 || (dy > 36 && dy / Math.max(1, e.timeStamp - drag.time) > 0.65));
+      drag = null;
+      const from = dialog.style.transform;
+      if (reducedMotion.matches || !from || !dialog.animate) {
+        reset();
+        if (close) dialog.close();
+        return;
+      }
+      const styles = getComputedStyle(dialog);
+      motion = dialog.animate([{ transform: from }, { transform: close ? 'translateY(100%)' : 'none' }], {
+        duration: close ? 230 : 340,
+        easing: styles.getPropertyValue(close ? '--exit' : '--spring').trim(),
+      });
+      motion.onfinish = () => {
+        reset();
+        if (close) dialog.close();
+      };
+    };
+    handle.addEventListener('pointerup', finish);
+    handle.addEventListener('pointercancel', finish);
+    handle.addEventListener('lostpointercapture', finish);
+    dialog.addEventListener('close', reset);
   }
 
   function setupDialogLightDismissFallback() {
@@ -1619,7 +1755,9 @@
       btn.addEventListener('click', () => {
         const target = btn.dataset.setTheme;
         if (target === state.theme) return;
+        const hadFocus = document.activeElement === btn;
         applyTheme(target);
+        if (hadFocus) document.querySelector('.theme-chip[aria-pressed="false"]').focus({ preventScroll: true });
         showToast(target === 'dark' ? t('已切换 OLED 纯黑主题') : t('已切换高亮浅色主题'), target === 'dark' ? '#a78bfa' : '#fbbf24');
       });
     });
@@ -1658,8 +1796,7 @@
     els.peekRightBtn.addEventListener('click', () => { state.heroIdx += 1; renderCarousel(true); resetCarouselTimer(); });
     els.pauseCarouselBtn.addEventListener('click', () => {
       state.carouselPlaying = !state.carouselPlaying;
-      els.pauseIcon.textContent = state.carouselPlaying ? '❚❚' : '▶';
-      els.pauseCarouselBtn.setAttribute('aria-label', state.carouselPlaying ? t('暂停自动轮播') : t('继续自动轮播'));
+      syncPlayback();
       resetCarouselTimer();
     });
 
@@ -1933,16 +2070,19 @@
   }
 
   async function init() {
+    const sharedStyles = new URLSearchParams(location.search).has('r') ? loadResultStyles() : null;
     if (window.MBTI_I18N && window.MBTI_I18N.init) {
       try { await window.MBTI_I18N.init(); } catch (e) {}
       window.MBTI_I18N.onChange(function () {
         document.title = `${CONFIG.brandName} · ${t(CONFIG.copy.normalHeroTitle)}`;
+        syncPlayback();
         rerenderCurrentView();
       });
     }
     els.brandTitleText.textContent = CONFIG.brandName;
     document.title = `${CONFIG.brandName} · ${t(CONFIG.copy.normalHeroTitle)}`;
-    els.pauseIcon.textContent = state.carouselPlaying ? '❚❚' : '▶';
+    syncPlayback();
+    setupDepth();
 
     // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 660+ pool engine
     try {
@@ -1955,9 +2095,11 @@
     applyTheme(state.theme);
     initLikertScale();
     setupCarouselSwipe();
+    setupGallerySheet();
     setupDialogLightDismissFallback();
     bindEvents();
 
+    if (sharedStyles) await sharedStyles;
     if (!parseInitialUrl()) {
       renderPersonaAndMode();
       renderCarousel(false);
