@@ -20,6 +20,30 @@
   const THEME_KEY = 'mbti64_theme';
   const RESULT_STATS_URL = '/shudong/api/stats/result';
   const RESULT_COUNTED_KEY = 'mbti64_result_counted_v1';
+  const STATS_RESULTS_URL = '/shudong/api/stats/results';
+  const HISTORY_KEY = 'mbti64_history_v1';
+  const HISTORY_MAX = 20;
+  const ARTICLES_URL = 'data/articles.js';
+  const TYPEDEEP_URL = 'data/type-deep.js';
+  const SERVICES_URL = 'data/services.js';
+  const TEAM_KEY = 'mbti64_team_v1';
+  const TEAM_MAX = 12;
+
+  // 稀有程度排名（静态样本表；只排 16 基本型，64 分型无单独数据）
+  // 美国：1998 年 MBTI 手册全国样本 n=3009，合计 100.3% 系四舍五入
+  const US_RANKING = [
+    ['INFJ', 1.5], ['ENTJ', 1.8], ['INTJ', 2.1], ['ENFJ', 2.5],
+    ['ENTP', 3.2], ['INTP', 3.3], ['ESTP', 4.3], ['INFP', 4.4],
+    ['ISTP', 5.4], ['ENFP', 8.1], ['ESFP', 8.5], ['ESTJ', 8.7],
+    ['ISFP', 8.8], ['ISTJ', 11.6], ['ESFJ', 12.3], ['ISFJ', 13.8],
+  ];
+  // 中国：64types / Open Psychometrics IPIP-FFM，n=828，自选样本非全国代表
+  const CN_RANKING = [
+    ['INFP', 1.9], ['INFJ', 2.5], ['ENTP', 3.9], ['ISFJ', 4.2],
+    ['ENTJ', 4.6], ['ENFP', 4.8], ['INTJ', 5.2], ['ISFP', 5.6],
+    ['ESFP', 5.7], ['INTP', 6.0], ['ESFJ', 6.5], ['ESTJ', 6.6],
+    ['ESTP', 6.6], ['ENFJ', 7.7], ['ISTJ', 12.0], ['ISTP', 16.1],
+  ];
 
   // 非线性笃定权重（强化“完全是/完全反对”核心本能，大幅减少轻微摇摆互相抵消回 50%）
   const LIKERT_OPTIONS = [
@@ -96,6 +120,12 @@
     dualCompat: null,
     posterMode: 'single', // 'single' | 'dual'
     posterTheme: 'dark',
+    articlesCategory: 'all',
+    currentArticleId: null,
+    currentTypeDetailCode: null,
+    practitionerType: null,
+    practitionerSuffix: 'AC',
+    team: [],
   };
 
   const $ = (id) => document.getElementById(id);
@@ -113,6 +143,12 @@
       tiebreaker: $('view-tiebreaker'),
       analyzing: $('view-analyzing'),
       result: $('view-result'),
+      articles: $('view-articles'),
+      article: $('view-article'),
+      research: $('view-research'),
+      history: $('view-history'),
+      practitioner: $('view-practitioner'),
+      team: $('view-team'),
     },
 
     // Landing
@@ -271,6 +307,7 @@
     // Actions
     copyShareLinkBtn: $('copyShareLinkBtn'),
     retakeTestBtn: $('retakeTestBtn'),
+    openHistoryFromResultBtn: $('openHistoryFromResultBtn'),
     goTreeholeBtn: $('goTreeholeBtn'),
     shareWeiboBtn: $('shareWeiboBtn'),
     shareWechatBtn: $('shareWechatBtn'),
@@ -295,6 +332,16 @@
     refErrorText: $('refErrorText'),
     confirmRefCodeBtn: $('confirmRefCodeBtn'),
 
+    // Type deep archive (result page)
+    typeDeepCard: $('typeDeepCard'),
+    typeDeepCodeChip: $('typeDeepCodeChip'),
+    typeDeepQuoteText: $('typeDeepQuoteText'),
+    typeDeepQuoteAuthor: $('typeDeepQuoteAuthor'),
+    typeDeepDesc: $('typeDeepDesc'),
+    typeDeepCareers: $('typeDeepCareers'),
+    typeDeepRelations: $('typeDeepRelations'),
+    typeDeepFigures: $('typeDeepFigures'),
+
     // Poster & Gallery Dialogs
     posterDialog: $('posterDialog'),
     posterDialogTitle: $('posterDialogTitle'),
@@ -304,6 +351,74 @@
     sharePosterBtn: $('sharePosterBtn'),
     galleryDialog: $('galleryDialog'),
     galleryGrid: $('galleryGrid'),
+
+    // Type detail dialog (from gallery)
+    typeDetailDialog: $('typeDetailDialog'),
+    typeDetailTitle: $('typeDetailTitle'),
+    typeDetailSub: $('typeDetailSub'),
+    typeDetailImg: $('typeDetailImg'),
+    typeDetailQuoteText: $('typeDetailQuoteText'),
+    typeDetailQuoteAuthor: $('typeDetailQuoteAuthor'),
+    typeDetailDesc: $('typeDetailDesc'),
+    typeDetailCareers: $('typeDetailCareers'),
+    typeDetailRelations: $('typeDetailRelations'),
+    typeDetailFigures: $('typeDetailFigures'),
+    typeDetailTestBtn: $('typeDetailTestBtn'),
+
+    // Articles / Research / History views
+    openArticlesBtn: $('openArticlesBtn'),
+    openHistoryBtn: $('openHistoryBtn'),
+    openResearchBtn: $('openResearchBtn'),
+    articlesBackHomeBtn: $('articlesBackHomeBtn'),
+    articlesCatChips: $('articlesCatChips'),
+    articlesCountLine: $('articlesCountLine'),
+    articlesList: $('articlesList'),
+    articleBackBtn: $('articleBackBtn'),
+    articleDetail: $('articleDetail'),
+    articleCatName: $('articleCatName'),
+    articleTitle: $('articleTitle'),
+    articleSummary: $('articleSummary'),
+    articleQuoteText: $('articleQuoteText'),
+    articleQuoteAuthor: $('articleQuoteAuthor'),
+    articleBody: $('articleBody'),
+    articlePrevBtn: $('articlePrevBtn'),
+    articleNextBtn: $('articleNextBtn'),
+    researchBackHomeBtn: $('researchBackHomeBtn'),
+    researchLiveCount: $('researchLiveCount'),
+    researchUsTable: $('researchUsTable'),
+    researchCnTable: $('researchCnTable'),
+    historyBackHomeBtn: $('historyBackHomeBtn'),
+    historyEmpty: $('historyEmpty'),
+    historyList: $('historyList'),
+    clearHistoryBtn: $('clearHistoryBtn'),
+
+    // Services (practitioner report / team assessment)
+    openServicesBtn: $('openServicesBtn'),
+    servicesMenu: $('servicesMenu'),
+    practitionerBackHomeBtn: $('practitionerBackHomeBtn'),
+    practTypeChips: $('practTypeChips'),
+    practSuffixChips: $('practSuffixChips'),
+    practEmpty: $('practEmpty'),
+    practReport: $('practReport'),
+    copyPractReportBtn: $('copyPractReportBtn'),
+    teamBackHomeBtn: $('teamBackHomeBtn'),
+    teamNickInput: $('teamNickInput'),
+    teamTypeSelect: $('teamTypeSelect'),
+    teamSuffixSelect: $('teamSuffixSelect'),
+    teamAddBtn: $('teamAddBtn'),
+    teamCountLine: $('teamCountLine'),
+    teamMemberList: $('teamMemberList'),
+    teamEmpty: $('teamEmpty'),
+    teamResults: $('teamResults'),
+    teamPortrait: $('teamPortrait'),
+    teamDistBars: $('teamDistBars'),
+    teamTypeChips: $('teamTypeChips'),
+    teamStrengths: $('teamStrengths'),
+    teamBlindSpots: $('teamBlindSpots'),
+    teamPairs: $('teamPairs'),
+    teamMembers: $('teamMembers'),
+    copyTeamBtn: $('copyTeamBtn'),
+    clearTeamBtn: $('clearTeamBtn'),
   };
 
   // ==================== HELPERS ====================
@@ -1158,6 +1273,7 @@
   function finalizeAndShowResult() {
     clearProgress();
     state.result = computeResult();
+    saveHistoryEntry(state.result);
     recordResultCount(state.result.fullCode);
     state.resultPlanOverride = null;
     loadResultStyles();
@@ -1293,6 +1409,9 @@
 
     // Render AI Matchmaker Report (Share-to-Unlock bonus card)
     renderMatchmakerSection();
+
+    // Render Type Deep Archive (quote + careers + 4-mode relations + figures)
+    renderResultTypeDeep();
 
     // Reward card visibility (strictly on Result page only!)
     els.rewardCardBanner.classList.toggle('hidden', !CONFIG.reward.enabled);
@@ -1861,13 +1980,1008 @@
       const p = PROFILES.types[code];
       const item = document.createElement('div');
       item.className = 'gallery-item';
+      item.tabIndex = 0;
+      item.setAttribute('role', 'button');
+      item.setAttribute('aria-label', `${code} ${p.name}`);
       item.innerHTML = `
         <img src="${getAssetPath(plan, code)}" alt="${code} ${p.name}" loading="lazy" decoding="async" />
         <div class="gallery-item-code">${code}</div>
         <div class="gallery-item-name">${p.name} · ${p.nickname}</div>
       `;
+      const openDetail = () => {
+        els.galleryDialog.close();
+        openTypeDetail(code, plan);
+      };
+      item.addEventListener('click', openDetail);
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(); }
+      });
       els.galleryGrid.appendChild(item);
     });
+  }
+
+  // ==================== ARTICLES / RESEARCH / HISTORY (v2.7 stage 2) ====================
+  // Articles & type-deep data ship per language: zh-CN uses the default files,
+  // the other eight languages load data/articles.<lang>.js / data/type-deep.<lang>.js
+  // which define window.MBTI_ARTICLES_<CODE> / window.MBTI_TYPE_DEEP_<CODE>.
+  // Category names/descriptions come from the data files themselves.
+  const CONTENT_LANG_SUFFIX = {
+    'zh-TW': 'ZH_TW', ja: 'JA', ko: 'KO', en: 'EN',
+    fr: 'FR', de: 'DE', pt: 'PT', es: 'ES',
+  };
+
+  function currentLangCode() {
+    try {
+      const l = window.MBTI_I18N && window.MBTI_I18N.getLang ? window.MBTI_I18N.getLang() : 'zh-CN';
+      return typeof l === 'string' && l ? l : 'zh-CN';
+    } catch (e) { return 'zh-CN'; }
+  }
+
+  function articlesGlobalFor(lang) {
+    return lang === 'zh-CN' ? 'MBTI_ARTICLES' : 'MBTI_ARTICLES_' + (CONTENT_LANG_SUFFIX[lang] || lang.replace('-', '_').toUpperCase());
+  }
+
+  function typeDeepGlobalFor(lang) {
+    return lang === 'zh-CN' ? 'MBTI_TYPE_DEEP' : 'MBTI_TYPE_DEEP_' + (CONTENT_LANG_SUFFIX[lang] || lang.replace('-', '_').toUpperCase());
+  }
+
+  function articlesUrlFor(lang) {
+    return lang === 'zh-CN' ? ARTICLES_URL : 'data/articles.' + lang + '.js';
+  }
+
+  function typeDeepUrlFor(lang) {
+    return lang === 'zh-CN' ? TYPEDEEP_URL : 'data/type-deep.' + lang + '.js';
+  }
+
+  // Current-language data accessors: prefer the active language, fall back to zh-CN.
+  function getArticlesData() {
+    return window[articlesGlobalFor(currentLangCode())] || window.MBTI_ARTICLES || null;
+  }
+
+  function getTypeDeepData() {
+    return window[typeDeepGlobalFor(currentLangCode())] || window.MBTI_TYPE_DEEP || null;
+  }
+
+  // One in-flight <script> load per URL; a failed load is forgotten so it can retry.
+  const scriptLoadCache = {};
+  function loadScriptOnce(src) {
+    if (scriptLoadCache[src]) return scriptLoadCache[src];
+    const p = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.onload = () => resolve();
+      script.onerror = () => { delete scriptLoadCache[src]; reject(new Error('script load failed: ' + src)); };
+      document.head.appendChild(script);
+    });
+    scriptLoadCache[src] = p;
+    return p;
+  }
+
+  async function loadArticlesData() {
+    const lang = currentLangCode();
+    if (window[articlesGlobalFor(lang)]) return;
+    try { await loadScriptOnce(articlesUrlFor(lang)); } catch (e) { /* fall through to zh-CN fallback */ }
+    if (window[articlesGlobalFor(lang)]) return;
+    if (lang === 'zh-CN') throw new Error('articles data missing');
+    await loadScriptOnce(ARTICLES_URL);
+    if (!window.MBTI_ARTICLES) throw new Error('articles data missing');
+  }
+
+  async function loadTypeDeepData() {
+    const lang = currentLangCode();
+    if (window[typeDeepGlobalFor(lang)]) return;
+    try { await loadScriptOnce(typeDeepUrlFor(lang)); } catch (e) { /* fall through to zh-CN fallback */ }
+    if (window[typeDeepGlobalFor(lang)]) return;
+    if (lang === 'zh-CN') throw new Error('type-deep data missing');
+    await loadScriptOnce(TYPEDEEP_URL);
+    if (!window.MBTI_TYPE_DEEP) throw new Error('type-deep data missing');
+  }
+
+  // (Re)load the data files for the active language; used after a language switch.
+  function reloadLocalizedData() {
+    return Promise.all([
+      loadArticlesData().catch(() => {}),
+      loadTypeDeepData().catch(() => {}),
+      loadServicesData().catch(() => {}),
+    ]);
+  }
+
+  function goLanding() {
+    switchView('landing');
+    checkSavedProgress();
+    renderPersonaAndMode();
+    renderCarousel(false);
+    renderReferrerBanner();
+    resetCarouselTimer();
+  }
+
+  // ---------- Articles ----------
+  function openArticles() {
+    loadResultStyles();
+    switchView('articles');
+    loadArticlesData().then(renderArticlesList).catch(renderArticlesList);
+  }
+
+  function renderArticlesList() {
+    const data = getArticlesData();
+    if (!data) return;
+    const cats = data.categories || [];
+    els.articlesCatChips.innerHTML = '';
+    const allChip = document.createElement('button');
+    allChip.type = 'button';
+    allChip.className = 'cat-chip';
+    allChip.setAttribute('aria-pressed', String(state.articlesCategory === 'all'));
+    allChip.textContent = t('全部');
+    allChip.addEventListener('click', () => { state.articlesCategory = 'all'; renderArticlesList(); });
+    els.articlesCatChips.appendChild(allChip);
+    cats.forEach((cat) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'cat-chip';
+      chip.setAttribute('aria-pressed', String(state.articlesCategory === cat.id));
+      chip.textContent = cat.name;
+      chip.addEventListener('click', () => { state.articlesCategory = cat.id; renderArticlesList(); });
+      els.articlesCatChips.appendChild(chip);
+    });
+
+    const list = data.articles.filter((a) => state.articlesCategory === 'all' || a.category === state.articlesCategory);
+    els.articlesCountLine.textContent = t('共 ${count} 篇文章', { count: list.length });
+    els.articlesList.innerHTML = '';
+    list.forEach((art) => {
+      const cat = cats.find((c) => c.id === art.category);
+      const card = document.createElement('article');
+      card.className = 'article-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      const tag = document.createElement('span');
+      tag.className = 'article-card-tag';
+      tag.textContent = cat ? cat.name : '';
+      const title = document.createElement('h2');
+      title.className = 'article-card-title';
+      title.textContent = art.title;
+      const summary = document.createElement('p');
+      summary.className = 'article-card-summary';
+      summary.textContent = art.summary;
+      card.appendChild(tag);
+      card.appendChild(title);
+      card.appendChild(summary);
+      const open = () => openArticle(art.id);
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+      els.articlesList.appendChild(card);
+    });
+  }
+
+  function openArticle(id) {
+    state.currentArticleId = id;
+    switchView('article');
+    loadArticlesData().then(renderArticleDetail).catch(renderArticleDetail);
+  }
+
+  function renderArticleDetail() {
+    const data = getArticlesData();
+    const art = data && data.articles.find((a) => a.id === state.currentArticleId);
+    if (!art) {
+      els.articleTitle.textContent = t('这篇文章找不到了');
+      els.articleSummary.textContent = '';
+      els.articleQuoteText.textContent = '';
+      els.articleQuoteAuthor.textContent = '';
+      els.articleBody.innerHTML = '';
+      els.articleCatName.textContent = '';
+      els.articlePrevBtn.disabled = true;
+      els.articleNextBtn.disabled = true;
+      return;
+    }
+    const cat = (data.categories || []).find((c) => c.id === art.category);
+    els.articleCatName.textContent = cat ? cat.name : '';
+    els.articleTitle.textContent = art.title;
+    els.articleSummary.textContent = art.summary;
+    els.articleQuoteText.textContent = art.quote && art.quote.text ? `“${art.quote.text}”` : '';
+    els.articleQuoteAuthor.textContent = art.quote && art.quote.author ? `—— ${art.quote.author}` : '';
+    els.articleBody.innerHTML = '';
+    (art.body || []).forEach((para) => {
+      const p = document.createElement('p');
+      p.textContent = para;
+      els.articleBody.appendChild(p);
+    });
+    const idx = data.articles.findIndex((a) => a.id === art.id);
+    els.articlePrevBtn.disabled = idx <= 0;
+    els.articleNextBtn.disabled = idx < 0 || idx >= data.articles.length - 1;
+    els.articlePrevBtn.dataset.targetId = idx > 0 ? data.articles[idx - 1].id : '';
+    els.articleNextBtn.dataset.targetId = idx >= 0 && idx < data.articles.length - 1 ? data.articles[idx + 1].id : '';
+  }
+
+  // ---------- Services ----------
+  // Services data ships per language, same pattern as articles/type-deep:
+  // zh-CN uses data/services.js, the other eight load data/services.<lang>.js
+  // which define window.MBTI_SERVICES_<CODE>. Suffix notes come from the
+  // active language's data file, never hardcoded Chinese.
+  function servicesGlobalFor(lang) {
+    return lang === 'zh-CN' ? 'MBTI_SERVICES' : 'MBTI_SERVICES_' + (CONTENT_LANG_SUFFIX[lang] || lang.replace('-', '_').toUpperCase());
+  }
+
+  function servicesUrlFor(lang) {
+    return lang === 'zh-CN' ? SERVICES_URL : 'data/services.' + lang + '.js';
+  }
+
+  // Current-language data accessor: prefer the active language, fall back to zh-CN.
+  function getServicesData() {
+    return window[servicesGlobalFor(currentLangCode())] || window.MBTI_SERVICES || null;
+  }
+
+  async function loadServicesData() {
+    const lang = currentLangCode();
+    if (window[servicesGlobalFor(lang)]) return;
+    try { await loadScriptOnce(servicesUrlFor(lang)); } catch (e) { /* fall through to zh-CN fallback */ }
+    if (window[servicesGlobalFor(lang)]) return;
+    if (lang === 'zh-CN') throw new Error('services data missing');
+    await loadScriptOnce(SERVICES_URL);
+    if (!window.MBTI_SERVICES) throw new Error('services data missing');
+  }
+
+  function setServicesMenu(open) {
+    if (!els.servicesMenu || !els.openServicesBtn) return;
+    els.servicesMenu.classList.toggle('hidden', !open);
+    els.openServicesBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  function toggleServicesMenu() {
+    setServicesMenu(els.servicesMenu.classList.contains('hidden'));
+  }
+
+  async function copyText(text, okMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(okMsg, '#34d399');
+      return;
+    } catch (e) { /* fall through to textarea fallback */ }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(okMsg, '#34d399'); }
+    catch (e2) { showToast(t('复制失败，请长按手动复制'), '#f87171'); }
+    ta.remove();
+  }
+
+  // ---- Practitioner report ----
+  function openPractitioner() {
+    loadResultStyles();
+    setServicesMenu(false);
+    switchView('practitioner');
+    renderPractPicker();
+    loadServicesData().then(renderPractReport).catch(renderPractReport);
+  }
+
+  function renderPractPicker() {
+    els.practTypeChips.innerHTML = '';
+    Object.keys(PROFILES.types).forEach((code) => {
+      const prof = PROFILES.types[code];
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'type-pick-btn';
+      btn.setAttribute('aria-pressed', String(state.practitionerType === code));
+      const dot = document.createElement('span');
+      dot.className = 'type-pick-dot';
+      dot.style.background = PROFILES.groups[prof.group].accent;
+      const label = document.createElement('span');
+      label.textContent = `${code} · ${prof.name}`;
+      btn.appendChild(dot);
+      btn.appendChild(label);
+      btn.addEventListener('click', () => {
+        state.practitionerType = code;
+        renderPractPicker();
+        loadServicesData().then(renderPractReport).catch(renderPractReport);
+      });
+      els.practTypeChips.appendChild(btn);
+    });
+    els.practSuffixChips.innerHTML = '';
+    Object.keys(PROFILES.suffixes).forEach((suf) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'cat-chip';
+      chip.setAttribute('aria-pressed', String(state.practitionerSuffix === suf));
+      chip.textContent = `${suf} · ${PROFILES.suffixes[suf].short}`;
+      chip.addEventListener('click', () => {
+        state.practitionerSuffix = suf;
+        renderPractPicker();
+        renderPractReport();
+      });
+      els.practSuffixChips.appendChild(chip);
+    });
+  }
+
+  function practSection(title, text) {
+    const sec = document.createElement('section');
+    sec.className = 'page-card';
+    const h = document.createElement('h2');
+    h.className = 'page-card-title';
+    h.textContent = title;
+    const p = document.createElement('p');
+    p.className = 'page-card-text';
+    p.textContent = text;
+    sec.appendChild(h);
+    sec.appendChild(p);
+    return sec;
+  }
+
+  function renderPractReport() {
+    const data = getServicesData();
+    const code = state.practitionerType;
+    if (!code || !data || !data.types[code]) {
+      els.practEmpty.classList.remove('hidden');
+      els.practReport.classList.add('hidden');
+      els.practReport.innerHTML = '';
+      els.copyPractReportBtn.disabled = true;
+      return;
+    }
+    const rep = data.types[code];
+    const prof = PROFILES.types[code];
+    const suf = PROFILES.suffixes[state.practitionerSuffix];
+    els.practEmpty.classList.add('hidden');
+    els.practReport.classList.remove('hidden');
+    els.practReport.innerHTML = '';
+
+    const head = document.createElement('section');
+    head.className = 'page-card pract-head';
+    const img = document.createElement('img');
+    img.className = 'pract-avatar';
+    img.src = getAssetPath('planA', code);
+    img.alt = `${code} ${prof.name}`;
+    const title = document.createElement('h2');
+    title.className = 'page-card-title';
+    title.textContent = `${code} · ${prof.name}（${state.practitionerSuffix} · ${suf.short}）`;
+    const one = document.createElement('p');
+    one.className = 'page-card-text pract-oneline';
+    one.textContent = rep.oneLine;
+    head.appendChild(img);
+    head.appendChild(title);
+    head.appendChild(one);
+    els.practReport.appendChild(head);
+
+    els.practReport.appendChild(practSection(t('沟通方式'), rep.communication));
+    els.practReport.appendChild(practSection(t('压力信号'), rep.stress));
+    els.practReport.appendChild(practSection(t('激励方式'), rep.motivation));
+    els.practReport.appendChild(practSection(t('合作建议'), rep.collaboration));
+    els.practReport.appendChild(practSection(t('适合场景'), rep.scenes));
+
+    const sufSec = document.createElement('section');
+    sufSec.className = 'page-card';
+    const sufH = document.createElement('h2');
+    sufH.className = 'page-card-title';
+    sufH.textContent = t('后缀微调：') + state.practitionerSuffix;
+    sufSec.appendChild(sufH);
+    [state.practitionerSuffix[0], state.practitionerSuffix[1]].forEach((pole) => {
+      const p = document.createElement('p');
+      p.className = 'page-card-text';
+      p.textContent = data.suffixes[pole];
+      sufSec.appendChild(p);
+    });
+    els.practReport.appendChild(sufSec);
+
+    els.practReport.appendChild(practSection(t('照向你自己的那面镜子'), rep.mirror));
+
+    els.copyPractReportBtn.disabled = false;
+  }
+
+  function practReportText() {
+    const data = getServicesData();
+    const code = state.practitionerType;
+    if (!code || !data || !data.types[code]) return '';
+    const rep = data.types[code];
+    const prof = PROFILES.types[code];
+    return [
+      `【${t('从业者报告')} · ${code} ${prof.name}（${state.practitionerSuffix}）】`,
+      rep.oneLine,
+      '',
+      `${t('沟通方式')}：${rep.communication}`,
+      '',
+      `${t('压力信号')}：${rep.stress}`,
+      '',
+      `${t('激励方式')}：${rep.motivation}`,
+      '',
+      `${t('合作建议')}：${rep.collaboration}`,
+      '',
+      `${t('适合场景')}：${rep.scenes}`,
+      '',
+      `${t('后缀微调：')}${state.practitionerSuffix}`,
+      data.suffixes[state.practitionerSuffix[0]],
+      data.suffixes[state.practitionerSuffix[1]],
+      '',
+      `${t('照向你自己的那面镜子')}：${rep.mirror}`,
+      '',
+      '—— MBTI 64 · https://64mbti.top/',
+    ].join('\n');
+  }
+
+  // ---- Team assessment ----
+  function teamPerson(code) {
+    return { baseType: code.slice(0, 4), suffix: code.slice(5), occId: 'other', ageId: 'adult', persona: 'normal' };
+  }
+
+  function isValidTeamCode(code) {
+    return typeof code === 'string' && /^[A-Z]{4}-[A-Z]{2}$/.test(code)
+      && !!PROFILES.types[code.slice(0, 4)] && !!PROFILES.suffixes[code.slice(5)];
+  }
+
+  function loadTeam() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(TEAM_KEY) || '[]');
+      state.team = Array.isArray(raw) ? raw.filter((m) => m && isValidTeamCode(m.code)).slice(0, TEAM_MAX) : [];
+    } catch (e) { state.team = []; }
+  }
+
+  function saveTeam() {
+    try { localStorage.setItem(TEAM_KEY, JSON.stringify(state.team)); } catch (e) {}
+  }
+
+  function openTeam() {
+    loadResultStyles();
+    setServicesMenu(false);
+    switchView('team');
+    loadTeam();
+    renderTeamForm();
+    renderTeam();
+  }
+
+  function renderTeamForm() {
+    if (!els.teamTypeSelect.options.length) {
+      Object.keys(PROFILES.types).forEach((code) => {
+        const opt = document.createElement('option');
+        opt.value = code;
+        opt.textContent = `${code} · ${PROFILES.types[code].name}`;
+        els.teamTypeSelect.appendChild(opt);
+      });
+    }
+    if (!els.teamSuffixSelect.options.length) {
+      Object.keys(PROFILES.suffixes).forEach((suf) => {
+        const opt = document.createElement('option');
+        opt.value = suf;
+        opt.textContent = `${suf} · ${PROFILES.suffixes[suf].short}`;
+        els.teamSuffixSelect.appendChild(opt);
+      });
+    }
+  }
+
+  function addTeamMember() {
+    if (state.team.length >= TEAM_MAX) {
+      showToast(t('团队最多 ${max} 人', { max: TEAM_MAX }), '#f87171');
+      return;
+    }
+    const nick = (els.teamNickInput.value || '').trim();
+    const code = `${els.teamTypeSelect.value}-${els.teamSuffixSelect.value}`;
+    if (!isValidTeamCode(code)) return;
+    state.team.push({ nick: nick || code, code });
+    els.teamNickInput.value = '';
+    saveTeam();
+    renderTeam();
+  }
+
+  function removeTeamMember(idx) {
+    state.team.splice(idx, 1);
+    saveTeam();
+    renderTeam();
+  }
+
+  // Pure computation: everything here derives from the member list only.
+  // LIST_SEP is the ideographic comma 、 written as an escape so the i18n
+  // key extractor (which treats every bare CJK literal as a runtime key)
+  // does not pick up a stray punctuation key.
+  const LIST_SEP = String.fromCharCode(0x3001); // 、
+  function computeTeamAssessment(members) {
+    const total = members.length;
+    const groupCount = { NT: 0, NF: 0, SJ: 0, SP: 0 };
+    const typeCount = {};
+    let aCount = 0;
+    let hCount = 0;
+    members.forEach((m) => {
+      const base = m.code.slice(0, 4);
+      const suf = m.code.slice(5);
+      groupCount[PROFILES.types[base].group] += 1;
+      typeCount[base] = (typeCount[base] || 0) + 1;
+      if (suf[0] === 'A') aCount += 1;
+      if (suf[1] === 'H') hCount += 1;
+    });
+    const oCount = total - aCount;
+    const cCount = total - hCount;
+    const groupsPresent = Object.keys(groupCount).filter((g) => groupCount[g] > 0);
+    const distinctTypes = Object.keys(typeCount).length;
+    const topGroup = Object.keys(groupCount).sort((a, b) => groupCount[b] - groupCount[a])[0];
+
+    const strengths = [];
+    if (groupCount.NT >= 2) strengths.push(t('推演与规划：团队里有 ${n} 位分析家，遇到复杂问题，有人能把局面拆开、看到三步之后。', { n: groupCount.NT }));
+    if (groupCount.NF >= 2) strengths.push(t('共情与愿景：团队里有 ${n} 位外交家，有人能接住情绪、讲清“为什么做”。', { n: groupCount.NF }));
+    if (groupCount.SJ >= 2) strengths.push(t('落地与秩序：团队里有 ${n} 位守护者，计划有人盯、细节有人守、答应的事能兑现。', { n: groupCount.SJ }));
+    if (groupCount.SP >= 2) strengths.push(t('应变与执行：团队里有 ${n} 位探险家，突发状况来了，有人能立刻上手解决。', { n: groupCount.SP }));
+    if (distinctTypes >= 5) strengths.push(t('视角够宽：${n} 种类型，同一个问题能从好几个角度看，不容易一条路走到黑。', { n: distinctTypes }));
+    if (groupsPresent.length === 4) strengths.push(t('四组齐全：分析、外交、守护、探险都在，团队没有明显的视角死角。'));
+    if (aCount >= oCount + 2) strengths.push(t('拍板快：果断的人占多数，定了的事能立刻动起来。'));
+    if (hCount >= Math.ceil(total / 2)) strengths.push(t('氛围暖：温暖的人占一半以上，团队里有人兜底情绪。'));
+    if (!strengths.length) strengths.push(t('这个团队人还不多，优势要等更多人进来才看得出来。'));
+
+    const blindSpots = [];
+    if (groupCount.NT === 0) blindSpots.push(t('缺长远推演：没有分析家，遇到复杂问题容易只看眼前，少有人问“三年后会怎样”。'));
+    if (groupCount.NF === 0) blindSpots.push(t('缺意义感与共情：没有外交家，团队容易只谈 KPI、不谈人，累了也没人接住。'));
+    if (groupCount.SJ === 0) blindSpots.push(t('缺落地与秩序：没有守护者，计划容易停在纸面上，细节没人盯、承诺容易落空。'));
+    if (groupCount.SP === 0) blindSpots.push(t('缺临场应变：没有探险家，突发状况来了容易手忙脚乱，没人能立刻顶上去。'));
+    if (total > 0 && groupCount[topGroup] / total >= 0.6) {
+      blindSpots.push(t('视角单一：${group}占了 ${pct}%，团队看问题容易只有一个角度。', { group: PROFILES.groups[topGroup].name, pct: Math.round((groupCount[topGroup] / total) * 100) }));
+    }
+    if (oCount > aCount) blindSpots.push(t('难拍板：纠结的人比果断的人多，决定容易拖，拖久了会磨掉热情。'));
+    if (cCount >= Math.ceil(total * 0.7)) blindSpots.push(t('偏冷：高冷的人占多数，团队里可能没人主动暖场，误会容易攒着不说。'));
+    Object.keys(typeCount).forEach((code) => {
+      if (typeCount[code] >= 3) blindSpots.push(t('同型扎堆：${code} 有 ${n} 位，优点会放大，短板也会放大。', { code, n: typeCount[code] }));
+    });
+    if (!blindSpots.length) blindSpots.push(t('暂时没有明显的盲区：四个组都有人，分布也比较均匀。'));
+
+    // Pairwise work-mode compatibility via the real matchmaker.
+    let pairs = [];
+    if (total >= 2 && window.MBTI_MATCHMAKER) {
+      for (let i = 0; i < total; i++) {
+        for (let j = i + 1; j < total; j++) {
+          const a = members[i];
+          const b = members[j];
+          const compat = MM.computeDualCompatibility(teamPerson(a.code), teamPerson(b.code), CONFIG, PROFILES, 'work');
+          pairs.push({ a, b, score: compat.totalScore });
+        }
+      }
+      pairs.sort((x, y) => y.score - x.score);
+    }
+    const bestPairs = pairs.slice(0, 2);
+    const worstPairs = pairs.length ? pairs.slice(-2).reverse() : [];
+
+    const pairReasonShared = (codeA, codeB) => {
+      const reads = [];
+      if (codeA[0] === codeB[0]) reads.push(codeA[0] === 'E' ? t('都爱往外聊') : t('都爱先想清楚再说'));
+      if (codeA[1] === codeB[1]) reads.push(codeA[1] === 'N' ? t('都爱想大的') : t('都看重实际'));
+      if (codeA[2] === codeB[2]) reads.push(codeA[2] === 'T' ? t('都讲道理') : t('都在意感受'));
+      if (codeA[3] === codeB[3]) reads.push(codeA[3] === 'J' ? t('都爱计划') : t('都爱灵活'));
+      return reads.slice(0, 2).join(LIST_SEP);
+    };
+    const pairReasonDiff = (codeA, codeB) => {
+      const reads = [];
+      if (codeA[0] !== codeB[0]) reads.push(t('一个充电靠社交、一个充电靠独处'));
+      if (codeA[1] !== codeB[1]) reads.push(t('一个看长远、一个看眼前'));
+      if (codeA[2] !== codeB[2]) reads.push(t('一个讲逻辑、一个讲感受'));
+      if (codeA[3] !== codeB[3]) reads.push(t('一个要计划、一个要灵活'));
+      return reads.slice(0, 2).join(LIST_SEP);
+    };
+
+    const pairLines = [];
+    bestPairs.forEach((p) => {
+      const reason = pairReasonShared(p.a.code.slice(0, 4), p.b.code.slice(0, 4));
+      pairLines.push(t('${a} 与 ${b} 最合拍（职场契合 ${score} 分）${reason}', {
+        a: p.a.nick, b: p.b.nick, score: p.score, reason: reason ? `：${reason}` : '',
+      }));
+    });
+    if (worstPairs.length && worstPairs[0].score <= 82) {
+      worstPairs.forEach((p) => {
+        const reason = pairReasonDiff(p.a.code.slice(0, 4), p.b.code.slice(0, 4));
+        pairLines.push(t('${a} 与 ${b} 最容易较劲（职场契合 ${score} 分）${reason}，磨合时先从这里入手。', {
+          a: p.a.nick, b: p.b.nick, score: p.score, reason: reason ? `：${reason}` : '',
+        }));
+      });
+    } else if (pairs.length) {
+      pairLines.push(t('这个团队里没有特别容易较劲的搭配，最低的一组也有 ${score} 分。', { score: worstPairs[0].score }));
+    }
+
+    const groupRole = {
+      NT: t('负责看方向'),
+      NF: t('负责看人心'),
+      SJ: t('负责把事落到地上'),
+      SP: t('负责临场应变'),
+    };
+    const memberLines = members.map((m) => {
+      const base = m.code.slice(0, 4);
+      const group = PROFILES.types[base].group;
+      let best = null;
+      pairs.forEach((p) => {
+        if (p.a === m && (!best || p.score > best.score)) best = { other: p.b, score: p.score };
+        else if (p.b === m && (!best || p.score > best.score)) best = { other: p.a, score: p.score };
+      });
+      let line = t('${nick}（${code}）：团队里的${group}，${role}。', {
+        nick: m.nick, code: m.code, group: PROFILES.groups[group].name, role: groupRole[group],
+      });
+      if (best) {
+        line += t('和 ${other} 最合拍（职场契合 ${score} 分）。', { other: best.other.nick, score: best.score });
+      }
+      return line;
+    });
+
+    const portrait = t('这是一个以${group}为主（${n}/${total}）的团队，${decide}，${mood}。${coverage}${spot}', {
+      group: PROFILES.groups[topGroup].name, n: groupCount[topGroup], total,
+      decide: aCount > oCount ? t('做决定偏果断') : aCount < oCount ? t('做决定偏谨慎') : t('果断与纠结各占一半'),
+      mood: hCount >= cCount ? t('氛围偏暖') : t('氛围偏冷'),
+      coverage: groupsPresent.length === 4
+        ? t('四个组都在，视角比较全。')
+        : t('有 ${n} 个组不在场，视角上有空缺。', { n: 4 - groupsPresent.length }),
+      spot: t('最需要补的一块：${spot}', { spot: blindSpots[0] }),
+    });
+
+    return {
+      total, groupCount, typeCount, groupsPresent, distinctTypes,
+      strengths, blindSpots, bestPairs, worstPairs, pairLines, memberLines, portrait,
+    };
+  }
+
+  function teamLineList(container, lines) {
+    container.innerHTML = '';
+    lines.forEach((line) => {
+      const p = document.createElement('p');
+      p.className = 'page-card-text';
+      p.textContent = line;
+      container.appendChild(p);
+    });
+  }
+
+  function renderTeam() {
+    const members = state.team;
+    els.teamCountLine.textContent = members.length
+      ? t('团队共 ${n} 人', { n: members.length })
+      : t('团队还是空的，先加一位成员吧');
+    els.teamMemberList.innerHTML = '';
+    members.forEach((m, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'team-member-chip';
+      const label = document.createElement('span');
+      label.textContent = `${m.nick} · ${m.code}`;
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'team-member-remove';
+      rm.setAttribute('aria-label', t('移除 ${nick}', { nick: m.nick }));
+      rm.textContent = '✕';
+      rm.addEventListener('click', () => removeTeamMember(idx));
+      chip.appendChild(label);
+      chip.appendChild(rm);
+      els.teamMemberList.appendChild(chip);
+    });
+
+    const ready = members.length >= 2;
+    els.teamEmpty.classList.toggle('hidden', ready);
+    els.teamResults.classList.toggle('hidden', !ready);
+    els.copyTeamBtn.disabled = !ready;
+    if (!ready) return;
+
+    const res = computeTeamAssessment(members);
+    els.teamPortrait.textContent = res.portrait;
+
+    els.teamDistBars.innerHTML = '';
+    Object.keys(res.groupCount).forEach((g) => {
+      const row = document.createElement('div');
+      row.className = 'team-dist-row';
+      const label = document.createElement('span');
+      label.className = 'team-dist-label';
+      label.textContent = `${PROFILES.groups[g].name} · ${res.groupCount[g]}`;
+      const track = document.createElement('div');
+      track.className = 'team-dist-track';
+      const fill = document.createElement('div');
+      fill.className = 'team-dist-fill';
+      fill.style.width = `${Math.round((res.groupCount[g] / res.total) * 100)}%`;
+      fill.style.background = PROFILES.groups[g].accent;
+      track.appendChild(fill);
+      const pct = document.createElement('span');
+      pct.className = 'team-dist-pct';
+      pct.textContent = `${Math.round((res.groupCount[g] / res.total) * 100)}%`;
+      row.appendChild(label);
+      row.appendChild(track);
+      row.appendChild(pct);
+      els.teamDistBars.appendChild(row);
+    });
+    els.teamTypeChips.innerHTML = '';
+    Object.keys(res.typeCount).sort().forEach((code) => {
+      const chip = document.createElement('span');
+      chip.className = 'team-type-count';
+      chip.textContent = `${code} × ${res.typeCount[code]}`;
+      els.teamTypeChips.appendChild(chip);
+    });
+
+    teamLineList(els.teamStrengths, res.strengths);
+    teamLineList(els.teamBlindSpots, res.blindSpots);
+    teamLineList(els.teamPairs, res.pairLines);
+    teamLineList(els.teamMembers, res.memberLines);
+  }
+
+  function teamSummaryText() {
+    const members = state.team;
+    if (members.length < 2) return '';
+    const res = computeTeamAssessment(members);
+    const dist = Object.keys(res.groupCount)
+      .map((g) => `${PROFILES.groups[g].name} · ${res.groupCount[g]}`)
+      .join(LIST_SEP);
+    return [
+      t('【团队评估小结】'),
+      `${t('团队共 ${n} 人', { n: res.total })}：${members.map((m) => `${m.nick}（${m.code}）`).join(LIST_SEP)}`,
+      '',
+      `${t('这个集体的自画像')}：${res.portrait}`,
+      '',
+      `${t('四大组分布')}：${dist}`,
+      '',
+      t('优势：'),
+      ...res.strengths.map((s) => `- ${s}`),
+      '',
+      t('盲区与短板：'),
+      ...res.blindSpots.map((s) => `- ${s}`),
+      '',
+      t('搭配：'),
+      ...res.pairLines.map((s) => `- ${s}`),
+      '',
+      t('每个人在团队里的位置：'),
+      ...res.memberLines.map((s) => `- ${s}`),
+      '',
+      '—— MBTI 64 · https://64mbti.top/',
+    ].join('\n');
+  }
+
+  // ---------- Research data ----------
+  function openResearch() {
+    loadResultStyles();
+    switchView('research');
+    renderResearchTables();
+    fetchResearchCount();
+  }
+
+  function renderRankTable(container, rows) {
+    if (!container) return;
+    const table = document.createElement('table');
+    table.className = 'rank-table';
+    const thead = document.createElement('thead');
+    const headRow = document.createElement('tr');
+    [t('排名'), t('类型'), t('占比')].forEach((label) => {
+      const th = document.createElement('th');
+      th.textContent = label;
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+    rows.forEach(([code, pct], i) => {
+      const tr = document.createElement('tr');
+      const rank = document.createElement('td');
+      rank.className = 'rank-num';
+      rank.textContent = String(i + 1);
+      const type = document.createElement('td');
+      const prof = PROFILES.types[code];
+      type.textContent = prof ? `${code} · ${prof.name}` : code;
+      const share = document.createElement('td');
+      share.className = 'rank-pct';
+      share.textContent = `${pct}%`;
+      tr.appendChild(rank);
+      tr.appendChild(type);
+      tr.appendChild(share);
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    container.innerHTML = '';
+    container.appendChild(table);
+  }
+
+  function renderResearchTables() {
+    renderRankTable(els.researchUsTable, US_RANKING);
+    renderRankTable(els.researchCnTable, CN_RANKING);
+  }
+
+  async function fetchResearchCount() {
+    els.researchLiveCount.textContent = t('加载中…');
+    try {
+      const resp = await fetch(STATS_RESULTS_URL, { cache: 'no-store' });
+      if (!resp.ok) throw new Error(`stats ${resp.status}`);
+      const data = await resp.json();
+      const total = typeof data.total === 'number' ? data.total : 0;
+      els.researchLiveCount.textContent = t('已有 ${total} 条匿名结果', { total });
+    } catch (e) {
+      els.researchLiveCount.textContent = t('暂无数据');
+    }
+  }
+
+  // ---------- Test history (local only, no server calls) ----------
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(HISTORY_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function saveHistoryEntry(res) {
+    if (!res || !res.fullCode) return;
+    try {
+      const list = loadHistory();
+      list.unshift({
+        ts: Date.now(),
+        fullCode: res.fullCode,
+        baseType: res.baseType,
+        suffix: res.suffix,
+        persona: res.persona,
+        mode: res.mode,
+        ageId: res.ageId,
+        occId: res.occId,
+        nickname: res.nickname || '',
+        scores: { ...res.scores },
+      });
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, HISTORY_MAX)));
+    } catch (e) {}
+  }
+
+  function fallbackScores(baseType, suffix) {
+    return {
+      E: baseType[0] === 'E' ? 72 : 28, I: baseType[0] === 'E' ? 28 : 72,
+      N: baseType[1] === 'N' ? 76 : 24, S: baseType[1] === 'N' ? 24 : 76,
+      T: baseType[2] === 'T' ? 68 : 32, F: baseType[2] === 'T' ? 32 : 68,
+      J: baseType[3] === 'J' ? 70 : 30, P: baseType[3] === 'J' ? 30 : 70,
+      A: suffix[0] === 'A' ? 71 : 29, O: suffix[0] === 'A' ? 29 : 71,
+      H: suffix[1] === 'H' ? 74 : 26, C: suffix[1] === 'H' ? 26 : 74,
+    };
+  }
+
+  function openHistory() {
+    loadResultStyles();
+    switchView('history');
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const list = loadHistory();
+    els.historyEmpty.classList.toggle('hidden', list.length > 0);
+    els.historyList.innerHTML = '';
+    const lang = (window.MBTI_I18N && window.MBTI_I18N.getLang) ? window.MBTI_I18N.getLang() : 'zh-CN';
+    list.forEach((entry) => {
+      const prof = PROFILES.types[entry.baseType];
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'history-item';
+      const date = document.createElement('span');
+      date.className = 'history-item-date';
+      try {
+        date.textContent = new Date(entry.ts).toLocaleDateString(lang, { year: 'numeric', month: 'numeric', day: 'numeric' });
+      } catch (e) {
+        date.textContent = '';
+      }
+      const code = document.createElement('strong');
+      code.className = 'history-item-code';
+      code.textContent = entry.fullCode;
+      const name = document.createElement('span');
+      name.className = 'history-item-name';
+      name.textContent = prof ? prof.name : '';
+      const mode = document.createElement('span');
+      mode.className = 'history-item-mode';
+      mode.textContent = entry.mode === '60' ? t('快速 60 题版') : t('精准 120 题版');
+      const chevron = document.createElement('span');
+      chevron.className = 'history-item-chevron';
+      chevron.setAttribute('aria-hidden', 'true');
+      chevron.textContent = '›';
+      item.appendChild(date);
+      item.appendChild(code);
+      item.appendChild(name);
+      item.appendChild(mode);
+      item.appendChild(chevron);
+      item.addEventListener('click', () => openHistoryResult(entry));
+      els.historyList.appendChild(item);
+    });
+  }
+
+  function openHistoryResult(entry) {
+    if (!entry || !entry.baseType || !entry.suffix) return;
+    state.persona = entry.persona || 'male';
+    state.mode = entry.mode || '120';
+    state.ageId = entry.ageId || '25-34';
+    state.occId = entry.occId || 'tech';
+    state.nickname = entry.nickname || '';
+    state.isSharedView = false;
+    state.result = {
+      baseType: entry.baseType,
+      suffix: entry.suffix,
+      fullCode: entry.fullCode,
+      persona: state.persona,
+      mode: state.mode,
+      ageId: state.ageId,
+      occId: state.occId,
+      agePref: 'any',
+      nickname: state.nickname,
+      scores: entry.scores || fallbackScores(entry.baseType, entry.suffix),
+    };
+    state.result.myRefCode = MM.encodeReferralCode(state.result, CONFIG);
+    state.resultPlanOverride = null;
+    loadResultStyles();
+    renderResultScreen();
+    switchView('result');
+  }
+
+  // ---------- Type deep archive (result page + gallery detail) ----------
+  function fillTypeDeep(target, baseType) {
+    const deepData = getTypeDeepData();
+    const deep = deepData && deepData[baseType];
+    if (!deep) return false;
+    target.quote.textContent = deep.quote && deep.quote.text ? `“${deep.quote.text}”` : '';
+    target.author.textContent = deep.quote && deep.quote.author ? `—— ${deep.quote.author}` : '';
+    target.desc.textContent = deep.description || '';
+    target.careers.innerHTML = '';
+    (deep.careers || []).forEach((c) => {
+      const chip = document.createElement('span');
+      chip.className = 'keyword-chip';
+      chip.textContent = c;
+      target.careers.appendChild(chip);
+    });
+    target.relations.innerHTML = '';
+    (MM.RELATION_MODES || []).forEach((mode) => {
+      const line = deep.relations && deep.relations[mode.id];
+      if (!line) return;
+      const li = document.createElement('li');
+      const label = document.createElement('strong');
+      label.textContent = `${mode.icon} ${t(mode.label)}：`;
+      li.appendChild(label);
+      li.appendChild(document.createTextNode(line));
+      target.relations.appendChild(li);
+    });
+    target.figures.innerHTML = '';
+    (deep.figures || []).forEach((f) => {
+      const li = document.createElement('li');
+      const name = document.createElement('strong');
+      name.textContent = f.name;
+      li.appendChild(name);
+      li.appendChild(document.createTextNode(` ${f.note || ''}`));
+      target.figures.appendChild(li);
+    });
+    return true;
+  }
+
+  function renderResultTypeDeep() {
+    const res = state.result;
+    if (!res) return;
+    if (!getTypeDeepData()) {
+      loadTypeDeepData().then(() => {
+        if (state.result && state.result.baseType === res.baseType && state.view === 'result') renderResultTypeDeep();
+      }).catch(() => {});
+      return;
+    }
+    const ok = fillTypeDeep({
+      quote: els.typeDeepQuoteText,
+      author: els.typeDeepQuoteAuthor,
+      desc: els.typeDeepDesc,
+      careers: els.typeDeepCareers,
+      relations: els.typeDeepRelations,
+      figures: els.typeDeepFigures,
+    }, res.baseType);
+    els.typeDeepCodeChip.textContent = res.baseType;
+    els.typeDeepCard.classList.toggle('hidden', !ok);
+  }
+
+  function fillTypeDetailDialog(code) {
+    const ok = fillTypeDeep({
+      quote: els.typeDetailQuoteText,
+      author: els.typeDetailQuoteAuthor,
+      desc: els.typeDetailDesc,
+      careers: els.typeDetailCareers,
+      relations: els.typeDetailRelations,
+      figures: els.typeDetailFigures,
+    }, code);
+    if (!ok) {
+      els.typeDetailDesc.textContent = t('类型档案加载失败，请稍后再试');
+    }
+    return ok;
+  }
+
+  async function openTypeDetail(code, plan) {
+    const prof = PROFILES.types[code];
+    if (!prof) return;
+    loadResultStyles();
+    els.typeDetailTitle.textContent = `${code} · ${prof.name}`;
+    els.typeDetailSub.textContent = prof.nickname || '';
+    els.typeDetailImg.src = getAssetPath(plan || getActivePlan(), code);
+    els.typeDetailImg.alt = `${code} ${prof.name}`;
+    state.currentTypeDetailCode = code;
+    await loadTypeDeepData().catch(() => {});
+    fillTypeDetailDialog(code);
+    els.typeDetailDialog.showModal();
+  }
+
+  // Re-fill the open gallery detail dialog after a language switch.
+  function refreshOpenTypeDetail() {
+    if (!els.typeDetailDialog || !els.typeDetailDialog.open || !state.currentTypeDetailCode) return;
+    fillTypeDetailDialog(state.currentTypeDetailCode);
   }
 
   // Dragging starts only on the new grabber. The gallery keeps native scrolling.
@@ -2228,6 +3342,82 @@
       });
     });
 
+    // New-view theme toggles (articles / article / research / history headers)
+    document.querySelectorAll('.view-theme-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', toggleTheme);
+    });
+
+    // Articles / Research / History navigation
+    els.openArticlesBtn.addEventListener('click', openArticles);
+    els.openHistoryBtn.addEventListener('click', openHistory);
+    els.openResearchBtn.addEventListener('click', openResearch);
+    els.openHistoryFromResultBtn.addEventListener('click', openHistory);
+    els.articlesBackHomeBtn.addEventListener('click', goLanding);
+    els.researchBackHomeBtn.addEventListener('click', goLanding);
+    els.historyBackHomeBtn.addEventListener('click', goLanding);
+    els.articleBackBtn.addEventListener('click', openArticles);
+    els.articlePrevBtn.addEventListener('click', () => {
+      if (els.articlePrevBtn.dataset.targetId) openArticle(els.articlePrevBtn.dataset.targetId);
+    });
+    els.articleNextBtn.addEventListener('click', () => {
+      if (els.articleNextBtn.dataset.targetId) openArticle(els.articleNextBtn.dataset.targetId);
+    });
+    els.clearHistoryBtn.addEventListener('click', () => {
+      try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
+      renderHistory();
+      showToast(t('已清空测试记录'), '#94a3b8');
+    });
+
+    // Services dropdown (landing top bar)
+    els.openServicesBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleServicesMenu();
+    });
+    els.servicesMenu.querySelectorAll('.services-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.service === 'practitioner') openPractitioner();
+        else openTeam();
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!els.servicesMenu.classList.contains('hidden')
+        && !e.target.closest('.services-menu-wrap')) setServicesMenu(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setServicesMenu(false);
+    });
+
+    // Practitioner / Team navigation
+    els.practitionerBackHomeBtn.addEventListener('click', goLanding);
+    els.teamBackHomeBtn.addEventListener('click', goLanding);
+    els.copyPractReportBtn.addEventListener('click', () => {
+      const text = practReportText();
+      if (text) copyText(text, t('报告已复制，去发给对方吧'));
+    });
+    els.teamAddBtn.addEventListener('click', addTeamMember);
+    els.teamNickInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); addTeamMember(); }
+    });
+    els.copyTeamBtn.addEventListener('click', () => {
+      const text = teamSummaryText();
+      if (text) copyText(text, t('团队小结已复制'));
+    });
+    els.clearTeamBtn.addEventListener('click', () => {
+      state.team = [];
+      saveTeam();
+      renderTeam();
+      showToast(t('已清空团队'), '#94a3b8');
+    });
+
+    // Type detail dialog (from gallery)
+    els.typeDetailTestBtn.addEventListener('click', () => {
+      els.typeDetailDialog.close();
+      goLanding();
+    });
+    els.typeDetailDialog.addEventListener('close', () => {
+      state.currentTypeDetailCode = null;
+    });
+
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (state.view !== 'quiz') return;
@@ -2246,6 +3436,12 @@
     if (state.view === 'quiz') { renderQuestion(); }
     else if (state.view === 'tiebreaker') { renderTieBreaker(); }
     else if (state.view === 'result' && state.result) { renderResultScreen(); }
+    else if (state.view === 'articles') { renderArticlesList(); }
+    else if (state.view === 'article') { renderArticleDetail(); }
+    else if (state.view === 'research') { renderResearchTables(); }
+    else if (state.view === 'history') { renderHistory(); }
+    else if (state.view === 'practitioner') { renderPractPicker(); renderPractReport(); }
+    else if (state.view === 'team') { renderTeam(); }
     else if (state.view === 'landing') {
       renderPersonaAndMode();
       renderCarousel(false);
@@ -2263,6 +3459,10 @@
         document.title = `${CONFIG.brandName} · ${t(CONFIG.copy.normalHeroTitle)}`;
         syncPlayback();
         rerenderCurrentView();
+        reloadLocalizedData().then(() => {
+          rerenderCurrentView();
+          refreshOpenTypeDetail();
+        });
       });
     }
     els.brandTitleText.textContent = CONFIG.brandName;

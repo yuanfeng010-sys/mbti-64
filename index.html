@@ -102,6 +102,26 @@
             <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
             <span>16图鉴</span>
           </button>
+          <button id="openArticlesBtn" type="button" class="icon-pill-btn" aria-label="文章">
+            <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            <span>文章</span>
+          </button>
+          <div class="services-menu-wrap">
+            <button id="openServicesBtn" type="button" class="icon-pill-btn" aria-label="服务" aria-haspopup="true" aria-expanded="false">
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>服务</span>
+            </button>
+            <div id="servicesMenu" class="services-menu liquid-glass hidden" role="menu">
+              <button type="button" role="menuitem" class="services-item" data-service="practitioner">
+                <span class="services-item-title">从业者报告</span>
+                <span class="services-item-desc">给咨询师、教练、HR、老师：选一个类型，生成一份能直接用的读人报告。</span>
+              </button>
+              <button type="button" role="menuitem" class="services-item" data-service="team">
+                <span class="services-item-title">团队评估</span>
+                <span class="services-item-desc">把团队成员的类型放进来，看清这个集体的优势、盲区和搭配。</span>
+              </button>
+            </div>
+          </div>
           <button id="openTreeholeBtn" type="button" class="icon-pill-btn" aria-label="去树洞留言板" onclick="window.location.href='/shudong/'">
             <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a9 8 0 0 1-9 8c-1.5 0-2.7-.2-4-.8L3 21l1.6-4.9A7.4 7.4 0 0 1 3 11.5a9 8 0 0 1 18 0Z"/><path d="M8 10h8m-8 4h5"/></svg>
             <span>树洞</span>
@@ -232,6 +252,12 @@
         <div class="landing-sub-row">
           <button id="openRefCodeLandingBtn" type="button" class="text-action-btn">
             <span>💌 输入好友推荐码 · 测双人契合度</span>
+          </button>
+          <button id="openHistoryBtn" type="button" class="text-action-btn">
+            <span>🕘 我的测试记录</span>
+          </button>
+          <button id="openResearchBtn" type="button" class="text-action-btn">
+            <span>📊 研究数据</span>
           </button>
         </div>
       </div>
@@ -560,6 +586,25 @@
         </div>
       </section>
 
+      <!-- Type Deep Archive (quote + portrait + careers + 4-mode relations + figures) -->
+      <section id="typeDeepCard" class="result-card type-deep-card hidden" aria-labelledby="typeDeepHeading">
+        <div class="card-section-head">
+          <h2 id="typeDeepHeading" class="card-title">你的类型深度档案</h2>
+          <span id="typeDeepCodeChip" class="card-meta" data-i18n-skip></span>
+        </div>
+        <blockquote class="deep-quote">
+          <p id="typeDeepQuoteText" class="deep-quote-text" data-i18n-skip></p>
+          <footer id="typeDeepQuoteAuthor" class="deep-quote-author" data-i18n-skip></footer>
+        </blockquote>
+        <p id="typeDeepDesc" class="card-body-text" data-i18n-skip></p>
+        <h3 class="deep-subhead">适合职业</h3>
+        <div id="typeDeepCareers" class="keyword-row" data-i18n-skip></div>
+        <h3 class="deep-subhead">在四种关系里</h3>
+        <ul id="typeDeepRelations" class="deep-relations-list" data-i18n-skip></ul>
+        <h3 class="deep-subhead">同型名人</h3>
+        <ul id="typeDeepFigures" class="deep-figures-list" data-i18n-skip></ul>
+      </section>
+
       <!-- Personal Referral Code & Viral Invite Box -->
       <section class="result-card ref-share-card" aria-labelledby="refBoxTitle">
         <div class="card-section-head">
@@ -641,6 +686,7 @@
       <div class="result-secondary-actions">
         <button id="copyShareLinkBtn" type="button" class="liquid-glass secondary-action-btn">复制结果链接</button>
         <button id="retakeTestBtn" type="button" class="liquid-glass secondary-action-btn">重新测试</button>
+        <button id="openHistoryFromResultBtn" type="button" class="liquid-glass secondary-action-btn">我的测试记录</button>
       </div>
 
       <!-- Treehole CTA -->
@@ -661,6 +707,288 @@
         <button id="generatePosterBtn" type="button" class="cta-primary-btn poster-cta-btn">
           <span>✨ 生成我的杂志级高清长图海报</span>
         </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: ARTICLES LIST ==================== -->
+    <section id="view-articles" class="view" aria-label="文章列表" hidden>
+      <header class="top-bar">
+        <button id="articlesBackHomeBtn" type="button" class="liquid-glass icon-pill-btn">
+          <span>← 首页</span>
+        </button>
+        <div class="quiz-stage-center">
+          <span class="quiz-stage-title">文章</span>
+        </div>
+        <div class="top-actions">
+          <div class="lang-menu-wrap" data-i18n-skip>
+            <button type="button" class="lang-btn liquid-glass icon-circle-btn" aria-label="Language / 语言" aria-haspopup="true" aria-expanded="false">
+              <span aria-hidden="true">🌐</span>
+            </button>
+            <div class="lang-menu liquid-glass hidden" role="menu"></div>
+          </div>
+          <button type="button" class="liquid-glass icon-circle-btn view-theme-toggle-btn" aria-label="切换纯黑与亮色主题">
+            <span class="theme-icon-sync" aria-hidden="true">☀</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-intro">
+        <h1 class="page-title">文章</h1>
+        <p class="page-sub">本站原创：从 64 型出发，写恋爱、职场与成长。</p>
+      </div>
+
+      <div id="articlesCatChips" class="cat-chips" role="group" aria-label="文章分类"></div>
+      <p id="articlesCountLine" class="page-count-line"></p>
+      <div id="articlesList" class="articles-list"></div>
+    </section>
+
+    <!-- ==================== VIEW 6: ARTICLE DETAIL ==================== -->
+    <section id="view-article" class="view" aria-label="文章详情" hidden>
+      <header class="top-bar">
+        <button id="articleBackBtn" type="button" class="liquid-glass icon-pill-btn">
+          <span>← 文章列表</span>
+        </button>
+        <div class="quiz-stage-center">
+          <span class="quiz-stage-title">文章</span>
+        </div>
+        <div class="top-actions">
+          <div class="lang-menu-wrap" data-i18n-skip>
+            <button type="button" class="lang-btn liquid-glass icon-circle-btn" aria-label="Language / 语言" aria-haspopup="true" aria-expanded="false">
+              <span aria-hidden="true">🌐</span>
+            </button>
+            <div class="lang-menu liquid-glass hidden" role="menu"></div>
+          </div>
+          <button type="button" class="liquid-glass icon-circle-btn view-theme-toggle-btn" aria-label="切换纯黑与亮色主题">
+            <span class="theme-icon-sync" aria-hidden="true">☀</span>
+          </button>
+        </div>
+      </header>
+
+      <article id="articleDetail" class="article-detail" data-i18n-skip>
+        <div class="article-cat-line"><span id="articleCatName"></span></div>
+        <h1 id="articleTitle" class="article-title"></h1>
+        <p id="articleSummary" class="article-summary"></p>
+        <blockquote class="article-quote">
+          <p id="articleQuoteText" class="article-quote-text"></p>
+          <footer id="articleQuoteAuthor" class="article-quote-author"></footer>
+        </blockquote>
+        <div id="articleBody" class="article-body"></div>
+      </article>
+
+      <div class="article-footer-nav">
+        <button id="articlePrevBtn" type="button" class="liquid-glass secondary-action-btn">← 上一篇</button>
+        <button id="articleNextBtn" type="button" class="liquid-glass secondary-action-btn">下一篇 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: RESEARCH DATA ==================== -->
+    <section id="view-research" class="view" aria-label="研究数据" hidden>
+      <header class="top-bar">
+        <button id="researchBackHomeBtn" type="button" class="liquid-glass icon-pill-btn">
+          <span>← 首页</span>
+        </button>
+        <div class="quiz-stage-center">
+          <span class="quiz-stage-title">研究数据</span>
+        </div>
+        <div class="top-actions">
+          <div class="lang-menu-wrap" data-i18n-skip>
+            <button type="button" class="lang-btn liquid-glass icon-circle-btn" aria-label="Language / 语言" aria-haspopup="true" aria-expanded="false">
+              <span aria-hidden="true">🌐</span>
+            </button>
+            <div class="lang-menu liquid-glass hidden" role="menu"></div>
+          </div>
+          <button type="button" class="liquid-glass icon-circle-btn view-theme-toggle-btn" aria-label="切换纯黑与亮色主题">
+            <span class="theme-icon-sync" aria-hidden="true">☀</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-intro">
+        <h1 class="page-title">研究数据</h1>
+        <p class="page-sub">数据怎么来的、样本有多大、哪些话我们不说——先讲清楚。</p>
+      </div>
+
+      <section class="page-card" aria-labelledby="researchMethodHeading">
+        <h2 id="researchMethodHeading" class="page-card-title">我们的数据从哪来</h2>
+        <p class="page-card-text">本站的测试题来自 660 道题的题库，每次测试随机抽取，答完还有追问帮你分清模棱两可的维度。</p>
+        <p class="page-card-text">匿名计数只在你测完时发送你的分型代码（如 INTJ-AH），不发送任何个人信息。</p>
+        <p class="page-card-text">同一设备 60 秒内只计一次，防止重复刷数。</p>
+        <p class="page-card-text">排名只排 16 个基本型：64 个分型没有单独的人口数据，绝不把某个型的占比除以 4 当作分型占比。</p>
+      </section>
+
+      <section class="page-card" aria-labelledby="researchLiveHeading">
+        <h2 id="researchLiveHeading" class="page-card-title">站内匿名结果</h2>
+        <p id="researchLiveCount" class="research-live-count">加载中…</p>
+        <p class="page-card-text">数据攒够之后，这里会画出第一版本站真实 64 型分布图。</p>
+      </section>
+
+      <section class="page-card" aria-labelledby="researchUsHeading">
+        <h2 id="researchUsHeading" class="page-card-title">经典美国样本（1998 年 MBTI 手册，n=3009）</h2>
+        <p class="page-card-text">注：合计 100.3% 系四舍五入所致；本表是非中国数据。</p>
+        <div id="researchUsTable" class="rank-table-wrap"></div>
+      </section>
+
+      <section class="page-card" aria-labelledby="researchCnHeading">
+        <h2 id="researchCnHeading" class="page-card-title">中国样本（64types / Open Psychometrics，n=828，自选样本，非全国代表）</h2>
+        <div id="researchCnTable" class="rank-table-wrap"></div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 8: TEST HISTORY ==================== -->
+    <section id="view-history" class="view" aria-label="我的测试记录" hidden>
+      <header class="top-bar">
+        <button id="historyBackHomeBtn" type="button" class="liquid-glass icon-pill-btn">
+          <span>← 首页</span>
+        </button>
+        <div class="quiz-stage-center">
+          <span class="quiz-stage-title">我的测试记录</span>
+        </div>
+        <div class="top-actions">
+          <div class="lang-menu-wrap" data-i18n-skip>
+            <button type="button" class="lang-btn liquid-glass icon-circle-btn" aria-label="Language / 语言" aria-haspopup="true" aria-expanded="false">
+              <span aria-hidden="true">🌐</span>
+            </button>
+            <div class="lang-menu liquid-glass hidden" role="menu"></div>
+          </div>
+          <button type="button" class="liquid-glass icon-circle-btn view-theme-toggle-btn" aria-label="切换纯黑与亮色主题">
+            <span class="theme-icon-sync" aria-hidden="true">☀</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-intro">
+        <h1 class="page-title">我的测试记录</h1>
+        <p class="page-sub">只存在你自己的手机里，不上传、不登录。</p>
+      </div>
+
+      <div id="historyEmpty" class="page-card history-empty hidden">
+        <p class="page-card-title">还没有测试记录</p>
+        <p class="page-card-text">测完一次，结果就会出现在这里，点开可以重看完整报告。</p>
+      </div>
+      <div id="historyList" class="history-list"></div>
+      <div class="history-actions">
+        <button id="clearHistoryBtn" type="button" class="liquid-glass secondary-action-btn">清空记录</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 9: PRACTITIONER REPORT ==================== -->
+    <section id="view-practitioner" class="view" aria-label="从业者报告" hidden>
+      <header class="top-bar">
+        <button id="practitionerBackHomeBtn" type="button" class="liquid-glass icon-pill-btn">
+          <span>← 首页</span>
+        </button>
+        <div class="quiz-stage-center">
+          <span class="quiz-stage-title">从业者报告</span>
+        </div>
+        <div class="top-actions">
+          <div class="lang-menu-wrap" data-i18n-skip>
+            <button type="button" class="lang-btn liquid-glass icon-circle-btn" aria-label="Language / 语言" aria-haspopup="true" aria-expanded="false">
+              <span aria-hidden="true">🌐</span>
+            </button>
+            <div class="lang-menu liquid-glass hidden" role="menu"></div>
+          </div>
+          <button type="button" class="liquid-glass icon-circle-btn view-theme-toggle-btn" aria-label="切换纯黑与亮色主题">
+            <span class="theme-icon-sync" aria-hidden="true">☀</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-intro">
+        <h1 class="page-title">从业者报告</h1>
+        <p class="page-sub">选一个类型，生成一份读人报告：怎么跟他说话、他压力大的信号、什么能真正激励他。报告是镜子——看清对方，也看清你自己。</p>
+      </div>
+
+      <section class="page-card" aria-labelledby="practPickerHeading">
+        <h2 id="practPickerHeading" class="page-card-title">选一个你想了解的人</h2>
+        <div id="practTypeChips" class="type-pick-grid" role="group" aria-label="选择类型"></div>
+        <div id="practSuffixChips" class="cat-chips pract-suffix-chips" role="group" aria-label="选择后缀"></div>
+      </section>
+
+      <div id="practEmpty" class="page-card">
+        <p class="page-card-title">先选一个类型，报告会出现在这里</p>
+        <p class="page-card-text">报告按付费产品的标准写：每一型都写实、写透，不是凑数的占位页。类型只是倾向，不是判决——眼前这个人如果和报告不一样，请相信眼前这个人。</p>
+      </div>
+      <div id="practReport" class="pract-report" hidden></div>
+      <div class="history-actions">
+        <button id="copyPractReportBtn" type="button" class="liquid-glass secondary-action-btn" disabled>复制报告</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 10: TEAM ASSESSMENT ==================== -->
+    <section id="view-team" class="view" aria-label="团队评估" hidden>
+      <header class="top-bar">
+        <button id="teamBackHomeBtn" type="button" class="liquid-glass icon-pill-btn">
+          <span>← 首页</span>
+        </button>
+        <div class="quiz-stage-center">
+          <span class="quiz-stage-title">团队评估</span>
+        </div>
+        <div class="top-actions">
+          <div class="lang-menu-wrap" data-i18n-skip>
+            <button type="button" class="lang-btn liquid-glass icon-circle-btn" aria-label="Language / 语言" aria-haspopup="true" aria-expanded="false">
+              <span aria-hidden="true">🌐</span>
+            </button>
+            <div class="lang-menu liquid-glass hidden" role="menu"></div>
+          </div>
+          <button type="button" class="liquid-glass icon-circle-btn view-theme-toggle-btn" aria-label="切换纯黑与亮色主题">
+            <span class="theme-icon-sync" aria-hidden="true">☀</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-intro">
+        <h1 class="page-title">团队评估</h1>
+        <p class="page-sub">把团队成员放进来，看清这个集体的样子：谁多、谁少、哪里强、哪里空、谁和谁最合拍、谁和谁容易较劲。所有计算都在你的手机上完成，不上传。</p>
+      </div>
+
+      <section class="page-card" aria-labelledby="teamAddHeading">
+        <h2 id="teamAddHeading" class="page-card-title">添加成员</h2>
+        <div class="team-add-row">
+          <input id="teamNickInput" class="team-input" type="text" maxlength="20" placeholder="昵称（比如：阿杰）" aria-label="成员昵称" />
+          <select id="teamTypeSelect" class="team-select" aria-label="成员类型"></select>
+          <select id="teamSuffixSelect" class="team-select" aria-label="成员后缀"></select>
+          <button id="teamAddBtn" type="button" class="liquid-glass secondary-action-btn">添加</button>
+        </div>
+        <p class="page-card-text">不知道成员的类型？先让他测一次，再把结果填进来。类型是倾向，不是标签。</p>
+      </section>
+
+      <p id="teamCountLine" class="page-count-line"></p>
+      <div id="teamMemberList" class="team-member-list"></div>
+
+      <div id="teamEmpty" class="page-card">
+        <p class="page-card-title">先加至少 2 位成员，评估才会算出来</p>
+        <p class="page-card-text">加的人越多，看得越清楚：分布、盲区、冲突、互补，都是从你加进来的真实成员算出来的，不是写好的套话。</p>
+      </div>
+      <div id="teamResults" class="team-results" hidden>
+        <section class="page-card" aria-labelledby="teamPortraitHeading">
+          <h2 id="teamPortraitHeading" class="page-card-title">这个集体的自画像</h2>
+          <p id="teamPortrait" class="page-card-text"></p>
+        </section>
+        <section class="page-card" aria-labelledby="teamDistHeading">
+          <h2 id="teamDistHeading" class="page-card-title">四大组分布</h2>
+          <div id="teamDistBars" class="team-dist-bars"></div>
+          <div id="teamTypeChips" class="cat-chips team-type-chips"></div>
+        </section>
+        <section class="page-card" aria-labelledby="teamStrengthsHeading">
+          <h2 id="teamStrengthsHeading" class="page-card-title">这个集体的优势</h2>
+          <div id="teamStrengths" class="team-lines"></div>
+        </section>
+        <section class="page-card" aria-labelledby="teamBlindSpotsHeading">
+          <h2 id="teamBlindSpotsHeading" class="page-card-title">盲区与短板</h2>
+          <div id="teamBlindSpots" class="team-lines"></div>
+        </section>
+        <section class="page-card" aria-labelledby="teamPairsHeading">
+          <h2 id="teamPairsHeading" class="page-card-title">搭配：最合拍与最容易较劲</h2>
+          <div id="teamPairs" class="team-lines"></div>
+        </section>
+        <section class="page-card" aria-labelledby="teamMembersHeading">
+          <h2 id="teamMembersHeading" class="page-card-title">每个人在团队里的位置</h2>
+          <div id="teamMembers" class="team-lines"></div>
+        </section>
+      </div>
+      <div class="history-actions">
+        <button id="copyTeamBtn" type="button" class="liquid-glass secondary-action-btn" disabled>复制团队小结</button>
+        <button id="clearTeamBtn" type="button" class="liquid-glass secondary-action-btn">清空团队</button>
       </div>
     </section>
   </main>
@@ -845,6 +1173,44 @@
       </div>
 
       <div id="galleryGrid" class="gallery-grid"></div>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL 7: TYPE DEEP DETAIL (FROM GALLERY) ==================== -->
+  <dialog id="typeDetailDialog" class="glass-dialog" closedby="any" aria-labelledby="typeDetailTitle">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="dialog-sheet">
+      <div class="dialog-header">
+        <div>
+          <h1 id="typeDetailTitle" class="dialog-title" data-i18n-skip></h1>
+          <p id="typeDetailSub" class="dialog-sub" data-i18n-skip></p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="dialog-close-btn" aria-label="关闭类型详情">✕</button>
+        </form>
+      </div>
+
+      <div class="type-detail-hero">
+        <img id="typeDetailImg" decoding="async" class="type-detail-img" alt="" />
+      </div>
+
+      <blockquote class="deep-quote">
+        <p id="typeDetailQuoteText" class="deep-quote-text" data-i18n-skip></p>
+        <footer id="typeDetailQuoteAuthor" class="deep-quote-author" data-i18n-skip></footer>
+      </blockquote>
+      <p id="typeDetailDesc" class="page-card-text" data-i18n-skip></p>
+      <h3 class="deep-subhead">适合职业</h3>
+      <div id="typeDetailCareers" class="keyword-row" data-i18n-skip></div>
+      <h3 class="deep-subhead">在四种关系里</h3>
+      <ul id="typeDetailRelations" class="deep-relations-list" data-i18n-skip></ul>
+      <h3 class="deep-subhead">同型名人</h3>
+      <ul id="typeDetailFigures" class="deep-figures-list" data-i18n-skip></ul>
+
+      <div class="dialog-footer">
+        <button id="typeDetailTestBtn" type="button" class="cta-primary-btn">
+          <span>我也测一次 →</span>
+        </button>
+      </div>
     </div>
   </dialog>
 </body>

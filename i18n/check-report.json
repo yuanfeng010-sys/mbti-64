@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T11:59:00.199Z",
+  "generated": "2026-12-10T16:47:39.661Z",
   "languages": {
     "zh-TW": {
       "parseable": true,
@@ -12,7 +12,7 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 585,
+        "ui": 731,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
@@ -36,7 +36,7 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 585,
+        "ui": 731,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
@@ -60,7 +60,7 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 585,
+        "ui": 731,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
@@ -84,7 +84,7 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 585,
+        "ui": 731,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
@@ -108,7 +108,7 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 585,
+        "ui": 731,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
@@ -132,7 +132,7 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 585,
+        "ui": 731,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
@@ -156,7 +156,7 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 585,
+        "ui": 731,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
@@ -180,7 +180,7 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 585,
+        "ui": 731,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
@@ -195,7 +195,7 @@
     }
   },
   "union": {
-    "ui": 585,
+    "ui": 731,
     "treehole": 107
   },
   "runtimeMissing": {
