@@ -115,6 +115,7 @@
     // Landing
     brandDot: $('brandDot'),
     brandTitleText: $('brandTitleText'),
+    brandHomeBtn: $('brandHomeBtn'),
     openGalleryBtn: $('openGalleryBtn'),
     pauseCarouselBtn: $('pauseCarouselBtn'),
     pauseIcon: $('pauseIcon'),
@@ -1893,6 +1894,10 @@
       document.querySelectorAll('.gallery-plan-pill').forEach((b) => b.classList.toggle('active', b.dataset.galleryPlan === initPlan));
       renderGalleryGrid(initPlan);
       els.galleryDialog.showModal();
+    });
+    // Brand pill: tap to scroll back to the top of the landing page.
+    els.brandHomeBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     document.querySelectorAll('.gallery-plan-pill').forEach((btn) => {
       btn.addEventListener('click', () => {

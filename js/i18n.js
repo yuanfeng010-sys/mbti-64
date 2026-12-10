@@ -635,25 +635,71 @@
     } catch (e) {}
   }
 
-  function syncSelectors() {
+  // ---------------------------------------------------------------- language menus
+  // Globe-button menus (one per header). The button toggles its own menu;
+  // an item switches language via setLang(); the active item gets a ✓.
+  // Menus sit inside [data-i18n-skip] so the static-text walk never
+  // translates the native language names.
+  function closeAllLangMenus() {
     try {
-      var selects = document.querySelectorAll('select.lang-select');
-      Array.prototype.forEach.call(selects, function (sel) {
-        if (sel.value !== current) sel.value = current;
+      var menus = document.querySelectorAll('.lang-menu');
+      Array.prototype.forEach.call(menus, function (m) {
+        m.classList.add('hidden');
+      });
+      var btns = document.querySelectorAll('.lang-btn');
+      Array.prototype.forEach.call(btns, function (b) {
+        b.setAttribute('aria-expanded', 'false');
       });
     } catch (e) {}
   }
 
-  function bindSelectors() {
+  function syncLangMenus() {
     try {
-      var selects = document.querySelectorAll('select.lang-select');
-      Array.prototype.forEach.call(selects, function (sel) {
-        if (sel.dataset.i18nBound) return;
-        sel.dataset.i18nBound = '1';
-        sel.addEventListener('change', function () {
-          setLang(sel.value);
+      var items = document.querySelectorAll('.lang-menu .lang-item');
+      Array.prototype.forEach.call(items, function (it) {
+        var active = it.getAttribute('data-lang') === current;
+        it.classList.toggle('active', active);
+        if (active) it.setAttribute('aria-current', 'true');
+        else it.removeAttribute('aria-current');
+      });
+    } catch (e) {}
+  }
+
+  function bindLangMenus() {
+    try {
+      var btns = document.querySelectorAll('.lang-btn');
+      Array.prototype.forEach.call(btns, function (btn) {
+        if (btn.dataset.i18nBound) return;
+        btn.dataset.i18nBound = '1';
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var wrap = btn.closest('.lang-menu-wrap');
+          var menu = wrap ? wrap.querySelector('.lang-menu') : null;
+          if (!menu) return;
+          var willOpen = menu.classList.contains('hidden');
+          closeAllLangMenus();
+          if (willOpen) {
+            menu.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          }
         });
       });
+      var items = document.querySelectorAll('.lang-menu .lang-item');
+      Array.prototype.forEach.call(items, function (it) {
+        if (it.dataset.i18nBound) return;
+        it.dataset.i18nBound = '1';
+        it.addEventListener('click', function () {
+          closeAllLangMenus();
+          setLang(it.getAttribute('data-lang'));
+        });
+      });
+      if (!document.documentElement.dataset.i18nMenuBound) {
+        document.documentElement.dataset.i18nMenuBound = '1';
+        document.addEventListener('click', function () { closeAllLangMenus(); });
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') closeAllLangMenus();
+        });
+      }
     } catch (e) {}
   }
 
@@ -681,8 +727,8 @@
         }
       }
       syncHtmlLang();
-      bindSelectors();
-      syncSelectors();
+      bindLangMenus();
+      syncLangMenus();
       return current;
     })();
     return initPromise;
@@ -691,7 +737,7 @@
   function setLang(code) {
     if (!LANG_CODES[code]) code = 'zh-CN';
     if (code === current && (code === 'zh-CN' ? dict === null : dict !== null)) {
-      syncSelectors();
+      syncLangMenus();
       return Promise.resolve(current);
     }
     return (async function () {
@@ -714,7 +760,7 @@
       current = code;
       try { window.localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
       syncHtmlLang();
-      syncSelectors();
+      syncLangMenus();
       notifyChange();
       return current;
     })();
@@ -729,8 +775,8 @@
   // end of <body>).
   if (typeof document !== 'undefined' && document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
-      bindSelectors();
-      syncSelectors();
+      bindLangMenus();
+      syncLangMenus();
     });
   }
 
