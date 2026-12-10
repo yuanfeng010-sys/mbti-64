@@ -92,6 +92,7 @@
     resultPlanOverride: null,
     isSharedView: false,
     mmUnlocked: false,
+    relationMode: 'lover', // 'lover' | 'crush' | 'friend' | 'work'
     dualCompat: null,
     posterMode: 'single', // 'single' | 'dual'
     posterTheme: 'dark',
@@ -212,7 +213,10 @@
 
     // Dual Match
     dualMatchCard: $('dualMatchCard'),
+    dualHeading: $('dualHeading'),
     changeRefCodeBtn: $('changeRefCodeBtn'),
+    dualRelTabs: $('dualRelTabs'),
+    dualBestBadge: $('dualBestBadge'),
     dualMeImg: $('dualMeImg'),
     dualMeCode: $('dualMeCode'),
     dualMeSub: $('dualMeSub'),
@@ -226,6 +230,11 @@
     dualOtherDimsTitle: $('dualOtherDimsTitle'),
     dualOtherDimsGrid: $('dualOtherDimsGrid'),
     dualVerdict: $('dualVerdict'),
+    dualStrengthsList: $('dualStrengthsList'),
+    dualWeaknessesList: $('dualWeaknessesList'),
+    dualActivitiesList: $('dualActivitiesList'),
+    dualFutureList: $('dualFutureList'),
+    dualTipLabel: $('dualTipLabel'),
     dualDatingTip: $('dualDatingTip'),
     generateDualPosterBtn: $('generateDualPosterBtn'),
 
@@ -281,6 +290,7 @@
     occGrid: $('occGrid'),
     refCodeDialog: $('refCodeDialog'),
     refCodeInput: $('refCodeInput'),
+    refRelGrid: $('refRelGrid'),
     refNicknameInput: $('refNicknameInput'),
     refErrorText: $('refErrorText'),
     confirmRefCodeBtn: $('confirmRefCodeBtn'),
@@ -1288,6 +1298,34 @@
     els.rewardCardBanner.classList.toggle('hidden', !CONFIG.reward.enabled);
   }
 
+  function renderRefRelationPicker() {
+    if (!els.refRelGrid || !MM.RELATION_MODES) return;
+    els.refRelGrid.setAttribute('aria-label', t('选择双人关系模式'));
+    els.refRelGrid.replaceChildren();
+    MM.RELATION_MODES.forEach((mode) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rel-pick-btn';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(state.relationMode === mode.id));
+      btn.style.setProperty('--pick-accent', mode.accent);
+      const iconSpan = document.createElement('span');
+      iconSpan.setAttribute('aria-hidden', 'true');
+      iconSpan.textContent = mode.icon;
+      const textSpan = document.createElement('span');
+      textSpan.textContent = t(mode.label);
+      btn.appendChild(iconSpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener('click', () => {
+        state.relationMode = mode.id;
+        els.refRelGrid.querySelectorAll('.rel-pick-btn').forEach((b, idx) => {
+          b.setAttribute('aria-checked', String(MM.RELATION_MODES[idx].id === mode.id));
+        });
+      });
+      els.refRelGrid.appendChild(btn);
+    });
+  }
+
   function renderDualCompatibilitySection() {
     const res = state.result;
     if (!res || !state.referrer) {
@@ -1297,8 +1335,72 @@
     }
 
     const ref = state.referrer;
-    const compat = MM.computeDualCompatibility(res, ref, CONFIG, PROFILES);
+    const compat = MM.computeDualCompatibility(res, ref, CONFIG, PROFILES, state.relationMode);
     state.dualCompat = compat;
+
+    // Theme card accent dynamically by active relationship mode
+    els.dualMatchCard.style.setProperty('--rel-accent', compat.modeMeta.accent);
+    if (els.dualHeading) {
+      els.dualHeading.textContent = compat.modeMeta.heading;
+    }
+
+    // 4-Mode Apple Segmented Tabs with Live Score Comparison
+    if (els.dualRelTabs && MM.RELATION_MODES) {
+      els.dualRelTabs.setAttribute('aria-label', t('切换双人关系模式'));
+      els.dualRelTabs.replaceChildren();
+      MM.RELATION_MODES.forEach((mode) => {
+        const isActive = mode.id === compat.relationMode;
+        const isBest = mode.id === compat.bestModeId;
+        const score = compat.modeScores ? compat.modeScores[mode.id] : compat.totalScore;
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = 'dual-rel-tab';
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.style.setProperty('--tab-accent', mode.accent);
+
+        if (isBest) {
+          const star = document.createElement('span');
+          star.className = 'dual-rel-tab-star';
+          star.setAttribute('aria-hidden', 'true');
+          star.textContent = '★';
+          tab.appendChild(star);
+        }
+
+        const lbl = document.createElement('span');
+        lbl.className = 'dual-rel-tab-label';
+        lbl.textContent = `${mode.icon} ${t(mode.shortLabel)}`;
+
+        const sc = document.createElement('span');
+        sc.className = 'dual-rel-tab-score';
+        sc.textContent = `${score}%`;
+
+        tab.appendChild(lbl);
+        tab.appendChild(sc);
+        tab.addEventListener('click', () => {
+          if (state.relationMode === mode.id) return;
+          state.relationMode = mode.id;
+          renderDualCompatibilitySection();
+        });
+        els.dualRelTabs.appendChild(tab);
+      });
+    }
+
+    // Best Relationship Mode Highlight Pill
+    if (els.dualBestBadge) {
+      const viewingBest = compat.relationMode === compat.bestModeId;
+      els.dualBestBadge.classList.toggle('is-best', viewingBest);
+      els.dualBestBadge.disabled = viewingBest;
+      els.dualBestBadge.textContent = viewingBest
+        ? t('★ 当前正是你们最契合的关系形态（${compat.bestModeScore}%）', { 'compat.bestModeScore': compat.bestModeScore })
+        : t('★ 最适配关系：${compat.bestModeLabel} ${compat.bestModeScore}% · 点此查看', { 'compat.bestModeLabel': compat.bestModeLabel, 'compat.bestModeScore': compat.bestModeScore });
+      els.dualBestBadge.onclick = viewingBest
+        ? null
+        : () => {
+            state.relationMode = compat.bestModeId;
+            renderDualCompatibilitySection();
+          };
+    }
 
     const myPlan = getActivePlan();
     const otherPlan = ref.persona === 'gay' ? 'planB' : 'planA';
@@ -1314,12 +1416,30 @@
     els.dualScoreNum.textContent = `${compat.totalScore}%`;
     els.dualTierTitle.textContent = compat.tierTitle;
 
-    els.dualSubBars.innerHTML = compat.subScores.map((s) => `
-      <div class="dual-sub-item">
-        <div class="dual-sub-head"><span>${s.label}</span><strong>${s.score}%</strong></div>
-        <div class="dual-sub-track"><div class="dual-sub-fill" style="width:${s.score}%; background:${s.color};"></div></div>
-      </div>
-    `).join('');
+    // 4 Sub-dimension Bars (Safe DOM rendering)
+    els.dualSubBars.replaceChildren();
+    compat.subScores.forEach((s) => {
+      const item = document.createElement('div');
+      item.className = 'dual-sub-item';
+      const head = document.createElement('div');
+      head.className = 'dual-sub-head';
+      const labelEl = document.createElement('span');
+      labelEl.textContent = s.label;
+      const scoreEl = document.createElement('strong');
+      scoreEl.textContent = `${s.score}%`;
+      head.appendChild(labelEl);
+      head.appendChild(scoreEl);
+      const track = document.createElement('div');
+      track.className = 'dual-sub-track';
+      const fill = document.createElement('div');
+      fill.className = 'dual-sub-fill';
+      fill.style.width = `${s.score}%`;
+      fill.style.background = s.color;
+      track.appendChild(fill);
+      item.appendChild(head);
+      item.appendChild(track);
+      els.dualSubBars.appendChild(item);
+    });
 
     // Render referrer's 6-dimension scores if carried in the invite link
     if (ref.scores) {
@@ -1334,18 +1454,78 @@
         { k: rs.A >= 50 ? t('A 果断') : t('O 纠结'), v: Math.max(rs.A, rs.O), c: '#f472b6' },
         { k: rs.H >= 50 ? t('H 温暖') : t('C 高冷'), v: Math.max(rs.H, rs.C), c: '#60a5fa' },
       ];
-      els.dualOtherDimsGrid.innerHTML = items.map((it) => `
-        <div class="other-dim-pill">
-          <span>${it.k}</span>
-          <strong style="color:${it.c}">${it.v}%</strong>
-        </div>
-      `).join('');
+      els.dualOtherDimsGrid.replaceChildren();
+      items.forEach((it) => {
+        const pill = document.createElement('div');
+        pill.className = 'other-dim-pill';
+        const kSpan = document.createElement('span');
+        kSpan.textContent = it.k;
+        const vStrong = document.createElement('strong');
+        vStrong.style.color = it.c;
+        vStrong.textContent = `${it.v}%`;
+        pill.appendChild(kSpan);
+        pill.appendChild(vStrong);
+        els.dualOtherDimsGrid.appendChild(pill);
+      });
       els.dualOtherDimsWrap.classList.remove('hidden');
     } else {
       els.dualOtherDimsWrap.classList.add('hidden');
     }
 
     els.dualVerdict.textContent = compat.verdict;
+
+    // Deep 4-Section Playbook (Strengths / Weaknesses / Activities / Future Roadmap)
+    if (els.dualStrengthsList) {
+      els.dualStrengthsList.replaceChildren();
+      (compat.strengths || []).forEach((line) => {
+        const li = document.createElement('li');
+        li.textContent = line;
+        els.dualStrengthsList.appendChild(li);
+      });
+    }
+    if (els.dualWeaknessesList) {
+      els.dualWeaknessesList.replaceChildren();
+      (compat.weaknesses || []).forEach((line) => {
+        const li = document.createElement('li');
+        li.textContent = line;
+        els.dualWeaknessesList.appendChild(li);
+      });
+    }
+    if (els.dualActivitiesList) {
+      els.dualActivitiesList.replaceChildren();
+      (compat.activities || []).forEach((line, idx) => {
+        const li = document.createElement('li');
+        li.className = 'dual-activity-item';
+        const num = document.createElement('span');
+        num.className = 'dual-activity-num';
+        num.textContent = String(idx + 1);
+        const txt = document.createElement('span');
+        txt.textContent = line;
+        li.appendChild(num);
+        li.appendChild(txt);
+        els.dualActivitiesList.appendChild(li);
+      });
+    }
+    if (els.dualFutureList) {
+      els.dualFutureList.replaceChildren();
+      (compat.futurePlan || []).forEach((step) => {
+        const li = document.createElement('li');
+        li.className = 'dual-roadmap-step';
+        const phaseEl = document.createElement('span');
+        phaseEl.className = 'dual-roadmap-phase';
+        phaseEl.textContent = step.phase;
+        const textEl = document.createElement('p');
+        textEl.className = 'dual-roadmap-text';
+        textEl.textContent = step.text;
+        li.appendChild(phaseEl);
+        li.appendChild(textEl);
+        els.dualFutureList.appendChild(li);
+      });
+    }
+
+    if (els.dualTipLabel) {
+      els.dualTipLabel.textContent = compat.modeMeta.tipLabel;
+    }
     els.dualDatingTip.textContent = compat.datingTip;
     els.dualMatchCard.classList.remove('hidden');
   }
@@ -1511,7 +1691,11 @@
   function parseInitialUrl() {
     const params = new URLSearchParams(window.location.search);
 
-    // 1. Check incoming Referrer invite (?ref=ENTP-AC-G10&rs=78-82-64-32-74-30&rn=林风)
+    // 1. Check incoming Referrer invite (?ref=ENTP-AC-G10&rs=78-82-64-32-74-30&rn=林风&rel=friend)
+    const relParam = params.get('rel');
+    if (relParam && ['lover', 'crush', 'friend', 'work'].includes(relParam)) {
+      state.relationMode = relParam;
+    }
     const refParam = params.get('ref');
     if (refParam) {
       const decoded = MM.decodeReferralCode(refParam, CONFIG, params.get('rn') || '');
@@ -1861,6 +2045,7 @@
       els.refCodeInput.value = state.referrer ? state.referrer.code : '';
       els.refNicknameInput.value = state.referrer ? (state.referrer.nickname || '') : '';
       els.refErrorText.classList.add('hidden');
+      renderRefRelationPicker();
       els.refCodeDialog.showModal();
     };
     els.openRefCodeLandingBtn.addEventListener('click', openRefDialog);
@@ -2014,7 +2199,7 @@
       const a = document.createElement('a');
       a.href = els.posterPreviewImg.src;
       const suffixName = state.posterMode === 'dual' && state.referrer
-        ? `MATCH-${state.result.fullCode}-x-${state.referrer.fullCode}`
+        ? `MATCH-${state.result.fullCode}-x-${state.referrer.fullCode}-${state.relationMode}`
         : state.result.fullCode;
       a.download = `MBTI64-${suffixName}-${state.posterTheme}.png`;
       document.body.appendChild(a);
@@ -2057,6 +2242,7 @@
   }
 
   function rerenderCurrentView() {
+    if (els.refCodeDialog && els.refCodeDialog.open) renderRefRelationPicker();
     if (state.view === 'quiz') { renderQuestion(); }
     else if (state.view === 'tiebreaker') { renderTieBreaker(); }
     else if (state.view === 'result' && state.result) { renderResultScreen(); }

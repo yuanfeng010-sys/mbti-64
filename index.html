@@ -434,9 +434,12 @@
       <!-- Dual-Person Compatibility Card (Auto-shown if Referrer Exists!) -->
       <section id="dualMatchCard" class="result-card dual-match-card hidden" aria-labelledby="dualHeading">
         <div class="card-section-head">
-          <h2 id="dualHeading" class="card-title">💘 双人灵魂契合度报告</h2>
+          <h2 id="dualHeading" class="card-title" data-i18n-skip>💘 双人灵魂契合度报告</h2>
           <button id="changeRefCodeBtn" type="button" class="mini-link-btn">换个推荐码</button>
         </div>
+
+        <!-- 4-Mode Apple Segmented Comparison Bar -->
+        <div id="dualRelTabs" class="dual-rel-tabs" role="tablist" aria-label="切换双人关系模式" data-i18n-skip></div>
 
         <div class="dual-stage">
           <div class="dual-person">
@@ -447,7 +450,7 @@
 
           <div class="dual-score-center">
             <div id="dualScoreNum" class="dual-score-num">94%</div>
-            <div id="dualTierTitle" class="dual-tier-title">宿命级灵魂天菜 ✨</div>
+            <div id="dualTierTitle" class="dual-tier-title" data-i18n-skip>宿命级灵魂天菜 ✨</div>
           </div>
 
           <div class="dual-person">
@@ -457,18 +460,47 @@
           </div>
         </div>
 
-        <div id="dualSubBars" class="dual-sub-bars"></div>
+        <div class="dual-best-row">
+          <button id="dualBestBadge" type="button" class="dual-best-pill" data-i18n-skip></button>
+        </div>
+
+        <div id="dualSubBars" class="dual-sub-bars" data-i18n-skip></div>
         <div id="dualOtherDimsWrap" class="dual-other-dims hidden">
           <div class="dual-other-dims-head">
-            <span id="dualOtherDimsTitle">TA 的六维各项分数</span>
+            <span id="dualOtherDimsTitle" data-i18n-skip>TA 的六维各项分数</span>
             <span class="card-meta">点击对比你们的能量分布</span>
           </div>
-          <div id="dualOtherDimsGrid" class="dual-other-dims-grid"></div>
+          <div id="dualOtherDimsGrid" class="dual-other-dims-grid" data-i18n-skip></div>
         </div>
-        <p id="dualVerdict" class="card-body-text"></p>
+        <p id="dualVerdict" class="card-body-text dual-verdict-text" data-i18n-skip></p>
+
+        <!-- Deep 4-Dimension Relationship Playbook -->
+        <div id="dualDeepPlaybook" class="dual-deep-playbook">
+          <div class="dual-deep-pair">
+            <div class="dual-deep-box is-strength">
+              <h3 class="dual-deep-title">✨ 关系核心优势</h3>
+              <ul id="dualStrengthsList" class="dual-bullet-list" data-i18n-skip></ul>
+            </div>
+            <div class="dual-deep-box is-weakness">
+              <h3 class="dual-deep-title">⚠️ 劣势与避坑注意</h3>
+              <ul id="dualWeaknessesList" class="dual-bullet-list" data-i18n-skip></ul>
+            </div>
+          </div>
+
+          <div class="dual-deep-box is-try">
+            <h3 class="dual-deep-title">🎯 适合一起尝试的事</h3>
+            <ul id="dualActivitiesList" class="dual-activity-list" data-i18n-skip></ul>
+          </div>
+
+          <div class="dual-deep-box is-future">
+            <h3 class="dual-deep-title">🧭 两人将来规划</h3>
+            <ol id="dualFutureList" class="dual-roadmap-list" data-i18n-skip></ol>
+          </div>
+        </div>
+
         <div class="advice-callout">
-          <span class="advice-label">红娘相处支招</span>
-          <p id="dualDatingTip" class="advice-text"></p>
+          <span id="dualTipLabel" class="advice-label" data-i18n-skip>红娘相处支招</span>
+          <p id="dualDatingTip" class="advice-text" data-i18n-skip></p>
         </div>
 
         <button id="generateDualPosterBtn" type="button" class="dual-poster-btn">
@@ -712,6 +744,10 @@
         <div class="form-group">
           <label class="form-label" for="refCodeInput">好友推荐码</label>
           <input id="refCodeInput" type="text" maxlength="20" placeholder="例如：ENTP-AC-G10" class="glass-input ref-input-mono" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">你们目前的关系是？（结果页也可随时一键切换）</label>
+          <div id="refRelGrid" class="rel-pick-grid" role="radiogroup" aria-label="选择双人关系模式" data-i18n-skip></div>
         </div>
         <div class="form-group">
           <label class="form-label" for="refNicknameInput">给 TA 填个备注昵称（选填）</label>

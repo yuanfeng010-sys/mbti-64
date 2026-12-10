@@ -124,9 +124,254 @@ body[data-persona="gay"] .result-pedestal {
 
 /* Dual-Person Compatibility Card */
 .dual-match-card {
-  border-color: rgba(168, 85, 247, 0.36);
-  background: linear-gradient(160deg, rgba(139, 92, 246, 0.10), var(--surface-card) 45%);
+  --rel-accent: #a855f7;
+  border-color: color-mix(in srgb, var(--rel-accent) 42%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--rel-accent) 12%, transparent), var(--surface-card) 42%);
+  transition: border-color 0.28s ease, background 0.32s ease;
 }
+
+/* 4-Mode Apple Segmented Comparison Tabs */
+.dual-rel-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--surface-card-border);
+}
+.dual-rel-tab {
+  position: relative;
+  min-height: 52px;
+  padding: 7px 4px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+}
+.dual-rel-tab:hover {
+  color: var(--ink-1);
+  background: rgba(148, 163, 184, 0.08);
+}
+.dual-rel-tab:active {
+  transform: scale(0.96);
+}
+.dual-rel-tab[aria-selected="true"] {
+  background: var(--glass-bg);
+  color: var(--ink-1);
+  border-color: color-mix(in srgb, var(--tab-accent, var(--accent)) 55%, transparent);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--tab-accent, var(--accent)) 55%, transparent);
+}
+.dual-rel-tab-label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.dual-rel-tab-score {
+  font-size: 11px;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.dual-rel-tab[aria-selected="true"] .dual-rel-tab-score {
+  color: var(--tab-accent, var(--accent));
+}
+.dual-rel-tab-star {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  font-size: 9px;
+  line-height: 1;
+  color: #fbbf24;
+}
+
+.dual-best-row {
+  display: flex;
+  justify-content: center;
+  margin: -4px 0 14px;
+}
+.dual-best-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: 1px solid var(--surface-card-border);
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 640;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.dual-best-pill:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--rel-accent) 48%, transparent);
+  color: var(--ink-1);
+}
+.dual-best-pill.is-best {
+  border-color: color-mix(in srgb, var(--rel-accent) 42%, transparent);
+  background: color-mix(in srgb, var(--rel-accent) 12%, var(--surface-subtle));
+  color: var(--ink-1);
+  cursor: default;
+}
+
+.dual-verdict-text {
+  margin-bottom: 14px;
+}
+
+/* Deep 4-Section Relationship Playbook */
+.dual-deep-playbook {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.dual-deep-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 540px) {
+  .dual-deep-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.dual-deep-box {
+  padding: 14px 15px;
+  border-radius: 20px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--surface-card-border);
+}
+.dual-deep-box.is-strength {
+  border-color: rgba(52, 211, 153, 0.26);
+  background: linear-gradient(155deg, rgba(52, 211, 153, 0.08), var(--surface-subtle) 58%);
+}
+.dual-deep-box.is-weakness {
+  border-color: rgba(251, 191, 36, 0.28);
+  background: linear-gradient(155deg, rgba(251, 191, 36, 0.08), var(--surface-subtle) 58%);
+}
+.dual-deep-box.is-try {
+  border-color: rgba(56, 189, 248, 0.24);
+  background: linear-gradient(155deg, rgba(56, 189, 248, 0.07), var(--surface-subtle) 55%);
+}
+.dual-deep-box.is-future {
+  border-color: color-mix(in srgb, var(--rel-accent) 28%, transparent);
+  background: linear-gradient(155deg, color-mix(in srgb, var(--rel-accent) 8%, transparent), var(--surface-subtle) 55%);
+}
+.dual-deep-title {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 740;
+  color: var(--ink-1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dual-bullet-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dual-bullet-list li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 12.8px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+.dual-bullet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--rel-accent);
+}
+.dual-deep-box.is-strength .dual-bullet-list li::before { background: #34d399; }
+.dual-deep-box.is-weakness .dual-bullet-list li::before { background: #fbbf24; }
+
+.dual-activity-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dual-activity-item {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--glass-bg);
+  border: 1px solid var(--surface-card-border);
+  font-size: 12.8px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.dual-activity-num {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  font-size: 11px;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.dual-roadmap-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dual-roadmap-step {
+  position: relative;
+  padding: 11px 13px;
+  border-radius: 15px;
+  background: var(--glass-bg);
+  border: 1px solid var(--surface-card-border);
+  border-left: 3px solid var(--rel-accent);
+}
+.dual-roadmap-phase {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 760;
+  color: var(--rel-accent);
+  margin-bottom: 4px;
+  letter-spacing: 0.01em;
+}
+.dual-roadmap-text {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+
 .dual-stage {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -149,7 +394,7 @@ body[data-persona="gay"] .result-pedestal {
   background: linear-gradient(135deg, #34d399, #38bdf8, #c084fc);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.dual-tier-title { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--ink-1); }
+.dual-tier-title { margin-top: 6px; font-size: 12px; font-weight: 700; color: var(--ink-1); word-break: keep-all; overflow-wrap: anywhere; }
 
 .dual-sub-bars {
   display: grid;
