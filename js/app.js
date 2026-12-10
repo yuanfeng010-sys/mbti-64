@@ -95,6 +95,7 @@
     view: 'landing',
     heroIdx: 0,
     carouselPlaying: !reducedMotion.matches,
+    carouselHeld: false,
     carouselTimer: null,
     heroTimer: null,
     toastTimer: null,
@@ -155,8 +156,6 @@
     brandTitleText: $('brandTitleText'),
     brandHomeBtn: $('brandHomeBtn'),
     openGalleryBtn: $('openGalleryBtn'),
-    pauseCarouselBtn: $('pauseCarouselBtn'),
-    pauseIcon: $('pauseIcon'),
     referrerBanner: $('referrerBanner'),
     referrerMiniImg: $('referrerMiniImg'),
     referrerBannerTitle: $('referrerBannerTitle'),
@@ -630,8 +629,6 @@
   }
 
   function syncPlayback() {
-    els.pauseIcon.textContent = state.carouselPlaying ? '❚❚' : '▶';
-    els.pauseCarouselBtn.setAttribute('aria-label', state.carouselPlaying ? t('暂停自动轮播') : t('继续自动轮播'));
     document.body.classList.toggle('paused', !state.carouselPlaying);
   }
 
@@ -663,7 +660,7 @@
 
   function resetCarouselTimer() {
     clearInterval(state.carouselTimer);
-    if (!state.carouselPlaying) return;
+    if (!state.carouselPlaying || state.carouselHeld) return;
     state.carouselTimer = setInterval(() => {
       if (state.view === 'landing' && !document.hidden && !els.galleryDialog.open) {
         state.heroIdx += 1;
@@ -672,23 +669,67 @@
     }, 3800);
   }
 
+  // Carousel control: auto-rotation keeps running; pointer drag (touch or
+  // mouse) switches slides, and holding / hovering pauses it. No button.
   function setupCarouselSwipe() {
     let startX = 0;
     let deltaX = 0;
-    els.carouselStage.addEventListener('touchstart', (e) => {
-      startX = e.touches[0].clientX;
+    let dragHeld = false;
+    let hoverHeld = false;
+    let suppressClick = false;
+
+    const applyHold = () => {
+      state.carouselHeld = hoverHeld || dragHeld;
+      if (state.carouselHeld) clearInterval(state.carouselTimer);
+      else resetCarouselTimer();
+    };
+
+    els.carouselStage.addEventListener('pointerdown', (e) => {
+      if (e.button !== undefined && e.button !== 0) return;
+      suppressClick = false;
+      startX = e.clientX;
       deltaX = 0;
-    }, { passive: true });
-    els.carouselStage.addEventListener('touchmove', (e) => {
-      deltaX = e.touches[0].clientX - startX;
-    }, { passive: true });
-    els.carouselStage.addEventListener('touchend', () => {
+      dragHeld = true;
+      applyHold();
+      try { els.carouselStage.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    els.carouselStage.addEventListener('pointermove', (e) => {
+      if (!dragHeld) return;
+      deltaX = e.clientX - startX;
+    });
+    const endDrag = () => {
+      if (!dragHeld) return;
+      dragHeld = false;
       if (Math.abs(deltaX) > 36) {
         state.heroIdx += deltaX < 0 ? 1 : -1;
         renderCarousel(true);
-        resetCarouselTimer();
+        // Swallow the click that follows a drag (e.g. landing on a peek card).
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 350);
       }
+      applyHold();
+    };
+    els.carouselStage.addEventListener('pointerup', endDrag);
+    els.carouselStage.addEventListener('pointercancel', () => {
+      dragHeld = false;
+      applyHold();
     });
+    // Desktop mouse: hovering the stage stops the rotation; leaving resumes it.
+    els.carouselStage.addEventListener('mouseenter', () => {
+      hoverHeld = true;
+      applyHold();
+    });
+    els.carouselStage.addEventListener('mouseleave', () => {
+      hoverHeld = false;
+      applyHold();
+    });
+    els.carouselStage.addEventListener('click', (e) => {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClick = false;
+      }
+    }, true);
   }
 
   // ==================== 18+ PROFILE & OCCUPATION SHEETS ====================
@@ -2516,7 +2557,8 @@
     Object.keys(typeCount).forEach((code) => {
       if (typeCount[code] >= 3) blindSpots.push(t('同型扎堆：${code} 有 ${n} 位，优点会放大，短板也会放大。', { code, n: typeCount[code] }));
     });
-    if (!blindSpots.length) blindSpots.push(t('暂时没有明显的盲区：四个组都有人，分布也比较均匀。'));
+    const noBlindSpot = blindSpots.length === 0;
+    if (noBlindSpot) blindSpots.push(t('暂时没有明显的盲区：四个组都有人，分布也比较均匀。'));
 
     // Pairwise work-mode compatibility via the real matchmaker.
     let pairs = [];
@@ -2554,7 +2596,7 @@
     const pairLines = [];
     bestPairs.forEach((p) => {
       const reason = pairReasonShared(p.a.code.slice(0, 4), p.b.code.slice(0, 4));
-      pairLines.push(t('${a} 与 ${b} 最合拍（职场契合 ${score} 分）${reason}', {
+      pairLines.push(t('${a} 与 ${b} 最合拍（职场契合 ${score} 分）${reason}。', {
         a: p.a.nick, b: p.b.nick, score: p.score, reason: reason ? `：${reason}` : '',
       }));
     });
@@ -2592,14 +2634,14 @@
       return line;
     });
 
-    const portrait = t('这是一个以${group}为主（${n}/${total}）的团队，${decide}，${mood}。${coverage}${spot}', {
+    const portrait = t('这是一个以${group}为主（${n}/${total}）的团队，${decide}，${mood}。${coverage}${spot}。', {
       group: PROFILES.groups[topGroup].name, n: groupCount[topGroup], total,
       decide: aCount > oCount ? t('做决定偏果断') : aCount < oCount ? t('做决定偏谨慎') : t('果断与纠结各占一半'),
       mood: hCount >= cCount ? t('氛围偏暖') : t('氛围偏冷'),
       coverage: groupsPresent.length === 4
         ? t('四个组都在，视角比较全。')
         : t('有 ${n} 个组不在场，视角上有空缺。', { n: 4 - groupsPresent.length }),
-      spot: t('最需要补的一块：${spot}', { spot: blindSpots[0] }),
+      spot: noBlindSpot ? '' : t('最需要补的一块：${spot}', { spot: blindSpots[0].split(/[：:]/)[0] }),
     });
 
     return {
@@ -3092,11 +3134,6 @@
     // Carousel
     els.peekLeftBtn.addEventListener('click', () => { state.heroIdx -= 1; renderCarousel(true); resetCarouselTimer(); });
     els.peekRightBtn.addEventListener('click', () => { state.heroIdx += 1; renderCarousel(true); resetCarouselTimer(); });
-    els.pauseCarouselBtn.addEventListener('click', () => {
-      state.carouselPlaying = !state.carouselPlaying;
-      syncPlayback();
-      resetCarouselTimer();
-    });
 
     // Persona & Mode
     document.querySelectorAll('.seg-btn').forEach((btn) => {

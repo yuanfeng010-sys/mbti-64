@@ -313,14 +313,6 @@ body[data-persona="gay"] .aurora-prism {
 #view-landing .icon-pill-btn { padding-inline: 8px; }
 #view-landing .icon-pill-btn svg { display: none; }
 #view-landing .lang-menu { left: -24px; right: auto; }
-#pauseIcon { font-size: 13px; }
-body:not(.paused) #pauseIcon {
-  font-size: 0;
-  width: 11px;
-  height: 14px;
-  border-inline: 4px solid;
-  border-radius: 1.5px;
-}
 .theme-chip { font-size: 21px; }
 .theme-chip[aria-pressed="true"] { display: none; }
 .theme-chip span:last-child {
@@ -462,6 +454,8 @@ body:not(.paused) #pauseIcon {
   align-items: flex-end;
   justify-content: center;
   touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .orbit {
@@ -1288,6 +1282,21 @@ dialog::backdrop {
 }
 @media (min-width: 900px) {
   .app-shell:has(#view-landing:not([hidden])) { max-width: 1040px; padding-block: max(32px, var(--safe-top)) max(32px, var(--safe-bottom)); }
+  /* Content pages (articles, article detail, services, research, history)
+     were stuck at the 470px phone column on desktop; give them a proper
+     desktop reading width instead of the mobile portrait look. */
+  .app-shell:has(#view-articles:not([hidden])),
+  .app-shell:has(#view-article:not([hidden])),
+  .app-shell:has(#view-practitioner:not([hidden])),
+  .app-shell:has(#view-team:not([hidden])),
+  .app-shell:has(#view-research:not([hidden])),
+  .app-shell:has(#view-history:not([hidden])) {
+    max-width: 780px;
+    padding-block: max(32px, var(--safe-top)) max(32px, var(--safe-bottom));
+  }
+  #view-articles .articles-list { grid-template-columns: 1fr 1fr; }
+  #view-article .article-title { font-size: 30px; }
+  #view-article .article-summary { font-size: 16.5px; }
   #view-landing {
     display: grid;
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
@@ -1508,6 +1517,11 @@ dialog::backdrop {
   width: min(320px, calc(100dvw - 32px));
   max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 86px);
   overflow-y: auto;
+  overflow-x: hidden;
+  /* The landing header sets white-space: nowrap on .top-actions and it
+     inherits into this menu; without this reset the item descriptions
+     render as one unbreakable line and get clipped at the menu edge. */
+  white-space: normal;
   background: var(--dialog-bg);
   padding: 6px;
   border-radius: 16px;
@@ -1516,6 +1530,7 @@ dialog::backdrop {
   flex-direction: column;
   gap: 2px;
 }
+.services-menu button { white-space: normal; }
 .services-item {
   display: block;
   width: 100%;
