@@ -686,6 +686,11 @@
           if (!menu) return;
           var willOpen = menu.classList.contains('hidden');
           closeAllLangMenus();
+          // Mutual exclusion: opening a language menu closes the Services menu.
+          var sm = document.getElementById('servicesMenu');
+          if (sm) sm.classList.add('hidden');
+          var sb = document.getElementById('openServicesBtn');
+          if (sb) sb.setAttribute('aria-expanded', 'false');
           if (willOpen) {
             menu.classList.remove('hidden');
             btn.setAttribute('aria-expanded', 'true');
@@ -800,6 +805,7 @@
   window.MBTI_I18N.t = t;
   window.MBTI_I18N.mood = mood;
   window.MBTI_I18N.listSep = listSep;
+  window.MBTI_I18N.closeAllLangMenus = closeAllLangMenus;
   window.MBTI_I18N.applyStaticText = applyStaticText;
   window.MBTI_I18N.isTreeholePage = isTreeholePage;
   window.t = t;

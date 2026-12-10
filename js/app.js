@@ -2272,10 +2272,48 @@
     if (!window.MBTI_SERVICES) throw new Error('services data missing');
   }
 
+  // Services menu: place it under the Services button with JS-measured
+  // geometry. Pure CSS anchoring (absolute + right:0 inside the relative
+  // wrap) renders at the top-left of the screen on some phone WebViews, so
+  // measure the button rect at open time and place the menu explicitly,
+  // then read the menu rect back once and correct for any containing-block
+  // offset (the rect check makes the placement self-correcting no matter
+  // which ancestor ends up being the containing block).
+  function placeServicesMenu() {
+    var menu = els.servicesMenu, btn = els.openServicesBtn;
+    if (!menu || !btn) return;
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var width = Math.min(320, vw - 32);
+    var btnRect = btn.getBoundingClientRect();
+    var targetRight = Math.min(btnRect.right, vw - 8);
+    var targetLeft = Math.max(8, targetRight - width);
+    var targetTop = btnRect.bottom + 8;
+    menu.style.width = width + 'px';
+    menu.style.right = 'auto';
+    menu.style.left = targetLeft + 'px';
+    menu.style.top = targetTop + 'px';
+    var r = menu.getBoundingClientRect();
+    if (Math.abs(r.left - targetLeft) > 1 || Math.abs(r.top - targetTop) > 1) {
+      menu.style.left = (targetLeft + (targetLeft - r.left)) + 'px';
+      menu.style.top = (targetTop + (targetTop - r.top)) + 'px';
+    }
+  }
+
   function setServicesMenu(open) {
     if (!els.servicesMenu || !els.openServicesBtn) return;
+    if (open && window.MBTI_I18N && typeof window.MBTI_I18N.closeAllLangMenus === 'function') {
+      window.MBTI_I18N.closeAllLangMenus();
+    }
     els.servicesMenu.classList.toggle('hidden', !open);
     els.openServicesBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      placeServicesMenu();
+    } else {
+      els.servicesMenu.style.left = '';
+      els.servicesMenu.style.top = '';
+      els.servicesMenu.style.width = '';
+      els.servicesMenu.style.right = '';
+    }
   }
 
   function toggleServicesMenu() {
@@ -3419,6 +3457,9 @@
     els.openServicesBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleServicesMenu();
+    });
+    window.addEventListener('resize', () => {
+      if (els.servicesMenu && !els.servicesMenu.classList.contains('hidden')) placeServicesMenu();
     });
     els.servicesMenu.querySelectorAll('.services-item').forEach((btn) => {
       btn.addEventListener('click', () => {
