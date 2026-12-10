@@ -400,8 +400,8 @@
     const refProfile = PROFILES.types[ref.baseType];
     const who = ref.nickname ? `「${ref.nickname} · ${ref.fullCode}」` : `「${ref.fullCode} ${refProfile.name}」`;
     els.referrerMiniImg.src = getAssetPath(refPlan, ref.baseType);
-    els.referrerBannerTitle.textContent = `💌 来自好友 ${who} 的邀请`;
-    els.referrerBannerSub.textContent = '测完立即揭晓你和 TA 的红娘契合度与双人海报';
+    els.referrerBannerTitle.textContent = t('💌 来自好友 ${who} 的邀请', { 'who': who });
+    els.referrerBannerSub.textContent = t('测完立即揭晓你和 TA 的红娘契合度与双人海报');
     els.referrerBanner.classList.remove('hidden');
   }
 
@@ -419,13 +419,13 @@
     });
 
     if (state.persona === 'gay') {
-      els.heroTitle.textContent = CONFIG.copy.gayHeroTitle;
-      els.heroSubtitle.textContent = CONFIG.copy.gayHeroSub;
-      els.personaHint.textContent = '✨ Plan B 彩蛋生效中';
+      els.heroTitle.textContent = t(CONFIG.copy.gayHeroTitle);
+      els.heroSubtitle.textContent = t(CONFIG.copy.gayHeroSub);
+      els.personaHint.textContent = t('✨ Plan B 彩蛋生效中');
     } else {
-      els.heroTitle.textContent = CONFIG.copy.normalHeroTitle;
-      els.heroSubtitle.textContent = CONFIG.copy.normalHeroSub;
-      els.personaHint.textContent = 'Plan A 经典版';
+      els.heroTitle.textContent = t(CONFIG.copy.normalHeroTitle);
+      els.heroSubtitle.textContent = t(CONFIG.copy.normalHeroSub);
+      els.personaHint.textContent = t('Plan A 经典版');
     }
   }
 
@@ -448,7 +448,7 @@
       els.peekRightImg.src = getAssetPath(plan, next.code);
       els.heroCharCode.textContent = `${curr.code}-${curr.suffix}`;
       els.heroCharName.textContent = profile.name;
-      els.heroCharTag.textContent = curr.tag;
+      els.heroCharTag.textContent = t(curr.tag);
       syncAurora(profile.group);
     };
 
@@ -467,7 +467,7 @@
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.className = `carousel-dot${i === state.heroIdx ? ' active' : ''}`;
-      dot.setAttribute('aria-label', `查看 ${item.code}`);
+      dot.setAttribute('aria-label', t('查看 ${item.code}', { 'item.code': item.code }));
       dot.addEventListener('click', () => {
         state.heroIdx = i;
         renderCarousel(true);
@@ -516,7 +516,7 @@
       btn.className = 'age-chip-btn';
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', String(ag.id === state.ageId));
-      btn.innerHTML = `<strong>${ag.label}</strong><span>${ag.sub}</span>`;
+      btn.innerHTML = `<strong>${t(ag.label)}</strong><span>${t(ag.sub)}</span>`;
       btn.addEventListener('click', () => {
         state.ageId = ag.id;
         renderProfileDialogUI();
@@ -525,7 +525,7 @@
     });
 
     const occ = MM.getOccMeta(state.occId, CONFIG);
-    els.selectedOccDisplay.textContent = `${occ.icon} ${occ.label}`;
+    els.selectedOccDisplay.textContent = `${occ.icon} ${t(occ.label)}`;
 
     els.agePrefGrid.innerHTML = '';
     CONFIG.agePrefs.forEach((pf) => {
@@ -534,7 +534,7 @@
       btn.className = 'pref-chip-btn';
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', String(pf.id === state.agePref));
-      btn.textContent = pf.label;
+      btn.textContent = t(pf.label);
       btn.addEventListener('click', () => {
         state.agePref = pf.id;
         renderProfileDialogUI();
@@ -551,7 +551,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `occ-option-btn${occ.id === state.occId ? ' selected' : ''}`;
-      btn.innerHTML = `<span>${occ.icon}</span><span>${occ.label}</span>`;
+      btn.innerHTML = `<span>${occ.icon}</span><span>${t(occ.label)}</span>`;
       btn.addEventListener('click', () => {
         state.occId = occ.id;
         renderProfileDialogUI();
@@ -726,8 +726,8 @@
       const answeredCount = Object.keys(saved.answers || {}).length;
       const total = saved.mode === '60' ? 60 : 120;
       if (answeredCount > 0 && answeredCount < total) {
-        const modeLabel = saved.persona === 'gay' ? 'Gay 彩蛋版' : '常规版';
-        els.resumeText.textContent = `未完成进度（${modeLabel} · ${answeredCount}/${total} 题）`;
+        const modeLabel = saved.persona === 'gay' ? t('Gay 彩蛋版') : t('常规版');
+        els.resumeText.textContent = t('未完成进度（${modeLabel} · ${answeredCount}/${total} 题）', { 'modeLabel': modeLabel, 'answeredCount': answeredCount, 'total': total });
         els.resumeBanner.classList.remove('hidden');
       }
     } catch (e) {}
@@ -790,7 +790,7 @@
       btn.className = 'likert-option';
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', 'false');
-      btn.setAttribute('aria-label', opt.label);
+      btn.setAttribute('aria-label', t(opt.label));
       btn.dataset.val = String(opt.value);
 
       const circle = document.createElement('span');
@@ -809,13 +809,13 @@
     const q = state.questions[state.currentIndex];
     const total = state.questions.length;
     const stage = getStageInfo(state.currentIndex, total);
-    const ageLabel = MM.getAgeMeta(state.ageId, CONFIG).label;
+    const ageLabel = t(MM.getAgeMeta(state.ageId, CONFIG).label);
 
     const updateDOM = () => {
-      els.quizStageTitle.textContent = stage.title;
+      els.quizStageTitle.textContent = t(stage.title);
       els.quizCounter.textContent = `${state.currentIndex + 1} / ${total}`;
       els.questionTag.textContent = state.persona === 'gay' ? `✨ ${q.tag}` : q.tag;
-      els.questionModeChip.textContent = `${ageLabel} · ${state.mode === '60' ? '快速版' : '精准版'}`;
+      els.questionModeChip.textContent = `${ageLabel} · ${state.mode === '60' ? t('快速版') : t('精准版')}`;
       els.questionText.textContent = q.text;
 
       const pct = (state.currentIndex / total) * 100;
@@ -835,20 +835,20 @@
 
       if (hasAnswer) {
         const found = LIKERT_OPTIONS.find((o) => o.value === currentVal);
-        els.likertSelectedLabel.textContent = `已选：${found.label}`;
+        els.likertSelectedLabel.textContent = t('已选：${found.label}', { 'found.label': t(found.label) });
         els.likertSelectedLabel.classList.add('active');
       } else {
-        els.likertSelectedLabel.textContent = '请凭第一直觉点选圆点';
+        els.likertSelectedLabel.textContent = t('请凭第一直觉点选圆点');
         els.likertSelectedLabel.classList.remove('active');
       }
 
       els.prevQuestionBtn.disabled = state.currentIndex === 0;
       els.nextQuestionBtn.disabled = !hasAnswer;
-      els.nextQuestionBtn.textContent = state.currentIndex === total - 1 ? '完成主测 · 进入精准定型 ✨' : '下一题 →';
+      els.nextQuestionBtn.textContent = state.currentIndex === total - 1 ? t('完成主测 · 进入精准定型 ✨') : t('下一题 →');
 
       if (stage.id > state.lastStageId) {
         state.lastStageId = stage.id;
-        showToast(`进入 ${stage.title}`, '#34d399');
+        showToast(t('进入 ${stage.title}', { 'stage.title': t(stage.title) }), '#34d399');
       }
     };
 
@@ -873,7 +873,7 @@
     els.likertScale.querySelectorAll('.likert-option').forEach((btn) => {
       btn.setAttribute('aria-checked', String(Number(btn.dataset.val) === opt.value));
     });
-    els.likertSelectedLabel.textContent = `已选：${opt.label}`;
+    els.likertSelectedLabel.textContent = t('已选：${opt.label}', { 'opt.label': t(opt.label) });
     els.likertSelectedLabel.classList.add('active');
     els.nextQuestionBtn.disabled = false;
 
@@ -998,11 +998,11 @@
         state.tbIndex = 0;
         state.tbAnswers = {};
 
-        const dimLabels = ambiguous.map((d) => d.split('').join('/')).join('、');
-        els.tbIntroText.textContent = `检测到 ${dimLabels} 共 ${ambiguous.length} 个维度接近 50% 边缘带！接下来只需完成 ${queue.length} 道「强制二选一」情境题，即可彻底消除模糊、精准锁定你的人格。`;
+        const dimLabels = ambiguous.map((d) => d.split('').join('/')).join(MBTI_I18N.listSep());
+        els.tbIntroText.textContent = t('检测到 ${dimLabels} 共 ${ambiguous.length} 个维度接近 50% 边缘带！接下来只需完成 ${queue.length} 道「强制二选一」情境题，即可彻底消除模糊、精准锁定你的人格。', { 'dimLabels': dimLabels, 'ambiguous.length': ambiguous.length, 'queue.length': queue.length });
         switchView('tiebreaker');
         renderTieBreaker();
-        showToast(`🎯 触发 ${queue.length} 题边缘维度定型校准`, '#34d399');
+        showToast(t('🎯 触发 ${queue.length} 题边缘维度定型校准', { 'queue.length': queue.length }), '#34d399');
         return;
       }
     }
@@ -1095,7 +1095,7 @@
     setTimeout(() => {
       renderResultScreen();
       switchView('result');
-      showToast(`已精准锁定你的 ${state.result.fullCode} 完整报告 ✨`, PROFILES.groups[PROFILES.types[state.result.baseType].group].accent);
+      showToast(t('已精准锁定你的 ${state.result.fullCode} 完整报告 ✨', { 'state.result.fullCode': state.result.fullCode }), PROFILES.groups[PROFILES.types[state.result.baseType].group].accent);
     }, 1450);
   }
 
@@ -1123,18 +1123,18 @@
     els.resultAvatarImg.alt = `${res.fullCode} ${base.name}`;
     els.resultFullCode.textContent = res.fullCode;
     els.resultEggBadge.classList.toggle('hidden', activePlan !== 'planB');
-    els.switchSkinBtn.textContent = activePlan === 'planB' ? '切回 Plan A' : '试看 Plan B ✨';
+    els.switchSkinBtn.textContent = activePlan === 'planB' ? t('切回 Plan A') : t('试看 Plan B ✨');
 
     const nickPrefix = res.nickname ? `${res.nickname} · ` : '';
     els.resultNameLine.textContent = `${nickPrefix}${base.name} · ${suffixCopy.badge}`;
     els.resultTagline.textContent = copy.tagline;
     els.resultQuote.textContent = `“${copy.quote}”`;
-    els.resultTestMeta.textContent = res.mode === '60' ? '快速 60 题版' : '精准 120 题版';
+    els.resultTestMeta.textContent = res.mode === '60' ? t('快速 60 题版') : t('精准 120 题版');
 
     // Age + Occupation chips
     els.resultProfileChips.innerHTML = `
-      <span class="meta-chip">${ageObj.label}</span>
-      <span class="meta-chip">${occObj.icon} ${occObj.label}</span>
+      <span class="meta-chip">${t(ageObj.label)}</span>
+      <span class="meta-chip">${occObj.icon} ${t(occObj.label)}</span>
     `;
 
     // Keywords
@@ -1148,18 +1148,18 @@
 
     // 6-Dimension Energy Bars + Calibration Status & Balanced Badges
     if (res.tbCount && res.tbCount > 0) {
-      els.calibrationBanner.textContent = `🎯 精准定型完成：已针对 ${res.tbDims.map((d) => d.split('').join('/')).join('、')} 边缘维度完成 ${res.tbCount} 题二选一决胜校准`;
+      els.calibrationBanner.textContent = t("🎯 精准定型完成：已针对 ${res.tbDims.map((d) => d.split('').join('/')).join('、')} 边缘维度完成 ${res.tbCount} 题二选一决胜校准", { "res.tbDims.map((d) => d.split('').join('/')).join('、')": res.tbDims.map((d) => d.split('').join('/')).join(MBTI_I18N.listSep()), 'res.tbCount': res.tbCount });
     } else {
-      els.calibrationBanner.textContent = '✦ 高置信一次定型：你的 6 个人格维度倾向非常清晰明确';
+      els.calibrationBanner.textContent = t('✦ 高置信一次定型：你的 6 个人格维度倾向非常清晰明确');
     }
 
     const barSpecs = [
-      { dim: 'EI', left: 'E 外向', right: '内向 I', leftPct: res.scores.E, color: '#38bdf8' },
-      { dim: 'SN', left: 'N 直觉', right: '实感 S', leftPct: res.scores.N, color: '#a78bfa' },
-      { dim: 'TF', left: 'T 思考', right: '情感 F', leftPct: res.scores.T, color: '#34d399' },
-      { dim: 'JP', left: 'J 判断', right: '知觉 P', leftPct: res.scores.J, color: '#fbbf24' },
-      { dim: 'AO', left: 'A 果断', right: '纠结 O', leftPct: res.scores.A, color: '#f472b6' },
-      { dim: 'HC', left: 'H 温暖', right: '高冷 C', leftPct: res.scores.H, color: '#60a5fa' },
+      { dim: 'EI', left: t('E 外向'), right: t('内向 I'), leftPct: res.scores.E, color: '#38bdf8' },
+      { dim: 'SN', left: t('N 直觉'), right: t('实感 S'), leftPct: res.scores.N, color: '#a78bfa' },
+      { dim: 'TF', left: t('T 思考'), right: t('情感 F'), leftPct: res.scores.T, color: '#34d399' },
+      { dim: 'JP', left: t('J 判断'), right: t('知觉 P'), leftPct: res.scores.J, color: '#fbbf24' },
+      { dim: 'AO', left: t('A 果断'), right: t('纠结 O'), leftPct: res.scores.A, color: '#f472b6' },
+      { dim: 'HC', left: t('H 温暖'), right: t('高冷 C'), leftPct: res.scores.H, color: '#60a5fa' },
     ];
     const balancedSet = new Set(res.balancedDims || []);
     els.dimensionsList.innerHTML = '';
@@ -1167,7 +1167,7 @@
       const rightPct = 100 - spec.leftPct;
       const leftDom = spec.leftPct >= 50;
       const isBalanced = balancedSet.has(spec.dim) || Math.max(spec.leftPct, rightPct) <= 56;
-      const balPill = isBalanced ? '<span class="dim-balanced-pill">⚖️ 平衡双修</span>' : '';
+      const balPill = isBalanced ? t('<span class="dim-balanced-pill">⚖️ 平衡双修</span>') : '';
       const fillWidth = Math.abs(spec.leftPct - 50);
       const fillStyle = leftDom
         ? `right: 50%; width: ${fillWidth}%; background: ${spec.color};`
@@ -1190,7 +1190,7 @@
 
     const detectedBal = barSpecs.filter((s) => balancedSet.has(s.dim) || Math.max(s.leftPct, 100 - s.leftPct) <= 56);
     if (detectedBal.length > 0) {
-      els.balancedNote.textContent = `⚖️ 说明：你在 ${detectedBal.map((s) => s.dim.split('').join('/')).join('、')} 维度呈现罕见的「平衡双修」特质——代表你在不同工作与生活场景里可以灵活切换两面，并非测不准。`;
+      els.balancedNote.textContent = t("⚖️ 说明：你在 ${detectedBal.map((s) => s.dim.split('').join('/')).join('、')} 维度呈现罕见的「平衡双修」特质——代表你在不同工作与生活场景里可以灵活切换两面，并非测不准。", { "detectedBal.map((s) => s.dim.split('').join('/')).join('、')": detectedBal.map((s) => s.dim.split('').join('/')).join(MBTI_I18N.listSep()) });
       els.balancedNote.classList.remove('hidden');
     } else {
       els.balancedNote.classList.add('hidden');
@@ -1205,10 +1205,10 @@
 
     if (isGay) {
       els.normalInsightsBlock.classList.add('hidden');
-      els.loveTitle.textContent = '✨ 约会与恋爱气场';
+      els.loveTitle.textContent = t('✨ 约会与恋爱气场');
     } else {
       els.normalInsightsBlock.classList.remove('hidden');
-      els.loveTitle.textContent = '亲密与关系风格';
+      els.loveTitle.textContent = t('亲密与关系风格');
       els.resultStrengths.innerHTML = base.normal.strengths.map((s) => `<li>${s}</li>`).join('');
       els.resultBlindSpots.innerHTML = base.normal.blindSpots.map((s) => `<li>${s}</li>`).join('');
     }
@@ -1244,11 +1244,11 @@
 
     els.dualMeImg.src = getAssetPath(myPlan, res.baseType);
     els.dualMeCode.textContent = res.fullCode;
-    els.dualMeSub.textContent = res.nickname || '你';
+    els.dualMeSub.textContent = res.nickname || t('你');
 
     els.dualOtherImg.src = getAssetPath(otherPlan, ref.baseType);
     els.dualOtherCode.textContent = ref.fullCode;
-    els.dualOtherSub.textContent = ref.nickname || '推荐好友';
+    els.dualOtherSub.textContent = ref.nickname || t('推荐好友');
 
     els.dualScoreNum.textContent = `${compat.totalScore}%`;
     els.dualTierTitle.textContent = compat.tierTitle;
@@ -1264,14 +1264,14 @@
     if (ref.scores) {
       const rs = ref.scores;
       const who = ref.nickname || ref.fullCode;
-      els.dualOtherDimsTitle.textContent = `${who} 的六维各项分数`;
+      els.dualOtherDimsTitle.textContent = t('${who} 的六维各项分数', { 'who': who });
       const items = [
-        { k: rs.E >= 50 ? 'E 外向' : 'I 内向', v: Math.max(rs.E, rs.I), c: '#38bdf8' },
-        { k: rs.N >= 50 ? 'N 直觉' : 'S 实感', v: Math.max(rs.N, rs.S), c: '#a78bfa' },
-        { k: rs.T >= 50 ? 'T 思考' : 'F 情感', v: Math.max(rs.T, rs.F), c: '#34d399' },
-        { k: rs.J >= 50 ? 'J 判断' : 'P 知觉', v: Math.max(rs.J, rs.P), c: '#fbbf24' },
-        { k: rs.A >= 50 ? 'A 果断' : 'O 纠结', v: Math.max(rs.A, rs.O), c: '#f472b6' },
-        { k: rs.H >= 50 ? 'H 温暖' : 'C 高冷', v: Math.max(rs.H, rs.C), c: '#60a5fa' },
+        { k: rs.E >= 50 ? t('E 外向') : t('I 内向'), v: Math.max(rs.E, rs.I), c: '#38bdf8' },
+        { k: rs.N >= 50 ? t('N 直觉') : t('S 实感'), v: Math.max(rs.N, rs.S), c: '#a78bfa' },
+        { k: rs.T >= 50 ? t('T 思考') : t('F 情感'), v: Math.max(rs.T, rs.F), c: '#34d399' },
+        { k: rs.J >= 50 ? t('J 判断') : t('P 知觉'), v: Math.max(rs.J, rs.P), c: '#fbbf24' },
+        { k: rs.A >= 50 ? t('A 果断') : t('O 纠结'), v: Math.max(rs.A, rs.O), c: '#f472b6' },
+        { k: rs.H >= 50 ? t('H 温暖') : t('C 高冷'), v: Math.max(rs.H, rs.C), c: '#60a5fa' },
       ];
       els.dualOtherDimsGrid.innerHTML = items.map((it) => `
         <div class="other-dim-pill">
@@ -1294,25 +1294,25 @@
     const report = MM.buildMatchmakerReport(res, CONFIG, PROFILES);
     const activePlan = getActivePlan();
 
-    els.mmOrientationTag.textContent = res.persona === 'gay' ? '✨ Gay 红娘' : '专属红娘';
-    els.mmStageLine.textContent = `基于你的档案：${report.userStageLabel} · ${report.orientationLabel}`;
+    els.mmOrientationTag.textContent = res.persona === 'gay' ? t('✨ Gay 红娘') : t('专属红娘');
+    els.mmStageLine.textContent = t('基于你的档案：${report.userStageLabel} · ${report.orientationLabel}', { 'report.userStageLabel': report.userStageLabel, 'report.orientationLabel': report.orientationLabel });
 
     els.mmTopMatches.innerHTML = report.topMatches.map((m) => `
       <div class="mm-top-item">
         <img src="${getAssetPath(activePlan, m.baseType)}" alt="${m.fullCode}" loading="lazy" />
         <div class="mm-top-code">${m.fullCode}</div>
         <div class="mm-top-name">${m.name}</div>
-        <div class="mm-top-score">契合 ${m.score}%</div>
+        <div class="mm-top-score">${t('契合 ${m.score}%', { 'm.score': m.score })}</div>
       </div>
     `).join('');
 
     els.mmCareersRow.innerHTML = report.recommendedCareers.map((c) => `
-      <span class="mm-career-chip">${c.icon} ${c.label.split(' / ')[0]}</span>
+      <span class="mm-career-chip">${c.icon} ${t(c.label.split(' / ')[0])}</span>
     `).join('');
     els.mmCareerReason.textContent = report.careerReason;
     els.mmIdealAge.textContent = report.idealAgeText;
     els.mmMindsetTip.innerHTML = report.mindsetTip.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    els.mmCautionText.textContent = `代表类型 ${report.cautionType}（${report.cautionName}）：${report.cautionReason}`;
+    els.mmCautionText.textContent = t('代表类型 ${report.cautionType}（${report.cautionName}）：${report.cautionReason}', { 'report.cautionType': report.cautionType, 'report.cautionName': report.cautionName, 'report.cautionReason': report.cautionReason });
 
     els.mmInnerContent.classList.toggle('locked', !state.mmUnlocked);
     els.mmLockVeil.classList.toggle('unlocked', state.mmUnlocked);
@@ -1350,21 +1350,21 @@
     const res = state.result;
     const base = PROFILES.types[res.baseType];
     const url = buildInviteUrl();
-    const who = res.nickname ? `我是 ${res.nickname}，` : '';
-    const msg = `${who}刚测出我的 MBTI 64 型是 ${res.fullCode}（${base.name}）✨ 推荐码：${res.myRefCode}，点开测测你和我有多配 👉 ${url}`;
+    const who = res.nickname ? t('我是 ${res.nickname}，', { 'res.nickname': res.nickname }) : '';
+    const msg = t('${who}刚测出我的 MBTI 64 型是 ${res.fullCode}（${base.name}）✨ 推荐码：${res.myRefCode}，点开测测你和我有多配 👉 ${url}', { 'who': who, 'res.fullCode': res.fullCode, 'base.name': base.name, 'res.myRefCode': res.myRefCode, 'url': url });
 
     try {
       await navigator.clipboard.writeText(msg);
-      showToast('已复制专属邀请文案，发给好友即可测双人契合度！', '#34d399');
+      showToast(t('已复制专属邀请文案，发给好友即可测双人契合度！'), '#34d399');
     } catch (e) {
-      showToast(`你的推荐码：${res.myRefCode}（已为你解锁）`, '#a78bfa');
+      showToast(t('你的推荐码：${res.myRefCode}（已为你解锁）', { 'res.myRefCode': res.myRefCode }), '#a78bfa');
     }
 
     if (unlockAfter && !state.mmUnlocked) {
       setTimeout(() => {
         state.mmUnlocked = true;
         renderMatchmakerSection();
-        showToast('✨ 专属红娘天菜报告已全部解锁！', '#f472b6');
+        showToast(t('✨ 专属红娘天菜报告已全部解锁！'), '#f472b6');
       }, 650);
     }
   }
@@ -1377,8 +1377,8 @@
   function buildShareText() {
     const res = state.result;
     const base = PROFILES.types[res.baseType];
-    const who = res.nickname ? `我是 ${res.nickname}，` : '';
-    return `${who}刚测出我的 MBTI 64 型是 ${res.fullCode}（${base.name}）✨ 点开测测你是哪型 👉 ${buildShareResultUrl()}`;
+    const who = res.nickname ? t('我是 ${res.nickname}，', { 'res.nickname': res.nickname }) : '';
+    return t('${who}刚测出我的 MBTI 64 型是 ${res.fullCode}（${base.name}）✨ 点开测测你是哪型 👉 ${buildShareResultUrl()}', { 'who': who, 'res.fullCode': res.fullCode, 'base.name': base.name, 'buildShareResultUrl()': buildShareResultUrl() });
   }
 
   function shareToWeibo() {
@@ -1389,15 +1389,15 @@
   async function shareToWeChat() {
     try {
       await navigator.clipboard.writeText(buildShareText());
-      showToast('分享文案已复制，去微信粘贴发给好友或朋友圈', '#34d399');
+      showToast(t('分享文案已复制，去微信粘贴发给好友或朋友圈'), '#34d399');
     } catch (e) {
-      showToast('复制失败，请用“复制结果链接”分享', '#fbbf24');
+      showToast(t('复制失败，请用“复制结果链接”分享'), '#fbbf24');
     }
   }
 
   function shareToDouyin() {
     openPosterModal('single');
-    showToast('海报生成后点下载保存，再去抖音发图文或视频', '#f472b6');
+    showToast(t('海报生成后点下载保存，再去抖音发图文或视频'), '#f472b6');
   }
 
   async function shareSystem() {
@@ -1405,7 +1405,7 @@
     const url = buildShareResultUrl();
     if (navigator.share) {
       try {
-        await navigator.share({ title: '我的 MBTI 64 型结果', text, url });
+        await navigator.share({ title: t('我的 MBTI 64 型结果'), text, url });
         return;
       } catch (e) {
         if (e && e.name === 'AbortError') return;
@@ -1413,9 +1413,9 @@
     }
     try {
       await navigator.clipboard.writeText(text);
-      showToast('已复制分享文案', '#34d399');
+      showToast(t('已复制分享文案'), '#34d399');
     } catch (e) {
-      showToast('请用“复制结果链接”分享', '#fbbf24');
+      showToast(t('请用“复制结果链接”分享'), '#fbbf24');
     }
   }
 
@@ -1437,14 +1437,14 @@
     const file = dataUrlToFile(els.posterPreviewImg.src, filename);
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
-        await navigator.share({ files: [file], title: '我的 MBTI 64 型海报', text: buildShareText() });
+        await navigator.share({ files: [file], title: t('我的 MBTI 64 型海报'), text: buildShareText() });
         return;
       } catch (e) {
         if (e && e.name === 'AbortError') return;
       }
     }
     els.downloadPosterBtn.click();
-    showToast('当前浏览器不支持直接分享图片，已改为下载，保存后去抖音 / 微信发', '#fbbf24');
+    showToast(t('当前浏览器不支持直接分享图片，已改为下载，保存后去抖音 / 微信发'), '#fbbf24');
   }
 
   function parseInitialUrl() {
@@ -1514,10 +1514,10 @@
   // ==================== REWARD MODAL (5 TIERS) ====================
   function renderRewardModal() {
     const rw = CONFIG.reward;
-    els.rewardDialogTitle.textContent = rw.title;
-    els.rewardDialogSub.textContent = rw.subtitle;
+    els.rewardDialogTitle.textContent = t(rw.title);
+    els.rewardDialogSub.textContent = t(rw.subtitle);
     els.rewardQrImg.src = rw.qrImage;
-    els.rewardSkipBtn.textContent = `🫶 ${rw.skipLabel}`;
+    els.rewardSkipBtn.textContent = `🫶 ${t(rw.skipLabel)}`;
 
     els.rewardTiersGrid.innerHTML = '';
     rw.tiers.forEach((tier, idx) => {
@@ -1527,18 +1527,18 @@
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', String(idx === 0));
       btn.innerHTML = `
-        <span class="reward-tier-left"><span>${tier.emoji}</span><span>${tier.name}</span></span>
-        <span class="reward-tier-price">${tier.price}</span>
+        <span class="reward-tier-left"><span>${tier.emoji}</span><span>${t(tier.name)}</span></span>
+        <span class="reward-tier-price">${t(tier.price)}</span>
       `;
       btn.addEventListener('click', () => {
         els.rewardTiersGrid.querySelectorAll('.reward-tier-btn').forEach((b, i) => {
           b.setAttribute('aria-checked', String(i === idx));
         });
-        els.rewardReplyBox.textContent = tier.reply;
+        els.rewardReplyBox.textContent = t(tier.reply);
       });
       els.rewardTiersGrid.appendChild(btn);
     });
-    els.rewardReplyBox.textContent = rw.tiers[0].reply;
+    els.rewardReplyBox.textContent = t(rw.tiers[0].reply);
   }
 
   // ==================== POSTER & GALLERY DIALOGS ====================
@@ -1546,7 +1546,7 @@
     if (!state.result) return;
     state.posterMode = posterMode;
     state.posterTheme = state.theme;
-    els.posterDialogTitle.textContent = posterMode === 'dual' ? '双人同框契合度海报' : '你的 64 型杂志海报';
+    els.posterDialogTitle.textContent = posterMode === 'dual' ? t('双人同框契合度海报') : t('你的 64 型杂志海报');
     document.querySelectorAll('.poster-theme-pill').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.posterTheme === state.posterTheme);
     });
@@ -1579,7 +1579,7 @@
       els.posterPreviewImg.style.opacity = '1';
       els.posterLoading.classList.add('hidden');
     } catch (err) {
-      els.posterLoading.textContent = '海报绘制失败，请通过线上链接打开以启用 3× Retina 高清导出。';
+      els.posterLoading.textContent = t('海报绘制失败，请通过线上链接打开以启用 3× Retina 高清导出。');
     }
   }
 
@@ -1619,14 +1619,14 @@
         const target = btn.dataset.setTheme;
         if (target === state.theme) return;
         applyTheme(target);
-        showToast(target === 'dark' ? '已切换 OLED 纯黑主题' : '已切换高亮浅色主题', target === 'dark' ? '#a78bfa' : '#fbbf24');
+        showToast(target === 'dark' ? t('已切换 OLED 纯黑主题') : t('已切换高亮浅色主题'), target === 'dark' ? '#a78bfa' : '#fbbf24');
       });
     });
 
     const toggleTheme = () => {
       const next = state.theme === 'dark' ? 'light' : 'dark';
       applyTheme(next);
-      showToast(next === 'dark' ? '已切换 OLED 纯黑主题' : '已切换高亮浅色主题', next === 'dark' ? '#a78bfa' : '#fbbf24');
+      showToast(next === 'dark' ? t('已切换 OLED 纯黑主题') : t('已切换高亮浅色主题'), next === 'dark' ? '#a78bfa' : '#fbbf24');
     };
     els.quizThemeToggleBtn.addEventListener('click', toggleTheme);
     els.tbThemeToggleBtn.addEventListener('click', toggleTheme);
@@ -1658,7 +1658,7 @@
     els.pauseCarouselBtn.addEventListener('click', () => {
       state.carouselPlaying = !state.carouselPlaying;
       els.pauseIcon.textContent = state.carouselPlaying ? '❚❚' : '▶';
-      els.pauseCarouselBtn.setAttribute('aria-label', state.carouselPlaying ? '暂停自动轮播' : '继续自动轮播');
+      els.pauseCarouselBtn.setAttribute('aria-label', state.carouselPlaying ? t('暂停自动轮播') : t('继续自动轮播'));
       resetCarouselTimer();
     });
 
@@ -1672,7 +1672,7 @@
         renderCarousel(true);
         resetCarouselTimer();
         showToast(
-          state.persona === 'gay' ? '✨ 已解锁 Plan B 全男潮男图鉴与专属题库' : `已切换「${state.persona === 'male' ? '男' : '女'}」· Plan A 经典版`,
+          state.persona === 'gay' ? t('✨ 已解锁 Plan B 全男潮男图鉴与专属题库') : t("已切换「${state.persona === 'male' ? '男' : '女'}」· Plan A 经典版", { "state.persona === 'male' ? '男' : '女'": state.persona === 'male' ? t('男') : t('女') }),
           state.persona === 'gay' ? '#c084fc' : '#38bdf8'
         );
       });
@@ -1682,7 +1682,7 @@
       tile.addEventListener('click', () => {
         state.mode = tile.dataset.mode;
         renderPersonaAndMode();
-        showToast(state.mode === '60' ? '已选快速测试 · 60 题' : '已选精准测试 · 120 题', '#a78bfa');
+        showToast(state.mode === '60' ? t('已选快速测试 · 60 题') : t('已选精准测试 · 120 题'), '#a78bfa');
       });
     });
 
@@ -1715,7 +1715,7 @@
     });
     els.resumeDiscardBtn.addEventListener('click', () => {
       clearProgress();
-      showToast('已清除未完成进度', '#94a3b8');
+      showToast(t('已清除未完成进度'), '#94a3b8');
     });
 
     // Referral Code Modal (accessible from both Landing & Result!)
@@ -1741,16 +1741,16 @@
       if (state.view === 'result' && state.result) {
         renderDualCompatibilitySection();
         els.dualMatchCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        showToast(`💘 已算出你与 ${decoded.fullCode} 的契合度：${state.dualCompat.totalScore}%`, '#f472b6');
+        showToast(t('💘 已算出你与 ${decoded.fullCode} 的契合度：${state.dualCompat.totalScore}%', { 'decoded.fullCode': decoded.fullCode, 'state.dualCompat.totalScore': state.dualCompat.totalScore }), '#f472b6');
       } else {
-        showToast(`💌 已绑定推荐人 ${decoded.fullCode}，测完立看双人契合度`, '#c084fc');
+        showToast(t('💌 已绑定推荐人 ${decoded.fullCode}，测完立看双人契合度', { 'decoded.fullCode': decoded.fullCode }), '#c084fc');
       }
     });
 
     els.clearReferrerBtn.addEventListener('click', () => {
       state.referrer = null;
       renderReferrerBanner();
-      showToast('已移除好友推荐绑定', '#94a3b8');
+      showToast(t('已移除好友推荐绑定'), '#94a3b8');
     });
 
     // Quiz Nav
@@ -1813,7 +1813,7 @@
       const curr = getActivePlan();
       state.resultPlanOverride = curr === 'planB' ? 'planA' : 'planB';
       renderResultScreen();
-      showToast(state.resultPlanOverride === 'planB' ? '已切换 Plan B 高定形象 ✨' : '已切换 Plan A 经典形象', '#c084fc');
+      showToast(state.resultPlanOverride === 'planB' ? t('已切换 Plan B 高定形象 ✨') : t('已切换 Plan A 经典形象'), '#c084fc');
     });
 
     els.retakeTestBtn.addEventListener('click', () => {
@@ -1824,9 +1824,9 @@
     els.copyMyRefCodeBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(state.result.myRefCode);
-        showToast(`已复制推荐码：${state.result.myRefCode}`, '#34d399');
+        showToast(t('已复制推荐码：${state.result.myRefCode}', { 'state.result.myRefCode': state.result.myRefCode }), '#34d399');
       } catch (e) {
-        showToast(`你的推荐码：${state.result.myRefCode}`, '#fbbf24');
+        showToast(t('你的推荐码：${state.result.myRefCode}', { 'state.result.myRefCode': state.result.myRefCode }), '#fbbf24');
       }
     });
 
@@ -1836,9 +1836,9 @@
     els.copyShareLinkBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(buildShareResultUrl());
-        showToast('结果分享链接已复制！好友点开也能直接测契合度', '#34d399');
+        showToast(t('结果分享链接已复制！好友点开也能直接测契合度'), '#34d399');
       } catch (e) {
-        showToast('请直接复制浏览器地址栏分享', '#fbbf24');
+        showToast(t('请直接复制浏览器地址栏分享'), '#fbbf24');
       }
     });
 
@@ -1856,7 +1856,7 @@
     });
     els.rewardSkipBtn.addEventListener('click', () => {
       els.rewardDialog.close();
-      showToast(CONFIG.reward.skipToast, '#fbbf24');
+      showToast(t(CONFIG.reward.skipToast), '#fbbf24');
     });
 
     // Posters
@@ -1882,7 +1882,7 @@
       document.body.appendChild(a);
       a.click();
       a.remove();
-      showToast('已触发下载，微信内请长按海报图片保存到相册', '#34d399');
+      showToast(t('已触发下载，微信内请长按海报图片保存到相册'), '#34d399');
     });
 
     els.sharePosterBtn.addEventListener('click', sharePosterFile);
@@ -1914,9 +1914,29 @@
     });
   }
 
-  function init() {
+  function rerenderCurrentView() {
+    if (state.view === 'quiz') { renderQuestion(); }
+    else if (state.view === 'tiebreaker') { renderTieBreaker(); }
+    else if (state.view === 'result' && state.result) { renderResultScreen(); }
+    else if (state.view === 'landing') {
+      renderPersonaAndMode();
+      renderCarousel(false);
+      renderReferrerBanner();
+      checkSavedProgress();
+    }
+    // 'analyzing' is transient: nothing to re-render; the result renders when ready.
+  }
+
+  async function init() {
+    if (window.MBTI_I18N && window.MBTI_I18N.init) {
+      try { await window.MBTI_I18N.init(); } catch (e) {}
+      window.MBTI_I18N.onChange(function () {
+        document.title = `${CONFIG.brandName} · ${t(CONFIG.copy.normalHeroTitle)}`;
+        rerenderCurrentView();
+      });
+    }
     els.brandTitleText.textContent = CONFIG.brandName;
-    document.title = `${CONFIG.brandName} · ${CONFIG.copy.normalHeroTitle}`;
+    document.title = `${CONFIG.brandName} · ${t(CONFIG.copy.normalHeroTitle)}`;
     els.pauseIcon.textContent = state.carouselPlaying ? '❚❚' : '▶';
 
     // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 660+ pool engine

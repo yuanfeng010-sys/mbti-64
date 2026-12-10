@@ -324,6 +324,32 @@ body[data-persona="gay"] .aurora-prism {
   transform: scale(0.93);
 }
 
+/* Language selector (9 languages, native names). Matches the pill buttons. */
+.lang-select {
+  height: 36px;
+  max-width: 132px;
+  padding: 0 8px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-1);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  text-overflow: ellipsis;
+}
+.lang-select:focus-visible {
+  outline: 2px solid var(--ink-2);
+  outline-offset: 2px;
+}
+.lang-select option {
+  color: #111;
+  background: #fff;
+}
+
 /* Prominent First-Screen OLED Pure Black / Highlight Light Toggle Pill */
 .theme-switch-pill {
   display: inline-flex;

@@ -31,17 +31,55 @@ window.MBTI_POSTER = (function () {
     ctx.closePath();
   }
 
+  // Word-aware line wrapping for poster text.
+  // CJK (Chinese / Japanese) wraps character by character, exactly as
+  // before, so zh-CN output is identical. Latin / Korean wraps at word
+  // boundaries instead of breaking mid-word; a single word wider than the
+  // whole line falls back to character splitting so it never overflows.
+  // (The greedy loop body is the same as the old char-by-char version;
+  // only the tokenisation changed, so CJK input produces the same lines.)
+  var CJK_CHAR = /[\u3000-\u303F\u3040-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF\uFF00-\uFFEF]/;
   function wrapChineseText(ctx, text, maxWidth) {
-    const chars = Array.from(text);
-    const lines = [];
-    let current = '';
-    for (let i = 0; i < chars.length; i++) {
-      const test = current + chars[i];
+    // Tokenise: one CJK char per unit; a run of non-space non-CJK chars
+    // (a Latin / Korean word, punctuation included) is one unit; each
+    // space is its own unit.
+    var chars = Array.from(text);
+    var units = [];
+    var i = 0;
+    while (i < chars.length) {
+      var ch = chars[i];
+      if (ch === ' ' || CJK_CHAR.test(ch)) {
+        units.push(ch);
+        i++;
+      } else {
+        var j = i;
+        while (j < chars.length && chars[j] !== ' ' && !CJK_CHAR.test(chars[j])) j++;
+        units.push(chars.slice(i, j).join(''));
+        i = j;
+      }
+    }
+    var lines = [];
+    var current = '';
+    var k;
+    function pushUnit(unit) {
+      var test = current + unit;
       if (ctx.measureText(test).width > maxWidth && current.length > 0) {
         lines.push(current);
-        current = chars[i];
+        current = unit;
       } else {
         current = test;
+      }
+    }
+    for (k = 0; k < units.length; k++) {
+      var unit = units[k];
+      // A single word wider than the whole line: split it character by
+      // character so it wraps instead of overflowing.
+      if (unit !== ' ' && !CJK_CHAR.test(unit)
+          && ctx.measureText(unit).width > maxWidth) {
+        var wordChars = Array.from(unit);
+        for (var w = 0; w < wordChars.length; w++) pushUnit(wordChars[w]);
+      } else {
+        pushUnit(unit);
       }
     }
     if (current) lines.push(current);
@@ -235,21 +273,21 @@ window.MBTI_POSTER = (function () {
     ctx.textAlign = 'left';
     ctx.fillStyle = ink1;
     ctx.font = `700 28px ${FONT}`;
-    ctx.fillText('六维能量分布', dX + 38, dY + 46);
+    ctx.fillText(t('六维能量分布'), dX + 38, dY + 46);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = ink3;
     ctx.font = `600 21px ${FONT}`;
-    const modeText = result.mode === '60' ? '快速 60 题版' : '精准 120 题版';
-    ctx.fillText(`${modeText} · 7 级量表`, dX + dW - 38, dY + 46);
+    const modeText = result.mode === '60' ? t('快速 60 题版') : t('精准 120 题版');
+    ctx.fillText(t('${modeText} · 7 级量表', { 'modeText': modeText }), dX + dW - 38, dY + 46);
 
     const bars = [
-      { left: 'E 外向', right: '内向 I', leftPct: result.scores.E, color: '#38bdf8' },
-      { left: 'N 直觉', right: '实感 S', leftPct: result.scores.N, color: '#a78bfa' },
-      { left: 'T 思考', right: '情感 F', leftPct: result.scores.T, color: '#34d399' },
-      { left: 'J 判断', right: '知觉 P', leftPct: result.scores.J, color: '#fbbf24' },
-      { left: 'A 果断', right: '纠结 O', leftPct: result.scores.A, color: '#f472b6' },
-      { left: 'H 温暖', right: '高冷 C', leftPct: result.scores.H, color: '#60a5fa' },
+      { left: t('E 外向'), right: t('内向 I'), leftPct: result.scores.E, color: '#38bdf8' },
+      { left: t('N 直觉'), right: t('实感 S'), leftPct: result.scores.N, color: '#a78bfa' },
+      { left: t('T 思考'), right: t('情感 F'), leftPct: result.scores.T, color: '#34d399' },
+      { left: t('J 判断'), right: t('知觉 P'), leftPct: result.scores.J, color: '#fbbf24' },
+      { left: t('A 果断'), right: t('纠结 O'), leftPct: result.scores.A, color: '#f472b6' },
+      { left: t('H 温暖'), right: t('高冷 C'), leftPct: result.scores.H, color: '#60a5fa' },
     ];
     const barTrackX = dX + 38, barTrackW = dW - 76, barTrackH = 14;
     bars.forEach((b, i) => {
@@ -294,14 +332,14 @@ window.MBTI_POSTER = (function () {
     ctx.textAlign = 'left';
     ctx.fillStyle = ink1;
     ctx.font = `700 28px ${FONT}`;
-    ctx.fillText(config.posterWatermark || 'MBTI 64 · 人格实验室', 76, fY + 52);
+    ctx.fillText(t(config.posterWatermark || t('MBTI 64 · 人格实验室')), 76, fY + 52);
 
     ctx.fillStyle = ink3;
     ctx.font = `500 20px ${FONT}`;
-    ctx.fillText(config.posterCtaText || '测测你的 64 面真实人格', 76, fY + 94);
+    ctx.fillText(t(config.posterCtaText || t('测测你的 64 面真实人格')), 76, fY + 94);
 
     // Personal Referral Code Pill on Right
-    const refText = `推荐码  ${result.myRefCode || result.fullCode}`;
+    const refText = t('推荐码  ${result.myRefCode || result.fullCode}', { 'result.myRefCode || result.fullCode': result.myRefCode || result.fullCode });
     ctx.font = `700 22px ${FONT}`;
     const rw = ctx.measureText(refText).width + 44;
     const rx = W - 76 - rw;
@@ -353,7 +391,7 @@ window.MBTI_POSTER = (function () {
     ctx.fillStyle = ink1;
     ctx.font = `700 25px ${FONT}`;
     ctx.textAlign = 'center';
-    ctx.fillText('💘 MBTI 64 · 双人契合度', 76 + 143, 107);
+    ctx.fillText(t('💘 MBTI 64 · 双人契合度'), 76 + 143, 107);
 
     ctx.fillStyle = ink3;
     ctx.font = `600 21px ${FONT}`;
@@ -496,13 +534,13 @@ window.MBTI_POSTER = (function () {
     ctx.textAlign = 'left';
     ctx.fillStyle = ink1;
     ctx.font = `700 28px ${FONT}`;
-    ctx.fillText(config.posterWatermark || 'MBTI 64 · 人格实验室', 76, fY + 50);
+    ctx.fillText(t(config.posterWatermark || t('MBTI 64 · 人格实验室')), 76, fY + 50);
 
     ctx.fillStyle = ink3;
     ctx.font = `500 20px ${FONT}`;
-    ctx.fillText(config.dualPosterCtaText || '输入推荐码测测你们的 64 型灵魂契合度', 76, fY + 90);
+    ctx.fillText(t(config.dualPosterCtaText || t('输入推荐码测测你们的 64 型灵魂契合度')), 76, fY + 90);
 
-    const codeLabel = `我的码 ${me.myRefCode}`;
+    const codeLabel = t('我的码 ${me.myRefCode}', { 'me.myRefCode': me.myRefCode });
     ctx.font = `700 22px ${FONT}`;
     const cw = ctx.measureText(codeLabel).width + 42;
     const cx = W - 76 - cw;

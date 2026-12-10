@@ -1,0 +1,751 @@
+/**
+ * MBTI 64 i18n loader + language switcher (infrastructure only).
+ *
+ * - Registry: window.MBTI_I18N (API) — language data lives in
+ *   window.MBTI_I18N['<lang>'] once the file is loaded.
+ * - Language choice: localStorage['mbti64_lang'], default 'zh-CN'.
+ * - Language files: data/i18n/<lang>.js (main site) or /data/i18n/<lang>.js
+ *   (tree-hole, served under /shudong/). Loaded dynamically; on any
+ *   failure (network, syntax error, missing data) fall back to zh-CN.
+ * - Overlays replace ONLY text/tag-class copy (tag/text/prompt/title/desc/
+ *   name/nickname/tagline/summary/keywords/strengths/blindSpots/loveStyle/
+ *   vibe/quote/badge/advice/label/short + dimNames). Never id/dim/dir/q60/
+ *   group/code/scoring fields.
+ * - t(Chinese original, vars): UI dictionary lookup. The key is the EXACT
+ *   Chinese source string (placeholders ${...} verbatim). If no dictionary
+ *   is loaded (zh-CN) or the key is absent, the key itself is returned, so
+ *   the default zh-CN path is byte-identical to before.
+ * - mood(canonicalChinese): tree-hole mood display mapping. The database
+ *   always stores the canonical Chinese mood; only the display is mapped.
+ * - listSep(): locale list separator for dimension lists (E/I、S/N …).
+ *   zh-CN / zh-TW / ja use 、; every other language uses ", ".
+ *   Call sites keep the ORIGINAL expression text as the t() vars key and
+ *   only change the computed VALUE's separator, so language-file keys
+ *   never change.
+ * - Static HTML text is translated by a DOM walk (applyStaticText) that
+ *   matches exact text nodes / aria-label / title / placeholder / alt /
+ *   meta content against the ui dict, storing originals so switching
+ *   languages twice works. It skips [data-i18n-skip] subtrees (user
+ *   nicknames, tree-hole message content) and script/style.
+ */
+(function () {
+  'use strict';
+
+  var LANGS = [
+    { code: 'zh-CN', nativeName: '简体中文' },
+    { code: 'zh-TW', nativeName: '繁體中文' },
+    { code: 'ja', nativeName: '日本語' },
+    { code: 'ko', nativeName: '한국어' },
+    { code: 'en', nativeName: 'English' },
+    { code: 'fr', nativeName: 'Français' },
+    { code: 'de', nativeName: 'Deutsch' },
+    { code: 'pt', nativeName: 'Português' },
+    { code: 'es', nativeName: 'Español' },
+  ];
+  var LANG_CODES = {};
+  LANGS.forEach(function (l) { LANG_CODES[l.code] = true; });
+
+  var STORAGE_KEY = 'mbti64_lang';
+  var LOAD_TIMEOUT_MS = 6000;
+
+  // List separator per language (dimension lists such as E/I、S/N).
+  var LIST_SEP = {
+    'zh-CN': '、', 'zh-TW': '、', 'ja': '、',
+    ko: ', ', en: ', ', fr: ', ', de: ', ', pt: ', ', es: ', ',
+  };
+
+  var current = 'zh-CN';
+  var dict = null; // current language file object (null for zh-CN)
+  var snapshot = null; // original zh-CN values, taken once before any overlay
+  var listeners = [];
+  var loadedScripts = {}; // lang code -> true (only after successful load)
+  var initPromise = null;
+
+  function isTreeholePage() {
+    try {
+      return window.location.pathname.indexOf('/shudong') === 0;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function langFileUrl(code) {
+    // Main-site pages live at the site root; the tree-hole lives under /shudong/.
+    return (isTreeholePage() ? '/data/i18n/' : 'data/i18n/') + code + '.js';
+  }
+
+  function readStoredLang() {
+    try {
+      var v = window.localStorage.getItem(STORAGE_KEY);
+      return LANG_CODES[v] ? v : 'zh-CN';
+    } catch (e) {
+      return 'zh-CN';
+    }
+  }
+
+  function getLang() { return current; }
+  function getLangs() { return LANGS.slice(); }
+  function listSep() { return LIST_SEP[current] || ', '; }
+
+  // ---------------------------------------------------------------- data maps
+  function questionMap() {
+    var map = {};
+    ['MBTI_QUESTIONS_GENERAL', 'MBTI_QUESTIONS_GAY',
+     'MBTI_EXTRA_GENERAL', 'MBTI_EXTRA_GAY'].forEach(function (name) {
+      var arr = window[name];
+      if (Array.isArray(arr)) {
+        arr.forEach(function (q) { if (q && q.id) map[q.id] = q; });
+      }
+    });
+    return map;
+  }
+
+  function agePackMap() {
+    var map = {};
+    var packs = window.MBTI_AGE_PACKS;
+    if (!packs) return map;
+    Object.keys(packs).forEach(function (bank) {
+      var byBand = packs[bank];
+      if (!byBand) return;
+      Object.keys(byBand).forEach(function (band) {
+        var items = byBand[band];
+        if (!items) return;
+        Object.keys(items).forEach(function (id) {
+          map[bank + '.' + band + '.' + id] = items[id];
+        });
+      });
+    });
+    return map;
+  }
+
+  function tiebreakerMap() {
+    var map = {};
+    var tb = window.MBTI_TIEBREAKERS;
+    if (!tb) return map;
+    ['general', 'gay'].forEach(function (bank) {
+      var byDim = tb[bank];
+      if (!byDim) return;
+      Object.keys(byDim).forEach(function (dim) {
+        var list = byDim[dim];
+        if (!Array.isArray(list)) return;
+        list.forEach(function (item) { if (item && item.id) map[item.id] = item; });
+      });
+    });
+    return map;
+  }
+
+  function isNonEmptyString(v) {
+    return typeof v === 'string' && v.length > 0;
+  }
+
+  function isStringArray(v) {
+    return Array.isArray(v) && v.every(function (x) { return typeof x === 'string'; });
+  }
+
+  // ---------------------------------------------------------------- snapshot
+  function snapshotOriginals() {
+    if (snapshot) return snapshot;
+    var s = {
+      questions: {}, agePacks: {}, tiebreakers: {},
+      dimNames: {}, profiles: { groups: {}, suffixes: {}, types: {} },
+    };
+    var qm = questionMap();
+    Object.keys(qm).forEach(function (id) {
+      s.questions[id] = { tag: qm[id].tag, text: qm[id].text };
+    });
+    var am = agePackMap();
+    Object.keys(am).forEach(function (key) {
+      s.agePacks[key] = { tag: am[key].tag, text: am[key].text };
+    });
+    var tm = tiebreakerMap();
+    Object.keys(tm).forEach(function (id) {
+      var it = tm[id];
+      // pole is deliberately NOT snapshotted: it is a scoring field that
+      // the loader never changes, so restore never needs to touch it.
+      s.tiebreakers[id] = {
+        tag: it.tag, prompt: it.prompt,
+        optionA: it.optionA ? { title: it.optionA.title, desc: it.optionA.desc } : null,
+        optionB: it.optionB ? { title: it.optionB.title, desc: it.optionB.desc } : null,
+      };
+    });
+    var tb = window.MBTI_TIEBREAKERS;
+    if (tb && tb.dimNames) {
+      Object.keys(tb.dimNames).forEach(function (code) {
+        s.dimNames[code] = tb.dimNames[code];
+      });
+    }
+    var pf = window.MBTI_PROFILES;
+    if (pf) {
+      if (pf.groups) {
+        Object.keys(pf.groups).forEach(function (code) {
+          s.profiles.groups[code] = { name: pf.groups[code].name };
+        });
+      }
+      if (pf.suffixes) {
+        Object.keys(pf.suffixes).forEach(function (code) {
+          var suf = pf.suffixes[code];
+          var snap = { short: suf.short, label: suf.label, normal: null, gay: null };
+          ['normal', 'gay'].forEach(function (mode) {
+            if (suf[mode]) {
+              snap[mode] = {
+                badge: suf[mode].badge, desc: suf[mode].desc,
+                advice: suf[mode].advice,
+              };
+            }
+          });
+          s.profiles.suffixes[code] = snap;
+        });
+      }
+      if (pf.types) {
+        Object.keys(pf.types).forEach(function (code) {
+          var ty = pf.types[code];
+          var snap = { name: ty.name, nickname: ty.nickname, normal: null, gay: null };
+          ['normal', 'gay'].forEach(function (mode) {
+            if (ty[mode]) {
+              var m = ty[mode];
+              snap[mode] = {
+                tagline: m.tagline, summary: m.summary,
+                keywords: Array.isArray(m.keywords) ? m.keywords.slice() : m.keywords,
+                strengths: Array.isArray(m.strengths) ? m.strengths.slice() : m.strengths,
+                blindSpots: Array.isArray(m.blindSpots) ? m.blindSpots.slice() : m.blindSpots,
+                loveStyle: m.loveStyle, vibe: m.vibe, quote: m.quote,
+              };
+            }
+          });
+          s.profiles.types[code] = snap;
+        });
+      }
+    }
+    snapshot = s;
+    return s;
+  }
+
+  // ---------------------------------------------------------------- apply
+  function applyString(target, field, value) {
+    if (target && isNonEmptyString(value)) target[field] = value;
+  }
+
+  function applyProfileMode(target, src) {
+    if (!target || !src) return;
+    applyString(target, 'tagline', src.tagline);
+    applyString(target, 'summary', src.summary);
+    if (isStringArray(src.keywords) && Array.isArray(target.keywords)
+        && src.keywords.length === target.keywords.length) {
+      target.keywords = src.keywords.slice();
+    }
+    if (isStringArray(src.strengths) && Array.isArray(target.strengths)
+        && src.strengths.length === target.strengths.length) {
+      target.strengths = src.strengths.slice();
+    }
+    if (isStringArray(src.blindSpots) && Array.isArray(target.blindSpots)
+        && src.blindSpots.length === target.blindSpots.length) {
+      target.blindSpots = src.blindSpots.slice();
+    }
+    applyString(target, 'loveStyle', src.loveStyle);
+    applyString(target, 'vibe', src.vibe);
+    applyString(target, 'quote', src.quote);
+  }
+
+  function applyLangData(data) {
+    if (!data) return;
+    var qm = questionMap();
+    if (data.questions) {
+      Object.keys(data.questions).forEach(function (id) {
+        var q = qm[id];
+        var tr = data.questions[id];
+        if (!q || !tr) return;
+        applyString(q, 'tag', tr.tag);
+        applyString(q, 'text', tr.text);
+      });
+    }
+    var am = agePackMap();
+    if (data.agePacks) {
+      Object.keys(data.agePacks).forEach(function (key) {
+        var pack = am[key];
+        var tr = data.agePacks[key];
+        if (!pack || !tr) return;
+        applyString(pack, 'tag', tr.tag);
+        applyString(pack, 'text', tr.text);
+      });
+    }
+    var tm = tiebreakerMap();
+    if (data.tiebreakers) {
+      Object.keys(data.tiebreakers).forEach(function (id) {
+        var item = tm[id];
+        var tr = data.tiebreakers[id];
+        if (!item || !tr) return;
+        // RED LINE: optionA/optionB pole (1 / -1) is a scoring field.
+        // It is read from the SOURCE file only and is NEVER taken from a
+        // translation file (ko.js copies it; the other seven do not) and
+        // never overwritten or dropped. Only tag / prompt / title / desc
+        // are merged here.
+        applyString(item, 'tag', tr.tag);
+        applyString(item, 'prompt', tr.prompt);
+        if (tr.optionA && item.optionA) {
+          applyString(item.optionA, 'title', tr.optionA.title);
+          applyString(item.optionA, 'desc', tr.optionA.desc);
+        }
+        if (tr.optionB && item.optionB) {
+          applyString(item.optionB, 'title', tr.optionB.title);
+          applyString(item.optionB, 'desc', tr.optionB.desc);
+        }
+      });
+    }
+    var tb = window.MBTI_TIEBREAKERS;
+    if (data.dimNames && tb && tb.dimNames) {
+      Object.keys(data.dimNames).forEach(function (code) {
+        applyString(tb.dimNames, code, data.dimNames[code]);
+      });
+    }
+    var pf = window.MBTI_PROFILES;
+    if (data.profiles && pf) {
+      if (data.profiles.groups && pf.groups) {
+        Object.keys(data.profiles.groups).forEach(function (code) {
+          if (pf.groups[code]) {
+            applyString(pf.groups[code], 'name', data.profiles.groups[code].name);
+          }
+        });
+      }
+      if (data.profiles.suffixes && pf.suffixes) {
+        Object.keys(data.profiles.suffixes).forEach(function (code) {
+          var suf = pf.suffixes[code];
+          var tr = data.profiles.suffixes[code];
+          if (!suf || !tr) return;
+          applyString(suf, 'short', tr.short);
+          applyString(suf, 'label', tr.label);
+          applyProfileMode(suf.normal, tr.normal);
+          applyProfileMode(suf.gay, tr.gay);
+        });
+      }
+      if (data.profiles.types && pf.types) {
+        Object.keys(data.profiles.types).forEach(function (code) {
+          var ty = pf.types[code];
+          var tr = data.profiles.types[code];
+          if (!ty || !tr) return;
+          applyString(ty, 'name', tr.name);
+          applyString(ty, 'nickname', tr.nickname);
+          applyProfileMode(ty.normal, tr.normal);
+          applyProfileMode(ty.gay, tr.gay);
+        });
+      }
+    }
+  }
+
+  function restoreOriginals() {
+    if (!snapshot) return;
+    var s = snapshot;
+    var qm = questionMap();
+    Object.keys(s.questions).forEach(function (id) {
+      if (qm[id]) { qm[id].tag = s.questions[id].tag; qm[id].text = s.questions[id].text; }
+    });
+    var am = agePackMap();
+    Object.keys(s.agePacks).forEach(function (key) {
+      if (am[key]) { am[key].tag = s.agePacks[key].tag; am[key].text = s.agePacks[key].text; }
+    });
+    var tm = tiebreakerMap();
+    Object.keys(s.tiebreakers).forEach(function (id) {
+      var item = tm[id];
+      var snap = s.tiebreakers[id];
+      if (!item || !snap) return;
+      item.tag = snap.tag;
+      item.prompt = snap.prompt;
+      if (item.optionA && snap.optionA) {
+        item.optionA.title = snap.optionA.title;
+        item.optionA.desc = snap.optionA.desc;
+      }
+      if (item.optionB && snap.optionB) {
+        item.optionB.title = snap.optionB.title;
+        item.optionB.desc = snap.optionB.desc;
+      }
+    });
+    var tb = window.MBTI_TIEBREAKERS;
+    if (tb && tb.dimNames) {
+      Object.keys(s.dimNames).forEach(function (code) {
+        tb.dimNames[code] = s.dimNames[code];
+      });
+    }
+    var pf = window.MBTI_PROFILES;
+    if (pf) {
+      if (pf.groups) {
+        Object.keys(s.profiles.groups).forEach(function (code) {
+          if (pf.groups[code]) pf.groups[code].name = s.profiles.groups[code].name;
+        });
+      }
+      if (pf.suffixes) {
+        Object.keys(s.profiles.suffixes).forEach(function (code) {
+          var suf = pf.suffixes[code];
+          var snap = s.profiles.suffixes[code];
+          if (!suf || !snap) return;
+          suf.short = snap.short;
+          suf.label = snap.label;
+          ['normal', 'gay'].forEach(function (mode) {
+            if (suf[mode] && snap[mode]) {
+              suf[mode].badge = snap[mode].badge;
+              suf[mode].desc = snap[mode].desc;
+              suf[mode].advice = snap[mode].advice;
+            }
+          });
+        });
+      }
+      if (pf.types) {
+        Object.keys(s.profiles.types).forEach(function (code) {
+          var ty = pf.types[code];
+          var snap = s.profiles.types[code];
+          if (!ty || !snap) return;
+          ty.name = snap.name;
+          ty.nickname = snap.nickname;
+          ['normal', 'gay'].forEach(function (mode) {
+            if (ty[mode] && snap[mode]) {
+              var m = ty[mode], sm = snap[mode];
+              m.tagline = sm.tagline;
+              m.summary = sm.summary;
+              if (Array.isArray(sm.keywords)) m.keywords = sm.keywords.slice();
+              if (Array.isArray(sm.strengths)) m.strengths = sm.strengths.slice();
+              if (Array.isArray(sm.blindSpots)) m.blindSpots = sm.blindSpots.slice();
+              m.loveStyle = sm.loveStyle;
+              m.vibe = sm.vibe;
+              m.quote = sm.quote;
+            }
+          });
+        });
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------- loading
+  function loadLangFile(code) {
+    return new Promise(function (resolve) {
+      if (loadedScripts[code]) {
+        var cached = window.MBTI_I18N && window.MBTI_I18N[code];
+        resolve(cached || null);
+        return;
+      }
+      var done = false;
+      var timer = setTimeout(function () { finish(null); }, LOAD_TIMEOUT_MS);
+      function finish(data) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        if (data) loadedScripts[code] = true;
+        resolve(data || null);
+      }
+      try {
+        var script = document.createElement('script');
+        script.src = langFileUrl(code);
+        script.async = true;
+        script.onload = function () {
+          var data = window.MBTI_I18N && window.MBTI_I18N[code];
+          // A file that loads but has a syntax error (or wrong shape) leaves
+          // no data behind; that is a load failure, not a success.
+          finish(data && typeof data === 'object' ? data : null);
+        };
+        script.onerror = function () { finish(null); };
+        document.head.appendChild(script);
+      } catch (e) {
+        finish(null);
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------- t / mood
+  function hasOwn(obj, key) {
+    return Object.prototype.hasOwnProperty.call(obj, key);
+  }
+
+  function lookup(key) {
+    if (!dict) return null;
+    var ui = dict.ui || {};
+    var th = dict.treehole || {};
+    if (isTreeholePage()) {
+      if (th.ui && hasOwn(th.ui, key)) return th.ui[key];
+      if (th.moods && hasOwn(th.moods, key)) return th.moods[key];
+      if (hasOwn(ui, key)) return ui[key];
+    } else {
+      if (hasOwn(ui, key)) return ui[key];
+      if (th.ui && hasOwn(th.ui, key)) return th.ui[key];
+    }
+    return null;
+  }
+
+  function t(key, vars) {
+    var s = key;
+    if (typeof key !== 'string') return key;
+    var found = lookup(key);
+    if (found !== null && found !== undefined) s = found;
+    if (vars) {
+      s = String(s).replace(/\$\{([^}]+)\}/g, function (m, name) {
+        return hasOwn(vars, name) ? vars[name] : m;
+      });
+    }
+    return s;
+  }
+
+  // Tree-hole mood display: canonical Chinese mood -> translated mood.
+  // The database always keeps the canonical Chinese value.
+  function mood(canonical) {
+    if (dict && dict.treehole && dict.treehole.moods
+        && hasOwn(dict.treehole.moods, canonical)) {
+      return dict.treehole.moods[canonical];
+    }
+    return canonical;
+  }
+
+  // ---------------------------------------------------------------- static text
+  // The DOM walk translates STATIC HTML text only. JS-rendered text is
+  // owned by the t() calls / data overlays and must never be touched here,
+  // so a node is only translated when:
+  //   (a) its stored original is a UI-dictionary key in some loaded
+  //       language (otherwise it is not static copy — e.g. a JS-rendered
+  //       value), and
+  //   (b) its current text is either that original or a walk-translation
+  //       of it under some loaded language (otherwise JS has replaced the
+  //       content since, and JS owns it).
+  // This keeps the walk from double-translating overlaid content such as
+  // a question tag or a result group pill whose placeholder happens to
+  // also be a UI key.
+  var textOriginals = new Map(); // Text node -> original text
+
+  function translateStaticString(s) {
+    var found = lookup(s);
+    return found !== null && found !== undefined ? found : s;
+  }
+
+  function dictFor(code) {
+    return window.MBTI_I18N ? window.MBTI_I18N[code] : null;
+  }
+
+  function lookupInDict(d, key) {
+    if (!d) return null;
+    if (d.ui && hasOwn(d.ui, key)) return d.ui[key];
+    if (d.treehole && d.treehole.ui && hasOwn(d.treehole.ui, key)) {
+      return d.treehole.ui[key];
+    }
+    if (d.treehole && d.treehole.moods && hasOwn(d.treehole.moods, key)) {
+      return d.treehole.moods[key];
+    }
+    return null;
+  }
+
+  function isUiKey(key) {
+    for (var i = 0; i < LANGS.length; i++) {
+      if (lookupInDict(dictFor(LANGS[i].code), key) !== null) return true;
+    }
+    return false;
+  }
+
+  function isWalkTranslation(orig, text) {
+    for (var i = 0; i < LANGS.length; i++) {
+      var tr = lookupInDict(dictFor(LANGS[i].code), orig);
+      if (tr !== null && tr === text) return true;
+    }
+    return false;
+  }
+
+  // Returns the text to set for a static string, or null to leave it alone.
+  function walkTarget(orig, current) {
+    var trimmed = orig.trim();
+    if (!trimmed) return null;
+    if (!isUiKey(trimmed)) return null;
+    if (current !== trimmed && !isWalkTranslation(trimmed, current)) {
+      return null; // JS replaced the content; JS owns this node.
+    }
+    if (dict === null) return trimmed;
+    var tr = lookup(trimmed);
+    return tr !== null && tr !== undefined ? tr : trimmed;
+  }
+
+  function applyStaticText(root) {
+    root = root || document;
+    var doc = root.ownerDocument || document;
+    var walker;
+    try {
+      walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: function (node) {
+          var p = node.parentElement;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          var tag = p.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE') return NodeFilter.FILTER_REJECT;
+          if (p.closest('[data-i18n-skip]')) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      });
+    } catch (e) {
+      return;
+    }
+    var nodes = [];
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    nodes.forEach(function (textNode) {
+      var orig = textOriginals.get(textNode);
+      if (orig === undefined) {
+        orig = textNode.nodeValue;
+        textOriginals.set(textNode, orig);
+      }
+      // Preserve surrounding whitespace of the stored original.
+      var lead = orig.slice(0, orig.length - orig.trimStart().length);
+      var trail = orig.slice(orig.trimEnd().length);
+      var target = walkTarget(orig, (textNode.nodeValue || '').trim());
+      if (target === null) return;
+      var next = lead + target + trail;
+      if (textNode.nodeValue !== next) textNode.nodeValue = next;
+    });
+
+    // Attributes: aria-label / title / placeholder / alt + meta content.
+    var els = root.querySelectorAll
+      ? root.querySelectorAll('[aria-label], [title], [placeholder], [alt], meta[content]')
+      : [];
+    Array.prototype.forEach.call(els, function (el) {
+      if (el.closest('[data-i18n-skip]')) return;
+      var attrs = ['aria-label', 'title', 'placeholder', 'alt'];
+      if (el.tagName === 'META') attrs = ['content'];
+      attrs.forEach(function (attr) {
+        var val = el.getAttribute(attr);
+        if (!val) return;
+        var dataKey = 'data-i18n-orig-' + attr;
+        var orig = el.getAttribute(dataKey);
+        if (orig === null) {
+          el.setAttribute(dataKey, val);
+          orig = val;
+        }
+        var target = walkTarget(orig, val);
+        if (target === null) return;
+        if (el.getAttribute(attr) !== target) el.setAttribute(attr, target);
+      });
+    });
+
+    // <title>
+    var titleEl = doc.querySelector('title');
+    if (titleEl) {
+      var titleOrig = titleEl.getAttribute('data-i18n-orig-title');
+      if (titleOrig === null) {
+        titleOrig = titleEl.textContent;
+        titleEl.setAttribute('data-i18n-orig-title', titleOrig);
+      }
+      var titleTarget = walkTarget(titleOrig, titleEl.textContent);
+      if (titleTarget !== null && titleEl.textContent !== titleTarget) {
+        titleEl.textContent = titleTarget;
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------- selectors
+  function syncHtmlLang() {
+    try {
+      document.documentElement.setAttribute('lang', current);
+    } catch (e) {}
+  }
+
+  function syncSelectors() {
+    try {
+      var selects = document.querySelectorAll('select.lang-select');
+      Array.prototype.forEach.call(selects, function (sel) {
+        if (sel.value !== current) sel.value = current;
+      });
+    } catch (e) {}
+  }
+
+  function bindSelectors() {
+    try {
+      var selects = document.querySelectorAll('select.lang-select');
+      Array.prototype.forEach.call(selects, function (sel) {
+        if (sel.dataset.i18nBound) return;
+        sel.dataset.i18nBound = '1';
+        sel.addEventListener('change', function () {
+          setLang(sel.value);
+        });
+      });
+    } catch (e) {}
+  }
+
+  // ---------------------------------------------------------------- init / switch
+  function notifyChange() {
+    listeners.slice().forEach(function (fn) {
+      try { fn(current); } catch (e) {}
+    });
+    applyStaticText(document);
+  }
+
+  function init() {
+    if (initPromise) return initPromise;
+    initPromise = (async function () {
+      current = readStoredLang();
+      snapshotOriginals();
+      if (current !== 'zh-CN') {
+        var data = await loadLangFile(current);
+        if (data) {
+          dict = data;
+          applyLangData(data);
+        } else {
+          current = 'zh-CN';
+          dict = null;
+        }
+      }
+      syncHtmlLang();
+      bindSelectors();
+      syncSelectors();
+      return current;
+    })();
+    return initPromise;
+  }
+
+  function setLang(code) {
+    if (!LANG_CODES[code]) code = 'zh-CN';
+    if (code === current && (code === 'zh-CN' ? dict === null : dict !== null)) {
+      syncSelectors();
+      return Promise.resolve(current);
+    }
+    return (async function () {
+      snapshotOriginals();
+      if (code === 'zh-CN') {
+        dict = null;
+        restoreOriginals();
+      } else {
+        var data = await loadLangFile(code);
+        if (data) {
+          dict = data;
+          restoreOriginals();
+          applyLangData(data);
+        } else {
+          code = 'zh-CN';
+          dict = null;
+          restoreOriginals();
+        }
+      }
+      current = code;
+      try { window.localStorage.setItem(STORAGE_KEY, code); } catch (e) {}
+      syncHtmlLang();
+      syncSelectors();
+      notifyChange();
+      return current;
+    })();
+  }
+
+  function onChange(fn) {
+    if (typeof fn === 'function') listeners.push(fn);
+  }
+
+  // If this script ever loads before the selects exist, bind them once the
+  // document is ready (normally they already exist: this file loads at the
+  // end of <body>).
+  if (typeof document !== 'undefined' && document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      bindSelectors();
+      syncSelectors();
+    });
+  }
+
+  // API object. Language files assign window.MBTI_I18N['<lang>'] onto it.
+  window.MBTI_I18N = window.MBTI_I18N || {};
+  window.MBTI_I18N.LANGS = LANGS;
+  window.MBTI_I18N.getLang = getLang;
+  window.MBTI_I18N.getLangs = getLangs;
+  window.MBTI_I18N.init = init;
+  window.MBTI_I18N.setLang = setLang;
+  window.MBTI_I18N.onChange = onChange;
+  window.MBTI_I18N.t = t;
+  window.MBTI_I18N.mood = mood;
+  window.MBTI_I18N.listSep = listSep;
+  window.MBTI_I18N.applyStaticText = applyStaticText;
+  window.MBTI_I18N.isTreeholePage = isTreeholePage;
+  window.t = t;
+})();

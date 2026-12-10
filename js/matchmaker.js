@@ -209,24 +209,24 @@ window.MBTI_MATCHMAKER = (function () {
 
     // 结合身份/取向的红娘总结语
     const orientationLabel = isGay
-      ? 'Gay 专属天菜画像（Plan B 审美气场）'
+      ? t('Gay 专属天菜画像（Plan B 审美气场）')
       : result.persona === 'female'
-      ? '专属理想伴侣画像（女性视角）'
-      : '专属理想伴侣画像（男性视角）';
+      ? t('专属理想伴侣画像（女性视角）')
+      : t('专属理想伴侣画像（男性视角）');
 
     const cautionProfile = profiles.types[pairRule.caution];
 
     return {
       orientationLabel,
-      userStageLabel: `${ageObj.label} · ${occObj.icon} ${occObj.label}`,
+      userStageLabel: `${t(ageObj.label)} · ${occObj.icon} ${t(occObj.label)}`,
       topMatches,
       recommendedCareers,
-      careerReason: careerRule.reason,
-      idealAgeText,
-      mindsetTip: suffixRule.mindsetTip,
+      careerReason: t(careerRule.reason),
+      idealAgeText: t(idealAgeText),
+      mindsetTip: t(suffixRule.mindsetTip),
       cautionType: pairRule.caution,
       cautionName: cautionProfile.name,
-      cautionReason: pairRule.cautionReason,
+      cautionReason: t(pairRule.cautionReason),
     };
   }
 
@@ -300,12 +300,12 @@ window.MBTI_MATCHMAKER = (function () {
     // 加权总分
     const totalScore = Math.round(cognitive * 0.42 + mindset * 0.26 + lifestyle * 0.18 + vibe * 0.14);
 
-    let tierTitle = '高甜默契拍档';
-    if (totalScore >= 93) tierTitle = bothGay ? '宿命级灵魂天菜 ✨' : '宿命级灵魂共振 ✨';
-    else if (totalScore >= 87) tierTitle = '双向奔赴高甜局 💘';
-    else if (totalScore >= 80) tierTitle = '互补升温潜力股 🌙';
-    else if (totalScore >= 73) tierTitle = '反差感拉扯火花 ⚡';
-    else tierTitle = '越磨越懂的慢热局 🥂';
+    let tierTitle = t('高甜默契拍档');
+    if (totalScore >= 93) tierTitle = bothGay ? t('宿命级灵魂天菜 ✨') : t('宿命级灵魂共振 ✨');
+    else if (totalScore >= 87) tierTitle = t('双向奔赴高甜局 💘');
+    else if (totalScore >= 80) tierTitle = t('互补升温潜力股 🌙');
+    else if (totalScore >= 73) tierTitle = t('反差感拉扯火花 ⚡');
+    else tierTitle = t('越磨越懂的慢热局 🥂');
 
     const meName = profiles.types[me.baseType].name;
     const otName = profiles.types[other.baseType].name;
@@ -314,23 +314,23 @@ window.MBTI_MATCHMAKER = (function () {
     // 定制红娘双人锐评
     let verdict = '';
     if (totalScore >= 91) {
-      verdict = `你的 ${me.fullCode}（${meName}）遇上 ${otLabel}（${otName}），属于极其稀缺的高能化学反应！思维频道天然对齐，加上 ${me.suffix} 与 ${other.suffix} 的情绪互补，聊天几乎不会冷场，越深交越容易上头。`;
+      verdict = t('你的 ${me.fullCode}（${meName}）遇上 ${otLabel}（${otName}），属于极其稀缺的高能化学反应！思维频道天然对齐，加上 ${me.suffix} 与 ${other.suffix} 的情绪互补，聊天几乎不会冷场，越深交越容易上头。', { 'me.fullCode': me.fullCode, meName, otLabel, otName, 'me.suffix': me.suffix, 'other.suffix': other.suffix });
     } else if (totalScore >= 82) {
-      verdict = `${me.fullCode} 与 ${otLabel} 是一组很有质感与张力的组合：你们既保留了各自独立的审美与生活节奏，又能在关键时刻稳稳接住对方的情绪软肋，非常适合一起探索世界与共同成长。`;
+      verdict = t('${me.fullCode} 与 ${otLabel} 是一组很有质感与张力的组合：你们既保留了各自独立的审美与生活节奏，又能在关键时刻稳稳接住对方的情绪软肋，非常适合一起探索世界与共同成长。', { 'me.fullCode': me.fullCode, otLabel });
     } else {
-      verdict = `你们属于极具“反差魅力”的碰撞组合！${meName} 的行事逻辑与 ${otName} 截然不同——前期可能会觉得对方有点难捉摸，但只要多给彼此一点耐心沟通边界，反而能互相打开全新视野。`;
+      verdict = t('你们属于极具“反差魅力”的碰撞组合！${meName} 的行事逻辑与 ${otName} 截然不同——前期可能会觉得对方有点难捉摸，但只要多给彼此一点耐心沟通边界，反而能互相打开全新视野。', { meName, otName });
     }
 
     // 约会/相处建议
     let datingTip = '';
     if (meA === 'O' && otA === 'O') {
-      datingTip = '相处秘籍：你们俩都属于心里戏偏多的细腻派，遇到小误会千万别互相猜心，直接把想说的话温柔讲出来就能立刻破冰。';
+      datingTip = t('相处秘籍：你们俩都属于心里戏偏多的细腻派，遇到小误会千万别互相猜心，直接把想说的话温柔讲出来就能立刻破冰。');
     } else if (meH === 'C' && otH === 'C') {
-      datingTip = '相处秘籍：两位都是自带清冷气场的慢热体面人，谁先主动多迈出半步约一顿微醺晚餐，关系就会瞬间升温。';
+      datingTip = t('相处秘籍：两位都是自带清冷气场的慢热体面人，谁先主动多迈出半步约一顿微醺晚餐，关系就会瞬间升温。');
     } else if (bothGay) {
-      datingTip = '红娘支招：把双人海报直接甩给对方看！从共同喜欢的音乐、电影或约一家氛围感小馆切入，很容易一拍即合。';
+      datingTip = t('红娘支招：把双人海报直接甩给对方看！从共同喜欢的音乐、电影或约一家氛围感小馆切入，很容易一拍即合。');
     } else {
-      datingTip = '红娘支招：分享你们的双人匹配海报给对方聊聊哪一条最准，是最自然又不尴尬的破冰开场白。';
+      datingTip = t('红娘支招：分享你们的双人匹配海报给对方聊聊哪一条最准，是最自然又不尴尬的破冰开场白。');
     }
 
     return {
@@ -340,10 +340,10 @@ window.MBTI_MATCHMAKER = (function () {
       datingTip,
       bothGay,
       subScores: [
-        { label: '人格化学反应', score: cognitive, color: '#a78bfa' },
-        { label: '64型情绪接住', score: mindset, color: '#f472b6' },
-        { label: '职业与生活步调', score: lifestyle, color: '#38bdf8' },
-        { label: '气场与审美共鸣', score: vibe, color: '#34d399' },
+        { label: t('人格化学反应'), score: cognitive, color: '#a78bfa' },
+        { label: t('64型情绪接住'), score: mindset, color: '#f472b6' },
+        { label: t('职业与生活步调'), score: lifestyle, color: '#38bdf8' },
+        { label: t('气场与审美共鸣'), score: vibe, color: '#34d399' },
       ],
     };
   }
