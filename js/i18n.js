@@ -77,7 +77,7 @@
 
   function langFileUrl(code) {
     // Main-site pages live at the site root; the tree-hole lives under /shudong/.
-    return (isTreeholePage() ? '/data/i18n/' : 'data/i18n/') + code + '.js?v=2.8.1';
+    return (isTreeholePage() ? '/data/i18n/' : 'data/i18n/') + code + '.js?v=2.8.2';
   }
 
   function readStoredLang() {
