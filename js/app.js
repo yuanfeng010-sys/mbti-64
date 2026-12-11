@@ -29,7 +29,7 @@
   const STATS_RESULTS_URL = '/shudong/api/stats/results';
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
-  const ASSET_V = '?v=2.8.3'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
+  const ASSET_V = '?v=2.8.4'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
   const ARTICLES_URL = 'data/articles.js' + ASSET_V;
   const TYPEDEEP_URL = 'data/type-deep.js' + ASSET_V;
   const ROLEDEEP_URL = 'data/role-deep.js' + ASSET_V;
@@ -925,11 +925,11 @@
 
     const dimsOrder = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
     const isQuick = mode === '60';
-    const targetPerPole = isQuick ? 5 : 10; // 每维正反向各 5（60题）或各 10（120题）
-    const targetAdult = adultOn === false ? 0 : (isQuick ? 5 : 10); // 成人配额：60题=5、120题=10；开关关闭时为 0
+    const targetPerPole = isQuick ? 8 : 16; // 每维正反向各 5（60题）或各 10（120题）
+    const targetAdult = adultOn === false ? 0 : (isQuick ? 8 : 16); // 成人配额：60题=8、120题=16；开关关闭时为 0
 
     // 1. 分层随机抽取精确数量的成人/亲密话题（尽量覆盖不同维度且平衡正反）
-    // 选了角色时，成人配额至少一半优先从角色题包抽（60 题 ≥3、120 题 ≥5）
+    // 选了角色时，成人配额至少一半优先从角色题包抽（60 题 ≥4、120 题 ≥8）
     const pickedAdults = [];
     const adultBucketCounts = {};
     const shuffledDims = shuffleArray(dimsOrder);
