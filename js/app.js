@@ -19,6 +19,7 @@
   const ROLE_LABELS = { top: '1 · 攻', versatile: '0.5 · 互攻', bottom: '0 · 受' };
   const REL_BANK = window.MBTI_QUESTIONS_RELSTATUS || {};
   const FEMALE_BANK = window.MBTI_QUESTIONS_FEMALE || [];
+  const MALE_BANK = window.MBTI_QUESTIONS_MALE || [];
   const REL_LABELS = { single: '单身', dating: '恋爱中', married: '已婚', divorced: '离异' };
 
   const STORAGE_KEY = 'mbti64_progress_v4';
@@ -29,7 +30,7 @@
   const STATS_RESULTS_URL = '/shudong/api/stats/results';
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
-  const ASSET_V = '?v=2.8.4'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
+  const ASSET_V = '?v=2.8.5'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
   const ARTICLES_URL = 'data/articles.js' + ASSET_V;
   const TYPEDEEP_URL = 'data/type-deep.js' + ASSET_V;
   const ROLEDEEP_URL = 'data/role-deep.js' + ASSET_V;
@@ -873,7 +874,7 @@
     });
   }
 
-  // ==================== STRATIFIED RANDOM SAMPLER (2040+ POOL + EXACT 10/5 ADULT QUOTA) ====================
+  // ==================== STRATIFIED RANDOM SAMPLER (2064+ POOL + EXACT 16/8 ADULT QUOTA) ====================
   function shuffleArray(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -909,7 +910,11 @@
     const adaptedFemale = persona === 'female'
       ? FEMALE_BANK.map((q) => ({ ...q, isAgeAdapted: false, isFemale: true }))
       : [];
-    return adaptedBase.concat(adaptedExtra, adaptedOcc, adaptedRole, adaptedFemale);
+    // 男性专属成人题包：仅 persona=male 并入（拷贝打标记），female/gay 不并入
+    const adaptedMale = persona === 'male'
+      ? MALE_BANK.map((q) => ({ ...q, isAgeAdapted: false, isMale: true }))
+      : [];
+    return adaptedBase.concat(adaptedExtra, adaptedOcc, adaptedRole, adaptedFemale, adaptedMale);
   }
 
   function buildQuestionSet(persona, mode, ageId, savedQuestionIds = null, occId = null, role = null, relStatus = null, adultOn = true) {
@@ -925,7 +930,7 @@
 
     const dimsOrder = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
     const isQuick = mode === '60';
-    const targetPerPole = isQuick ? 8 : 16; // 每维正反向各 5（60题）或各 10（120题）
+    const targetPerPole = isQuick ? 5 : 10; // 每维正反向各 5（60题）或各 10（120题）
     const targetAdult = adultOn === false ? 0 : (isQuick ? 8 : 16); // 成人配额：60题=8、120题=16；开关关闭时为 0
 
     // 1. 分层随机抽取精确数量的成人/亲密话题（尽量覆盖不同维度且平衡正反）
@@ -3762,7 +3767,7 @@
     syncPlayback();
     setupDepth();
 
-    // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 2040+ pool engine
+    // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 2064+ pool engine
     try {
       localStorage.removeItem('mbti64_progress_v1');
       localStorage.removeItem('mbti64_progress_v2');

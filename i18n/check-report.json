@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-11T20:06:16.295Z",
+  "generated": "2026-12-11T20:08:22.184Z",
   "languages": {
     "zh-TW": {
       "parseable": true,
       "counts": {
-        "questions": 2040,
+        "questions": 2064,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -28,7 +28,7 @@
     "ja": {
       "parseable": true,
       "counts": {
-        "questions": 2040,
+        "questions": 2064,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -52,7 +52,7 @@
     "ko": {
       "parseable": true,
       "counts": {
-        "questions": 2040,
+        "questions": 2064,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -76,7 +76,7 @@
     "en": {
       "parseable": true,
       "counts": {
-        "questions": 2040,
+        "questions": 2064,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -100,7 +100,7 @@
     "fr": {
       "parseable": true,
       "counts": {
-        "questions": 2040,
+        "questions": 2064,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -124,7 +124,7 @@
     "de": {
       "parseable": true,
       "counts": {
-        "questions": 2040,
+        "questions": 2064,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -148,7 +148,7 @@
     "pt": {
       "parseable": true,
       "counts": {
-        "questions": 2040,
+        "questions": 2064,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -172,7 +172,7 @@
     "es": {
       "parseable": true,
       "counts": {
-        "questions": 2040,
+        "questions": 2064,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -210,7 +210,7 @@
   },
   "adultPacks": {
     "packs": 8,
-    "questions": 228,
+    "questions": 252,
     "problems": []
   },
   "deep": {

@@ -3,8 +3,8 @@
 // Usage: node i18n/check.mjs
 // - Stubs a window/document, loads the Chinese source data + the real
 //   js/i18n.js + the 8 language files.
-// - Per language asserts: questions=2040 (528 base + 36 gay adult extra
-//   + 1248 occupation-pack + 108 role-pack + 96 relstatus-pack + 24 female-pack),
+// - Per language asserts: questions=2064 (528 base + 36 gay adult extra
+//   + 1248 occupation-pack + 108 role-pack + 96 relstatus-pack + 24 female-pack + 24 male-pack),
 //   agePacks=96, tiebreakers=36
 //   (each with non-empty tag + prompt + optionA/B title/desc), dimNames=6,
 //   types=16, suffixes=4, groups=4, moods=6.
@@ -40,7 +40,7 @@ const SOURCE_FILES = [
   'data/questions-general.js', 'data/questions-gay.js',
   'data/questions-extra-general.js', 'data/questions-extra-gay.js',
   'data/questions-occupation.js',
-  'data/questions-role.js', 'data/questions-relstatus.js', 'data/questions-female.js',
+  'data/questions-role.js', 'data/questions-relstatus.js', 'data/questions-female.js', 'data/questions-male.js',
   'data/questions-age-packs.js', 'data/tiebreakers.js', 'data/profiles.js',
 ];
 
@@ -177,6 +177,7 @@ function adultPackQuestions(sb) {
   const rel = sb.MBTI_QUESTIONS_RELSTATUS || {};
   for (const k of Object.keys(rel)) for (const q of rel[k] || []) out.push({ pack: 'relstatus/' + k, q });
   for (const q of sb.MBTI_QUESTIONS_FEMALE || []) out.push({ pack: 'female', q });
+  for (const q of sb.MBTI_QUESTIONS_MALE || []) out.push({ pack: 'male', q });
   return out;
 }
 function validateAdultPacks(sb) {
@@ -215,23 +216,25 @@ function validateAdultPacks(sb) {
       if (!keys.includes(k)) problems.push(globalName + ' unexpected pack: ' + k);
     }
   }
-  const fem = sb.MBTI_QUESTIONS_FEMALE;
-  if (!Array.isArray(fem)) problems.push('MBTI_QUESTIONS_FEMALE missing');
-  else {
-    if (fem.length !== 24) problems.push('female = ' + fem.length + ', expected 24');
-    const buckets = {};
-    for (const q of fem) {
-      const key = q.dim + '_' + q.dir;
-      buckets[key] = (buckets[key] || 0) + 1;
-      if (!q.id || !q.tag || !q.text) problems.push('female incomplete: ' + q.id);
-      if (q.adult !== true) problems.push('female must carry adult:true: ' + q.id);
-      if (q.q60) problems.push('female must not carry q60: ' + q.id);
-      if (seen.has(q.id)) problems.push('female id conflict: ' + q.id);
-      seen.add(q.id);
-    }
-    for (const dim of dims) for (const dir of [1, -1]) {
-      const n = buckets[dim + '_' + dir] || 0;
-      if (n !== 2) problems.push('female bucket ' + dim + '_' + dir + ' = ' + n + ', expected 2');
+  for (const [globalName, label] of [['MBTI_QUESTIONS_FEMALE', 'female'], ['MBTI_QUESTIONS_MALE', 'male']]) {
+    const pack = sb[globalName];
+    if (!Array.isArray(pack)) problems.push(globalName + ' missing');
+    else {
+      if (pack.length !== 24) problems.push(label + ' = ' + pack.length + ', expected 24');
+      const buckets = {};
+      for (const q of pack) {
+        const key = q.dim + '_' + q.dir;
+        buckets[key] = (buckets[key] || 0) + 1;
+        if (!q.id || !q.tag || !q.text) problems.push(label + ' incomplete: ' + q.id);
+        if (q.adult !== true) problems.push(label + ' must carry adult:true: ' + q.id);
+        if (q.q60) problems.push(label + ' must not carry q60: ' + q.id);
+        if (seen.has(q.id)) problems.push(label + ' id conflict: ' + q.id);
+        seen.add(q.id);
+      }
+      for (const dim of dims) for (const dir of [1, -1]) {
+        const n = buckets[dim + '_' + dir] || 0;
+        if (n !== 2) problems.push(label + ' bucket ' + dim + '_' + dir + ' = ' + n + ', expected 2');
+      }
     }
   }
   return problems;
@@ -444,7 +447,7 @@ async function main() {
     };
     entry.counts = counts;
     const expect = {
-      questions: 2040, agePacks: 96, tiebreakers: 36, dimNames: 6,
+      questions: 2064, agePacks: 96, tiebreakers: 36, dimNames: 6,
       types: 16, suffixes: 4, groups: 4, moods: 6,
     };
     for (const [k, v] of Object.entries(expect)) {
@@ -571,7 +574,7 @@ async function main() {
     const pole = e.pole;
     const status = (miss === 0 && e.placeholderMismatches.length === 0
       && pole && pole.poleOk && pole.restoredOk
-      && c.questions === 2040 && c.agePacks === 96 && c.tiebreakers === 36
+      && c.questions === 2064 && c.agePacks === 96 && c.tiebreakers === 36
       && c.dimNames === 6 && c.types === 16 && c.suffixes === 4
       && c.groups === 4 && c.moods === 6) ? 'PASS' : 'FAIL';
     console.log('[' + lang + '] ' + status
