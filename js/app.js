@@ -18,6 +18,7 @@
   const ROLE_BANK = window.MBTI_QUESTIONS_ROLE || {};
   const ROLE_LABELS = { top: '1 · 攻', versatile: '0.5 · 互攻', bottom: '0 · 受' };
   const REL_BANK = window.MBTI_QUESTIONS_RELSTATUS || {};
+  const FEMALE_BANK = window.MBTI_QUESTIONS_FEMALE || [];
   const REL_LABELS = { single: '单身', dating: '恋爱中', married: '已婚', divorced: '离异' };
 
   const STORAGE_KEY = 'mbti64_progress_v4';
@@ -28,7 +29,7 @@
   const STATS_RESULTS_URL = '/shudong/api/stats/results';
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
-  const ASSET_V = '?v=2.8.2'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
+  const ASSET_V = '?v=2.8.3'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
   const ARTICLES_URL = 'data/articles.js' + ASSET_V;
   const TYPEDEEP_URL = 'data/type-deep.js' + ASSET_V;
   const ROLEDEEP_URL = 'data/role-deep.js' + ASSET_V;
@@ -872,7 +873,7 @@
     });
   }
 
-  // ==================== STRATIFIED RANDOM SAMPLER (1980+ POOL + EXACT 10/5 ADULT QUOTA) ====================
+  // ==================== STRATIFIED RANDOM SAMPLER (2040+ POOL + EXACT 10/5 ADULT QUOTA) ====================
   function shuffleArray(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -904,7 +905,11 @@
     const rolePack = (isGay && role && ROLE_BANK[role]) || [];
     const relPack = (!isGay && relStatus && REL_BANK[relStatus]) || [];
     const adaptedRole = rolePack.concat(relPack).map((q) => ({ ...q, isAgeAdapted: false, isRole: true }));
-    return adaptedBase.concat(adaptedExtra, adaptedOcc, adaptedRole);
+    // 女性专属成人题包：仅 persona=female 并入（拷贝打标记），male/gay 不并入
+    const adaptedFemale = persona === 'female'
+      ? FEMALE_BANK.map((q) => ({ ...q, isAgeAdapted: false, isFemale: true }))
+      : [];
+    return adaptedBase.concat(adaptedExtra, adaptedOcc, adaptedRole, adaptedFemale);
   }
 
   function buildQuestionSet(persona, mode, ageId, savedQuestionIds = null, occId = null, role = null, relStatus = null, adultOn = true) {
@@ -3757,7 +3762,7 @@
     syncPlayback();
     setupDepth();
 
-    // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 1980+ pool engine
+    // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 2040+ pool engine
     try {
       localStorage.removeItem('mbti64_progress_v1');
       localStorage.removeItem('mbti64_progress_v2');

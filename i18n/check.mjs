@@ -3,8 +3,8 @@
 // Usage: node i18n/check.mjs
 // - Stubs a window/document, loads the Chinese source data + the real
 //   js/i18n.js + the 8 language files.
-// - Per language asserts: questions=1980 (528 base + 36 gay adult extra
-//   + 1248 occupation-pack + 72 role-pack + 96 relstatus-pack),
+// - Per language asserts: questions=2040 (528 base + 36 gay adult extra
+//   + 1248 occupation-pack + 108 role-pack + 96 relstatus-pack + 24 female-pack),
 //   agePacks=96, tiebreakers=36
 //   (each with non-empty tag + prompt + optionA/B title/desc), dimNames=6,
 //   types=16, suffixes=4, groups=4, moods=6.
@@ -40,7 +40,7 @@ const SOURCE_FILES = [
   'data/questions-general.js', 'data/questions-gay.js',
   'data/questions-extra-general.js', 'data/questions-extra-gay.js',
   'data/questions-occupation.js',
-  'data/questions-role.js', 'data/questions-relstatus.js',
+  'data/questions-role.js', 'data/questions-relstatus.js', 'data/questions-female.js',
   'data/questions-age-packs.js', 'data/tiebreakers.js', 'data/profiles.js',
 ];
 
@@ -176,6 +176,7 @@ function adultPackQuestions(sb) {
   for (const k of Object.keys(role)) for (const q of role[k] || []) out.push({ pack: 'role/' + k, q });
   const rel = sb.MBTI_QUESTIONS_RELSTATUS || {};
   for (const k of Object.keys(rel)) for (const q of rel[k] || []) out.push({ pack: 'relstatus/' + k, q });
+  for (const q of sb.MBTI_QUESTIONS_FEMALE || []) out.push({ pack: 'female', q });
   return out;
 }
 function validateAdultPacks(sb) {
@@ -185,16 +186,16 @@ function validateAdultPacks(sb) {
   for (const name of QUESTION_BANKS) for (const item of sb[name] || []) seen.add(item.id);
   for (const { q } of occupationQuestions(sb)) seen.add(q.id);
   const groups = [
-    ['MBTI_QUESTIONS_ROLE', ROLE_KEYS],
-    ['MBTI_QUESTIONS_RELSTATUS', REL_KEYS],
+    ['MBTI_QUESTIONS_ROLE', ROLE_KEYS, 36, 3],
+    ['MBTI_QUESTIONS_RELSTATUS', REL_KEYS, 24, 2],
   ];
-  for (const [globalName, keys] of groups) {
+  for (const [globalName, keys, packLen, bucketN] of groups) {
     const bank = sb[globalName];
     if (!bank) { problems.push(globalName + ' missing'); continue; }
     for (const k of keys) {
       const pack = bank[k];
       if (!Array.isArray(pack)) { problems.push(globalName + '/' + k + ' pack missing'); continue; }
-      if (pack.length !== 24) problems.push(globalName + '/' + k + ' = ' + pack.length + ', expected 24');
+      if (pack.length !== packLen) problems.push(globalName + '/' + k + ' = ' + pack.length + ', expected ' + packLen);
       const buckets = {};
       for (const q of pack) {
         const key = q.dim + '_' + q.dir;
@@ -207,11 +208,30 @@ function validateAdultPacks(sb) {
       }
       for (const dim of dims) for (const dir of [1, -1]) {
         const n = buckets[dim + '_' + dir] || 0;
-        if (n !== 2) problems.push(globalName + '/' + k + ' bucket ' + dim + '_' + dir + ' = ' + n + ', expected 2');
+        if (n !== bucketN) problems.push(globalName + '/' + k + ' bucket ' + dim + '_' + dir + ' = ' + n + ', expected ' + bucketN);
       }
     }
     for (const k of Object.keys(bank)) {
       if (!keys.includes(k)) problems.push(globalName + ' unexpected pack: ' + k);
+    }
+  }
+  const fem = sb.MBTI_QUESTIONS_FEMALE;
+  if (!Array.isArray(fem)) problems.push('MBTI_QUESTIONS_FEMALE missing');
+  else {
+    if (fem.length !== 24) problems.push('female = ' + fem.length + ', expected 24');
+    const buckets = {};
+    for (const q of fem) {
+      const key = q.dim + '_' + q.dir;
+      buckets[key] = (buckets[key] || 0) + 1;
+      if (!q.id || !q.tag || !q.text) problems.push('female incomplete: ' + q.id);
+      if (q.adult !== true) problems.push('female must carry adult:true: ' + q.id);
+      if (q.q60) problems.push('female must not carry q60: ' + q.id);
+      if (seen.has(q.id)) problems.push('female id conflict: ' + q.id);
+      seen.add(q.id);
+    }
+    for (const dim of dims) for (const dir of [1, -1]) {
+      const n = buckets[dim + '_' + dir] || 0;
+      if (n !== 2) problems.push('female bucket ' + dim + '_' + dir + ' = ' + n + ', expected 2');
     }
   }
   return problems;
@@ -345,7 +365,7 @@ async function main() {
   for (const msg of occProblems) fail('occupation', msg);
   const adultProblems = validateAdultPacks(sbA);
   report.adultPacks = {
-    packs: ROLE_KEYS.length + REL_KEYS.length,
+    packs: ROLE_KEYS.length + REL_KEYS.length + 1,
     questions: adultPackQuestions(sbA).length,
     problems: adultProblems,
   };
@@ -424,7 +444,7 @@ async function main() {
     };
     entry.counts = counts;
     const expect = {
-      questions: 1980, agePacks: 96, tiebreakers: 36, dimNames: 6,
+      questions: 2040, agePacks: 96, tiebreakers: 36, dimNames: 6,
       types: 16, suffixes: 4, groups: 4, moods: 6,
     };
     for (const [k, v] of Object.entries(expect)) {
@@ -551,7 +571,7 @@ async function main() {
     const pole = e.pole;
     const status = (miss === 0 && e.placeholderMismatches.length === 0
       && pole && pole.poleOk && pole.restoredOk
-      && c.questions === 1980 && c.agePacks === 96 && c.tiebreakers === 36
+      && c.questions === 2040 && c.agePacks === 96 && c.tiebreakers === 36
       && c.dimNames === 6 && c.types === 16 && c.suffixes === 4
       && c.groups === 4 && c.moods === 6) ? 'PASS' : 'FAIL';
     console.log('[' + lang + '] ' + status

@@ -1,5 +1,5 @@
 /**
- * Gay 版角色题包（v2.8.0）：top/versatile/bottom 各 24 题，全 adult，6 维度×正反向×每桶 2 题
+ * Gay 版角色题包（v2.8.0）：top/versatile/bottom 各 36 题，全 adult，6 维度×正反向×每桶 3 题（v2.8.3 新增尖锐场景题 p3/m3）
  */
 window.MBTI_QUESTIONS_ROLE = {
   top: [
@@ -27,6 +27,18 @@ window.MBTI_QUESTIONS_ROLE = {
     { id: "role-top-hc-p2", dim: "HC", dir: 1, adult: true, tag: "约到照骗时", text: "线上聊得很好、见面却发现和照片差很多时，你仍会礼貌吃完这顿饭，不当面给人难堪。" },
     { id: "role-top-hc-m1", dim: "HC", dir: -1, adult: true, tag: "克制表达", text: "你的喜欢多半放在行动里，话说得不多，亲密时也偏克制，不太习惯把情话挂在嘴边。" },
     { id: "role-top-hc-m2", dim: "HC", dir: -1, adult: true, tag: "事后留空间", text: "事后比起整夜黏在一起，你更喜欢各自洗澡、留一点清爽空间，距离感反而让你更自在。" },
+    { id: "role-top-ei-p3", dim: "EI", dir: 1, adult: true, tag: "面基落差当面说", text: "面基发现对方和照片差很多，你不会闷头忍着，会当场把话挑明，聊聊还继不继续，气氛再尴尬也比憋着强。" },
+    { id: "role-top-ei-m3", dim: "EI", dir: -1, adult: true, tag: "事后不想复盘", text: "事后对方想抱着你复盘刚才哪里好、哪里不好，你只想安静洗澡睡觉，聊得越多你越想躲。" },
+    { id: "role-top-sn-p3", dim: "SN", dir: 1, adult: true, tag: "他只想约", text: "你想认真发展，他却明说只想约不谈感情，你会先在脑子里推演这段关系往哪走，想清楚了才决定留不留。" },
+    { id: "role-top-sn-m3", dim: "SN", dir: -1, adult: true, tag: "吹嘘与实际", text: "对方事前把自己吹得很能配合，见面却发现状态差了一大截，你只看眼前的实际感受，不行就直接降温。" },
+    { id: "role-top-tf-p3", dim: "TF", dir: 1, adult: true, tag: "发现他有对象", text: "聊到一半发现对方有对象还出来约，你会冷静算清风险和边界，当场叫停，不替别人收拾感情烂摊子。" },
+    { id: "role-top-tf-m3", dim: "TF", dir: -1, adult: true, tag: "他临时反悔", text: "都到门口了，他突然反悔说不想做了，你先心软安慰他、怕他难堪，哪怕自己的兴致全被浇灭。" },
+    { id: "role-top-jp-p3", dim: "JP", dir: 1, adult: true, tag: "无套就免谈", text: "对方坚持不用套，你的规矩没得商量，谈不拢就取消今晚，计划宁可作废也不破例。" },
+    { id: "role-top-jp-m3", dim: "JP", dir: -1, adult: true, tag: "被鸽也随缘", text: "对方临时放鸽子或改地点，你耸耸肩就改去吃夜宵，计划被打乱对你不算什么大事。" },
+    { id: "role-top-ao-p3", dim: "AO", dir: 1, adult: true, tag: "私密照不发", text: "对方一再要你发私密照，你能干脆拒绝并把话说死，不怕他因此下头走人。" },
+    { id: "role-top-ao-m3", dim: "AO", dir: -1, adult: true, tag: "怕他不满意", text: "对方事后没回消息，你会反复想是不是自己的尺寸或技术让他不满意，越想越没底。" },
+    { id: "role-top-hc-p3", dim: "HC", dir: 1, adult: true, tag: "消失也留体面", text: "对方事后突然消失拉黑，你难受归难受，还是会留一句体面话，不纠缠也不骂人。" },
+    { id: "role-top-hc-m3", dim: "HC", dir: -1, adult: true, tag: "太黏就降温", text: "对方事后天天黏着查岗、急着要名分，你会明显降温拉开距离，热度来得太快让你想躲。" },
   ],
   versatile: [
     { id: "role-ver-ei-p1", dim: "EI", dir: 1, adult: true, tag: "主动切换", text: "和不同的人相处，你能自然切换主动程度，对方强势你就放松交付，对方害羞你就带节奏。" },
@@ -53,6 +65,18 @@ window.MBTI_QUESTIONS_ROLE = {
     { id: "role-ver-hc-p2", dim: "HC", dir: 1, adult: true, tag: "喜好没说清", text: "对方事前没说清喜好、临场才露出来时，你会温和地接住他，慢慢问清他到底想要什么。" },
     { id: "role-ver-hc-m1", dim: "HC", dir: -1, adult: true, tag: "克制不黏", text: "你表达亲近偏克制，不管哪一边，事后都喜欢留点清爽空间，不太习惯整夜黏在一起。" },
     { id: "role-ver-hc-m2", dim: "HC", dir: -1, adult: true, tag: "不喜欢的要求", text: "被要求做不喜欢的事时，你会平静划清界线，语气不重，但立场不会因为气氛好就松动。" },
+    { id: "role-ver-ei-p3", dim: "EI", dir: 1, adult: true, tag: "当面问清楚", text: "面基发现对方可能有对象，你会当面把话问清楚、聊明白，不想靠猜测过一整晚。" },
+    { id: "role-ver-ei-m3", dim: "EI", dir: -1, adult: true, tag: "被鸽自己消化", text: "被对方临时放鸽子，你不会找人吐槽，只想一个人安静待着，把情绪自己消化掉。" },
+    { id: "role-ver-sn-p3", dim: "SN", dir: 1, adult: true, tag: "只约却动心", text: "对方明说只想约，你却有点动心，忍不住想象继续下去的画面，越想越纠结要不要抽身。" },
+    { id: "role-ver-sn-m3", dim: "SN", dir: -1, adult: true, tag: "临场换边", text: "事前说好你做 1，临场发现对方状态根本配合不了，你立刻按实际感受换边，不硬撑原计划。" },
+    { id: "role-ver-tf-p3", dim: "TF", dir: 1, adult: true, tag: "无套算清风险", text: "对方说不用套更舒服，你会把风险一条条摆出来谈，谈不拢就停，不拿健康赌气氛。" },
+    { id: "role-ver-tf-m3", dim: "TF", dir: -1, adult: true, tag: "他太粗暴时", text: "对方动作太粗暴弄疼了你，你第一反应不是翻脸，而是先哄着他慢下来，怕气氛一下子僵住。" },
+    { id: "role-ver-jp-p3", dim: "JP", dir: 1, adult: true, tag: "发照先立规矩", text: "交换私密照之前你会先把规矩说清，不露脸、不外传，条件谈妥了才考虑发不发。" },
+    { id: "role-ver-jp-m3", dim: "JP", dir: -1, adult: true, tag: "地点尴尬也行", text: "地点尴尬、隔音又差，你反而觉得刺激好玩，顺着当下感觉走，不非得换地方。" },
+    { id: "role-ver-ao-p3", dim: "AO", dir: 1, adult: true, tag: "照骗直接走人", text: "面基发现是照骗、和照片判若两人，你能当场礼貌告辞，不因为已经出门了就勉强自己。" },
+    { id: "role-ver-ao-m3", dim: "AO", dir: -1, adult: true, tag: "怕被嫌弃", text: "脱了衣服你会暗自担心身材或尺寸被对方嫌弃，对方一个停顿都让你紧张起来。" },
+    { id: "role-ver-hc-p3", dim: "HC", dir: 1, adult: true, tag: "他没准备好", text: "对方没准备干净、出了状况手足无措，你会温柔安慰他、陪他处理，不让他一个人难堪。" },
+    { id: "role-ver-hc-m3", dim: "HC", dir: -1, adult: true, tag: "拉黑就翻篇", text: "事后对方消失拉黑，你很快就翻篇，不追问原因，也懒得再投入情绪。" },
   ],
   bottom: [
     { id: "role-bot-ei-p1", dim: "EI", dir: 1, adult: true, tag: "主动说需求", text: "亲密时你愿意主动说出想要什么、哪里舒服，越能开口交流，你越放松，也越容易投入。" },
@@ -79,5 +103,17 @@ window.MBTI_QUESTIONS_ROLE = {
     { id: "role-bot-hc-p2", dim: "HC", dir: 1, adult: true, tag: "他状态不好时", text: "他状态不好、没能继续时，你会先抱抱他说没关系，陪他聊天休息，不让尴尬冷场。" },
     { id: "role-bot-hc-m1", dim: "HC", dir: -1, adult: true, tag: "独立清爽", text: "事后你偏爱清爽独立，各自洗澡、玩会儿手机，不必整夜黏着，你也一样觉得亲近。" },
     { id: "role-bot-hc-m2", dim: "HC", dir: -1, adult: true, tag: "见面落差大", text: "见面发现对方和照片落差很大时，你会礼貌收尾、体面告别，不当面拆穿，也不勉强自己。" },
+    { id: "role-bot-ei-p3", dim: "EI", dir: 1, adult: true, tag: "尺寸小也直说", text: "面基发现对方尺寸偏小但人不错，你会把感受直说出来、一起找别的玩法，聊开了照样尽兴。" },
+    { id: "role-bot-ei-m3", dim: "EI", dir: -1, adult: true, tag: "疼了也先忍着", text: "对方太粗暴弄得你不舒服，你也先忍着不吭声，想等结束再说，不想当场把气氛弄僵。" },
+    { id: "role-bot-sn-p3", dim: "SN", dir: 1, adult: true, tag: "只约却陷进去", text: "明知对方只想约，你还是忍不住想象和他认真谈恋爱的样子，越想越陷进去。" },
+    { id: "role-bot-sn-m3", dim: "SN", dir: -1, adult: true, tag: "吹嘘不如实际", text: "对方事前吹得天花乱坠，实际三分钟就交代，你只认身体的真实感受，失望就是失望，不替他找借口。" },
+    { id: "role-bot-tf-p3", dim: "TF", dir: 1, adult: true, tag: "有对象就叫停", text: "发现对方有对象还约你，你会理性叫停、划清界线，不想卷进别人的感情烂摊子。" },
+    { id: "role-bot-tf-m3", dim: "TF", dir: -1, adult: true, tag: "他状态不行时", text: "对方状态不好硬不起来、满脸愧疚，你先心疼他、抱着安慰，哪怕自己欲求不满也先顾他的感受。" },
+    { id: "role-bot-jp-p3", dim: "JP", dir: 1, adult: true, tag: "无套绝不答应", text: "对方软磨硬泡想不用套，你的底线纹丝不动，宁可今晚作废也不拿自己冒险。" },
+    { id: "role-bot-jp-m3", dim: "JP", dir: -1, adult: true, tag: "临时改地点", text: "对方临时换地点、改时间，你大多随他去，计划变来变去对你不是什么大不了的事。" },
+    { id: "role-bot-ao-p3", dim: "AO", dir: 1, adult: true, tag: "不发照就拉黑", text: "对方拿不发私密照就不见面来威胁你，你能干脆拉黑走人，不被这种条件拿捏。" },
+    { id: "role-bot-ao-m3", dim: "AO", dir: -1, adult: true, tag: "怕他嫌我表现差", text: "亲密时你总担心自己不够紧、反应不够好，怕他心里嫌弃，越在意越放不开。" },
+    { id: "role-bot-hc-p3", dim: "HC", dir: 1, adult: true, tag: "他事后消失", text: "事后他突然消失不回消息，你还是会发一句关心的话，怕他出什么事，而不是先骂他渣。" },
+    { id: "role-bot-hc-m3", dim: "HC", dir: -1, adult: true, tag: "太磨叽就下头", text: "对方前戏磨叽半天进不了正题，你的兴致很快凉透，宁愿穿衣服走人也不陪他耗。" },
   ],
 };
