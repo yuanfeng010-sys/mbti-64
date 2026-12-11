@@ -41,8 +41,19 @@ find /var/www/mbti64 -type f -exec chmod 644 {} +
 
 ## 树洞（/shudong/）
 
-树洞留言板后端不在本仓库内：零依赖 Python 服务跑在服务器
-`127.0.0.1:8899`（systemd 服务 `treehole.service`，数据 SQLite），
-Nginx 在 443 块内反代 `/shudong/`。部署静态站时不要动树洞后端、
-数据库与 Nginx 反代规则；管理员口令只存在服务器 systemd unit 的
-环境变量里，不进仓库。
+树洞留言板源码在本仓库 `treehole/` 目录：
+
+- `treehole/app.py`：零依赖 Python 后端，跑在服务器 `/opt/treehole/app.py`，
+  监听 `127.0.0.1:8899`，数据 SQLite（`/var/lib/treehole/messages.db`，
+  数据库文件不进仓库）。
+- `treehole/index.html`：树洞前端，服务器上放在 `/opt/treehole/index.html`，
+  由后端直接提供；Nginx 在 443 块内把 `/shudong/` 反代到后端。
+- `treehole/treehole.service`：systemd unit 模板，部署到
+  `/etc/systemd/system/treehole.service`；其中 `TREEHOLE_ADMIN_KEY`
+  为占位符 `__ADMIN_KEY__`，真值只写在服务器的 unit 里，不进仓库。
+- `treehole/nginx-shudong.conf`：Nginx 反代片段参考。
+
+重建树洞：把 `app.py`、`index.html` 放到 `/opt/treehole/`（属主 www-data），
+建 `/var/lib/treehole/`（属主 www-data），装 unit 并填管理员口令后
+`systemctl enable --now treehole`，Nginx 加反代片段后 reload。
+部署静态站时不要动树洞后端、数据库与反代规则。

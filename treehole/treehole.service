@@ -1,0 +1,23 @@
+[Unit]
+Description=MBTI 64 treehole message board
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/treehole
+ExecStart=/usr/bin/python3 /opt/treehole/app.py
+Environment=TREEHOLE_DB=/var/lib/treehole/messages.db
+Environment=TREEHOLE_HOST=127.0.0.1
+Environment=TREEHOLE_PORT=8899
+Environment=TREEHOLE_SALT=treehole-64mbti
+# 管理员删帖口令：部署时由部署者填入随机值，并把值告诉站长（不要写进公开文件）
+Environment=TREEHOLE_ADMIN_KEY=__ADMIN_KEY__
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

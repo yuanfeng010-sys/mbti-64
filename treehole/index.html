@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#FAF7F2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>树洞 · 64MBTI 匿名心事寄放处</title>
+  <meta name="description" content="匿名说说心里话：测完 MBTI，来树洞留一句，不用露脸。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://64mbti.top/shudong/" />
+  <meta property="og:site_name" content="64MBTI" />
+  <meta property="og:title" content="树洞 · 64MBTI 匿名心事寄放处" />
+  <meta property="og:description" content="测完 MBTI，来树洞匿名留一句心里话，不用露脸。" />
+  <meta property="og:image" content="https://64mbti.top/assets/ranking/mbti64-rarity-ranking.png" />
+  <meta property="og:image:width" content="935" />
+  <meta property="og:image:height" content="1683" />
+  <meta property="og:image:alt" content="MBTI 64型稀有程度排名：INFJ 1.5% 最稀有，ISFJ 13.8% 最常见" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="树洞 · 64MBTI 匿名心事寄放处" />
+  <meta name="twitter:description" content="测完 MBTI，来树洞匿名留一句心里话，不用露脸。" />
+  <meta name="twitter:image" content="https://64mbti.top/assets/ranking/mbti64-rarity-ranking.png" />
+  <meta name="twitter:image:alt" content="MBTI 64型稀有程度排名：INFJ 1.5% 最稀有，ISFJ 13.8% 最常见" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('shudong_theme');
+        var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+        document.documentElement.dataset.theme = theme;
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.content = theme;
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.content = theme === 'dark' ? '#000000' : '#FAF7F2';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <script defer src="/js/i18n.js"></script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --side: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+      /* Warm Healing Apple Light Theme (Default) */
+      --bg-page: #FAF7F2;
+      --ink-1: #231D18;
+      --ink-2: #5D5248;
+      --ink-3: #96897C;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-solid: #FFFFFF;
+      --card-border: rgba(120, 92, 66, 0.11);
+      --card-shadow: 0 10px 30px -14px rgba(92, 62, 36, 0.10), 0 1px 2px rgba(92, 62, 36, 0.04);
+      --glass-bg: rgba(255, 252, 247, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.92);
+      --glass-rim: inset 0 1px 0 #FFFFFF, 0 8px 24px -8px rgba(92, 62, 36, 0.10);
+      --input-bg: #F6F1E9;
+      --input-bg-focus: #FFFFFF;
+      --input-border: rgba(120, 92, 66, 0.14);
+      --pill-bg: rgba(120, 92, 66, 0.065);
+      --pill-hover: rgba(120, 92, 66, 0.11);
+      --accent: #D47644;
+      --accent-hover: #BF6332;
+      --accent-soft: rgba(212, 118, 68, 0.13);
+      --accent-fg: #FFFFFF;
+      --like-active: #E05A6D;
+      --like-soft: rgba(224, 90, 109, 0.12);
+      --danger: #D94F4F;
+      --danger-soft: rgba(217, 79, 79, 0.10);
+      --dialog-bg: #FFFDF9;
+      --dialog-border: rgba(120, 92, 66, 0.14);
+      --divider: rgba(120, 92, 66, 0.09);
+
+      /* Mood Semantic Tints (Light) */
+      --mood-happy-bg: #FFF4DC;    --mood-happy-fg: #A86414;
+      --mood-sad-bg: #EAF3FC;      --mood-sad-fg: #2F6B9E;
+      --mood-lost-bg: #F3EEFA;     --mood-lost-fg: #6E4FA3;
+      --mood-talk-bg: #FCEEE6;     --mood-talk-fg: #B8582A;
+      --mood-secret-bg: #EFECE9;   --mood-secret-fg: #544B44;
+      --mood-cheer-bg: #E8F6EE;    --mood-cheer-fg: #2A7D56;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      /* Late-Night Warm OLED Pure Black */
+      --bg-page: #000000;
+      --ink-1: #F7F3EE;
+      --ink-2: rgba(242, 234, 226, 0.74);
+      --ink-3: rgba(235, 224, 214, 0.46);
+      --card-bg: rgba(18, 16, 15, 0.90);
+      --card-solid: #12100F;
+      --card-border: rgba(255, 232, 210, 0.12);
+      --card-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.72);
+      --glass-bg: rgba(24, 21, 19, 0.78);
+      --glass-border: rgba(255, 232, 210, 0.16);
+      --glass-rim: inset 0 1px 0 rgba(255, 238, 220, 0.16), 0 10px 28px rgba(0, 0, 0, 0.5);
+      --input-bg: rgba(255, 240, 226, 0.06);
+      --input-bg-focus: rgba(255, 240, 226, 0.09);
+      --input-border: rgba(255, 232, 210, 0.14);
+      --pill-bg: rgba(255, 238, 222, 0.07);
+      --pill-hover: rgba(255, 238, 222, 0.12);
+      --accent: #E88F5E;
+      --accent-hover: #F29E70;
+      --accent-soft: rgba(232, 143, 94, 0.18);
+      --accent-fg: #120B07;
+      --like-active: #FF6B81;
+      --like-soft: rgba(255, 107, 129, 0.16);
+      --danger: #FF6B6B;
+      --danger-soft: rgba(255, 107, 107, 0.15);
+      --dialog-bg: #141211;
+      --dialog-border: rgba(255, 232, 210, 0.18);
+      --divider: rgba(255, 232, 210, 0.10);
+
+      /* Mood Semantic Tints (Dark) */
+      --mood-happy-bg: rgba(245, 180, 72, 0.16);   --mood-happy-fg: #F7C76E;
+      --mood-sad-bg: rgba(96, 165, 250, 0.16);     --mood-sad-fg: #8CC2FF;
+      --mood-lost-bg: rgba(167, 139, 250, 0.16);   --mood-lost-fg: #C5B0FF;
+      --mood-talk-bg: rgba(232, 143, 94, 0.18);    --mood-talk-fg: #F3A97E;
+      --mood-secret-bg: rgba(214, 204, 194, 0.14); --mood-secret-fg: #D6CCC2;
+      --mood-cheer-bg: rgba(52, 211, 153, 0.16);   --mood-cheer-fg: #6EE7B7;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      -webkit-text-size-adjust: 100%;
+      overflow-wrap: anywhere;
+      overflow-x: clip;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button, .glass-pill {
+      min-width: 44px;
+      min-height: 44px;
+      touch-action: manipulation;
+      transition: transform 0.26s var(--spring);
+    }
+
+    button:enabled:active, a.glass-pill:active { transform: scale(0.97); }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Warm Ambient Sunrise Glow (Content Backdrop) */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-glow-1 {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(640px, 130vw);
+      height: 360px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(244, 178, 128, 0.28) 0%, rgba(251, 211, 168, 0.12) 52%, transparent 76%);
+      filter: blur(56px);
+    }
+
+    :root[data-theme="dark"] .ambient-glow-1 {
+      background: radial-gradient(circle, rgba(232, 143, 94, 0.20) 0%, rgba(180, 102, 62, 0.07) 52%, transparent 74%);
+    }
+
+    .ambient-glow-2 {
+      position: absolute;
+      bottom: -140px;
+      right: -80px;
+      width: 340px;
+      height: 340px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(235, 196, 158, 0.22) 0%, transparent 72%);
+      filter: blur(64px);
+    }
+
+    :root[data-theme="dark"] .ambient-glow-2 {
+      opacity: 0.35;
+    }
+
+    /* Dynamic Island Toast */
+    .toast-pill {
+      position: fixed;
+      top: calc(var(--safe-top) + 66px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px) scale(0.94);
+      z-index: 90;
+      min-height: 38px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background: rgba(28, 23, 20, 0.92);
+      border: 1px solid rgba(255, 240, 224, 0.16);
+      color: #FFF9F2;
+      font-size: 13px;
+      font-weight: 560;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+      max-width: calc(100vw - 32px);
+      transition: opacity 0.24s var(--ease-out), transform 0.36s var(--spring);
+    }
+
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    .toast-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #E88F5E;
+      flex-shrink: 0;
+    }
+
+    .toast-pill[data-kind="error"] .toast-dot {
+      background: #FF6B6B;
+    }
+
+    .toast-pill[data-kind="ok"] .toast-dot {
+      background: #4ADE80;
+    }
+
+    /* Main Centered Mobile-First Shell */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: calc(var(--safe-top) + 14px) var(--side) calc(var(--safe-bottom) + 48px);
+    }
+
+    @media (min-width: 640px) {
+      .page-shell {
+        padding-inline: max(24px, var(--side));
+        padding-top: calc(var(--safe-top) + 22px);
+      }
+    }
+
+    /* Navigation stays in normal document flow during elastic overscroll. */
+    .top-nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .lang-menu-wrap { position: relative; }
+    .lang-btn, .lang-menu, .glass-pill {
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-rim);
+      backdrop-filter: blur(22px) saturate(1.4);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4);
+    }
+    .lang-btn {
+      width: 44px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background: var(--glass-bg);
+      font-size: 17px;
+      color: var(--ink-1);
+      cursor: pointer;
+    }
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 148px;
+      max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 86px);
+      overflow-y: auto;
+      padding: 6px;
+      border-radius: 16px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      background: var(--dialog-bg);
+    }
+
+    .lang-item {
+      display: block;
+      width: 100%;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-1);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .lang-item:hover { background: rgba(127, 127, 127, 0.14); }
+    .lang-item.active { font-weight: 800; }
+    .lang-item.active::before { content: '✓ '; }
+
+    .glass-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+      border-radius: 9999px;
+      background: var(--glass-bg);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-1);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-out);
+    }
+
+    .theme-toggle-btn {
+      flex-shrink: 0;
+      padding: 0 13px;
+    }
+
+    /* Hero Intro Section */
+    .hero-header {
+      padding: 6px 4px 20px;
+    }
+
+    .hero-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 680;
+      letter-spacing: 0.02em;
+    }
+
+    .stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      background: var(--pill-bg);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 560;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stats-num {
+      color: var(--ink-1);
+      font-weight: 740;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(26px, 6.8vw, 32px);
+      text-wrap: balance;
+      font-weight: 760;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      color: var(--ink-1);
+    }
+
+    :lang(zh) .hero-title {
+      font-size: clamp(22px, 6.3vw, 32px);
+    }
+
+    .hero-desc {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    /* Composer Card */
+    .composer-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 20px 18px 18px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .composer-card {
+        padding: 24px 24px 22px;
+      }
+    }
+
+    .field-row {
+      margin-bottom: 14px;
+    }
+
+    .field-label-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 620;
+      color: var(--ink-2);
+    }
+
+    .field-hint {
+      font-weight: 500;
+      color: var(--ink-3);
+      font-size: 12px;
+    }
+
+    .nickname-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      font-size: 16px;
+      color: var(--ink-1);
+    }
+
+    .nickname-input::placeholder,
+    .content-textarea::placeholder {
+      color: var(--ink-3);
+    }
+
+    .nickname-input:focus,
+    .content-textarea:focus {
+      outline: none;
+      background: var(--input-bg-focus);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* 6 Mood Tag Radio Chips */
+    .mood-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mood-btn {
+      min-height: 44px;
+      padding: 6px 13px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      background: var(--pill-bg);
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.18s var(--spring);
+    }
+
+    .mood-btn:hover {
+      background: var(--pill-hover);
+      color: var(--ink-1);
+    }
+
+    .mood-btn[aria-checked="true"] {
+      border-color: currentColor;
+      transform: scale(1.02);
+    }
+
+    .mood-btn[data-mood="开心"][aria-checked="true"] { background: var(--mood-happy-bg); color: var(--mood-happy-fg); }
+    .mood-btn[data-mood="难过"][aria-checked="true"] { background: var(--mood-sad-bg); color: var(--mood-sad-fg); }
+    .mood-btn[data-mood="迷茫"][aria-checked="true"] { background: var(--mood-lost-bg); color: var(--mood-lost-fg); }
+    .mood-btn[data-mood="想说"][aria-checked="true"] { background: var(--mood-talk-bg); color: var(--mood-talk-fg); }
+    .mood-btn[data-mood="秘密"][aria-checked="true"] { background: var(--mood-secret-bg); color: var(--mood-secret-fg); }
+    .mood-btn[data-mood="加油"][aria-checked="true"] { background: var(--mood-cheer-bg); color: var(--mood-cheer-fg); }
+
+    /* Message Textarea */
+    .textarea-wrap {
+      position: relative;
+    }
+
+    .content-textarea {
+      width: 100%;
+      min-height: 118px;
+      padding: 13px 14px 34px;
+      border-radius: 18px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-1);
+      resize: vertical;
+      display: block;
+    }
+
+    .char-counter {
+      position: absolute;
+      right: 13px;
+      bottom: 10px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+
+    .char-counter.near-limit {
+      color: var(--accent);
+      font-weight: 640;
+    }
+
+    .char-counter.at-limit {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .safety-note {
+      font-size: 12px;
+      color: var(--ink-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .submit-btn {
+      min-height: 44px;
+      padding: 0 24px;
+      border-radius: 9999px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-size: 14.5px;
+      font-weight: 680;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 10px 22px -8px rgba(212, 118, 68, 0.48);
+      transition: transform 0.2s var(--spring), opacity 0.2s var(--ease-out);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    /* Section Header for Feed */
+    .feed-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px 12px;
+    }
+
+    .feed-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-1);
+    }
+
+    .refresh-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .refresh-btn:hover {
+      background: var(--pill-bg);
+      color: var(--ink-1);
+    }
+
+    /* Message Feed List */
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .msg-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 18px 18px 14px;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.25s var(--ease-out), opacity 0.25s var(--ease-out);
+    }
+
+    @media (min-width: 640px) {
+      .msg-card {
+        padding: 20px 22px 15px;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-header { animation: cardReveal 0.54s var(--ease-out) backwards; }
+      .composer-card { animation: cardReveal 0.58s 0.10s var(--ease-out) backwards; }
+      .feed-section-head { animation: cardReveal 0.54s 0.18s var(--ease-out) backwards; }
+      .modal-dialog[open] { animation: cardReveal 0.32s var(--ease-out) backwards; }
+      .msg-card.entering {
+        animation: cardReveal 0.38s var(--ease-out) backwards;
+      }
+      @keyframes cardReveal {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    .msg-card.removing {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    .msg-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .msg-author-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .msg-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 720;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .msg-nickname {
+      font-size: 14px;
+      font-weight: 680;
+      color: var(--ink-1);
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .msg-mood-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 650;
+      flex-shrink: 0;
+    }
+
+    .msg-mood-tag[data-mood="开心"] { background: var(--mood-happy-bg); color: var(--mood-happy-fg); }
+    .msg-mood-tag[data-mood="难过"] { background: var(--mood-sad-bg); color: var(--mood-sad-fg); }
+    .msg-mood-tag[data-mood="迷茫"] { background: var(--mood-lost-bg); color: var(--mood-lost-fg); }
+    .msg-mood-tag[data-mood="想说"] { background: var(--mood-talk-bg); color: var(--mood-talk-fg); }
+    .msg-mood-tag[data-mood="秘密"] { background: var(--mood-secret-bg); color: var(--mood-secret-fg); }
+    .msg-mood-tag[data-mood="加油"] { background: var(--mood-cheer-bg); color: var(--mood-cheer-fg); }
+
+    .msg-time {
+      font-size: 12px;
+      color: var(--ink-3);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .msg-content {
+      margin: 0 0 14px;
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ink-1);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-actions {
+      flex-wrap: wrap;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--divider);
+      gap: 8px;
+    }
+
+    .msg-actions-right,
+    .msg-actions-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .action-btn {
+      padding: 0 8px;
+      border-radius: 9999px;
+      border: none;
+      background: transparent;
+      color: var(--ink-3);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.18s var(--spring);
+    }
+
+    .action-btn:hover {
+      background: var(--pill-bg);
+      color: var(--ink-1);
+    }
+
+    .like-btn {
+      background: var(--pill-bg);
+      color: var(--ink-2);
+      padding: 0 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .like-btn.liked {
+      background: var(--like-soft);
+      color: var(--like-active);
+    }
+
+    .like-heart {
+      font-size: 14px;
+      line-height: 1;
+      transition: transform 0.25s var(--spring);
+    }
+
+    .like-btn.liked .like-heart {
+      transform: scale(1.18);
+    }
+
+    .delete-btn:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .report-btn.reported {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    /* Replies Section (v1: no like/report on replies) */
+    .replies-wrap {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .reply-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .reply-list:empty {
+      margin-bottom: 0;
+    }
+
+    .reply-item {
+      background: var(--pill-bg);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .reply-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 2px;
+      flex-wrap: wrap;
+    }
+
+    .reply-nick {
+      font-size: 13px;
+      font-weight: 680;
+      color: var(--ink-1);
+    }
+
+    .reply-time {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reply-content {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-1);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .reply-empty {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      padding: 2px 2px 4px;
+    }
+
+    .reply-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reply-textarea {
+      min-height: 64px;
+      padding: 10px 12px 26px;
+      border-radius: 14px;
+    }
+
+    .reply-form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .reply-submit {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-size: 13.5px;
+      font-weight: 680;
+      cursor: pointer;
+      transition: transform 0.18s var(--spring), opacity 0.2s var(--ease-out);
+    }
+
+    .reply-submit:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .reply-submit:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    /* Loading Skeleton & Empty State */
+    .state-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--ink-2);
+    }
+
+    .state-emoji {
+      font-size: 32px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .state-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 660;
+      color: var(--ink-1);
+    }
+
+    .state-sub {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .skeleton-line {
+      height: 12px;
+      border-radius: 6px;
+      background: var(--pill-bg);
+      margin-bottom: 10px;
+    }
+
+    /* Load More Area */
+    .load-more-wrap {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .load-more-btn {
+      min-height: 44px;
+      padding: 0 28px;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--ink-1);
+      font-size: 13.5px;
+      font-weight: 640;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.18s var(--ease-out);
+    }
+
+    .load-more-btn:hover:not(:disabled) {
+      background: var(--card-solid);
+    }
+
+    .load-more-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .end-note {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      padding: 10px 0;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Native Apple Modal Dialogs */
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(18, 14, 11, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .modal-dialog {
+      width: min(390px, calc(100vw - 2 * var(--side)));
+      max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
+      inset-block: var(--safe-top) var(--safe-bottom);
+      margin: auto;
+      padding: 0;
+      border-radius: 26px;
+      border: 1px solid var(--dialog-border);
+      background: var(--dialog-bg);
+      color: var(--ink-1);
+      overflow-y: auto;
+    }
+
+    .modal-body {
+      padding: 22px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 720;
+    }
+
+    .modal-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .modal-error {
+      margin: -4px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--danger);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .modal-btn {
+      min-height: 44px;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background: var(--pill-bg);
+      color: var(--ink-1);
+      font-size: 14px;
+      font-weight: 640;
+      cursor: pointer;
+    }
+
+    .modal-btn-danger {
+      border-color: transparent;
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .modal-btn-primary {
+      border-color: transparent;
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+
+    .composer-card, .modal-dialog {
+      backdrop-filter: blur(20px) saturate(1.3);
+      -webkit-backdrop-filter: blur(20px) saturate(1.3);
+      box-shadow: var(--glass-rim), var(--card-shadow);
+    }
+    @media (max-width: 390px) {
+      .top-nav { gap: 6px; }
+      .glass-pill { padding-inline: 10px; }
+      .lang-menu { right: -12px; }
+      .submit-btn { width: 100%; min-height: 50px; font-size: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      button:enabled:active, a.glass-pill:active { transform: none; opacity: 0.72; }
+    }
+    @media (prefers-contrast: more) {
+      .composer-card, .modal-dialog, .lang-menu, .lang-btn,
+      .glass-pill,
+      .toast-pill {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      .composer-card,
+      .msg-card {
+        border-color: var(--ink-3);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+  </div>
+
+  <!-- Floating Status Toast -->
+  <div id="toast" class="toast-pill" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <main class="page-shell">
+    <!-- Top Floating Bar -->
+    <nav class="top-nav" aria-label="顶部导航">
+      <a href="../" class="glass-pill">
+        <span aria-hidden="true">←</span>
+        <span>返回 MBTI 64</span>
+      </a>
+      <div class="lang-menu-wrap" data-i18n-skip>
+        <button type="button" class="lang-btn" aria-label="Language / 语言" aria-haspopup="true" aria-expanded="false">
+          <span aria-hidden="true">🌐</span>
+        </button>
+        <div class="lang-menu hidden" role="menu">
+          <button type="button" role="menuitem" class="lang-item" data-lang="zh-CN">简体中文</button>
+          <button type="button" role="menuitem" class="lang-item" data-lang="zh-TW">繁體中文</button>
+          <button type="button" role="menuitem" class="lang-item" data-lang="ja">日本語</button>
+          <button type="button" role="menuitem" class="lang-item" data-lang="ko">한국어</button>
+          <button type="button" role="menuitem" class="lang-item" data-lang="en">English</button>
+          <button type="button" role="menuitem" class="lang-item" data-lang="fr">Français</button>
+          <button type="button" role="menuitem" class="lang-item" data-lang="de">Deutsch</button>
+          <button type="button" role="menuitem" class="lang-item" data-lang="pt">Português</button>
+          <button type="button" role="menuitem" class="lang-item" data-lang="es">Español</button>
+        </div>
+      </div>
+      <button id="themeToggleBtn" type="button" class="glass-pill theme-toggle-btn" aria-label="切换浅色暖调与深夜模式">
+        <span id="themeIcon" aria-hidden="true">☾</span>
+        <span id="themeLabel">深夜</span>
+      </button>
+    </nav>
+
+    <!-- Warm Treehole Intro Header -->
+    <header class="hero-header">
+      <div class="hero-kicker-row">
+        <span class="hero-badge">🌳 64MBTI · 匿名树洞</span>
+        <span class="stats-pill" aria-live="polite">
+          <span>已安放</span>
+          <span id="totalCount" class="stats-num">--</span>
+          <span>条心事</span>
+        </span>
+      </div>
+      <h1 class="hero-title">把没说出口的话，安心交给树洞</h1>
+      <p class="hero-desc">无需登录，完全匿名。无论是测完人格后的小感悟、深夜翻涌的心事，还是想送给陌生人的一句加油，这里都会温柔接住。</p>
+    </header>
+
+    <!-- Composer Card -->
+    <section class="composer-card" aria-label="匿名发帖区">
+      <form id="postForm" novalidate>
+        <div class="field-row">
+          <div class="field-label-bar">
+            <label for="nicknameInput">你的化名</label>
+            <span class="field-hint">选填 · 不填默认「匿名」，最多 20 字</span>
+          </div>
+          <input
+            id="nicknameInput"
+            class="nickname-input"
+            type="text"
+            maxlength="20"
+            autocomplete="off"
+            placeholder="比如：晚风、INFP小狗、或者留空直接匿名"
+          />
+        </div>
+
+        <div class="field-row">
+          <div class="field-label-bar">
+            <span>此刻心境</span>
+            <span class="field-hint">选填 · 单选一个最贴合的心情</span>
+          </div>
+          <div id="moodGroup" class="mood-grid" role="radiogroup" aria-label="选择心境标签">
+            <button type="button" class="mood-btn" data-mood="开心" role="radio" aria-checked="false">☀️ 开心</button>
+            <button type="button" class="mood-btn" data-mood="难过" role="radio" aria-checked="false">🌧️ 难过</button>
+            <button type="button" class="mood-btn" data-mood="迷茫" role="radio" aria-checked="false">🌫️ 迷茫</button>
+            <button type="button" class="mood-btn" data-mood="想说" role="radio" aria-checked="false">💬 想说</button>
+            <button type="button" class="mood-btn" data-mood="秘密" role="radio" aria-checked="false">🌙 秘密</button>
+            <button type="button" class="mood-btn" data-mood="加油" role="radio" aria-checked="false">✨ 加油</button>
+          </div>
+        </div>
+
+        <div class="field-row" style="margin-bottom: 0;">
+          <div class="field-label-bar">
+            <label for="contentInput">写给树洞的话</label>
+            <span class="field-hint">友善倾诉，互相温暖</span>
+          </div>
+          <div class="textarea-wrap">
+            <textarea
+              id="contentInput"
+              class="content-textarea"
+              maxlength="500"
+              required
+              placeholder="此刻脑海里正在想些什么？放心写下来吧……"
+            ></textarea>
+            <span id="charCounter" class="char-counter">0 / 500</span>
+          </div>
+        </div>
+
+        <div class="composer-footer">
+          <span class="safety-note">🔒 匿名投递 · 不记录真实身份</span>
+          <button id="submitBtn" type="submit" class="submit-btn">投递进树洞</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Message Feed -->
+    <section aria-label="树洞留言列表">
+      <div class="feed-section-head">
+        <h2 class="feed-title">最新心事</h2>
+        <button id="refreshBtn" type="button" class="refresh-btn">↻ 刷新</button>
+      </div>
+
+      <!-- Initial Loading Placeholder -->
+      <div id="loadingSkeleton" class="state-card" aria-busy="true">
+        <div class="skeleton-line" style="width: 38%; margin: 0 auto 14px;"></div>
+        <div class="skeleton-line" style="width: 88%; margin: 0 auto 10px;"></div>
+        <div class="skeleton-line" style="width: 68%; margin: 0 auto 0;"></div>
+      </div>
+
+      <!-- Empty / Error State -->
+      <div id="emptyState" class="state-card hidden">
+        <span id="emptyEmoji" class="state-emoji" aria-hidden="true">🌱</span>
+        <p id="emptyTitle" class="state-title">树洞里还很安静</p>
+        <p id="emptySub" class="state-sub">成为第一个留下心事的人吧</p>
+      </div>
+
+      <ul id="messagesList" class="messages-list" aria-live="polite" data-i18n-skip></ul>
+
+      <div class="load-more-wrap">
+        <button id="loadMoreBtn" type="button" class="load-more-btn hidden">加载更多心事</button>
+        <p id="endNote" class="end-note hidden">已经到底啦，树洞认真听完了所有心事 🌿</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Confirm Report Modal -->
+  <dialog id="reportDialog" class="modal-dialog" closedby="any" aria-labelledby="reportTitle">
+    <div class="modal-body">
+      <h2 id="reportTitle" class="modal-title">举报这条留言？</h2>
+      <p class="modal-desc">如果这条内容包含广告、骚扰或令人不适的违规信息，提交举报后管理员会尽快核查处理。</p>
+      <div class="modal-actions">
+        <form method="dialog" style="display:contents;">
+          <button type="submit" class="modal-btn">先取消</button>
+        </form>
+        <button id="confirmReportBtn" type="button" class="modal-btn modal-btn-primary">确认举报</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Admin Delete Modal -->
+  <dialog id="deleteDialog" class="modal-dialog" closedby="any" aria-labelledby="deleteTitle">
+    <form id="deleteForm" class="modal-body" novalidate>
+      <h2 id="deleteTitle" class="modal-title">管理员删帖确认</h2>
+      <p class="modal-desc">此操作将永久删除该条树洞留言，请输入管理员口令验证身份。</p>
+      <input
+        id="adminKeyInput"
+        class="nickname-input"
+        type="password"
+        autocomplete="off"
+        placeholder="请输入管理员口令"
+        required
+      />
+      <p id="deleteError" class="modal-error hidden"></p>
+      <div class="modal-actions">
+        <button id="cancelDeleteBtn" type="button" class="modal-btn">取消</button>
+        <button id="confirmDeleteBtn" type="submit" class="modal-btn modal-btn-danger">确认删除</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var PAGE_SIZE = 20;
+      var VALID_MOODS = {
+        '开心': '☀️',
+        '难过': '🌧️',
+        '迷茫': '🌫️',
+        '想说': '💬',
+        '秘密': '🌙',
+        '加油': '✨',
+      };
+
+      var LIKED_KEY = 'shudong_liked_ids_v1';
+      var REPORTED_KEY = 'shudong_reported_ids_v1';
+      var THEME_KEY = 'shudong_theme';
+
+      var state = {
+        theme: document.documentElement.dataset.theme || 'light',
+        selectedMood: '',
+        messages: [],
+        total: null,
+        lastId: 0,
+        hasMore: false,
+        loading: false,
+        submitting: false,
+        pendingReportId: null,
+        pendingDeleteId: null,
+        likedIds: loadIdSet(LIKED_KEY),
+        reportedIds: loadIdSet(REPORTED_KEY),
+        toastTimer: null,
+      };
+
+      var els = {
+        toast: document.getElementById('toast'),
+        toastText: document.getElementById('toastText'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        themeIcon: document.getElementById('themeIcon'),
+        themeLabel: document.getElementById('themeLabel'),
+        totalCount: document.getElementById('totalCount'),
+
+        postForm: document.getElementById('postForm'),
+        nicknameInput: document.getElementById('nicknameInput'),
+        moodGroup: document.getElementById('moodGroup'),
+        contentInput: document.getElementById('contentInput'),
+        charCounter: document.getElementById('charCounter'),
+        submitBtn: document.getElementById('submitBtn'),
+
+        refreshBtn: document.getElementById('refreshBtn'),
+        loadingSkeleton: document.getElementById('loadingSkeleton'),
+        emptyState: document.getElementById('emptyState'),
+        emptyEmoji: document.getElementById('emptyEmoji'),
+        emptyTitle: document.getElementById('emptyTitle'),
+        emptySub: document.getElementById('emptySub'),
+        messagesList: document.getElementById('messagesList'),
+        loadMoreBtn: document.getElementById('loadMoreBtn'),
+        endNote: document.getElementById('endNote'),
+
+        reportDialog: document.getElementById('reportDialog'),
+        confirmReportBtn: document.getElementById('confirmReportBtn'),
+
+        deleteDialog: document.getElementById('deleteDialog'),
+        deleteForm: document.getElementById('deleteForm'),
+        adminKeyInput: document.getElementById('adminKeyInput'),
+        deleteError: document.getElementById('deleteError'),
+        cancelDeleteBtn: document.getElementById('cancelDeleteBtn'),
+        confirmDeleteBtn: document.getElementById('confirmDeleteBtn'),
+      };
+
+      // ==================== Storage Helpers ====================
+      function loadIdSet(key) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (!raw) return new Set();
+          var arr = JSON.parse(raw);
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveIdSet(key, setObj) {
+        try {
+          localStorage.setItem(key, JSON.stringify(Array.from(setObj).slice(-500)));
+        } catch (e) {}
+      }
+
+      // ==================== UI Feedback ====================
+      function showToast(message, kind) {
+        clearTimeout(state.toastTimer);
+        els.toast.dataset.kind = kind || 'info';
+        els.toastText.textContent = message;
+        els.toast.classList.add('show');
+        state.toastTimer = setTimeout(function () {
+          els.toast.classList.remove('show');
+        }, 2500);
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        document.documentElement.dataset.theme = theme;
+        var m = document.querySelector('meta[name="color-scheme"]');
+        if (m) m.content = theme;
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.content = theme === 'dark' ? '#000000' : '#FAF7F2';
+        els.themeIcon.textContent = theme === 'dark' ? '☀️' : '☾';
+        els.themeLabel.textContent = theme === 'dark' ? t('暖光') : t('深夜');
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (e) {}
+      }
+
+      function updateTotalDisplay(num) {
+        if (typeof num === 'number' && !isNaN(num)) {
+          state.total = Math.max(0, num);
+          els.totalCount.textContent = String(state.total);
+        }
+      }
+
+      function formatTime(ts) {
+        if (!ts) return t('刚刚');
+        var ms = ts > 1e12 ? ts : ts * 1000;
+        var date = new Date(ms);
+        if (isNaN(date.getTime())) return '';
+        var diffSec = Math.floor((Date.now() - ms) / 1000);
+        if (diffSec < 60 && diffSec >= -60) return t('刚刚');
+        if (diffSec > 0 && diffSec < 3600) return t('${n} 分钟前', { n: Math.floor(diffSec / 60) });
+        if (diffSec > 0 && diffSec < 86400) return t('${n} 小时前', { n: Math.floor(diffSec / 3600) });
+        if (diffSec > 0 && diffSec < 86400 * 7) return t('${n} 天前', { n: Math.floor(diffSec / 86400) });
+
+        var y = date.getFullYear();
+        var mo = String(date.getMonth() + 1).padStart(2, '0');
+        var d = String(date.getDate()).padStart(2, '0');
+        var hh = String(date.getHours()).padStart(2, '0');
+        var mm = String(date.getMinutes()).padStart(2, '0');
+        var sameYear = y === new Date().getFullYear();
+        return sameYear ? (mo + '-' + d + ' ' + hh + ':' + mm) : (y + '-' + mo + '-' + d);
+      }
+
+      // ==================== Safe DOM Rendering (Strictly textContent Only) ====================
+      function buildMessageCard(msg, isNew) {
+        var li = document.createElement('li');
+        li.className = isNew ? 'msg-card entering' : 'msg-card';
+        li.dataset.id = String(msg.id);
+
+        // Top meta row
+        var top = document.createElement('div');
+        top.className = 'msg-top';
+
+        var authorGroup = document.createElement('div');
+        authorGroup.className = 'msg-author-group';
+
+        var rawNick = (msg.nickname || '').trim();
+        var displayNick = rawNick.length > 0 ? rawNick : t('匿名');
+
+        var avatar = document.createElement('span');
+        avatar.className = 'msg-avatar';
+        avatar.setAttribute('aria-hidden', 'true');
+        avatar.textContent = Array.from(displayNick)[0] || t('匿');
+
+        var nickEl = document.createElement('span');
+        nickEl.className = 'msg-nickname';
+        nickEl.textContent = displayNick;
+
+        authorGroup.appendChild(avatar);
+        authorGroup.appendChild(nickEl);
+
+        if (msg.mood && Object.prototype.hasOwnProperty.call(VALID_MOODS, msg.mood)) {
+          var moodEl = document.createElement('span');
+          moodEl.className = 'msg-mood-tag';
+          moodEl.dataset.mood = msg.mood;
+          moodEl.textContent = VALID_MOODS[msg.mood] + ' ' + window.MBTI_I18N.mood(msg.mood);
+          authorGroup.appendChild(moodEl);
+        }
+
+        var timeEl = document.createElement('time');
+        timeEl.className = 'msg-time';
+        timeEl.textContent = formatTime(msg.created_at);
+
+        top.appendChild(authorGroup);
+        top.appendChild(timeEl);
+
+        // Message body — STRICTLY textContent
+        var bodyEl = document.createElement('p');
+        bodyEl.className = 'msg-content';
+        bodyEl.textContent = typeof msg.content === 'string' ? msg.content : '';
+
+        // Actions bar
+        var actions = document.createElement('div');
+        actions.className = 'msg-actions';
+
+        var isLiked = state.likedIds.has(msg.id);
+        var likeBtn = document.createElement('button');
+        likeBtn.type = 'button';
+        likeBtn.className = isLiked ? 'action-btn like-btn liked' : 'action-btn like-btn';
+        likeBtn.setAttribute('aria-label', t('给这条留言点赞'));
+
+        var heartSpan = document.createElement('span');
+        heartSpan.className = 'like-heart';
+        heartSpan.setAttribute('aria-hidden', 'true');
+        heartSpan.textContent = isLiked ? '♥' : '♡';
+
+        var likeCountSpan = document.createElement('span');
+        likeCountSpan.className = 'like-count';
+        likeCountSpan.textContent = String(typeof msg.likes === 'number' ? msg.likes : 0);
+
+        likeBtn.appendChild(heartSpan);
+        likeBtn.appendChild(likeCountSpan);
+        likeBtn.addEventListener('click', function () {
+          handleLike(msg, likeBtn, heartSpan, likeCountSpan);
+        });
+
+        // Replies toggle (v1: no like/report on replies)
+        var replyBtn = document.createElement('button');
+        replyBtn.type = 'button';
+        replyBtn.className = 'action-btn reply-btn';
+        replyBtn.setAttribute('aria-label', t('查看或写回复'));
+
+        var replyIcon = document.createElement('span');
+        replyIcon.setAttribute('aria-hidden', 'true');
+        replyIcon.textContent = '💬';
+
+        var replyCountSpan = document.createElement('span');
+        replyCountSpan.className = 'reply-count';
+        replyCountSpan.textContent = t('回复（${n}）', { n: typeof msg.reply_count === 'number' ? msg.reply_count : 0 });
+
+        replyBtn.appendChild(replyIcon);
+        replyBtn.appendChild(replyCountSpan);
+
+        var actionsLeft = document.createElement('div');
+        actionsLeft.className = 'msg-actions-left';
+        actionsLeft.appendChild(likeBtn);
+        actionsLeft.appendChild(replyBtn);
+
+        var rightActions = document.createElement('div');
+        rightActions.className = 'msg-actions-right';
+
+        var isReported = state.reportedIds.has(msg.id);
+        var reportBtn = document.createElement('button');
+        reportBtn.type = 'button';
+        reportBtn.className = isReported ? 'action-btn report-btn reported' : 'action-btn report-btn';
+        reportBtn.textContent = isReported ? t('已举报') : t('举报');
+        reportBtn.disabled = isReported;
+        reportBtn.addEventListener('click', function () {
+          openReportDialog(msg.id, reportBtn);
+        });
+
+        var deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'action-btn delete-btn';
+        deleteBtn.textContent = t('删除');
+        deleteBtn.setAttribute('aria-label', t('管理员删除这条留言'));
+        deleteBtn.addEventListener('click', function () {
+          openDeleteDialog(msg.id);
+        });
+
+        rightActions.appendChild(reportBtn);
+        rightActions.appendChild(deleteBtn);
+
+        actions.appendChild(actionsLeft);
+        actions.appendChild(rightActions);
+
+        // Replies section (collapsed by default)
+        var repliesWrap = document.createElement('div');
+        repliesWrap.className = 'replies-wrap hidden';
+
+        var replyListEl = document.createElement('div');
+        replyListEl.className = 'reply-list';
+
+        var replyForm = document.createElement('form');
+        replyForm.className = 'reply-form';
+        replyForm.setAttribute('novalidate', '');
+
+        var replyNickInput = document.createElement('input');
+        replyNickInput.type = 'text';
+        replyNickInput.className = 'nickname-input reply-nick-input';
+        replyNickInput.maxLength = 20;
+        replyNickInput.autocomplete = 'off';
+        replyNickInput.placeholder = t('化名（选填，不填为匿名）');
+        replyNickInput.setAttribute('aria-label', t('回复化名（选填）'));
+
+        var replyTextareaWrap = document.createElement('div');
+        replyTextareaWrap.className = 'textarea-wrap';
+
+        var replyTextarea = document.createElement('textarea');
+        replyTextarea.className = 'content-textarea reply-textarea';
+        replyTextarea.maxLength = 500;
+        replyTextarea.required = true;
+        replyTextarea.placeholder = t('写一句回应的话……');
+        replyTextarea.setAttribute('aria-label', t('回复内容'));
+
+        var replyCounter = document.createElement('span');
+        replyCounter.className = 'char-counter';
+        replyCounter.textContent = '0 / 500';
+
+        replyTextareaWrap.appendChild(replyTextarea);
+        replyTextareaWrap.appendChild(replyCounter);
+
+        var replyFooter = document.createElement('div');
+        replyFooter.className = 'reply-form-footer';
+
+        var replySubmitBtn = document.createElement('button');
+        replySubmitBtn.type = 'submit';
+        replySubmitBtn.className = 'reply-submit';
+        replySubmitBtn.textContent = t('发送回复');
+
+        replyFooter.appendChild(replySubmitBtn);
+
+        replyForm.appendChild(replyNickInput);
+        replyForm.appendChild(replyTextareaWrap);
+        replyForm.appendChild(replyFooter);
+
+        repliesWrap.appendChild(replyListEl);
+        repliesWrap.appendChild(replyForm);
+
+        var replyPanel = {
+          msg: msg,
+          open: false,
+          loaded: false,
+          loading: false,
+          submitting: false,
+          wrap: repliesWrap,
+          listEl: replyListEl,
+          nickEl: replyNickInput,
+          textEl: replyTextarea,
+          counterEl: replyCounter,
+          submitEl: replySubmitBtn,
+          countEl: replyCountSpan,
+        };
+
+        replyBtn.addEventListener('click', function () {
+          toggleReplies(replyPanel);
+        });
+        replyTextarea.addEventListener('input', function () {
+          updateReplyCounter(replyPanel);
+        });
+        replyForm.addEventListener('submit', function (e) {
+          handleReplySubmit(e, replyPanel);
+        });
+
+        li.appendChild(top);
+        li.appendChild(bodyEl);
+        li.appendChild(actions);
+        li.appendChild(repliesWrap);
+
+        return li;
+      }
+
+      function syncEmptyAndPagination() {
+        var count = state.messages.length;
+        if (count === 0) {
+          els.emptyEmoji.textContent = '🌱';
+          els.emptyTitle.textContent = t('树洞里还很安静');
+          els.emptySub.textContent = t('写下第一条心事，让这里慢慢温暖起来吧');
+          els.emptyState.classList.remove('hidden');
+          els.loadMoreBtn.classList.add('hidden');
+          els.endNote.classList.add('hidden');
+        } else {
+          els.emptyState.classList.add('hidden');
+          els.loadMoreBtn.classList.toggle('hidden', !state.hasMore);
+          els.endNote.classList.toggle('hidden', state.hasMore);
+        }
+      }
+
+      // ==================== API Calls (Strict Relative Paths) ====================
+      async function fetchStats() {
+        try {
+          var res = await fetch('api/stats', { cache: 'no-store' });
+          if (!res.ok) return;
+          var data = await res.json();
+          if (data && typeof data.total === 'number') {
+            updateTotalDisplay(data.total);
+          }
+        } catch (e) {
+          // Silently ignore if stats temporarily unavailable; messages call also provides total
+        }
+      }
+
+      async function fetchMessages(beforeId, append) {
+        if (state.loading) return;
+        state.loading = true;
+
+        if (append) {
+          els.loadMoreBtn.disabled = true;
+          els.loadMoreBtn.textContent = t('正在翻阅更早的心事…');
+        } else {
+          els.loadingSkeleton.classList.remove('hidden');
+          els.emptyState.classList.add('hidden');
+        }
+
+        try {
+          var url = 'api/messages?before=' + encodeURIComponent(String(beforeId || 0));
+          var res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          var data = await res.json();
+
+          var list = Array.isArray(data.messages) ? data.messages : [];
+          if (typeof data.total === 'number') {
+            updateTotalDisplay(data.total);
+          }
+
+          if (!append) {
+            state.messages = [];
+            state.lastId = 0;
+            els.messagesList.replaceChildren();
+          }
+
+          var existingIds = new Set(state.messages.map(function (m) { return m.id; }));
+          var frag = document.createDocumentFragment();
+
+          list.forEach(function (msg) {
+            if (!existingIds.has(msg.id)) {
+              state.messages.push(msg);
+              existingIds.add(msg.id);
+              frag.appendChild(buildMessageCard(msg, false));
+            }
+          });
+          els.messagesList.appendChild(frag);
+
+          if (list.length > 0) {
+            state.lastId = list[list.length - 1].id;
+          }
+          state.hasMore = list.length >= PAGE_SIZE && (state.total === null || state.messages.length < state.total);
+
+          els.loadingSkeleton.classList.add('hidden');
+          syncEmptyAndPagination();
+        } catch (err) {
+          els.loadingSkeleton.classList.add('hidden');
+          if (!append && state.messages.length === 0) {
+            els.emptyEmoji.textContent = '☁️';
+            els.emptyTitle.textContent = t('树洞暂时有点小拥挤');
+            els.emptySub.textContent = t('请稍后点击右上角「刷新」重新加载');
+            els.emptyState.classList.remove('hidden');
+          }
+          showToast(t('加载留言失败，请稍后重试'), 'error');
+        } finally {
+          state.loading = false;
+          els.loadMoreBtn.disabled = false;
+          els.loadMoreBtn.textContent = t('加载更多心事');
+        }
+      }
+
+      async function handlePostSubmit(e) {
+        e.preventDefault();
+        if (state.submitting) return;
+
+        var content = els.contentInput.value.trim();
+        var nickname = els.nicknameInput.value.trim();
+
+        if (!content) {
+          showToast(t('先写点什么再投递进树洞吧'), 'error');
+          els.contentInput.focus();
+          return;
+        }
+        if (Array.from(content).length > 500) {
+          showToast(t('内容最多 500 字哦'), 'error');
+          return;
+        }
+        if (Array.from(nickname).length > 20) {
+          showToast(t('昵称最多 20 字哦'), 'error');
+          return;
+        }
+
+        var payload = { content: content };
+        if (nickname) payload.nickname = nickname;
+        if (state.selectedMood) payload.mood = state.selectedMood;
+
+        state.submitting = true;
+        els.submitBtn.disabled = true;
+        els.submitBtn.textContent = t('正在投递…');
+
+        try {
+          var res = await fetch('api/messages', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          var data = await res.json().catch(function () { return {}; });
+
+          if (!res.ok || !data.ok || !data.message) {
+            showToast(data.error || t('投递失败，请稍后再试'), 'error');
+            return;
+          }
+
+          var created = data.message;
+          state.messages.unshift(created);
+          if (state.messages.length === 1) {
+            state.lastId = created.id;
+          }
+          if (typeof state.total === 'number') {
+            updateTotalDisplay(state.total + 1);
+          } else {
+            fetchStats();
+          }
+
+          var card = buildMessageCard(created, true);
+          els.messagesList.insertBefore(card, els.messagesList.firstChild);
+          syncEmptyAndPagination();
+
+          // Clear content and reset mood selection after posting
+          els.contentInput.value = '';
+          state.selectedMood = '';
+          els.moodGroup.querySelectorAll('.mood-btn').forEach(function (b) {
+            b.setAttribute('aria-checked', 'false');
+          });
+          updateCharCounter();
+          showToast(t('心事已安放进树洞 ✨'), 'ok');
+        } catch (err) {
+          showToast(t('网络开小差了，请稍后再试'), 'error');
+        } finally {
+          state.submitting = false;
+          els.submitBtn.disabled = false;
+          els.submitBtn.textContent = t('投递进树洞');
+        }
+      }
+
+      async function handleLike(msg, btn, heartEl, countEl) {
+        if (btn.dataset.busy === '1') return;
+        btn.dataset.busy = '1';
+
+        var prevLikes = typeof msg.likes === 'number' ? msg.likes : 0;
+        // Optimistic bump for tactile Apple responsiveness
+        btn.classList.add('liked');
+        heartEl.textContent = '♥';
+        countEl.textContent = String(prevLikes + 1);
+
+        try {
+          var res = await fetch('api/messages/' + encodeURIComponent(String(msg.id)) + '/like', {
+            method: 'POST',
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'like failed');
+          }
+          msg.likes = typeof data.likes === 'number' ? data.likes : prevLikes + 1;
+          countEl.textContent = String(msg.likes);
+          state.likedIds.add(msg.id);
+          saveIdSet(LIKED_KEY, state.likedIds);
+        } catch (err) {
+          // Rollback if failed
+          if (!state.likedIds.has(msg.id)) {
+            btn.classList.remove('liked');
+            heartEl.textContent = '♡';
+          }
+          countEl.textContent = String(prevLikes);
+          showToast(t('点赞失败，请稍后重试'), 'error');
+        } finally {
+          btn.dataset.busy = '0';
+        }
+      }
+
+      // ==================== Replies (v1: no like/report on replies) ====================
+      function updateReplyCounter(panel) {
+        var len = Array.from(panel.textEl.value).length;
+        panel.counterEl.textContent = len + ' / 500';
+        panel.counterEl.classList.toggle('near-limit', len >= 420 && len < 500);
+        panel.counterEl.classList.toggle('at-limit', len >= 500);
+      }
+
+      // STRICTLY textContent — same XSS rule as message rendering
+      function buildReplyItem(reply) {
+        var item = document.createElement('div');
+        item.className = 'reply-item';
+
+        var meta = document.createElement('div');
+        meta.className = 'reply-meta';
+
+        var nick = document.createElement('span');
+        nick.className = 'reply-nick';
+        var rawNick = (reply.nickname || '').trim();
+        nick.textContent = rawNick.length > 0 ? rawNick : t('匿名');
+
+        var timeEl = document.createElement('span');
+        timeEl.className = 'reply-time';
+        timeEl.textContent = formatTime(reply.created_at);
+
+        meta.appendChild(nick);
+        meta.appendChild(timeEl);
+
+        var content = document.createElement('p');
+        content.className = 'reply-content';
+        content.textContent = typeof reply.content === 'string' ? reply.content : '';
+
+        item.appendChild(meta);
+        item.appendChild(content);
+        return item;
+      }
+
+      function renderReplyList(panel, replies) {
+        panel.listEl.replaceChildren();
+        if (!replies || replies.length === 0) {
+          var empty = document.createElement('p');
+          empty.className = 'reply-empty';
+          empty.textContent = t('还没有人回复，来做第一个回应的人吧');
+          panel.listEl.appendChild(empty);
+          return;
+        }
+        var frag = document.createDocumentFragment();
+        replies.forEach(function (r) {
+          frag.appendChild(buildReplyItem(r));
+        });
+        panel.listEl.appendChild(frag);
+      }
+
+      function setReplyCount(panel, n) {
+        panel.msg.reply_count = n;
+        panel.countEl.textContent = t('回复（${n}）', { n: n });
+      }
+
+      async function fetchReplies(panel, force) {
+        if (panel.loading) return;
+        if (panel.loaded && !force) return;
+        panel.loading = true;
+        try {
+          var res = await fetch('api/messages/' + encodeURIComponent(String(panel.msg.id)) + '/replies', { cache: 'no-store' });
+          var data = await res.json().catch(function () { return {}; });
+          if (res.status === 404) {
+            showToast(t('这条留言已经不在了'), 'error');
+            panel.wrap.classList.add('hidden');
+            panel.open = false;
+            return;
+          }
+          if (!res.ok || !Array.isArray(data.replies)) {
+            throw new Error(data.error || 'load failed');
+          }
+          panel.loaded = true;
+          renderReplyList(panel, data.replies);
+          setReplyCount(panel, data.replies.length);
+        } catch (err) {
+          showToast(t('回复加载失败，请稍后重试'), 'error');
+        } finally {
+          panel.loading = false;
+        }
+      }
+
+      function toggleReplies(panel) {
+        panel.open = !panel.open;
+        panel.wrap.classList.toggle('hidden', !panel.open);
+        if (panel.open) {
+          fetchReplies(panel, false);
+        }
+      }
+
+      async function handleReplySubmit(e, panel) {
+        e.preventDefault();
+        if (panel.submitting) return;
+
+        var content = panel.textEl.value.trim();
+        var nickname = panel.nickEl.value.trim();
+
+        if (!content) {
+          showToast(t('先写点什么再回复吧'), 'error');
+          panel.textEl.focus();
+          return;
+        }
+        if (Array.from(content).length > 500) {
+          showToast(t('回复最多 500 字哦'), 'error');
+          return;
+        }
+        if (Array.from(nickname).length > 20) {
+          showToast(t('昵称最多 20 字哦'), 'error');
+          return;
+        }
+
+        var payload = { content: content };
+        if (nickname) payload.nickname = nickname;
+
+        panel.submitting = true;
+        panel.submitEl.disabled = true;
+        panel.submitEl.textContent = t('发送中…');
+
+        try {
+          var res = await fetch('api/messages/' + encodeURIComponent(String(panel.msg.id)) + '/replies', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok) {
+            showToast(data.error || t('回复失败，请稍后再试'), 'error');
+            return;
+          }
+          panel.textEl.value = '';
+          panel.nickEl.value = '';
+          updateReplyCounter(panel);
+          await fetchReplies(panel, true);
+          showToast(t('回复已送达'), 'ok');
+        } catch (err) {
+          showToast(t('网络开小差了，请稍后再试'), 'error');
+        } finally {
+          panel.submitting = false;
+          panel.submitEl.disabled = false;
+          panel.submitEl.textContent = t('发送回复');
+        }
+      }
+
+      // ==================== Report Flow ====================
+      var activeReportBtn = null;
+
+      function openReportDialog(msgId, btn) {
+        state.pendingReportId = msgId;
+        activeReportBtn = btn;
+        els.reportDialog.showModal();
+      }
+
+      async function confirmReport() {
+        var id = state.pendingReportId;
+        if (id === null || id === undefined) return;
+        els.confirmReportBtn.disabled = true;
+        els.confirmReportBtn.textContent = t('提交中…');
+
+        try {
+          var res = await fetch('api/messages/' + encodeURIComponent(String(id)) + '/report', {
+            method: 'POST',
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || t('举报失败'));
+          }
+          state.reportedIds.add(id);
+          saveIdSet(REPORTED_KEY, state.reportedIds);
+          if (activeReportBtn) {
+            activeReportBtn.textContent = t('已举报');
+            activeReportBtn.classList.add('reported');
+            activeReportBtn.disabled = true;
+          }
+          els.reportDialog.close();
+          showToast(t('已收到举报，感谢一起守护树洞氛围'), 'ok');
+        } catch (err) {
+          showToast(t('举报提交失败，请稍后再试'), 'error');
+        } finally {
+          els.confirmReportBtn.disabled = false;
+          els.confirmReportBtn.textContent = t('确认举报');
+        }
+      }
+
+      // ==================== Admin Delete Flow ====================
+      function openDeleteDialog(msgId) {
+        state.pendingDeleteId = msgId;
+        els.adminKeyInput.value = '';
+        els.deleteError.textContent = '';
+        els.deleteError.classList.add('hidden');
+        els.deleteDialog.showModal();
+        els.adminKeyInput.focus();
+      }
+
+      async function confirmAdminDelete(e) {
+        e.preventDefault();
+        var id = state.pendingDeleteId;
+        var key = els.adminKeyInput.value.trim();
+        if (id === null || id === undefined) return;
+
+        if (!key) {
+          els.deleteError.textContent = t('请先输入管理员口令');
+          els.deleteError.classList.remove('hidden');
+          els.adminKeyInput.focus();
+          return;
+        }
+
+        els.confirmDeleteBtn.disabled = true;
+        els.confirmDeleteBtn.textContent = t('验证中…');
+        els.deleteError.classList.add('hidden');
+
+        try {
+          var res = await fetch('api/admin/delete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: id, key: key }),
+          });
+          var data = await res.json().catch(function () { return {}; });
+
+          if (res.status === 403) {
+            els.deleteError.textContent = data.error || t('管理员口令不正确，无法删除');
+            els.deleteError.classList.remove('hidden');
+            els.adminKeyInput.select();
+            return;
+          }
+          if (!res.ok || data.error) {
+            els.deleteError.textContent = data.error || t('删除失败，请稍后重试');
+            els.deleteError.classList.remove('hidden');
+            return;
+          }
+
+          els.deleteDialog.close();
+          state.messages = state.messages.filter(function (m) { return m.id !== id; });
+          state.lastId = state.messages.length ? state.messages[state.messages.length - 1].id : 0;
+          var card = Array.from(els.messagesList.children).find(function (el) {
+            return el.dataset && el.dataset.id === String(id);
+          });
+          if (card) {
+            card.classList.add('removing');
+            setTimeout(function () {
+              card.remove();
+              syncEmptyAndPagination();
+            }, 220);
+          } else {
+            syncEmptyAndPagination();
+          }
+
+          if (typeof state.total === 'number') {
+            updateTotalDisplay(state.total - 1);
+          }
+          showToast(t('该条留言已删除'), 'ok');
+        } catch (err) {
+          els.deleteError.textContent = t('网络请求异常，请稍后重试');
+          els.deleteError.classList.remove('hidden');
+        } finally {
+          els.confirmDeleteBtn.disabled = false;
+          els.confirmDeleteBtn.textContent = t('确认删除');
+        }
+      }
+
+      // ==================== Character Counter & Mood Selector ====================
+      function updateCharCounter() {
+        var len = Array.from(els.contentInput.value).length;
+        els.charCounter.textContent = len + ' / 500';
+        els.charCounter.classList.toggle('near-limit', len >= 420 && len < 500);
+        els.charCounter.classList.toggle('at-limit', len >= 500);
+      }
+
+      function setupMoodSelector() {
+        var buttons = els.moodGroup.querySelectorAll('.mood-btn');
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var mood = btn.dataset.mood;
+            state.selectedMood = state.selectedMood === mood ? '' : mood;
+            buttons.forEach(function (b) {
+              b.setAttribute('aria-checked', String(b.dataset.mood === state.selectedMood));
+            });
+          });
+        });
+      }
+
+      // Safari fallback for <dialog closedby="any">
+      function setupDialogLightDismissFallback() {
+        if ('closedBy' in HTMLDialogElement.prototype) return;
+        var isOutside = function (e, dialog) {
+          var r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        document.querySelectorAll('dialog[closedby="any"]').forEach(function (dialog) {
+          var pressedOutside = false;
+          dialog.addEventListener('pointerdown', function (e) {
+            pressedOutside = isOutside(e, dialog);
+          });
+          dialog.addEventListener('pointerup', function (e) {
+            if (pressedOutside && isOutside(e, dialog)) dialog.close();
+          });
+        });
+      }
+
+      // ==================== Init & Event Bindings ====================
+      async function init() {
+        if (window.MBTI_I18N && window.MBTI_I18N.init) {
+          try { await window.MBTI_I18N.init(); } catch (e) {}
+          window.MBTI_I18N.onChange(function () {
+            fetchStats();
+            fetchMessages(0, false);
+          });
+        }
+        applyTheme(state.theme);
+        setupMoodSelector();
+        setupDialogLightDismissFallback();
+        updateCharCounter();
+
+        els.themeToggleBtn.addEventListener('click', function () {
+          var next = state.theme === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          showToast(next === 'dark' ? t('已切换深夜 OLED 纯黑护眼模式') : t('已切换暖光浅色模式'), 'info');
+        });
+
+        els.contentInput.addEventListener('input', updateCharCounter);
+        els.postForm.addEventListener('submit', handlePostSubmit);
+
+        els.refreshBtn.addEventListener('click', function () {
+          fetchStats();
+          fetchMessages(0, false);
+        });
+
+        els.loadMoreBtn.addEventListener('click', function () {
+          fetchMessages(state.lastId, true);
+        });
+
+        els.confirmReportBtn.addEventListener('click', confirmReport);
+        els.deleteForm.addEventListener('submit', confirmAdminDelete);
+        els.cancelDeleteBtn.addEventListener('click', function () {
+          els.deleteDialog.close();
+        });
+
+        // Initial load
+        fetchStats();
+        fetchMessages(0, false);
+      }
+
+      document.addEventListener('DOMContentLoaded', init, { once: true });
+    })();
+  </script>
+</body>
+</html>
