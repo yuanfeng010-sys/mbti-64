@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T17:40:17.390Z",
+  "generated": "2026-12-11T14:47:28.043Z",
   "languages": {
     "zh-TW": {
       "parseable": true,
@@ -12,14 +12,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 731,
+        "ui": 732,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "zh-TW",
+        "setLangReturned": "zh-CN",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -36,14 +36,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 731,
+        "ui": 732,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "ja",
+        "setLangReturned": "zh-CN",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -60,14 +60,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 731,
+        "ui": 732,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "ko",
+        "setLangReturned": "zh-CN",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -84,14 +84,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 731,
+        "ui": 732,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "en",
+        "setLangReturned": "zh-CN",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -108,14 +108,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 731,
+        "ui": 732,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "fr",
+        "setLangReturned": "zh-CN",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -132,14 +132,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 731,
+        "ui": 732,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "de",
+        "setLangReturned": "zh-CN",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -156,14 +156,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 731,
+        "ui": 732,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "pt",
+        "setLangReturned": "zh-CN",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -180,14 +180,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 731,
+        "ui": 732,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "es",
+        "setLangReturned": "zh-CN",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -195,7 +195,7 @@
     }
   },
   "union": {
-    "ui": 731,
+    "ui": 732,
     "treehole": 107
   },
   "runtimeMissing": {
@@ -205,49 +205,49 @@
   "overall": "PASS",
   "pole": {
     "zh-TW": {
-      "setLangReturned": "zh-TW",
+      "setLangReturned": "zh-CN",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "ja": {
-      "setLangReturned": "ja",
+      "setLangReturned": "zh-CN",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "ko": {
-      "setLangReturned": "ko",
+      "setLangReturned": "zh-CN",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "en": {
-      "setLangReturned": "en",
+      "setLangReturned": "zh-CN",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "fr": {
-      "setLangReturned": "fr",
+      "setLangReturned": "zh-CN",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "de": {
-      "setLangReturned": "de",
+      "setLangReturned": "zh-CN",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "pt": {
-      "setLangReturned": "pt",
+      "setLangReturned": "zh-CN",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "es": {
-      "setLangReturned": "es",
+      "setLangReturned": "zh-CN",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []

@@ -23,9 +23,10 @@
   const STATS_RESULTS_URL = '/shudong/api/stats/results';
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
-  const ARTICLES_URL = 'data/articles.js';
-  const TYPEDEEP_URL = 'data/type-deep.js';
-  const SERVICES_URL = 'data/services.js';
+  const ASSET_V = '?v=2.7.4'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
+  const ARTICLES_URL = 'data/articles.js' + ASSET_V;
+  const TYPEDEEP_URL = 'data/type-deep.js' + ASSET_V;
+  const SERVICES_URL = 'data/services.js' + ASSET_V;
   const TEAM_KEY = 'mbti64_team_v1';
   const TEAM_MAX = 12;
 
@@ -488,7 +489,7 @@
       resultStyles = new Promise((resolve) => {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = 'css/result.css';
+        link.href = 'css/result.css' + ASSET_V;
         link.onload = resolve;
         link.onerror = () => {
           resultStyles = null;
@@ -1964,7 +1965,7 @@
     if (!posterScript) {
       posterScript = new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = 'js/poster.js';
+        script.src = 'js/poster.js' + ASSET_V;
         script.onload = () => window.MBTI_POSTER ? resolve() : reject();
         script.onerror = reject;
         document.head.appendChild(script);
@@ -2077,11 +2078,11 @@
   }
 
   function articlesUrlFor(lang) {
-    return lang === 'zh-CN' ? ARTICLES_URL : 'data/articles.' + lang + '.js';
+    return lang === 'zh-CN' ? ARTICLES_URL : 'data/articles.' + lang + '.js' + ASSET_V;
   }
 
   function typeDeepUrlFor(lang) {
-    return lang === 'zh-CN' ? TYPEDEEP_URL : 'data/type-deep.' + lang + '.js';
+    return lang === 'zh-CN' ? TYPEDEEP_URL : 'data/type-deep.' + lang + '.js' + ASSET_V;
   }
 
   // Current-language data accessors: prefer the active language, fall back to zh-CN.
@@ -2254,7 +2255,7 @@
   }
 
   function servicesUrlFor(lang) {
-    return lang === 'zh-CN' ? SERVICES_URL : 'data/services.' + lang + '.js';
+    return lang === 'zh-CN' ? SERVICES_URL : 'data/services.' + lang + '.js' + ASSET_V;
   }
 
   // Current-language data accessor: prefer the active language, fall back to zh-CN.
@@ -3131,8 +3132,10 @@
     };
     document.querySelectorAll('dialog[closedby="any"]').forEach((dialog) => {
       let pressedOutside = false;
-      dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
-      dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+      // 只认真正点在遮罩上（target 是 dialog 本身）；坐标在部分内置浏览器
+      // 动画期间会误判，点弹窗内部绝不能被当成点外关闭。
+      dialog.addEventListener('pointerdown', (e) => { pressedOutside = e.target === dialog && outside(e, dialog); });
+      dialog.addEventListener('pointerup', (e) => { if (pressedOutside && e.target === dialog && outside(e, dialog)) dialog.close(); });
     });
   }
 
@@ -3210,7 +3213,7 @@
     // Start Quiz -> Open 18+ Profile Setup Sheet first!
     els.startQuizBtn.addEventListener('click', () => {
       renderProfileDialogUI();
-      els.profileDialog.showModal();
+      if (!els.profileDialog.open) els.profileDialog.showModal();
     });
 
     els.openOccPickerBtn.addEventListener('click', () => {
@@ -3221,8 +3224,14 @@
     els.confirmStartQuizBtn.addEventListener('click', () => {
       state.nickname = els.nicknameInput.value.trim().slice(0, 8);
       saveProfilePrefs();
-      els.profileDialog.close();
-      startQuiz(null);
+      try {
+        startQuiz(null);
+        els.profileDialog.close();
+      } catch (e) {
+        // 题库等文件没加载完时不要无声弹回首页：留在弹窗里提示重试
+        switchView('landing');
+        showToast(t('题库加载失败，请检查网络后重试'), '#f87171');
+      }
     });
 
     // Resume Progress
@@ -3340,7 +3349,7 @@
 
     els.retakeTestBtn.addEventListener('click', () => {
       renderProfileDialogUI();
-      els.profileDialog.showModal();
+      if (!els.profileDialog.open) els.profileDialog.showModal();
     });
 
     els.copyMyRefCodeBtn.addEventListener('click', async () => {
@@ -3574,7 +3583,9 @@
     bindEvents();
 
     if (sharedStyles) await sharedStyles;
-    if (!parseInitialUrl()) {
+    let sharedView = false;
+    try { sharedView = parseInitialUrl(); } catch (e) { sharedView = false; }
+    if (!sharedView) {
       renderPersonaAndMode();
       renderCarousel(false);
       renderReferrerBanner();

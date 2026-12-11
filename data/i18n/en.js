@@ -41,6 +41,7 @@ window.MBTI_I18N['en'] = {
     '站内匿名结果': 'Anonymous results on this site',
     '类型': 'Type',
     '类型档案加载失败，请稍后再试': 'Failed to load the type profile. Please try again later',
+    '题库加载失败，请检查网络后重试': 'Failed to load the question bank. Check your connection and try again.',
     '经典美国样本（1998 年 MBTI 手册，n=3009）': 'Classic US sample (1998 MBTI Manual, n=3009)',
     '还没有测试记录': 'No test history yet',
     '这篇文章找不到了': 'This article could not be found',

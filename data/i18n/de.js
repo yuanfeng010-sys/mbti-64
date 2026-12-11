@@ -40,6 +40,7 @@ window.MBTI_I18N['de'] = {
     "站内匿名结果": "Anonyme Ergebnisse auf dieser Seite",
     "类型": "Typ",
     "类型档案加载失败，请稍后再试": "Das Typ-Profil konnte nicht geladen werden. Bitte versuche es später erneut",
+    '题库加载失败，请检查网络后重试': 'Fragen konnten nicht geladen werden. Bitte Verbindung prüfen und erneut versuchen.',
     "经典美国样本（1998 年 MBTI 手册，n=3009）": "Klassische US-Stichprobe (MBTI-Handbuch 1998, n=3009)",
     "还没有测试记录": "Noch kein Testverlauf",
     "这篇文章找不到了": "Dieser Artikel wurde nicht gefunden",
