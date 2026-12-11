@@ -2,7 +2,7 @@
 
 纯静态 MBTI 人格测试站：16 型经典角色 × 4 重进阶亚型，测出 64 种人格。
 
-在线体验：https://mbti64.duckdns.org
+在线体验：https://64mbti.top
 
 ## 功能
 
