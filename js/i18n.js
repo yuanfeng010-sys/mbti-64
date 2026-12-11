@@ -77,7 +77,7 @@
 
   function langFileUrl(code) {
     // Main-site pages live at the site root; the tree-hole lives under /shudong/.
-    return (isTreeholePage() ? '/data/i18n/' : 'data/i18n/') + code + '.js?v=2.7.4';
+    return (isTreeholePage() ? '/data/i18n/' : 'data/i18n/') + code + '.js?v=2.8.0';
   }
 
   function readStoredLang() {
@@ -103,6 +103,30 @@
         arr.forEach(function (q) { if (q && q.id) map[q.id] = q; });
       }
     });
+    // Occupation packs: { general: { occId: [...] }, gay: { occId: [...] } }
+    var occ = window.MBTI_QUESTIONS_OCC;
+    if (occ) {
+      ['general', 'gay'].forEach(function (modeKey) {
+        var byOcc = occ[modeKey] || {};
+        Object.keys(byOcc).forEach(function (occId) {
+          (byOcc[occId] || []).forEach(function (q) { if (q && q.id) map[q.id] = q; });
+        });
+      });
+    }
+    // Role packs: { top: [...], versatile: [...], bottom: [...] }
+    var roleBank = window.MBTI_QUESTIONS_ROLE;
+    if (roleBank) {
+      ['top', 'versatile', 'bottom'].forEach(function (rid) {
+        (roleBank[rid] || []).forEach(function (q) { if (q && q.id) map[q.id] = q; });
+      });
+    }
+    // Relstatus packs: { single: [...], dating: [...], married: [...], divorced: [...] }
+    var relBank = window.MBTI_QUESTIONS_RELSTATUS;
+    if (relBank) {
+      ['single', 'dating', 'married', 'divorced'].forEach(function (rid) {
+        (relBank[rid] || []).forEach(function (q) { if (q && q.id) map[q.id] = q; });
+      });
+    }
     return map;
   }
 

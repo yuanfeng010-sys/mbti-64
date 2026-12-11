@@ -1121,6 +1121,10 @@ dialog::backdrop {
 :root[data-theme="light"] .adult-pill { color: #be185d; }
 
 .age-grid, .occ-grid, .pref-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.role-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rel-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.adult-toggle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.form-hint { margin: 0; font-size: 12px; color: var(--ink-3); }
 .age-chip-btn {
   padding: 11px 12px; border-radius: 16px; border: 1px solid var(--surface-card-border);
   background: var(--surface-subtle); text-align: left; cursor: pointer;

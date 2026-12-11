@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-11T14:47:28.043Z",
+  "generated": "2026-12-11T15:12:30.865Z",
   "languages": {
     "zh-TW": {
       "parseable": true,
       "counts": {
-        "questions": 528,
+        "questions": 1980,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -12,14 +12,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 732,
+        "ui": 753,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "zh-CN",
+        "setLangReturned": "zh-TW",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -28,7 +28,7 @@
     "ja": {
       "parseable": true,
       "counts": {
-        "questions": 528,
+        "questions": 1980,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -36,14 +36,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 732,
+        "ui": 753,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "zh-CN",
+        "setLangReturned": "ja",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -52,7 +52,7 @@
     "ko": {
       "parseable": true,
       "counts": {
-        "questions": 528,
+        "questions": 1980,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -60,14 +60,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 732,
+        "ui": 753,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "zh-CN",
+        "setLangReturned": "ko",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -76,7 +76,7 @@
     "en": {
       "parseable": true,
       "counts": {
-        "questions": 528,
+        "questions": 1980,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -84,14 +84,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 732,
+        "ui": 753,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "zh-CN",
+        "setLangReturned": "en",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -100,7 +100,7 @@
     "fr": {
       "parseable": true,
       "counts": {
-        "questions": 528,
+        "questions": 1980,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -108,14 +108,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 732,
+        "ui": 753,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "zh-CN",
+        "setLangReturned": "fr",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -124,7 +124,7 @@
     "de": {
       "parseable": true,
       "counts": {
-        "questions": 528,
+        "questions": 1980,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -132,14 +132,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 732,
+        "ui": 753,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "zh-CN",
+        "setLangReturned": "de",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -148,7 +148,7 @@
     "pt": {
       "parseable": true,
       "counts": {
-        "questions": 528,
+        "questions": 1980,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -156,14 +156,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 732,
+        "ui": 753,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "zh-CN",
+        "setLangReturned": "pt",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -172,7 +172,7 @@
     "es": {
       "parseable": true,
       "counts": {
-        "questions": 528,
+        "questions": 1980,
         "agePacks": 96,
         "tiebreakers": 36,
         "dimNames": 6,
@@ -180,14 +180,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 732,
+        "ui": 753,
         "treeholeUi": 107
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
       "pole": {
-        "setLangReturned": "zh-CN",
+        "setLangReturned": "es",
         "poleOk": true,
         "restoredOk": true,
         "diffs": []
@@ -195,7 +195,7 @@
     }
   },
   "union": {
-    "ui": 732,
+    "ui": 753,
     "treehole": 107
   },
   "runtimeMissing": {
@@ -203,51 +203,65 @@
     "treehole": []
   },
   "overall": "PASS",
+  "occupation": {
+    "packs": 26,
+    "questions": 1248,
+    "problems": []
+  },
+  "adultPacks": {
+    "packs": 7,
+    "questions": 168,
+    "problems": []
+  },
+  "deep": {
+    "segments": 112,
+    "problems": []
+  },
   "pole": {
     "zh-TW": {
-      "setLangReturned": "zh-CN",
+      "setLangReturned": "zh-TW",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "ja": {
-      "setLangReturned": "zh-CN",
+      "setLangReturned": "ja",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "ko": {
-      "setLangReturned": "zh-CN",
+      "setLangReturned": "ko",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "en": {
-      "setLangReturned": "zh-CN",
+      "setLangReturned": "en",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "fr": {
-      "setLangReturned": "zh-CN",
+      "setLangReturned": "fr",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "de": {
-      "setLangReturned": "zh-CN",
+      "setLangReturned": "de",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "pt": {
-      "setLangReturned": "zh-CN",
+      "setLangReturned": "pt",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []
     },
     "es": {
-      "setLangReturned": "zh-CN",
+      "setLangReturned": "es",
       "poleOk": true,
       "restoredOk": true,
       "diffs": []

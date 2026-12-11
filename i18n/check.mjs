@@ -3,7 +3,9 @@
 // Usage: node i18n/check.mjs
 // - Stubs a window/document, loads the Chinese source data + the real
 //   js/i18n.js + the 8 language files.
-// - Per language asserts: questions=528, agePacks=96, tiebreakers=36
+// - Per language asserts: questions=1980 (528 base + 36 gay adult extra
+//   + 1248 occupation-pack + 72 role-pack + 96 relstatus-pack),
+//   agePacks=96, tiebreakers=36
 //   (each with non-empty tag + prompt + optionA/B title/desc), dimNames=6,
 //   types=16, suffixes=4, groups=4, moods=6.
 // - Union rule: the union of `ui` keys (and of `treehole.ui` keys) across
@@ -37,6 +39,8 @@ const SOURCE_FILES = [
   'config.js',
   'data/questions-general.js', 'data/questions-gay.js',
   'data/questions-extra-general.js', 'data/questions-extra-gay.js',
+  'data/questions-occupation.js',
+  'data/questions-role.js', 'data/questions-relstatus.js',
   'data/questions-age-packs.js', 'data/tiebreakers.js', 'data/profiles.js',
 ];
 
@@ -81,7 +85,7 @@ function makeLoaderContext() {
         set src(v) { this._src = v; },
         get src() { return this._src; },
         _load() {
-          const rel = (this._src || '').replace(/^\//, '');
+          const rel = (this._src || '').replace(/^\//, '').split('?')[0];
           let code;
           try {
             code = fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -112,12 +116,137 @@ function runIn(ctx, file) {
   vm.runInContext(read(file), ctx);
 }
 
+// ---------------------------------------------------------------- occupation packs
+const OCC_IDS = ['tech', 'design', 'finance', 'medical', 'edu', 'public',
+  'biz', 'media', 'ops', 'eng', 'service', 'fitness', 'student'];
+function occupationQuestions(sb) {
+  const out = [];
+  const occ = sb.MBTI_QUESTIONS_OCC || {};
+  for (const modeKey of ['general', 'gay']) {
+    for (const occId of Object.keys(occ[modeKey] || {})) {
+      for (const q of occ[modeKey][occId] || []) out.push({ modeKey, occId, q });
+    }
+  }
+  return out;
+}
+function validateOccupationPacks(sb) {
+  const problems = [];
+  const occ = sb.MBTI_QUESTIONS_OCC;
+  if (!occ) return ['MBTI_QUESTIONS_OCC missing'];
+  const dims = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
+  const seen = new Set();
+  for (const name of QUESTION_BANKS) {
+    for (const item of sb[name] || []) seen.add(item.id);
+  }
+  for (const modeKey of ['general', 'gay']) {
+    const byOcc = occ[modeKey] || {};
+    for (const occId of OCC_IDS) {
+      const pack = byOcc[occId];
+      if (!Array.isArray(pack)) { problems.push(modeKey + '/' + occId + ' pack missing'); continue; }
+      if (pack.length !== 48) problems.push(modeKey + '/' + occId + ' = ' + pack.length + ', expected 48');
+      const buckets = {};
+      for (const q of pack) {
+        const key = q.dim + '_' + q.dir;
+        buckets[key] = (buckets[key] || 0) + 1;
+        if (!q.id || !q.tag || !q.text) problems.push(modeKey + '/' + occId + ' incomplete: ' + q.id);
+        if (q.adult || q.q60) problems.push(modeKey + '/' + occId + ' must not carry adult/q60: ' + q.id);
+        if (seen.has(q.id)) problems.push('occupation id conflict: ' + q.id);
+        seen.add(q.id);
+      }
+      for (const dim of dims) {
+        for (const dir of [1, -1]) {
+          const n = buckets[dim + '_' + dir] || 0;
+          if (n !== 4) problems.push(modeKey + '/' + occId + ' bucket ' + dim + '_' + dir + ' = ' + n + ', expected 4');
+        }
+      }
+    }
+    for (const occId of Object.keys(byOcc)) {
+      if (!OCC_IDS.includes(occId)) problems.push(modeKey + ' unexpected occupation pack: ' + occId);
+    }
+  }
+  return problems;
+}
+
+// ---------------------------------------------------------------- role / relstatus packs
+const ROLE_KEYS = ['top', 'versatile', 'bottom'];
+const REL_KEYS = ['single', 'dating', 'married', 'divorced'];
+function adultPackQuestions(sb) {
+  const out = [];
+  const role = sb.MBTI_QUESTIONS_ROLE || {};
+  for (const k of Object.keys(role)) for (const q of role[k] || []) out.push({ pack: 'role/' + k, q });
+  const rel = sb.MBTI_QUESTIONS_RELSTATUS || {};
+  for (const k of Object.keys(rel)) for (const q of rel[k] || []) out.push({ pack: 'relstatus/' + k, q });
+  return out;
+}
+function validateAdultPacks(sb) {
+  const problems = [];
+  const dims = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
+  const seen = new Set();
+  for (const name of QUESTION_BANKS) for (const item of sb[name] || []) seen.add(item.id);
+  for (const { q } of occupationQuestions(sb)) seen.add(q.id);
+  const groups = [
+    ['MBTI_QUESTIONS_ROLE', ROLE_KEYS],
+    ['MBTI_QUESTIONS_RELSTATUS', REL_KEYS],
+  ];
+  for (const [globalName, keys] of groups) {
+    const bank = sb[globalName];
+    if (!bank) { problems.push(globalName + ' missing'); continue; }
+    for (const k of keys) {
+      const pack = bank[k];
+      if (!Array.isArray(pack)) { problems.push(globalName + '/' + k + ' pack missing'); continue; }
+      if (pack.length !== 24) problems.push(globalName + '/' + k + ' = ' + pack.length + ', expected 24');
+      const buckets = {};
+      for (const q of pack) {
+        const key = q.dim + '_' + q.dir;
+        buckets[key] = (buckets[key] || 0) + 1;
+        if (!q.id || !q.tag || !q.text) problems.push(globalName + '/' + k + ' incomplete: ' + q.id);
+        if (q.adult !== true) problems.push(globalName + '/' + k + ' must carry adult:true: ' + q.id);
+        if (q.q60) problems.push(globalName + '/' + k + ' must not carry q60: ' + q.id);
+        if (seen.has(q.id)) problems.push('adult pack id conflict: ' + q.id);
+        seen.add(q.id);
+      }
+      for (const dim of dims) for (const dir of [1, -1]) {
+        const n = buckets[dim + '_' + dir] || 0;
+        if (n !== 2) problems.push(globalName + '/' + k + ' bucket ' + dim + '_' + dir + ' = ' + n + ', expected 2');
+      }
+    }
+    for (const k of Object.keys(bank)) {
+      if (!keys.includes(k)) problems.push(globalName + ' unexpected pack: ' + k);
+    }
+  }
+  return problems;
+}
+
+// ---------------------------------------------------------------- deep archives
+const DEEP_TYPES = ['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP',
+  'ISTJ','ISFJ','ESTJ','ESFJ','ISTP','ISFP','ESTP','ESFP'];
+const DEEP_FIELDS = ['style', 'strength', 'blindspot', 'advice'];
+const LANG_SUFFIX = { 'zh-TW': 'ZH_TW', ja: 'JA', ko: 'KO', en: 'EN', fr: 'FR', de: 'DE', pt: 'PT', es: 'ES' };
+function validateDeepData(data, keys, label) {
+  const problems = [];
+  if (!data) return [label + ' missing'];
+  for (const type of DEEP_TYPES) {
+    for (const k of keys) {
+      const seg = data[type] && data[type][k];
+      if (!seg) { problems.push(label + ' ' + type + '/' + k + ' missing'); continue; }
+      for (const f of DEEP_FIELDS) {
+        if (!seg[f] || typeof seg[f] !== 'string' || !seg[f].trim()) {
+          problems.push(label + ' ' + type + '/' + k + '.' + f + ' empty');
+        }
+      }
+    }
+  }
+  return problems;
+}
+
 // ---------------------------------------------------------------- source ids
 function sourceIdSets(sb) {
   const q = new Set();
   for (const name of QUESTION_BANKS) {
     for (const item of sb[name] || []) q.add(item.id);
   }
+  for (const { q: item } of occupationQuestions(sb)) q.add(item.id);
+  for (const { q: item } of adultPackQuestions(sb)) q.add(item.id);
   const ap = new Set();
   const packs = sb.MBTI_AGE_PACKS || {};
   for (const bank of Object.keys(packs)) {
@@ -154,6 +283,12 @@ function snapshotScoring(sb) {
       snap.questions[q.id] = { dim: q.dim, dir: q.dir, q60: q.q60, adult: q.adult };
     }
   }
+  for (const { q } of occupationQuestions(sb)) {
+    snap.questions[q.id] = { dim: q.dim, dir: q.dir, q60: q.q60, adult: q.adult };
+  }
+  for (const { q } of adultPackQuestions(sb)) {
+    snap.questions[q.id] = { dim: q.dim, dir: q.dir, q60: q.q60, adult: q.adult };
+  }
   return snap;
 }
 
@@ -173,13 +308,15 @@ function scoringDiff(sb, snap) {
       }
     }
   }
-  for (const name of QUESTION_BANKS) {
-    for (const q of sb[name] || []) {
-      const s = snap.questions[q.id];
-      if (!s || s.dim !== q.dim || s.dir !== q.dir
-          || s.q60 !== q.q60 || s.adult !== q.adult) {
-        diffs.push('question scoring changed: ' + q.id);
-      }
+  const allQ = [];
+  for (const name of QUESTION_BANKS) allQ.push(...(sb[name] || []));
+  for (const { q } of occupationQuestions(sb)) allQ.push(q);
+  for (const { q } of adultPackQuestions(sb)) allQ.push(q);
+  for (const q of allQ) {
+    const s = snap.questions[q.id];
+    if (!s || s.dim !== q.dim || s.dir !== q.dir
+        || s.q60 !== q.q60 || s.adult !== q.adult) {
+      diffs.push('question scoring changed: ' + q.id);
     }
   }
   return diffs;
@@ -199,6 +336,42 @@ async function main() {
   const { sandbox: sbA, ctx: ctxA } = makeDataContext();
   for (const f of SOURCE_FILES) runIn(ctxA, f);
   const srcIds = sourceIdSets(sbA);
+  const occProblems = validateOccupationPacks(sbA);
+  report.occupation = {
+    packs: OCC_IDS.length * 2,
+    questions: occupationQuestions(sbA).length,
+    problems: occProblems,
+  };
+  for (const msg of occProblems) fail('occupation', msg);
+  const adultProblems = validateAdultPacks(sbA);
+  report.adultPacks = {
+    packs: ROLE_KEYS.length + REL_KEYS.length,
+    questions: adultPackQuestions(sbA).length,
+    problems: adultProblems,
+  };
+  for (const msg of adultProblems) fail('adultPacks', msg);
+  // Deep archives: zh-CN source + per-language files (lazy-loaded at runtime)
+  const deepProblems = [];
+  runIn(ctxA, 'data/role-deep.js');
+  runIn(ctxA, 'data/relstatus-deep.js');
+  deepProblems.push(...validateDeepData(sbA.MBTI_ROLE_DEEP, ROLE_KEYS, 'role-deep zh-CN'));
+  deepProblems.push(...validateDeepData(sbA.MBTI_RELSTATUS_DEEP, REL_KEYS, 'relstatus-deep zh-CN'));
+  for (const lang of LANGS) {
+    const suffix = LANG_SUFFIX[lang];
+    for (const [file, globalName, keys, label] of [
+      ['data/role-deep.' + lang + '.js', 'MBTI_ROLE_DEEP_' + suffix, ROLE_KEYS, 'role-deep ' + lang],
+      ['data/relstatus-deep.' + lang + '.js', 'MBTI_RELSTATUS_DEEP_' + suffix, REL_KEYS, 'relstatus-deep ' + lang],
+    ]) {
+      try {
+        vm.runInContext(read(file), ctxA);
+        deepProblems.push(...validateDeepData(sbA[globalName], keys, label));
+      } catch (e) {
+        deepProblems.push(label + ' unparseable: ' + e.message);
+      }
+    }
+  }
+  report.deep = { segments: 48 + 64, problems: deepProblems };
+  for (const msg of deepProblems) fail('deep', msg);
 
   const parsed = {}; // lang -> data object (only parseable files)
   for (const lang of LANGS) {
@@ -251,7 +424,7 @@ async function main() {
     };
     entry.counts = counts;
     const expect = {
-      questions: 528, agePacks: 96, tiebreakers: 36, dimNames: 6,
+      questions: 1980, agePacks: 96, tiebreakers: 36, dimNames: 6,
       types: 16, suffixes: 4, groups: 4, moods: 6,
     };
     for (const [k, v] of Object.entries(expect)) {
@@ -360,6 +533,11 @@ async function main() {
 
   console.log('MBTI 64 i18n check — ' + report.overall);
   console.log('union: ui=' + report.union.ui + ' treehole.ui=' + report.union.treehole);
+  console.log('occupation packs: ' + report.occupation.packs + ' packs, '
+    + report.occupation.questions + ' questions, problems=' + report.occupation.problems.length);
+  console.log('role/relstatus packs: ' + report.adultPacks.packs + ' packs, '
+    + report.adultPacks.questions + ' questions, problems=' + report.adultPacks.problems.length);
+  console.log('deep archives: ' + report.deep.segments + ' segments/lang, problems=' + report.deep.problems.length);
   console.log('runtime keys missing from union: main=' + report.runtimeMissing.main.length
     + ' treehole=' + report.runtimeMissing.treehole.length);
   for (const lang of LANGS) {
@@ -373,7 +551,7 @@ async function main() {
     const pole = e.pole;
     const status = (miss === 0 && e.placeholderMismatches.length === 0
       && pole && pole.poleOk && pole.restoredOk
-      && c.questions === 528 && c.agePacks === 96 && c.tiebreakers === 36
+      && c.questions === 1980 && c.agePacks === 96 && c.tiebreakers === 36
       && c.dimNames === 6 && c.types === 16 && c.suffixes === 4
       && c.groups === 4 && c.moods === 6) ? 'PASS' : 'FAIL';
     console.log('[' + lang + '] ' + status

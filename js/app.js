@@ -14,6 +14,11 @@
   const AGE_PACKS = window.MBTI_AGE_PACKS;
   const TIEBREAKERS = window.MBTI_TIEBREAKERS;
   const MM = window.MBTI_MATCHMAKER;
+  const OCC_BANK = window.MBTI_QUESTIONS_OCC || {};
+  const ROLE_BANK = window.MBTI_QUESTIONS_ROLE || {};
+  const ROLE_LABELS = { top: '1 · 攻', versatile: '0.5 · 互攻', bottom: '0 · 受' };
+  const REL_BANK = window.MBTI_QUESTIONS_RELSTATUS || {};
+  const REL_LABELS = { single: '单身', dating: '恋爱中', married: '已婚', divorced: '离异' };
 
   const STORAGE_KEY = 'mbti64_progress_v4';
   const PROFILE_KEY = 'mbti64_user_profile_v2';
@@ -23,9 +28,11 @@
   const STATS_RESULTS_URL = '/shudong/api/stats/results';
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
-  const ASSET_V = '?v=2.7.4'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
+  const ASSET_V = '?v=2.8.0'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
   const ARTICLES_URL = 'data/articles.js' + ASSET_V;
   const TYPEDEEP_URL = 'data/type-deep.js' + ASSET_V;
+  const ROLEDEEP_URL = 'data/role-deep.js' + ASSET_V;
+  const RELDEEP_URL = 'data/relstatus-deep.js' + ASSET_V;
   const SERVICES_URL = 'data/services.js' + ASSET_V;
   const TEAM_KEY = 'mbti64_team_v1';
   const TEAM_MAX = 12;
@@ -86,6 +93,9 @@
   const state = {
     theme: document.documentElement.dataset.theme || 'dark',
     persona: 'male',
+    role: null, // Gay 版角色：'top' | 'versatile' | 'bottom' | null（只存本机，不上传）
+    relStatus: null, // 通用版情感状态：'single' | 'dating' | 'married' | 'divorced' | null（只存本机）
+    adultOn: true, // 18+ 成人话题开关，默认开启；关闭时成人配额为 0
     mode: '120',
     ageId: '25-34',
     occId: 'tech',
@@ -322,6 +332,11 @@
     selectedOccDisplay: $('selectedOccDisplay'),
     agePrefGrid: $('agePrefGrid'),
     nicknameInput: $('nicknameInput'),
+    roleGroup: $('roleGroup'),
+    roleGrid: $('roleGrid'),
+    relGroup: $('relGroup'),
+    relGrid: $('relGrid'),
+    adultToggleGrid: $('adultToggleGrid'),
     confirmStartQuizBtn: $('confirmStartQuizBtn'),
     occDialog: $('occDialog'),
     occGrid: $('occGrid'),
@@ -341,6 +356,14 @@
     typeDeepCareers: $('typeDeepCareers'),
     typeDeepRelations: $('typeDeepRelations'),
     typeDeepFigures: $('typeDeepFigures'),
+
+    // Role deep archive (result page, Gay + role only)
+    roleDeepCard: $('roleDeepCard'),
+    roleDeepHeading: $('roleDeepHeading'),
+    roleDeepStyle: $('roleDeepStyle'),
+    roleDeepStrength: $('roleDeepStrength'),
+    roleDeepBlindspot: $('roleDeepBlindspot'),
+    roleDeepAdvice: $('roleDeepAdvice'),
 
     // Poster & Gallery Dialogs
     posterDialog: $('posterDialog'),
@@ -522,6 +545,9 @@
       if (p.occId) state.occId = p.occId;
       if (p.agePref) state.agePref = p.agePref;
       if (p.nickname) state.nickname = p.nickname;
+      if (p.role && ROLE_LABELS[p.role]) state.role = p.role;
+      if (p.relStatus && REL_LABELS[p.relStatus]) state.relStatus = p.relStatus;
+      if (typeof p.adultOn === 'boolean') state.adultOn = p.adultOn;
     } catch (e) {}
   }
 
@@ -532,6 +558,9 @@
         occId: state.occId,
         agePref: state.agePref,
         nickname: state.nickname,
+        role: state.role,
+        relStatus: state.relStatus,
+        adultOn: state.adultOn,
       }));
     } catch (e) {}
   }
@@ -768,6 +797,62 @@
       els.agePrefGrid.appendChild(btn);
     });
 
+    // Gay 版二级菜单：1 / 0.5 / 0 角色（选填，可再点一次取消；只存本机）
+    if (els.roleGroup && els.roleGrid) {
+      els.roleGroup.classList.toggle('hidden', state.persona !== 'gay');
+      els.roleGrid.innerHTML = '';
+      Object.keys(ROLE_LABELS).forEach((rid) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pref-chip-btn role-chip-btn';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(state.role === rid));
+        btn.textContent = t(ROLE_LABELS[rid]);
+        btn.addEventListener('click', () => {
+          state.role = state.role === rid ? null : rid;
+          renderProfileDialogUI();
+        });
+        els.roleGrid.appendChild(btn);
+      });
+    }
+
+    // 通用版二级菜单：情感状态（与 Gay 角色菜单互斥显示，选填可取消）
+    if (els.relGroup && els.relGrid) {
+      els.relGroup.classList.toggle('hidden', state.persona === 'gay');
+      els.relGrid.innerHTML = '';
+      Object.keys(REL_LABELS).forEach((rid) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pref-chip-btn role-chip-btn';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(state.relStatus === rid));
+        btn.textContent = t(REL_LABELS[rid]);
+        btn.addEventListener('click', () => {
+          state.relStatus = state.relStatus === rid ? null : rid;
+          renderProfileDialogUI();
+        });
+        els.relGrid.appendChild(btn);
+      });
+    }
+
+    // 18+ 成人话题开关（默认开启；关闭后成人配额为 0，深度剖析照常展示）
+    if (els.adultToggleGrid) {
+      els.adultToggleGrid.innerHTML = '';
+      [['开启', true], ['关闭', false]].forEach(([label, val]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pref-chip-btn role-chip-btn';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(state.adultOn === val));
+        btn.textContent = t(label);
+        btn.addEventListener('click', () => {
+          state.adultOn = val;
+          renderProfileDialogUI();
+        });
+        els.adultToggleGrid.appendChild(btn);
+      });
+    }
+
     els.nicknameInput.value = state.nickname || '';
   }
 
@@ -797,7 +882,7 @@
     return a;
   }
 
-  function getMasterPool(persona, ageId) {
+  function getMasterPool(persona, ageId, occId, role, relStatus) {
     const isGay = persona === 'gay';
     const baseBank = isGay ? QUESTIONS_GAY : QUESTIONS_GENERAL;
     const extraBank = isGay ? EXTRA_GAY : EXTRA_GENERAL;
@@ -811,11 +896,19 @@
       return ov ? { ...q, tag: ov.tag, text: ov.text, isAgeAdapted: true } : { ...q, isAgeAdapted: false };
     });
     const adaptedExtra = extraBank.map((q) => ({ ...q, isAgeAdapted: false }));
-    return adaptedBase.concat(adaptedExtra);
+    // 职业题包精准投喂：只并入所选职业对应 persona 的题包（拷贝并打标记，
+    // 不污染源数据）；other 或无题包时不并入，组卷退回纯通用逻辑。
+    const occPack = (occId && OCC_BANK[modeKey] && OCC_BANK[modeKey][occId]) || [];
+    const adaptedOcc = occPack.map((q) => ({ ...q, isAgeAdapted: false, isOccupation: true }));
+    // 角色题包：仅 Gay 版且已选角色时并入对应角色题（拷贝打标记）
+    const rolePack = (isGay && role && ROLE_BANK[role]) || [];
+    const relPack = (!isGay && relStatus && REL_BANK[relStatus]) || [];
+    const adaptedRole = rolePack.concat(relPack).map((q) => ({ ...q, isAgeAdapted: false, isRole: true }));
+    return adaptedBase.concat(adaptedExtra, adaptedOcc, adaptedRole);
   }
 
-  function buildQuestionSet(persona, mode, ageId, savedQuestionIds = null) {
-    const masterPool = getMasterPool(persona, ageId);
+  function buildQuestionSet(persona, mode, ageId, savedQuestionIds = null, occId = null, role = null, relStatus = null, adultOn = true) {
+    const masterPool = getMasterPool(persona, ageId, occId, role, relStatus);
 
     // 若从断点续答恢复，按上次随机抽好的题目 ID 序列精确还原
     if (Array.isArray(savedQuestionIds) && savedQuestionIds.length > 0) {
@@ -828,45 +921,54 @@
     const dimsOrder = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
     const isQuick = mode === '60';
     const targetPerPole = isQuick ? 5 : 10; // 每维正反向各 5（60题）或各 10（120题）
-    const targetAdult = isQuick ? 5 : 10;   // 精确成人/亲密话题配额：60题=5个，120题=10个
+    const targetAdult = adultOn === false ? 0 : (isQuick ? 5 : 10); // 成人配额：60题=5、120题=10；开关关闭时为 0
 
     // 1. 分层随机抽取精确数量的成人/亲密话题（尽量覆盖不同维度且平衡正反）
-    const adultPool = masterPool.filter((q) => q.adult);
+    // 选了角色时，成人配额至少一半优先从角色题包抽（60 题 ≥3、120 题 ≥5）
     const pickedAdults = [];
     const adultBucketCounts = {};
     const shuffledDims = shuffleArray(dimsOrder);
+    const roleTarget = ((persona === 'gay' && role && ROLE_BANK[role]) || (persona !== 'gay' && relStatus && REL_BANK[relStatus])) ? Math.ceil(targetAdult / 2) : 0;
 
-    // 先按打乱后的维度轮询抽取，避免某个维度堆太多成人题
-    const adultByDimDir = {};
-    adultPool.forEach((q) => {
-      const key = `${q.dim}_${q.dir}`;
-      if (!adultByDimDir[key]) adultByDimDir[key] = [];
-      adultByDimDir[key].push(q);
-    });
-    Object.keys(adultByDimDir).forEach((k) => {
-      adultByDimDir[k] = shuffleArray(adultByDimDir[k]);
-    });
-
-    // 轮询抽取：先每个维度拿 1 个正向/反向交替，直到凑满 targetAdult（5 或 10）
-    let round = 0;
-    while (pickedAdults.length < targetAdult && round < 6) {
-      const dirPref = round % 2 === 0 ? 1 : -1;
-      for (const dim of shuffleArray(shuffledDims)) {
-        if (pickedAdults.length >= targetAdult) break;
-        const primaryKey = `${dim}_${dirPref}`;
-        const fallbackKey = `${dim}_${-dirPref}`;
-        const bucket = (adultByDimDir[primaryKey] && adultByDimDir[primaryKey].length > 0)
-          ? primaryKey
-          : (adultByDimDir[fallbackKey] && adultByDimDir[fallbackKey].length > 0)
-          ? fallbackKey
-          : null;
-        if (bucket && (adultBucketCounts[bucket] || 0) < Math.min(2, targetPerPole)) {
-          const item = adultByDimDir[bucket].pop();
-          pickedAdults.push(item);
-          adultBucketCounts[bucket] = (adultBucketCounts[bucket] || 0) + 1;
+    function pickAdults(candidates, count) {
+      const byDimDir = {};
+      candidates.forEach((q) => {
+        const key = `${q.dim}_${q.dir}`;
+        if (!byDimDir[key]) byDimDir[key] = [];
+        byDimDir[key].push(q);
+      });
+      Object.keys(byDimDir).forEach((k) => { byDimDir[k] = shuffleArray(byDimDir[k]); });
+      let picked = 0;
+      let round = 0;
+      while (picked < count && round < 6) {
+        const dirPref = round % 2 === 0 ? 1 : -1;
+        for (const dim of shuffleArray(shuffledDims)) {
+          if (picked >= count) break;
+          const primaryKey = `${dim}_${dirPref}`;
+          const fallbackKey = `${dim}_${-dirPref}`;
+          const bucket = (byDimDir[primaryKey] && byDimDir[primaryKey].length > 0)
+            ? primaryKey
+            : (byDimDir[fallbackKey] && byDimDir[fallbackKey].length > 0)
+            ? fallbackKey
+            : null;
+          if (bucket && (adultBucketCounts[bucket] || 0) < Math.min(2, targetPerPole)) {
+            pickedAdults.push(byDimDir[bucket].pop());
+            adultBucketCounts[bucket] = (adultBucketCounts[bucket] || 0) + 1;
+            picked++;
+          }
         }
+        round++;
       }
-      round++;
+      return picked;
+    }
+
+    const adultPool = masterPool.filter((q) => q.adult && !q.isOccupation);
+    if (roleTarget > 0) pickAdults(adultPool.filter((q) => q.isRole), roleTarget);
+    pickAdults(adultPool.filter((q) => !q.isRole), targetAdult - pickedAdults.length);
+    // 防御：任一池不足时从剩余成人题补齐（角色池每桶 2 道，正常不会触发）
+    if (pickedAdults.length < targetAdult) {
+      const pickedIds = new Set(pickedAdults.map((q) => q.id));
+      pickAdults(adultPool.filter((q) => !pickedIds.has(q.id)), targetAdult - pickedAdults.length);
     }
 
     // 2. 为 12 个 (dim, dir) 桶随机抽取其余非成人题，严格保证每维正反向 1:1 配平
@@ -878,14 +980,22 @@
         const remainingNeed = targetPerPole - chosenAdult.length;
 
         const nonAdultCandidates = masterPool.filter((q) => !q.adult && q.dim === dim && q.dir === dir);
-        const ageCandidates = shuffleArray(nonAdultCandidates.filter((q) => q.isAgeAdapted));
-        const generalCandidates = shuffleArray(nonAdultCandidates.filter((q) => !q.isAgeAdapted));
+        // 职业题定额：60 题每桶 2 道（共 24）、120 题每桶 4 道（共 48）；
+        // 职业题不足时定额自动缩减，缺口由通用题补齐（防御）。
+        const occCandidates = shuffleArray(nonAdultCandidates.filter((q) => q.isOccupation));
+        const occQuota = Math.min(occCandidates.length, isQuick ? 2 : 4, remainingNeed);
+        const pickedOcc = occCandidates.slice(0, occQuota);
+        const restNeed = remainingNeed - occQuota;
+
+        const ageCandidates = shuffleArray(nonAdultCandidates.filter((q) => q.isAgeAdapted && !q.isOccupation));
+        const generalCandidates = shuffleArray(nonAdultCandidates.filter((q) => !q.isAgeAdapted && !q.isOccupation));
 
         // 18-24 / 35+ 优先保留 1-2 道年龄专属题，其余全部从大题库随机抽选
-        const ageQuota = Math.min(ageCandidates.length, isQuick ? 1 : 2, remainingNeed);
+        const ageQuota = Math.min(ageCandidates.length, isQuick ? 1 : 2, restNeed);
         const pickedNonAdult = [
+          ...pickedOcc,
           ...ageCandidates.slice(0, ageQuota),
-          ...shuffleArray([...ageCandidates.slice(ageQuota), ...generalCandidates]).slice(0, remainingNeed - ageQuota),
+          ...shuffleArray([...ageCandidates.slice(ageQuota), ...generalCandidates]).slice(0, restNeed - ageQuota),
         ];
 
         finalBuckets[key] = shuffleArray([...chosenAdult, ...pickedNonAdult]);
@@ -925,7 +1035,7 @@
   // 顺序、进度、已答答案（按题目 id 存）都不动。
   function refreshQuestionTexts() {
     if (!state.questions || state.questions.length === 0) return;
-    const pool = getMasterPool(state.persona, state.ageId);
+    const pool = getMasterPool(state.persona, state.ageId, state.occId, state.role, state.relStatus, state.adultOn);
     const byId = new Map(pool.map((q) => [q.id, q]));
     state.questions = state.questions.map((q) => byId.get(q.id) || q);
   }
@@ -937,6 +1047,9 @@
         mode: state.mode,
         ageId: state.ageId,
         occId: state.occId,
+        role: state.role,
+        relStatus: state.relStatus,
+        adultOn: state.adultOn,
         agePref: state.agePref,
         nickname: state.nickname,
         questionIds: state.questions.map((q) => q.id),
@@ -985,14 +1098,17 @@
       state.mode = resumeData.mode || '120';
       state.ageId = resumeData.ageId || state.ageId;
       state.occId = resumeData.occId || state.occId;
+      state.role = (resumeData.role && ROLE_LABELS[resumeData.role]) ? resumeData.role : null;
+      state.relStatus = (resumeData.relStatus && REL_LABELS[resumeData.relStatus]) ? resumeData.relStatus : null;
+      state.adultOn = typeof resumeData.adultOn === 'boolean' ? resumeData.adultOn : true;
       state.agePref = resumeData.agePref || state.agePref;
       state.nickname = resumeData.nickname || state.nickname;
-      state.questions = buildQuestionSet(state.persona, state.mode, state.ageId, resumeData.questionIds || null);
+      state.questions = buildQuestionSet(state.persona, state.mode, state.ageId, resumeData.questionIds || null, state.occId, state.role, state.relStatus, state.adultOn);
       state.answers = resumeData.answers || {};
       state.currentIndex = Math.min(resumeData.currentIndex || 0, state.questions.length - 1);
       renderPersonaAndMode();
     } else {
-      state.questions = buildQuestionSet(state.persona, state.mode, state.ageId);
+      state.questions = buildQuestionSet(state.persona, state.mode, state.ageId, null, state.occId, state.role, state.relStatus, state.adultOn);
       state.answers = {};
       state.currentIndex = 0;
       clearProgress();
@@ -1464,6 +1580,7 @@
 
     // Render Type Deep Archive (quote + careers + 4-mode relations + figures)
     renderResultTypeDeep();
+    renderResultRoleDeep();
 
     // Reward card visibility (strictly on Result page only!)
     els.rewardCardBanner.classList.toggle('hidden', !CONFIG.reward.enabled);
@@ -2129,12 +2246,58 @@
     if (!window.MBTI_TYPE_DEEP) throw new Error('type-deep data missing');
   }
 
+  function roleDeepGlobalFor(lang) {
+    return lang === 'zh-CN' ? 'MBTI_ROLE_DEEP' : 'MBTI_ROLE_DEEP_' + (CONTENT_LANG_SUFFIX[lang] || lang.replace('-', '_').toUpperCase());
+  }
+
+  function roleDeepUrlFor(lang) {
+    return lang === 'zh-CN' ? ROLEDEEP_URL : 'data/role-deep.' + lang + '.js' + ASSET_V;
+  }
+
+  function getRoleDeepData() {
+    return window[roleDeepGlobalFor(currentLangCode())] || window.MBTI_ROLE_DEEP || null;
+  }
+
+  async function loadRoleDeepData() {
+    const lang = currentLangCode();
+    if (window[roleDeepGlobalFor(lang)]) return;
+    try { await loadScriptOnce(roleDeepUrlFor(lang)); } catch (e) { /* fall through to zh-CN fallback */ }
+    if (window[roleDeepGlobalFor(lang)]) return;
+    if (lang === 'zh-CN') throw new Error('role-deep data missing');
+    await loadScriptOnce(ROLEDEEP_URL);
+    if (!window.MBTI_ROLE_DEEP) throw new Error('role-deep data missing');
+  }
+
+  function relDeepGlobalFor(lang) {
+    return lang === 'zh-CN' ? 'MBTI_RELSTATUS_DEEP' : 'MBTI_RELSTATUS_DEEP_' + (CONTENT_LANG_SUFFIX[lang] || lang.replace('-', '_').toUpperCase());
+  }
+
+  function relDeepUrlFor(lang) {
+    return lang === 'zh-CN' ? RELDEEP_URL : 'data/relstatus-deep.' + lang + '.js' + ASSET_V;
+  }
+
+  function getRelDeepData() {
+    return window[relDeepGlobalFor(currentLangCode())] || window.MBTI_RELSTATUS_DEEP || null;
+  }
+
+  async function loadRelDeepData() {
+    const lang = currentLangCode();
+    if (window[relDeepGlobalFor(lang)]) return;
+    try { await loadScriptOnce(relDeepUrlFor(lang)); } catch (e) { /* fall through to zh-CN fallback */ }
+    if (window[relDeepGlobalFor(lang)]) return;
+    if (lang === 'zh-CN') throw new Error('relstatus-deep data missing');
+    await loadScriptOnce(RELDEEP_URL);
+    if (!window.MBTI_RELSTATUS_DEEP) throw new Error('relstatus-deep data missing');
+  }
+
   // (Re)load the data files for the active language; used after a language switch.
   function reloadLocalizedData() {
     return Promise.all([
       loadArticlesData().catch(() => {}),
       loadTypeDeepData().catch(() => {}),
       loadServicesData().catch(() => {}),
+      loadRoleDeepData().catch(() => {}),
+      loadRelDeepData().catch(() => {}),
     ]);
   }
 
@@ -3038,6 +3201,33 @@
     }, res.baseType);
     els.typeDeepCodeChip.textContent = res.baseType;
     els.typeDeepCard.classList.toggle('hidden', !ok);
+  }
+
+  // Gay 版选了角色 / 通用版选了情感状态才展示「型 × 角色/状态」深度剖析；
+  // 未选不展示、不留空位。role/relStatus 只存本机，绝不随匿名计数/分享链接发出。
+  function renderResultRoleDeep() {
+    const res = state.result;
+    if (!els.roleDeepCard) return;
+    const isGayRole = !!(state.persona === 'gay' && state.role && ROLE_LABELS[state.role]);
+    const isRel = !!(state.persona !== 'gay' && state.relStatus && REL_LABELS[state.relStatus]);
+    if (!res || (!isGayRole && !isRel)) { els.roleDeepCard.classList.add('hidden'); return; }
+    const data = isGayRole ? getRoleDeepData() : getRelDeepData();
+    if (!data) {
+      (isGayRole ? loadRoleDeepData() : loadRelDeepData()).then(() => {
+        if (state.result && state.result.baseType === res.baseType && state.view === 'result') renderResultRoleDeep();
+      }).catch(() => { els.roleDeepCard.classList.add('hidden'); });
+      return;
+    }
+    const key = isGayRole ? state.role : state.relStatus;
+    const seg = data[res.baseType] && data[res.baseType][key];
+    if (!seg) { els.roleDeepCard.classList.add('hidden'); return; }
+    const label = isGayRole ? t(ROLE_LABELS[state.role]) : t(REL_LABELS[state.relStatus]);
+    els.roleDeepHeading.textContent = t('${type} × ${role} 深度剖析', { 'type': res.baseType, 'role': label });
+    els.roleDeepStyle.textContent = seg.style || '';
+    els.roleDeepStrength.textContent = seg.strength || '';
+    els.roleDeepBlindspot.textContent = seg.blindspot || '';
+    els.roleDeepAdvice.textContent = seg.advice || '';
+    els.roleDeepCard.classList.remove('hidden');
   }
 
   function fillTypeDetailDialog(code) {

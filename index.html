@@ -38,18 +38,21 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=2.7.4" />
-  <script defer src="config.js?v=2.7.4"></script>
-  <script defer src="data/questions-general.js?v=2.7.4"></script>
-  <script defer src="data/questions-gay.js?v=2.7.4"></script>
-  <script defer src="data/questions-extra-general.js?v=2.7.4"></script>
-  <script defer src="data/questions-extra-gay.js?v=2.7.4"></script>
-  <script defer src="data/questions-age-packs.js?v=2.7.4"></script>
-  <script defer src="data/tiebreakers.js?v=2.7.4"></script>
-  <script defer src="data/profiles.js?v=2.7.4"></script>
-  <script defer src="js/i18n.js?v=2.7.4"></script>
-  <script defer src="js/matchmaker.js?v=2.7.4"></script>
-  <script defer src="js/app.js?v=2.7.4"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2.8.0" />
+  <script defer src="config.js?v=2.8.0"></script>
+  <script defer src="data/questions-general.js?v=2.8.0"></script>
+  <script defer src="data/questions-gay.js?v=2.8.0"></script>
+  <script defer src="data/questions-extra-general.js?v=2.8.0"></script>
+  <script defer src="data/questions-extra-gay.js?v=2.8.0"></script>
+  <script defer src="data/questions-occupation.js?v=2.8.0"></script>
+  <script defer src="data/questions-role.js?v=2.8.0"></script>
+  <script defer src="data/questions-relstatus.js?v=2.8.0"></script>
+  <script defer src="data/questions-age-packs.js?v=2.8.0"></script>
+  <script defer src="data/tiebreakers.js?v=2.8.0"></script>
+  <script defer src="data/profiles.js?v=2.8.0"></script>
+  <script defer src="js/i18n.js?v=2.8.0"></script>
+  <script defer src="js/matchmaker.js?v=2.8.0"></script>
+  <script defer src="js/app.js?v=2.8.0"></script>
 </head>
 <body>
   <!-- Content-Layer Ambient Aurora Canvas (over True OLED #000000 / Crisp #FFFFFF) -->
@@ -602,6 +605,21 @@
         <ul id="typeDeepFigures" class="deep-figures-list" data-i18n-skip></ul>
       </section>
 
+      <!-- Role Deep Archive (Gay + 1/0.5/0 role only) -->
+      <section id="roleDeepCard" class="result-card type-deep-card hidden" aria-labelledby="roleDeepHeading">
+        <div class="card-section-head">
+          <h2 id="roleDeepHeading" class="card-title" data-i18n-skip></h2>
+        </div>
+        <h3 class="deep-subhead">亲密风格</h3>
+        <p id="roleDeepStyle" class="card-body-text" data-i18n-skip></p>
+        <h3 class="deep-subhead">你的优势</h3>
+        <p id="roleDeepStrength" class="card-body-text" data-i18n-skip></p>
+        <h3 class="deep-subhead">容易踩的盲点</h3>
+        <p id="roleDeepBlindspot" class="card-body-text" data-i18n-skip></p>
+        <h3 class="deep-subhead">给伴侣的相处建议</h3>
+        <p id="roleDeepAdvice" class="card-body-text" data-i18n-skip></p>
+      </section>
+
       <!-- Personal Referral Code & Viral Invite Box -->
       <section class="result-card ref-share-card" aria-labelledby="refBoxTitle">
         <div class="card-section-head">
@@ -1018,8 +1036,25 @@
         </div>
 
         <div class="form-group">
+          <label class="form-label">本测试可能包含 18+ 成人话题</label>
+          <div id="adultToggleGrid" class="adult-toggle-grid" role="radiogroup" aria-label="本测试可能包含 18+ 成人话题"></div>
+        </div>
+
+        <div class="form-group">
           <label class="form-label">3. 红娘匹配 · 伴侣年龄偏好</label>
           <div id="agePrefGrid" class="pref-grid" role="radiogroup" aria-label="伴侣年龄偏好"></div>
+        </div>
+
+        <div class="form-group hidden" id="roleGroup">
+          <label class="form-label">你的角色（选填 · 只存本机，不上传）</label>
+          <div id="roleGrid" class="role-grid" role="radiogroup" aria-label="角色选择"></div>
+          <p class="form-hint">不选也可以开始；选了会为你投喂角色视角的题目，并在结果页生成专属深度剖析。</p>
+        </div>
+
+        <div class="form-group hidden" id="relGroup">
+          <label class="form-label">你的情感状态（选填 · 只存本机，不上传）</label>
+          <div id="relGrid" class="rel-grid" role="radiogroup" aria-label="情感状态选择"></div>
+          <p class="form-hint">不选也可以开始；选了会为你投喂对应状态的题目，并在结果页生成专属深度剖析。</p>
         </div>
 
         <div class="form-group">
