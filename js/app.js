@@ -28,7 +28,7 @@
   const STATS_RESULTS_URL = '/shudong/api/stats/results';
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
-  const ASSET_V = '?v=2.8.0'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
+  const ASSET_V = '?v=2.8.1'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
   const ARTICLES_URL = 'data/articles.js' + ASSET_V;
   const TYPEDEEP_URL = 'data/type-deep.js' + ASSET_V;
   const ROLEDEEP_URL = 'data/role-deep.js' + ASSET_V;
@@ -872,7 +872,7 @@
     });
   }
 
-  // ==================== STRATIFIED RANDOM SAMPLER (660+ POOL + EXACT 10/5 ADULT QUOTA) ====================
+  // ==================== STRATIFIED RANDOM SAMPLER (1980+ POOL + EXACT 10/5 ADULT QUOTA) ====================
   function shuffleArray(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -3757,7 +3757,7 @@
     syncPlayback();
     setupDepth();
 
-    // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 660+ pool engine
+    // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 1980+ pool engine
     try {
       localStorage.removeItem('mbti64_progress_v1');
       localStorage.removeItem('mbti64_progress_v2');
