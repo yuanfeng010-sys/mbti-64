@@ -28,6 +28,7 @@ const walk = obj => obj && typeof obj === 'object' ? (obj.id && obj.dim ? [obj] 
 const items = Object.keys(sb).filter(k => /^MBTI_(QUESTIONS_|EXTRA_)/.test(k)).flatMap(k => walk(sb[k]));
 assert.equal(items.length, 2064);
 assert.equal(new Set(items.map(q => q.id)).size, items.length);
+assert.equal(new Set(items.map(q => q.text)).size, items.length, 'Duplicate Chinese question');
 const tb = walk(sb.MBTI_TIEBREAKERS);
 assert.equal(tb.length, 36);
 const ages = Object.entries(sb.MBTI_AGE_PACKS).flatMap(([bank, packs]) =>
@@ -118,3 +119,28 @@ for (const persona of ['male', 'female', 'gay']) {
 }
 console.log('Adult coverage %d/%d, gate and Chinese topic checks passed', seenAdult.size, adultItems.length);
 console.log('PASS seed=%d: %d papers, 2064 ids, 96 age variants, 36 follow-ups; length/adult-positive: %s', seed, n, [...positive].join(', '));
+
+// Same answers, different warmth. H/C must never contribute to T/F.
+// One strongly endorsed T item and two F follow-ups can cross the midpoint.
+for (const persona of ['male', 'gay']) {
+  const questions = buildQuestionSet(persona, '60', '25-34', null, 'tech', null, null, false);
+  const followUps = sb.MBTI_TIEBREAKERS[persona === 'gay' ? 'gay' : 'general'].TF;
+  const tf = questions.find(q => q.dim === 'TF' && q.dir === -1);
+  for (const warmth of [1, -1]) {
+    const answers = Object.fromEntries(questions.map(q => [q.id, q.dim === 'TF' ? 0 :
+      q.dir * 5 * (q.dim === 'JP' ? -1 : q.dim === 'HC' ? warmth : 1)]));
+    answers[tf.id] = -5;
+    Object.assign(state, { persona, mode: '60', questions, answers, ambiguousDims: [],
+      tieBreakerQueue: [], tbAnswers: {} });
+    const before = computeResult();
+    assert.equal(before.baseType, 'ENTP');
+    assert.equal(before.scores.T, 58);
+    state.ambiguousDims = ['TF'];
+    state.tieBreakerQueue = followUps;
+    followUps.forEach((q, i) => { state.tbAnswers[q.id] = i === 0 ? 1 : -1; });
+    const after = computeResult();
+    assert.equal(after.baseType, 'ENFP');
+    assert.equal(after.scores.F, 54);
+  }
+}
+console.log('PASS: T/F reversal, reverse-coded item, H/C independence');
