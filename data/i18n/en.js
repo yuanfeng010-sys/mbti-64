@@ -1,4 +1,4 @@
-// MBTI 64 i18n — English (en). Source language: zh-CN. v2.8.7 sync.
+// MBTI 64 i18n — English (en). Source language: zh-CN. v2.8.8 sync.
 window.MBTI_I18N = window.MBTI_I18N || {};
 window.MBTI_I18N['en'] = {
  "meta": {
@@ -1737,7 +1737,7 @@ window.MBTI_I18N['en'] = {
   },
   "q105": {
    "tag": "Switching partners",
-   "text": "Two partners are about equal in skill at dancing. You'd rather team up with the one you feel at ease with, even if the other's schedule works better."
+   "text": "Two badminton partners are about equally good. You would rather team up with the one you feel at ease with, even if the other's schedule fits better."
   },
   "q106": {
    "tag": "Arranging a room",
@@ -2545,7 +2545,7 @@ window.MBTI_I18N['en'] = {
   },
   "eq043": {
    "tag": "Learning a movement",
-   "text": "When practicing dance, you understand more easily starting from one specific movement the teacher demonstrates."
+   "text": "When learning a new workout movement, you find it easier to start from the exact posture your trainer demonstrates."
   },
   "eq044": {
    "tag": "Seeing change clearly",
@@ -2589,7 +2589,7 @@ window.MBTI_I18N['en'] = {
   },
   "eq054": {
    "tag": "Scoring contestants",
-   "text": "Scoring a dance contest, someone makes a mistake and then recovers really well. You still want to score by the deduction rules set before the contest."
+   "text": "Judging a singing contest, someone flubs a line and then recovers beautifully. You still want to score by the deduction rules set before the contest."
   },
   "eq055": {
    "tag": "Splitting the dinner bill",
@@ -2793,7 +2793,7 @@ window.MBTI_I18N['en'] = {
   },
   "eq105": {
    "tag": "A new attempt",
-   "text": "Two dance classes have similar conditions; after choosing based on what matters to you, you can sign up with peace of mind."
+   "text": "Two gyms offer similar conditions. Once you pick based on what matters most to you, you can sign up without second-guessing."
   },
   "eq106": {
    "tag": "Buying a desk lamp",

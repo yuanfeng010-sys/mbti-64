@@ -1,4 +1,4 @@
-// MBTI 64 i18n — Español (es). Source language: zh-CN. v2.8.7 sync.
+// MBTI 64 i18n — Español (es). Source language: zh-CN. v2.8.8 sync.
 window.MBTI_I18N = window.MBTI_I18N || {};
 window.MBTI_I18N['es'] = {
  "meta": {
@@ -1737,7 +1737,7 @@ window.MBTI_I18N['es'] = {
   },
   "q105": {
    "tag": "Cambiar de compañero",
-   "text": "Dos compañeros bailan más o menos al mismo nivel. Prefieres formar pareja con aquel con quien te sientes a gusto, aunque el otro tenga un horario más conveniente."
+   "text": "Dos compañeros de bádminton tienen un nivel parecido. Prefieres formar equipo con quien te sientes a gusto, aunque el otro tenga horarios más convenientes."
   },
   "q106": {
    "tag": "Ordenar una habitación",
@@ -2545,7 +2545,7 @@ window.MBTI_I18N['es'] = {
   },
   "eq043": {
    "tag": "Aprender un movimiento",
-   "text": "Al practicar baile, te resulta más fácil empezar a entender a partir de un movimiento concreto que demuestra el profesor."
+   "text": "Al aprender un movimiento nuevo de entrenamiento, te resulta más fácil partir de la postura concreta que muestra el entrenador."
   },
   "eq044": {
    "tag": "Ver los cambios",
@@ -2589,7 +2589,7 @@ window.MBTI_I18N['es'] = {
   },
   "eq054": {
    "tag": "Puntuar a los concursantes",
-   "text": "Puntúas un concurso de baile y alguien comete un error pero luego lo compensa muy bien. Aun así quieres puntuar según el sistema de penalización fijado antes del concurso."
+   "text": "Eres jurado en un concurso de canto: alguien se equivoca en un verso y luego se recupera muy bien. Aun así, quieres puntuar según las penalizaciones fijadas antes del concurso."
   },
   "eq055": {
    "tag": "Repartir la cuenta de la comida",
@@ -2793,7 +2793,7 @@ window.MBTI_I18N['es'] = {
   },
   "eq105": {
    "tag": "Un intento nuevo",
-   "text": "Dos clases de baile tienen condiciones parecidas y, una vez elegida según lo que más valoras, te apuntas tranquilo."
+   "text": "Dos gimnasios ofrecen condiciones parecidas. Cuando eliges según lo que más te importa, puedes apuntarte sin darle más vueltas."
   },
   "eq106": {
    "tag": "Comprar una lámpara",

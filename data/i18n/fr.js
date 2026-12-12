@@ -1,4 +1,4 @@
-// MBTI 64 i18n — Français (fr). Source language: zh-CN. v2.8.7 sync.
+// MBTI 64 i18n — Français (fr). Source language: zh-CN. v2.8.8 sync.
 window.MBTI_I18N = window.MBTI_I18N || {};
 window.MBTI_I18N['fr'] = {
  "meta": {
@@ -1737,7 +1737,7 @@ window.MBTI_I18N['fr'] = {
   },
   "q105": {
    "tag": "Changement de partenaire",
-   "text": "Deux partenaires ont à peu près le même niveau en danse. Tu préfères faire équipe avec celui avec qui tu te sens à l'aise, même si l'autre a des horaires plus pratiques."
+   "text": "Deux partenaires de badminton ont à peu près le même niveau. Tu préfères faire équipe avec celui avec qui tu es à l'aise, même si l'autre a des horaires plus pratiques."
   },
   "q106": {
    "tag": "Aménager une pièce",
@@ -2545,7 +2545,7 @@ window.MBTI_I18N['fr'] = {
   },
   "eq043": {
    "tag": "Apprendre un geste",
-   "text": "En danse, tu comprends plus facilement en partant d'un geste précis montré par le professeur."
+   "text": "Quand tu apprends un nouveau mouvement de musculation, tu comprends plus facilement en partant de la posture précise que montre le coach."
   },
   "eq044": {
    "tag": "Voir les changements",
@@ -2589,7 +2589,7 @@ window.MBTI_I18N['fr'] = {
   },
   "eq054": {
    "tag": "Notation des candidats",
-   "text": "Tu notes un concours de danse, et quelqu'un a fait une erreur avant de très bien se rattraper. Tu veux quand même appliquer le barème de pénalités fixé avant le concours."
+   "text": "Tu notes un concours de chant : quelqu'un se trompe sur un vers puis se rattrape très bien. Tu veux quand même appliquer les pénalités fixées avant le concours."
   },
   "eq055": {
    "tag": "Partage de l'addition",
@@ -2793,7 +2793,7 @@ window.MBTI_I18N['fr'] = {
   },
   "eq105": {
    "tag": "Nouvelle tentative",
-   "text": "Deux cours de danse équivalents, choix fait selon ce qui compte pour toi : tu peux t'inscrire tranquillement."
+   "text": "Deux salles de sport se valent. Une fois ton choix fait selon ce qui compte le plus pour toi, tu peux t'inscrire l'esprit tranquille."
   },
   "eq106": {
    "tag": "Achat d'une lampe",

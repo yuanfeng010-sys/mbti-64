@@ -1,4 +1,4 @@
-// MBTI 64 i18n — Português (pt). Source language: zh-CN. v2.8.7 sync.
+// MBTI 64 i18n — Português (pt). Source language: zh-CN. v2.8.8 sync.
 window.MBTI_I18N = window.MBTI_I18N || {};
 window.MBTI_I18N['pt'] = {
  "meta": {
@@ -1737,7 +1737,7 @@ window.MBTI_I18N['pt'] = {
   },
   "q105": {
    "tag": "Trocando de parceiro",
-   "text": "Dois parceiros dançam num nível parecido. Você prefere formar dupla com quem você se sente à vontade, mesmo que o horário do outro seja mais conveniente."
+   "text": "Dois parceiros de badminton têm nível parecido. Você prefere jogar com quem se sente à vontade, mesmo que o outro tenha horários mais convenientes."
   },
   "q106": {
    "tag": "Arrumando o quarto",
@@ -2545,7 +2545,7 @@ window.MBTI_I18N['pt'] = {
   },
   "eq043": {
    "tag": "Aprendendo um movimento",
-   "text": "Ao treinar dança, você entende mais facilmente começando por um movimento concreto demonstrado pelo professor."
+   "text": "Ao aprender um movimento novo de treino, você entende mais fácil começando pela postura exata que o instrutor demonstra."
   },
   "eq044": {
    "tag": "Vendo a mudança",
@@ -2589,7 +2589,7 @@ window.MBTI_I18N['pt'] = {
   },
   "eq054": {
    "tag": "Dando notas aos participantes",
-   "text": "Dando notas num concurso de dança, alguém errou e depois se recuperou muito bem. Você continua querendo pontuar pelo critério de desconto definido antes da competição."
+   "text": "Você é jurado de um concurso de canto: alguém erra um verso e depois se recupera muito bem. Mesmo assim, você quer pontuar pelos descontos definidos antes do concurso."
   },
   "eq055": {
    "tag": "Dividindo o jantar",
@@ -2793,7 +2793,7 @@ window.MBTI_I18N['pt'] = {
   },
   "eq105": {
    "tag": "Nova tentativa",
-   "text": "Duas turmas de dança têm condições parecidas e, depois de escolher conforme o ponto que você valoriza, você consegue se inscrever tranquilo."
+   "text": "Duas academias têm condições parecidas. Depois de escolher pelo que mais importa para você, consegue fechar o plano sem ficar remoendo."
   },
   "eq106": {
    "tag": "Comprando uma luminária",

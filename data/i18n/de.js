@@ -1,4 +1,4 @@
-// MBTI 64 i18n — Deutsch (de). Source language: zh-CN. v2.8.7 sync.
+// MBTI 64 i18n — Deutsch (de). Source language: zh-CN. v2.8.8 sync.
 window.MBTI_I18N = window.MBTI_I18N || {};
 window.MBTI_I18N['de'] = {
  "meta": {
@@ -1737,7 +1737,7 @@ window.MBTI_I18N['de'] = {
   },
   "q105": {
    "tag": "Partner wechseln",
-   "text": "Zwei Tanzpartner sind ungefähr gleich gut. Du bildest lieber ein Paar mit dem, mit dem du dich entspannt verstehst, auch wenn die Zeit beim anderen besser passt."
+   "text": "Zwei Badmintonpartner sind etwa gleich gut. Du würdest lieber mit dem spielen, mit dem du dich wohlfühlst, auch wenn der andere zeitlich besser passt."
   },
   "q106": {
    "tag": "Zimmer einrichten",
@@ -2545,7 +2545,7 @@ window.MBTI_I18N['de'] = {
   },
   "eq043": {
    "tag": "Bewegung lernen",
-   "text": "Beim Tanzenlernen verstehst du leichter, wenn du von einer konkreten Bewegung ausgehst, die der Lehrer vormacht."
+   "text": "Wenn du eine neue Fitnessübung lernst, verstehst du sie leichter, wenn du von der konkreten Haltung ausgehst, die der Trainer vormacht."
   },
   "eq044": {
    "tag": "Veränderung erkennen",
@@ -2589,7 +2589,7 @@ window.MBTI_I18N['de'] = {
   },
   "eq054": {
    "tag": "Teilnehmer bewerten",
-   "text": "Beim Bewerten eines Tanzwettbewerbs macht jemand einen Fehler und fängt sich danach sehr gut. Du möchtest trotzdem nach den Punktabzügen bewerten, die vor dem Wettbewerb festgelegt wurden."
+   "text": "Du bewertest einen Gesangswettbewerb: Jemand verpatzt eine Zeile und fängt sich dann richtig gut. Du willst trotzdem nach den vorher festgelegten Abzügen werten."
   },
   "eq055": {
    "tag": "Essen aufteilen",
@@ -2793,7 +2793,7 @@ window.MBTI_I18N['de'] = {
   },
   "eq105": {
    "tag": "Neues ausprobieren",
-   "text": "Zwei Tanzkurse sind ähnlich, und nachdem du dich nach dem entschieden hast, was dir wichtig ist, meldest du dich entspannt an."
+   "text": "Zwei Fitnessstudios sind ähnlich gut. Wenn du dich nach dem entschieden hast, was dir am wichtigsten ist, kannst du dich beruhigt anmelden."
   },
   "eq106": {
    "tag": "Tischlampe kaufen",
