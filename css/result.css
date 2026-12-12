@@ -665,3 +665,9 @@ body[data-persona="gay"] .result-pedestal {
   :root[lang^="zh"] .dim-row-labels { font-size: 11.8px; }
   :root[lang^="zh"] .dim-bar-track { width: calc(100% - 152px); }
 }
+
+#tfReview { margin-top: 16px; border-top: 1px solid var(--surface-card-border); font-size: 14px; line-height: 1.65; }
+#tfReview[hidden] { display: none; }
+#tfReview summary { cursor: pointer; padding: 12px 0; color: var(--action); font-weight: 600; }
+#tfReviewBody p { margin: 5px 0; color: var(--ink-2); }
+#tfReviewBody h3 { font-size: 14px; margin: 13px 0 0; padding-top: 10px; border-top: 1px solid var(--surface-card-border); }

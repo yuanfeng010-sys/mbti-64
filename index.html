@@ -44,21 +44,21 @@
   </script>
   <link rel="stylesheet" href="css/styles.css?v=2.8.6" />
   <script defer src="config.js?v=2.8.6"></script>
-  <script defer src="data/questions-general.js?v=2.8.6"></script>
-  <script defer src="data/questions-gay.js?v=2.8.6-r2"></script>
-  <script defer src="data/questions-extra-general.js?v=2.8.6-r2"></script>
-  <script defer src="data/questions-extra-gay.js?v=2.8.6-r2"></script>
-  <script defer src="data/questions-occupation.js?v=2.8.6"></script>
+  <script defer src="data/questions-general.js?v=2.8.6-r3"></script>
+  <script defer src="data/questions-gay.js?v=2.8.6-r3"></script>
+  <script defer src="data/questions-extra-general.js?v=2.8.6-r3"></script>
+  <script defer src="data/questions-extra-gay.js?v=2.8.6-r3"></script>
+  <script defer src="data/questions-occupation.js?v=2.8.6-r3"></script>
   <script defer src="data/questions-role.js?v=2.8.6-r2"></script>
   <script defer src="data/questions-relstatus.js?v=2.8.6-r2"></script>
   <script defer src="data/questions-female.js?v=2.8.6-r2"></script>
   <script defer src="data/questions-male.js?v=2.8.6-r2"></script>
-  <script defer src="data/questions-age-packs.js?v=2.8.6"></script>
-  <script defer src="data/tiebreakers.js?v=2.8.6"></script>
+  <script defer src="data/questions-age-packs.js?v=2.8.6-r3"></script>
+  <script defer src="data/tiebreakers.js?v=2.8.6-r3"></script>
   <script defer src="data/profiles.js?v=2.8.6"></script>
   <script defer src="js/i18n.js?v=2.8.6"></script>
   <script defer src="js/matchmaker.js?v=2.8.6"></script>
-  <script defer src="js/app.js?v=2.8.6-r2"></script>
+  <script defer src="js/app.js?v=2.8.6-r3"></script>
 </head>
 <body class="paused">
   <!-- Content-Layer Ambient Aurora Canvas (over True OLED #000000 / Crisp #FFFFFF) -->
@@ -583,6 +583,10 @@
           <div id="dimensionsList" class="dims-list"></div>
           <div id="calibrationBanner" class="calibration-banner"></div>
           <p id="balancedNote" class="balanced-note hidden"></p>
+          <details id="tfReview" hidden data-i18n-skip>
+            <summary>哪些回答影响了我的 T/F？</summary>
+            <div id="tfReviewBody"></div>
+          </details>
         </section>
 
         <!-- 64-Type Suffix Deep Dive -->
