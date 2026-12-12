@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -550,7 +551,8 @@
             <h2 id="dimsHeading" class="card-title">六维能量分布</h2>
             <span id="resultTestMeta" class="card-meta">120 题精准版</span>
           </div>
-          <div id="calibrationBanner" class="calibration-banner"></div>
+          <p id="localComparison" class="card-body-text" hidden></p>
+        <div id="calibrationBanner" class="calibration-banner"></div>
           <div id="dimensionsList" class="dims-list"></div>
           <p id="balancedNote" class="balanced-note hidden"></p>
         </section>
@@ -634,6 +636,10 @@
           <h2 id="refBoxTitle" class="card-title">💌 你的专属推荐码 · 测好友与你有多配</h2>
           <button id="enterFriendCodeFromResultBtn" type="button" class="mini-link-btn">输入好友推荐码</button>
         </div>
+        <div class="share-privacy" lang="zh-CN">
+          <button type="button" id="copyTypeOnly" class="secondary-action-btn">只复制分型和测试首页</button>
+          <p class="card-body-text">完整推荐码能读出题库模式、年龄段和职业。完整链接还会带上六维结果和已填昵称。海报可能展示双方信息，发送前请看预览。</p>
+        </div>
         <p class="card-body-text">把推荐码或邀请链接发给好友 / 暧昧对象，对方点开即默认绑定你为推荐人，测完立刻算出你们俩的契合度并生成双人海报！</p>
         <div class="ref-code-bar">
           <code id="myRefCodeDisplay" class="ref-code-value">ENFP-OH-G10</code>
@@ -656,6 +662,7 @@
             <p class="mm-stage-line" id="mmStageLine"></p>
 
             <h3 class="mm-subhead">Top 3 宿命天菜 64 型推荐</h3>
+            <p class="card-body-text share-privacy" lang="zh-CN">推荐顺序来自预设配对表，分数只供聊天参考，不代表关系成功率。</p>
             <div id="mmTopMatches" class="mm-top-grid"></div>
 
             <div class="mm-info-grid">
@@ -682,10 +689,10 @@
           <div id="mmLockVeil" class="mm-lock-veil">
             <div class="mm-lock-box">
               <span class="mm-lock-pill">🎁 免费进阶彩蛋</span>
-              <h3 class="mm-lock-title">分享给 1 位好友 · 立即解锁红娘报告</h3>
-              <p class="mm-lock-desc">综合你的人格、职业节奏、年龄段与 64 型心态，揭晓 Top 3 理想天菜、适配职业圈与感情避雷指南</p>
+              <h3 id="matchHeading" class="mm-lock-title">分享给 1 位好友 · 立即解锁红娘报告</h3>
+              <p id="matchIntro" class="mm-lock-desc">综合你的人格、职业节奏、年龄段与 64 型心态，揭晓 Top 3 理想天菜、适配职业圈与感情避雷指南</p>
               <button id="unlockMatchmakerBtn" type="button" class="cta-primary-btn mm-unlock-btn">
-                <span>🔗 一键复制邀请发给好友 · 立即解锁</span>
+                <span id="matchButtonLabel">🔗 一键复制邀请发给好友 · 立即解锁</span>
               </button>
             </div>
           </div>

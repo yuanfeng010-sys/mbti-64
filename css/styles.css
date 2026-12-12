@@ -1818,3 +1818,9 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--action); ou
 #profileDialog .profile-form-body { min-width: 0; }
 #profileDialog .form-group { min-width: 0; }
 #profileDialog .dialog-footer { flex: none; }
+
+:root:not([lang="zh-CN"]) .share-privacy { display: none; }
+.share-privacy { margin: 12px 0; line-height: 1.6; }
+#copyTypeOnly { width: 100%; min-height: 48px; margin-bottom: 8px; border: 1px solid var(--action); background: var(--selection); color: var(--action); }
+.history-item { flex-wrap: wrap; }
+#localComparison[hidden] { display: none; }

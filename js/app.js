@@ -1556,6 +1556,7 @@
     const res = state.result;
     if (!res) return;
 
+    renderLocalComparison(res);
     const base = PROFILES.types[res.baseType];
     const group = PROFILES.groups[base.group];
     const suffixObj = PROFILES.suffixes[res.suffix];
@@ -1610,6 +1611,9 @@
         '百分比表示这次作答的倾向强度，不代表准确率或人群排名。';
     }
 
+    if (res.illustrative && isSimplifiedChinese()) {
+      els.calibrationBanner.textContent = '链接没有完整分数。下面各维度是示意值，不能当作原始测试结果。';
+    }
     const barSpecs = [
       { dim: 'EI', left: t('E 外向'), right: t('内向 I'), leftPct: res.scores.E, color: '#38bdf8' },
       { dim: 'SN', left: t('N 直觉'), right: t('实感 S'), leftPct: res.scores.N, color: '#a78bfa' },
@@ -1926,6 +1930,11 @@
 
   function renderMatchmakerSection() {
     const res = state.result;
+    if (isSimplifiedChinese()) {
+      $('matchHeading').textContent = '看看你和哪些类型更合拍';
+      $('matchIntro').textContent = '按预设规则给出三个交流话题。无需先分享。';
+      $('matchButtonLabel').textContent = '查看匹配建议';
+    }
     const report = MM.buildMatchmakerReport(res, CONFIG, PROFILES);
     const activePlan = getActivePlan();
 
@@ -1951,19 +1960,23 @@
 
     els.mmInnerContent.classList.toggle('locked', !state.mmUnlocked);
     els.mmLockVeil.classList.toggle('unlocked', state.mmUnlocked);
+    els.unlockMatchmakerBtn.disabled = state.mmUnlocked;
+    els.mmLockVeil.setAttribute('aria-hidden', String(state.mmUnlocked));
   }
 
   // ==================== SHARE LINKS & REFERRAL URLS ====================
   function getBaseUrl() {
-    return CONFIG.shareUrl || `${window.location.origin}${window.location.pathname}`;
+    if (CONFIG.shareUrl) return CONFIG.shareUrl;
+    if (location.protocol === 'file:') return 'https://64mbti.top/';
+    return window.location.origin + window.location.pathname;
   }
 
   function buildInviteUrl() {
     const res = state.result;
     const rs = [res.scores.E, res.scores.N, res.scores.T, res.scores.J, res.scores.A, res.scores.H].join('-');
-    const params = new URLSearchParams({ ref: res.myRefCode, rs });
+    const params = new URLSearchParams({ ref: res.myRefCode, rs, rel: state.relationMode });
     if (res.nickname) params.set('rn', res.nickname);
-    return `${getBaseUrl()}?${params.toString()}`;
+    return `${getBaseUrl()}#${params.toString()}`;
   }
 
   function buildShareResultUrl() {
@@ -1978,7 +1991,7 @@
       s,
     });
     if (res.nickname) params.set('n', res.nickname);
-    return `${getBaseUrl()}?${params.toString()}`;
+    return `${getBaseUrl()}#${params.toString()}`;
   }
 
   async function copyInviteBundle(unlockAfter = false) {
@@ -1992,7 +2005,7 @@
       await navigator.clipboard.writeText(msg);
       showToast(t('已复制专属邀请文案，发给好友即可测双人契合度！'), '#34d399');
     } catch (e) {
-      showToast(t('你的推荐码：${res.myRefCode}（已为你解锁）', { 'res.myRefCode': res.myRefCode }), '#a78bfa');
+      window.prompt(t('请长按复制'), msg);
     }
 
     if (unlockAfter && !state.mmUnlocked) {
@@ -2069,9 +2082,10 @@
       ? `MATCH-${state.result.fullCode}-x-${state.referrer.fullCode}`
       : state.result.fullCode;
     const filename = `MBTI64-${suffixName}-${state.posterTheme}.png`;
-    const file = dataUrlToFile(els.posterPreviewImg.src, filename);
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    if (navigator.canShare && navigator.share && typeof File === 'function') {
       try {
+        const file = dataUrlToFile(els.posterPreviewImg.src, filename);
+        if (!navigator.canShare({ files: [file] })) throw new Error('File sharing unavailable');
         await navigator.share({ files: [file], title: t('我的 MBTI 64 型海报'), text: buildShareText() });
         return;
       } catch (e) {
@@ -2082,8 +2096,14 @@
     showToast(t('当前浏览器不支持直接分享图片，已改为下载，保存后去抖音 / 微信发'), '#fbbf24');
   }
 
+  function readShareParams() {
+    // Fragments stay out of ordinary HTTP request URLs. Accept pre-2.8.6 links.
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    return hash.has('r') || hash.has('ref') ? hash : new URLSearchParams(window.location.search);
+  }
+
   function parseInitialUrl() {
-    const params = new URLSearchParams(window.location.search);
+    const params = readShareParams();
 
     // 1. Check incoming Referrer invite (?ref=ENTP-AC-G10&rs=78-82-64-32-74-30&rn=林风&rel=friend)
     const relParam = params.get('rel');
@@ -2119,8 +2139,8 @@
       const p = params.get('p');
       const persona = p === 'gay' || p === 'female' ? p : 'male';
       const mode = params.get('m') === '60' ? '60' : '120';
-      const ageId = params.get('a') || '25-34';
-      const occId = params.get('o') || 'tech';
+      const ageId = CONFIG.ageGroups.some((g) => g.id === params.get('a')) ? params.get('a') : '25-34';
+      const occId = CONFIG.occupations.some((o) => o.id === params.get('o')) ? params.get('o') : 'other';
       const nickname = (params.get('n') || '').slice(0, 8);
       const rawS = (params.get('s') || '').split('-').map((n) => parseInt(n, 10));
       const valid = rawS.length === 6 && rawS.every((n) => !Number.isNaN(n) && n >= 1 && n <= 99);
@@ -2134,12 +2154,10 @@
 
       state.persona = persona;
       state.mode = mode;
-      state.ageId = ageId;
-      state.occId = occId;
-      state.nickname = nickname;
+      // Keep the visitor’s saved profile separate from the sender’s result.
       state.isSharedView = true;
       state.result = {
-        baseType, suffix, fullCode: r, persona, mode, ageId, occId, agePref: 'any', nickname,
+        baseType, suffix, fullCode: r, persona, mode, ageId, occId, illustrative: !valid, agePref: 'any', nickname,
         scores: { E: e, I: 100 - e, N: n, S: 100 - n, T: t, F: 100 - t, J: j, P: 100 - j, A: a, O: 100 - a, H: h, C: 100 - h },
       };
       state.result.myRefCode = MM.encodeReferralCode(state.result, CONFIG);
@@ -2213,7 +2231,7 @@
     document.querySelectorAll('.poster-theme-pill').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.posterTheme === state.posterTheme);
     });
-    els.posterDialog.showModal();
+    if (!els.posterDialog.open) els.posterDialog.showModal();
     await refreshPosterImage();
   }
 
@@ -2222,6 +2240,7 @@
     els.posterLoading.textContent = t('正在以 3× Retina 精度绘制高清海报…');
     els.posterLoading.classList.remove('hidden');
     els.downloadPosterBtn.disabled = els.sharePosterBtn.disabled = true;
+    els.posterPreviewImg.removeAttribute('src');
     els.posterPreviewImg.style.opacity = '0.2';
     try {
       await loadPoster();
@@ -2250,7 +2269,7 @@
       els.posterLoading.classList.add('hidden');
     } catch (err) {
       if (request !== posterRequest) return;
-      els.posterLoading.textContent = t('海报绘制失败，请通过线上链接打开以启用 3× Retina 高清导出。');
+      els.posterLoading.textContent = t('海报生成失败，请检查网络后重新打开。');
     }
   }
 
@@ -3165,6 +3184,7 @@
       const list = loadHistory();
       list.unshift({
         ts: Date.now(),
+        edition: 'zh-scenes-1',
         fullCode: res.fullCode,
         baseType: res.baseType,
         suffix: res.suffix,
@@ -3188,6 +3208,28 @@
       A: suffix[0] === 'A' ? 71 : 29, O: suffix[0] === 'A' ? 29 : 71,
       H: suffix[1] === 'H' ? 74 : 26, C: suffix[1] === 'H' ? 26 : 74,
     };
+  }
+
+  // Comparison stays in this browser. A different form may contribute to any change.
+  function renderLocalComparison(res) {
+    const note = $('localComparison');
+    note.hidden = true;
+    note.textContent = '';
+    if (!isSimplifiedChinese() || state.isSharedView || res.fromHistory) return;
+    const list = loadHistory();
+    if (!list.length || list[0].fullCode !== res.fullCode) return;
+    const previous = list.slice(1).find((item) => item.edition === 'zh-scenes-1' && item.scores &&
+      item.persona === res.persona && item.mode === res.mode && item.ageId === res.ageId && item.occId === res.occId);
+    if (!previous) return;
+    const changes = ['E', 'N', 'T', 'J', 'A', 'H'].map((pole) => ({
+      pole, delta: res.scores[pole] - previous.scores[pole],
+    })).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+    const largest = changes[0];
+    if (!Number.isFinite(largest.delta)) return;
+    note.textContent = largest.delta === 0
+      ? '与本机上次同模式、题量、年龄段和职业的记录相比，六维分数相同。'
+      : `与本机上次同模式、题量、年龄段和职业的记录相比，${largest.pole} 一侧变化最大（${previous.scores[largest.pole]}% → ${res.scores[largest.pole]}%）。两次抽到的题可能不同。`;
+    note.hidden = false;
   }
 
   function openHistory() {
@@ -3254,6 +3296,8 @@
       occId: state.occId,
       agePref: 'any',
       nickname: state.nickname,
+      fromHistory: true,
+      illustrative: !entry.scores,
       scores: entry.scores || fallbackScores(entry.baseType, entry.suffix),
     };
     state.result.myRefCode = MM.encodeReferralCode(state.result, CONFIG);
@@ -3329,7 +3373,7 @@
     if (!els.roleDeepCard) return;
     const isGayRole = !!(state.persona === 'gay' && state.role && ROLE_LABELS[state.role]);
     const isRel = !!(state.persona !== 'gay' && state.relStatus && REL_LABELS[state.relStatus]);
-    if (!res || (!isGayRole && !isRel)) { els.roleDeepCard.classList.add('hidden'); return; }
+    if (!res || state.isSharedView || res.fromHistory || (!isGayRole && !isRel)) { els.roleDeepCard.classList.add('hidden'); return; }
     const data = isGayRole ? getRoleDeepData() : getRelDeepData();
     if (!data) {
       (isGayRole ? loadRoleDeepData() : loadRelDeepData()).then(() => {
@@ -3741,14 +3785,28 @@
     });
 
     els.copyInviteLinkBtn.addEventListener('click', () => copyInviteBundle(true));
-    els.unlockMatchmakerBtn.addEventListener('click', () => copyInviteBundle(true));
+    els.unlockMatchmakerBtn.addEventListener('click', () => {
+      if (!isSimplifiedChinese()) return copyInviteBundle(true);
+      state.mmUnlocked = true;
+      renderMatchmakerSection();
+      els.mmTopMatches.scrollIntoView({ block: 'nearest' });
+    });
+    $('copyTypeOnly').addEventListener('click', async () => {
+      const text = state.result.fullCode + ' · ' + getBaseUrl();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(t('已复制分型和测试首页'));
+      } catch (err) {
+        window.prompt(t('请长按复制'), text);
+      }
+    });
 
     els.copyShareLinkBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(buildShareResultUrl());
         showToast(t('结果分享链接已复制！好友点开也能直接测契合度'), '#34d399');
       } catch (e) {
-        showToast(t('请直接复制浏览器地址栏分享'), '#fbbf24');
+        window.prompt(t('请长按复制'), buildShareResultUrl());
       }
     });
 
@@ -3795,6 +3853,10 @@
       showToast(t('已触发下载，微信内请长按海报图片保存到相册'), '#34d399');
     });
 
+    els.posterDialog.addEventListener('close', () => {
+      posterRequest++;
+      els.posterPreviewImg.removeAttribute('src');
+    });
     els.sharePosterBtn.addEventListener('click', sharePosterFile);
 
     // 16 Character Gallery
@@ -3894,6 +3956,13 @@
       state.currentTypeDetailCode = null;
     });
 
+    window.addEventListener('hashchange', () => {
+      if (!/^#(?:ref|r)=/.test(location.hash)) return;
+      if (state.view === 'quiz' || state.view === 'tiebreaker') return;
+      // Same-tab fragment navigation does not reload the document by itself.
+      window.location.reload();
+    });
+
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (state.view !== 'quiz' || e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
@@ -3935,7 +4004,7 @@
       'QUESTIONS_OCC', 'QUESTIONS_ROLE', 'QUESTIONS_RELSTATUS', 'QUESTIONS_FEMALE', 'QUESTIONS_MALE',
       'AGE_PACKS', 'TIEBREAKERS', 'PROFILES', 'I18N', 'MATCHMAKER'];
     if (required.some((key) => !window['MBTI_' + key])) throw new Error('Missing static asset');
-    const sharedStyles = new URLSearchParams(location.search).has('r') ? loadResultStyles() : null;
+    const sharedStyles = readShareParams().has('r') ? loadResultStyles() : null;
     if (window.MBTI_I18N && window.MBTI_I18N.init) {
       try { await window.MBTI_I18N.init(); } catch (e) {}
       window.MBTI_I18N.onChange(function () {
