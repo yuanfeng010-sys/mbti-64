@@ -3288,2308 +3288,2308 @@ window.MBTI_I18N['es'] = {
    "text": "Un compañero nuevo propone agrandar los botones más usados y crees que es una idea buenísima. Sueles expresar tu acuerdo con el tono de una conversación normal."
   },
   "occ-design-ei-p1": {
-   "tag": "Fin de un evento",
-   "text": "Has organizado junto con dos compañeros cercanos una exposición de obras y quieres recuperar energía charlando un rato juntos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar de imprimir una tanda de carteles con dos compañeros conocidos. Charlar juntos de cosas ligeras te ayuda a recuperar energías."
   },
   "occ-design-ei-p2": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te encargas de elegir la música de fondo, te resulta más fácil que te vengan ideas en la conversación de ida y vuelta con dos compañeros de tu equipo."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a un nuevo paquete de stickers. Intercambiar ideas con tus compañeros, una frase cada uno, te ayuda a dar con un buen nombre."
   },
   "occ-design-ei-p3": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos en mitad de la presentación de un producto nuevo, sientes que charlar unos minutos con la persona que acabas de conocer a tu lado te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de la sesión para compartir ilustraciones. Charlar con el compañero conocido que tienes al lado te relaja más."
   },
   "occ-design-ei-p4": {
-   "tag": "Intercambiar opiniones",
-   "text": "Tras ver un diseño, te gusta ir aclarando tu opinión mientras charlas con varios compañeros con los que trabajas."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta si poner una persona en la portada. Te gusta pensar mientras lo comentas con él."
   },
   "occ-design-ei-m1": {
-   "tag": "Pausa en un evento",
-   "text": "Has estado toda la mañana hablando con gente en una sesión de intercambio de fotografía y en el descanso del mediodía prefieres salir a pasear a solas."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana fotografiando muestras con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres estar un rato a solas."
   },
   "occ-design-ei-m2": {
-   "tag": "Expresar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu sugerencia sobre el cartel de la exposición y prefieres escribir tus ideas a solas antes de hablarlas."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el texto de este cartel se lee bien, sin prisa por la respuesta. Prefieres pensarlo bien por tu cuenta antes de hablarlo."
   },
   "occ-design-ei-m3": {
-   "tag": "Antes de ponerte manos a la obra",
-   "text": "Dos compañeros de tu equipo y tú tenéis que fotografiar juntos las obras. Quieres probarlo primero por tu cuenta y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer más llamativo el letrero de la entrada de la tienda. Prefieres pensar primero algunas ideas por tu cuenta y luego reunirte con ellos."
   },
   "occ-design-ei-m4": {
-   "tag": "Cierre de un evento",
-   "text": "Terminó una agradable reunión de revisión de diseños con un cliente y todavía queda media hora para volver a casa. Prefieres quedarte en silencio a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó el mercado artesanal del fin de semana y la pasaste muy bien charlando con conocidos. Quieres reservarte la siguiente media hora para ti."
   },
   "occ-design-sn-p1": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos del último encuentro para compartir fotografía, lo primero que piensas es qué historia pudo haber ocurrido allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, los clientes que vienen a hacerse fotos prefieren fotos de la vida cotidiana y pocos eligen retratos formales en grupo. Lo primero que te preguntas es qué ha hecho que todos cambien de hábito."
   },
   "occ-design-sn-p2": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la sesión anterior de intercambio sobre diseño, primero piensas qué idea nueva podrías tomar prestada de ahí."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero comparar dos bocetos superponiéndolos con papel transparente, enseguida piensas en dónde más podrías usar ese truco."
   },
   "occ-design-sn-p3": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las exposiciones de años anteriores, te gusta contar primero qué cambios hubo en estos años y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "Al pasar junto a una fila de tiendas pequeñas, descubres que tres tiendas nuevas usan letreros escritos a mano. Lo primero que te preguntas es por qué ese estilo volvió a ponerse de moda."
   },
   "occ-design-sn-p4": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero cercano demostrar cómo diseñar las etiquetas de una exposición, primero te preguntas qué otros problemas podría resolver ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra un viejo estudio fotográfico. Lo primero que haces es imaginar cómo sería un día de la gente de aquí en aquella época."
   },
   "occ-design-sn-m1": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última presentación de un producto nuevo, lo primero que te viene a la mente es la escena que viste con tus propios ojos."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves un empaque nuevo, lo primero en lo que te fijas es en el color de la caja."
   },
   "occ-design-sn-m2": {
-   "tag": "Recordar después de la reunión",
-   "text": "Al recordar la sesión anterior de presentación de muestras, lo primero que te viene a la mente es una escena del lugar."
+   "tag": "Recordar el momento",
+   "text": "Al recordar la última exposición de ilustraciones que viste, lo primero que recuerdas es el color de una de las obras."
   },
   "occ-design-sn-m3": {
-   "tag": "Aprender una tarea nueva",
-   "text": "Es la primera vez que tienes que montar un stand de exposición y prefieres ver primero una demostración en persona."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a cambiar la cubierta de un libro viejo. Prefieres ver primero cómo lo hace y luego escuchar la razón de cada paso."
   },
   "occ-design-sn-m4": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó las fotos del producto. Primero miras qué partes concretas son distintas de la vez anterior."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del mapa de la sala de exposiciones. Lo primero que buscas con la mirada es dónde se movió la marca de la entrada."
   },
   "occ-design-tf-p1": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas una charla creativa recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres hablar primero con él de qué cambiar la próxima vez y luego de cómo se siente."
+   "text": "A un buen amigo que conoces desde hace cinco años se le averió la computadora y no puede abrir una ilustración sin terminar. Quiere desahogarse y también escuchar consejos. Prefieres ayudarlo primero a recuperar el dibujo y luego hablar de cómo se siente."
   },
   "occ-design-tf-p2": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos portadas de catálogo sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros. Te inclinas por elegir según los requisitos originales."
+   "tag": "Qué elegir",
+   "text": "Hay dos portadas: en una, el título se lee mejor al reducirla; la otra le gusta más al autor. Te importa más si el título se seguirá leyendo al reducirla."
   },
   "occ-design-tf-p3": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de hacer las muestras y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa a quién le toca esta vez por orden."
+   "text": "Dos compañeros conocidos quieren ir a otra ciudad a ver muestras de impresión y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Prefieres seguir el orden previsto."
   },
   "occ-design-tf-p4": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la reunión de selección de temas y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te importa más cuánto se puede ahorrar en el alquiler del sitio."
+   "tag": "Cómo elegir",
+   "text": "Hay prisa por imprimir un lote de invitaciones y dos tiendas pueden tenerlas listas a tiempo. Más que con cuál tienes más confianza, te importa cuál imprime con mayor claridad."
   },
   "occ-design-tf-m1": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas la paleta de colores, propone cambiar de método. Prefieres escuchar primero qué es lo que más le importa en lo personal y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de organizar las imágenes que envían los clientes. Prefieres escuchar primero qué le preocupa y luego comparar el efecto de las dos opciones."
   },
   "occ-design-tf-m2": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién ordenará el material, más que quién lo hace más rápido, te importa quién quiere hacerlo."
+   "tag": "Qué importa más",
+   "text": "Un amigo te pide ayuda para elegir una foto de perfil. Una tiene mejor luz y en la otra siente que se parece más a sí mismo. Te importa más si él mismo se reconoce en la foto."
   },
   "occ-design-tf-m3": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una exposición, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te inclinas por dejar que cada uno elija lo que le gusta hacer."
+   "tag": "Una despedida",
+   "text": "Al despedir a un compañero con el que trabajaste tres años, prefieres regalarle un retrato dibujado entre todos como recuerdo, aunque un juego nuevo de pinceles sea más práctico."
   },
   "occ-design-tf-m4": {
-   "tag": "Un amigo se desahoga",
-   "text": "Un cliente devolvió el papel que un viejo amigo eligió para un catálogo. Quiere desahogarse y también escuchar consejos. Prefieres escuchar primero la decepción que siente por dentro y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "A un viejo amigo le rechazaron un retrato que dibujó para otra persona. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero cómo se siente por dentro y luego buscar juntos una solución."
   },
   "occ-design-jp-p1": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene tienes que elegir la música de fondo y tú decides la hora. Te gusta elegir esta semana el día concreto en el que lo harás."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que recoger un libro de muestra en la imprenta y cualquier día sirve. Te gusta decidir ahora mismo qué día concreto lo harás."
   },
   "occ-design-jp-p2": {
-   "tag": "Preparar un evento",
-   "text": "Todavía faltan dos semanas para la presentación del producto nuevo y te gusta ordenar ahora el orden de cada preparación."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una exposición de fotografía y hay tiempo de sobra. Te gusta ordenar ahora mismo los preparativos por orden."
   },
   "occ-design-jp-p3": {
-   "tag": "Organizar material",
-   "text": "Tienes que organizar los diseños junto con un compañero cercano y tiendes a repartir de qué se encarga cada uno antes de empezar."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a decorar juntos un escaparate y ambos conocen bien la tarea. Te gusta repartir antes de empezar qué parte hará cada uno."
   },
   "occ-design-jp-p4": {
-   "tag": "Plan al terminar",
-   "text": "Tras la sesión de intercambio de fotografía, el equipo quiere reunirse y prefieres decidir el sitio antes del evento."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de papelería y medio día basta para verla. Quieres elegir antes de salir qué verás primero."
   },
   "occ-design-jp-m1": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: fotografiar las obras. Prefieres ir decidiendo el siguiente paso mientras trabajas."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar el diseño de una invitación; hay varias partes que se pueden cambiar y da igual por cuál empezar. Te gusta terminar de cambiar una parte antes de decidir la siguiente."
   },
   "occ-design-jp-m2": {
-   "tag": "Orden",
-   "text": "Hay varias partes del cartel de la exposición que ajustar y no hay ningún orden obligatorio. Prefieres terminar una parte y luego elegir la siguiente."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres te dibujas un avatar, sin fecha límite. Te gusta dedicarle un rato cuando te apetece."
   },
   "occ-design-jp-m3": {
    "tag": "Tiempo libre",
-   "text": "En mitad de la reunión de revisión de diseños con un cliente hay una hora libre. Te gusta decidir cómo pasarla cuando empiece el descanso."
+   "text": "La próxima semana participarás en una clase de manualidades, con una hora libre en el medio. Te gusta decidirlo en el momento según cómo te sientas."
   },
   "occ-design-jp-m4": {
-   "tag": "Organización libre",
-   "text": "Esta semana tienes que diseñar las etiquetas de la exposición y cualquier día vale. Prefieres organizarlo sobre la marcha según cómo vaya cada día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que organizar las muestras de color y ordenar el caballete, y da igual qué hagas primero. Te gusta decidir en el momento qué hacer primero según lo que te resulte más cómodo."
   },
   "occ-design-ao-p1": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para la reunión de presentación al cliente ya está decidido y tu compañero prefiere otro. Sigues confiando en tu criterio."
+   "tag": "Tras elegir",
+   "text": "Elegiste un marco blanco y un compañero conocido piensa que uno de madera sería mejor. Sigues pensando que tu elección es la adecuada."
   },
   "occ-design-ao-p2": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el sitio para la sesión de intercambio sobre diseño. Si no surge nada nuevo, tiendes a mantener tu elección de hace un momento."
+   "tag": "Un pequeño incidente",
+   "text": "En la inauguración de una exposición llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. En tu interior sientes que el asunto ya quedó atrás."
   },
   "occ-design-ao-p3": {
-   "tag": "Método de prueba",
-   "text": "Hay dos métodos conocidos para montar un stand de exposición y el resultado es parecido. Una vez elegido uno, te apetece ponerte manos a la obra directamente."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca presentar solo el catálogo de muestras a los clientes. Confías en que podrás con ello."
   },
   "occ-design-ao-p4": {
-   "tag": "Oír una opinión distinta",
-   "text": "El catálogo de muestras que elegiste ya fue adoptado. Al escuchar que un compañero que acaba de unirse al equipo prefiere otra versión, sigues tendiendo a mantener tu elección original."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste imprimir la hora de inauguración en el frente del boleto, pero al final todos eligieron otra opción. Sigues pensando que tu sugerencia tiene sentido."
   },
   "occ-design-ao-m1": {
-   "tag": "Repasar después de la reunión",
-   "text": "La sugerencia que diste en la sesión de presentación de muestras ya fue adoptada. Al volver, repasas mentalmente la otra opción."
+   "tag": "Tras enviar el mensaje",
+   "text": "Recordaste en el grupo que entregaran las fotos y todos lo entendieron. Luego vuelves a pensar si tu tono de hace un momento fue el adecuado."
   },
   "occ-design-ao-m2": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo elegir la música de fondo y tu viejo compañero menciona de pasada otro método. Empiezas a dudar de tu elección."
+   "tag": "Tras decidir",
+   "text": "Piensas colocar las obras por color y tu compañero de siempre dice que por tamaño también estaría bien. Empiezas a darle vueltas a si acabas de elegir mal."
   },
   "occ-design-ao-m3": {
-   "tag": "Elegir método",
-   "text": "Después de elegir cómo hacer las muestras, aunque no haya noticias nuevas, te apetece buscar a un compañero cercano para escuchar otra opinión."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la imagen de portada del nuevo álbum de ilustraciones y estás bastante conforme. Todavía quieres escuchar qué dicen tus compañeros conocidos para quedarte con tranquilidad."
   },
   "occ-design-ao-m4": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en una charla creativa y la reacción del público fue buena. Al llegar a casa sigues pensando si alguna frase sonó inadecuada."
+   "tag": "Tras hablar",
+   "text": "En la reunión de revisión, después de tu presentación todos dijeron que lo habían entendido. Al volver a casa, sigues pensando si habría sido mejor decirlo de otra manera."
   },
   "occ-design-hc-p1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acaba de unirse al equipo te ayuda a encontrar las fotos del producto. Al darle las gracias, le cuentas cuánto te alegra esa ayuda."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar la tarjeta de memoria de la cámara que habías perdido y sentiste alivio. Al darle las gracias, dejas que note lo feliz que estás."
   },
   "occ-design-hc-p2": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de ordenar el material. Te gusta mucho el resultado y, al elogiarlo, le dices directamente cuánto te gusta."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre te dibujó un avatar de caricatura y te encanta. Al elogiarlo, expresas directamente cuánto te gusta."
   },
   "occ-design-hc-p3": {
-   "tag": "Encontrarte con un conocido",
-   "text": "Te encuentras en la reunión de selección de temas con un antiguo compañero al que no veías desde hace medio año y al saludarlo le dices directamente que te alegra verlo."
+   "tag": "Cuánto tiempo",
+   "text": "En una feria del libro te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Al saludarlo, dejas que note tu alegría."
   },
   "occ-design-hc-p4": {
-   "tag": "Recibir una buena noticia",
-   "text": "Tu compañero de equipo desde hace medio año dice que la portada del catálogo que hizo recibió un elogio. Al felicitarlo, dejas que se note que tú también estás emocionado."
+   "tag": "Una buena noticia",
+   "text": "A un compañero con el que llevas medio año en el mismo equipo le compraron un cuadro por primera vez. Al felicitarlo, dejas ver tu entusiasmo."
   },
   "occ-design-hc-m1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acabas de conocer te ayuda a elegir el papel. Prefieres expresar tu gratitud con un breve «muchas gracias por la ayuda»."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a mover una pila de álbumes. Sientes mucha gratitud, pero sueles dar las gracias con pocas palabras."
   },
   "occ-design-hc-m2": {
-   "tag": "Forma de elogiar",
-   "text": "Tu compañero desde hace medio año hizo una combinación de colores excelente. Sueles contar con calma el punto que admiras."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre hizo una bonita maqueta de un stand con unas hojas de papel usado y lo admiras mucho. Prefieres elogiarlo con el tono de una conversación normal."
   },
   "occ-design-hc-m3": {
-   "tag": "Tu compañero termina su jornada",
-   "text": "Tu compañero de equipo desde hace dos años ha estado todo el día ayudándote a diseñar las invitaciones. Al cuidarlo, le acercas en silencio un vaso de agua."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían ir juntos a museos de arte. Cuando lo extrañas, sueles esconder ese sentimiento en los saludos cotidianos."
   },
   "occ-design-hc-m4": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de diseñar las invitaciones y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo tu tono es tan tranquilo como siempre."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo agradable que es la combinación de colores que hiciste. En tu interior estás muy feliz, pero respondes con cierta reserva."
   },
   "occ-finance-ei-p1": {
-   "tag": "Fin de un evento",
-   "text": "Has organizado junto con dos compañeros cercanos una charla para clientes y quieres recuperar energía charlando un rato juntos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar un día de atención a clientes con dos compañeros conocidos. Charlar juntos de cosas ligeras te ayuda a recuperar energías."
   },
   "occ-finance-ei-p2": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te encargas de preparar el material de la charla, te resulta más fácil que te vengan ideas en la conversación de ida y vuelta con dos compañeros de tu equipo."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a un grupo de preguntas y respuestas para los nuevos. Intercambiar ideas con tus compañeros, una frase cada uno, te ayuda a dar con un buen nombre."
   },
   "occ-finance-ei-p3": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos en mitad del encuentro de los nuevos, sientes que charlar unos minutos con la persona que acabas de conocer a tu lado te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de la reunión para analizar casos. Charlar con el compañero conocido que tienes al lado te relaja más."
   },
   "occ-finance-ei-p4": {
-   "tag": "Intercambiar opiniones",
-   "text": "Tras ver la descripción del servicio, te gusta ir aclarando tu opinión mientras charlas con varios compañeros con los que trabajas."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta cómo explicar con claridad una hoja de tarifas. Te gusta pensar mientras lo comentas con él."
   },
   "occ-finance-ei-m1": {
-   "tag": "Pausa en un evento",
-   "text": "Has estado toda la mañana hablando con gente en una sesión de intercambio de asesoramiento y en el descanso del mediodía prefieres salir a pasear a solas."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana revisando un lote de recibos con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres estar un rato a solas."
   },
   "occ-finance-ei-m2": {
-   "tag": "Expresar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu sugerencia sobre la tabla de tarifas y prefieres escribir tus ideas a solas antes de hablarlas."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el nuevo formulario de citas se ve bien, sin prisa por la respuesta. Prefieres pensarlo bien por tu cuenta antes de hablarlo."
   },
   "occ-finance-ei-m3": {
-   "tag": "Antes de ponerte manos a la obra",
-   "text": "Dos compañeros de tu equipo y tú tenéis que organizar juntos las preguntas de los clientes. Quieres probarlo primero por tu cuenta y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que quienes vienen a consultar esperen menos en la fila. Prefieres pensar primero algunas ideas por tu cuenta y luego reunirte con ellos."
   },
   "occ-finance-ei-m4": {
-   "tag": "Cierre de un evento",
-   "text": "Terminó una agradable charla de educación financiera y todavía queda media hora para volver a casa. Prefieres quedarte en silencio a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó una comida con colegas y la pasaste muy bien charlando con conocidos. Quieres reservarte la siguiente media hora para ti."
   },
   "occ-finance-sn-p1": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos del último encuentro de intercambio de asesoría, lo primero que piensas es qué historia pudo haber ocurrido allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, quienes vienen a consultar prefieren dejar primero un mensaje en línea y menos vienen a preguntar en persona. Lo primero que te preguntas es qué ha hecho que todos cambien de hábito."
   },
   "occ-finance-sn-p2": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la sesión anterior de intercambio del sector, primero piensas qué idea nueva podrías tomar prestada de ahí."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero marcar en un calendario cuándo hay que pagar cada cantidad, enseguida piensas en dónde más podrías usar ese truco."
   },
   "occ-finance-sn-p3": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las charlas para clientes de años anteriores, te gusta contar primero qué cambios hubo en estos años y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "También preguntan por los costos, pero últimamente quienes vienen a consultar preguntan si se puede pagar por mes. Lo primero que piensas es qué causa común puede haber detrás."
   },
   "occ-finance-sn-p4": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero cercano demostrar cómo redactar una guía de trámites, primero te preguntas qué otros problemas podría resolver ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra el vestíbulo de un banco viejo. Lo primero que haces es imaginar cómo sería un día de la gente de aquí en aquella época."
   },
   "occ-finance-sn-m1": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar el último encuentro de bienvenida para los nuevos, lo primero que te viene a la mente es la escena que viste con tus propios ojos."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves una tabla de gastos familiares, lo primero en lo que te fijas es en qué partida se gasta más."
   },
   "occ-finance-sn-m2": {
-   "tag": "Recordar después de la reunión",
-   "text": "Al recordar la sesión anterior de intercambio de casos, lo primero que te viene a la mente es una escena del lugar."
+   "tag": "Recordar el momento",
+   "text": "La última vez que fuiste con un viejo compañero a ver a un cliente, al hablar de aquel día lo primero que recuerdas son las palabras exactas que dijo el cliente."
   },
   "occ-finance-sn-m3": {
-   "tag": "Aprender una tarea nueva",
-   "text": "Es la primera vez que tienes que diseñar un formulario de registro y prefieres ver primero una demostración en persona."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a calcular los gastos mensuales con una tabla. Prefieres ver primero cómo lo hace y luego escuchar la razón de cada paso."
   },
   "occ-finance-sn-m4": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el registro de asesoramiento. Primero miras qué partes concretas son distintas de la vez anterior."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión de la guía de trámites. Lo primero que buscas con la mirada es qué materiales cambiaron de nombre."
   },
   "occ-finance-tf-p1": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas una sesión de presentación de servicios recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres hablar primero con él de qué cambiar la próxima vez y luego de cómo se siente."
+   "text": "A un buen amigo que conoces desde hace cinco años le quedó poco dinero después de cambiar de trabajo. Quiere desahogarse y también escuchar consejos. Prefieres calcular primero con él qué gastos de este mes se pueden aplazar y luego hablar de cómo se siente."
   },
   "occ-finance-tf-p2": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos hojas de presupuesto sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros. Te inclinas por elegir según los requisitos originales."
+   "tag": "Qué elegir",
+   "text": "Hay dos salas de reuniones: una cuesta la mitad de renta, la otra les gusta más a los clientes y el equipo es el mismo. Te importa más cuánto se puede ahorrar en la renta."
   },
   "occ-finance-tf-p3": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de hacer la página de presentación y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa a quién le toca esta vez por orden."
+   "text": "Dos compañeros conocidos quieren ir a un encuentro de intercambio en otra ciudad y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Prefieres seguir el orden previsto."
   },
   "occ-finance-tf-p4": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la jornada de puertas abiertas de asesoría y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te importa más cuánto se puede ahorrar en el alquiler del sitio."
+   "tag": "Cómo elegir",
+   "text": "Un buen amigo quiere terminar de pagar una deuda antes de tiempo para quedarse tranquilo. Al aconsejarlo, primero calculas con él cuánto interés puede ahorrar."
   },
   "occ-finance-tf-m1": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas el resumen del proyecto, propone cambiar de método. Prefieres escuchar primero qué es lo que más le importa en lo personal y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de dar horarios a quienes vienen a consultar. Prefieres escuchar primero qué le preocupa y luego comparar el efecto de las dos opciones."
   },
   "occ-finance-tf-m2": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién clasificará los casos, más que quién lo hace más rápido, te importa quién quiere hacerlo."
+   "tag": "Qué importa más",
+   "text": "Tu compañero de siempre te pide ayuda para elegir un trabajo nuevo. Con ambos trabajos puede mantenerse; quieres escuchar primero qué tipo de vida le gusta más y luego ver cuánto difiere el salario."
   },
   "occ-finance-tf-m3": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una charla para clientes, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te inclinas por dejar que cada uno elija lo que le gusta hacer."
+   "tag": "Una despedida",
+   "text": "Al despedir a un compañero con el que trabajaste tres años, prefieres regalarle una libreta con mensajes de todos como recuerdo, aunque un maletín sea más práctico."
   },
   "occ-finance-tf-m4": {
-   "tag": "Un amigo se desahoga",
-   "text": "Dijeron que las notas de formación que un viejo amigo ordenó para los nuevos no se entienden. Quiere desahogarse y también escuchar consejos. Prefieres escuchar primero la decepción que siente por dentro y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Un viejo amigo sacó dos puntos menos de lo necesario en un examen de certificación para el que se preparó mucho tiempo. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero cómo se siente por dentro y luego buscar juntos una solución."
   },
   "occ-finance-jp-p1": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene tienes que preparar el material de la charla y tú decides la hora. Te gusta elegir esta semana el día concreto en el que lo harás."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que organizar los boletos del mes pasado y cualquier día sirve. Te gusta decidir ahora mismo qué día concreto lo harás."
   },
   "occ-finance-jp-p2": {
-   "tag": "Preparar un evento",
-   "text": "Todavía faltan dos semanas para el encuentro de los nuevos y te gusta ordenar ahora el orden de cada preparación."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una sesión de preguntas y respuestas para clientes y hay tiempo de sobra. Te gusta ordenar ahora mismo los preparativos por orden."
   },
   "occ-finance-jp-p3": {
-   "tag": "Organizar material",
-   "text": "Tienes que organizar la descripción del servicio junto con un compañero cercano y tiendes a repartir de qué se encarga cada uno antes de empezar."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a guardar juntos documentos viejos en cajas y ambos conocen bien la tarea. Te gusta repartir antes de empezar qué parte hará cada uno."
   },
   "occ-finance-jp-p4": {
-   "tag": "Plan al terminar",
-   "text": "Tras la sesión de intercambio de asesoramiento, el equipo quiere reunirse y prefieres decidir el sitio antes del evento."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de servicios financieros y medio día basta para verla. Quieres elegir antes de salir qué verás primero."
   },
   "occ-finance-jp-m1": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: organizar las preguntas de los clientes. Prefieres ir decidiendo el siguiente paso mientras trabajas."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar la introducción de una charla; hay varias partes que se pueden cambiar y da igual por cuál empezar. Te gusta terminar de cambiar una parte antes de decidir la siguiente."
   },
   "occ-finance-jp-m2": {
-   "tag": "Orden",
-   "text": "Hay varias partes de la tabla de tarifas que ajustar y no hay ningún orden obligatorio. Prefieres terminar una parte y luego elegir la siguiente."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres organizas tus cuentas de viaje, sin fecha límite. Te gusta dedicarle un rato cuando te apetece."
   },
   "occ-finance-jp-m3": {
    "tag": "Tiempo libre",
-   "text": "En mitad de la charla de educación financiera hay una hora libre. Te gusta decidir cómo pasarla cuando empiece el descanso."
+   "text": "La próxima semana participarás en la reunión anual del sector, con una hora libre en el medio. Te gusta decidirlo en el momento según cómo te sientas."
   },
   "occ-finance-jp-m4": {
-   "tag": "Organización libre",
-   "text": "Esta semana tienes que redactar una guía de trámites y cualquier día vale. Prefieres organizarlo sobre la marcha según cómo vaya cada día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que organizar tarjetas de presentación y reponer papel y plumas en la sala de reuniones, y da igual qué hagas primero. Te gusta decidir en el momento qué hacer primero según lo que te resulte más cómodo."
   },
   "occ-finance-ao-p1": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para la charla de conocimientos financieros ya está decidido y tu compañero prefiere otro. Sigues confiando en tu criterio."
+   "tag": "Tras elegir",
+   "text": "Elegiste la sala de reuniones pequeña para recibir a dos visitantes y un compañero conocido piensa que la grande sería mejor. Sigues pensando que tu elección es la adecuada."
   },
   "occ-finance-ao-p2": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el sitio para la sesión de intercambio del sector. Si no surge nada nuevo, tiendes a mantener tu elección de hace un momento."
+   "tag": "Un pequeño incidente",
+   "text": "En un encuentro con clientes llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. En tu interior sientes que el asunto ya quedó atrás."
   },
   "occ-finance-ao-p3": {
-   "tag": "Método de prueba",
-   "text": "Hay dos métodos conocidos para diseñar un formulario de registro y el resultado es parecido. Una vez elegido uno, te apetece ponerte manos a la obra directamente."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca mostrar solo a los nuevos cómo es el proceso de trámite. Confías en que podrás con ello."
   },
   "occ-finance-ao-p4": {
-   "tag": "Oír una opinión distinta",
-   "text": "La lista de tarifas que elegiste ya fue adoptada. Al escuchar que un compañero que acaba de unirse al equipo prefiere otra versión, sigues tendiendo a mantener tu elección original."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste poner el detalle de los costos en la primera página, pero al final todos eligieron otra opción. Sigues pensando que tu sugerencia tiene sentido."
   },
   "occ-finance-ao-m1": {
-   "tag": "Repasar después de la reunión",
-   "text": "La sugerencia que diste en la sesión de intercambio de casos ya fue adoptada. Al volver, repasas mentalmente la otra opción."
+   "tag": "Tras enviar el mensaje",
+   "text": "Pediste en el grupo que entregaran los boletos que faltaban y todos lo entendieron. Luego vuelves a pensar si tu tono de hace un momento fue el adecuado."
   },
   "occ-finance-ao-m2": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo preparar el material de la charla y tu viejo compañero menciona de pasada otro método. Empiezas a dudar de tu elección."
+   "tag": "Tras decidir",
+   "text": "Piensas explicar primero los costos y tu compañero de siempre dice que empezar por los tiempos de trámite también estaría bien. Empiezas a darle vueltas a si acabas de elegir mal."
   },
   "occ-finance-ao-m3": {
-   "tag": "Elegir método",
-   "text": "Después de elegir cómo hacer la página de presentación, aunque no haya noticias nuevas, te apetece buscar a un compañero cercano para escuchar otra opinión."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste el color de fondo de la portada del manual de consultas y estás bastante conforme. Todavía quieres escuchar qué dicen tus compañeros conocidos para quedarte con tranquilidad."
   },
   "occ-finance-ao-m4": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en una sesión de presentación de servicios y la reacción del público fue buena. Al llegar a casa sigues pensando si alguna frase sonó inadecuada."
+   "tag": "Tras hablar",
+   "text": "En la sesión donde los nuevos comparten su experiencia, después de tu presentación todos dijeron que lo habían entendido. Al volver a casa, sigues pensando si habría sido mejor decirlo de otra manera."
   },
   "occ-finance-hc-p1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acaba de unirse al equipo te ayuda a encontrar el registro de asesoramiento. Al darle las gracias, le cuentas cuánto te alegra esa ayuda."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar la carpeta que habías olvidado en la sala de reuniones y sentiste alivio. Al darle las gracias, dejas que note lo feliz que estás."
   },
   "occ-finance-hc-p2": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de clasificar los casos. Te gusta mucho el resultado y, al elogiarlo, le dices directamente cuánto te gusta."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre convirtió una página de cuentas complicada en un gráfico y te encanta. Al elogiarlo, expresas directamente cuánto te gusta."
   },
   "occ-finance-hc-p3": {
-   "tag": "Encontrarte con un conocido",
-   "text": "Te encuentras en la jornada de puertas abiertas de asesoramiento con un antiguo compañero al que no veías desde hace medio año y al saludarlo le dices directamente que te alegra verlo."
+   "tag": "Cuánto tiempo",
+   "text": "En un encuentro de orientación profesional de exalumnos te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Al saludarlo, dejas que note tu alegría."
   },
   "occ-finance-hc-p4": {
-   "tag": "Recibir una buena noticia",
-   "text": "Tu compañero de equipo desde hace medio año dice que la tabla de presupuesto que hizo recibió un elogio. Al felicitarlo, dejas que se note que tú también estás emocionado."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo recibió buenas opiniones por la primera charla que dio solo. Al felicitarlo, dejas ver tu entusiasmo."
   },
   "occ-finance-hc-m1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acabas de conocer te ayuda a organizar las notas de formación. Prefieres expresar tu gratitud con un breve «muchas gracias por la ayuda»."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a bajar una caja de documentos. Sientes mucha gratitud, pero sueles dar las gracias con pocas palabras."
   },
   "occ-finance-hc-m2": {
-   "tag": "Forma de elogiar",
-   "text": "Tu compañero desde hace medio año hizo un resumen del proyecto excelente. Sueles contar con calma el punto que admiras."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó cómo se calcula el interés con ejemplos de compras del mercado y lo admiras mucho. Prefieres elogiarlo con el tono de una conversación normal."
   },
   "occ-finance-hc-m3": {
-   "tag": "Tu compañero termina su jornada",
-   "text": "Tu compañero de equipo desde hace dos años ha estado todo el día ayudándote a actualizar las instrucciones de reserva. Al cuidarlo, le acercas en silencio un vaso de agua."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían recibir juntos a los clientes que venían. Cuando lo extrañas, sueles esconder ese sentimiento en los saludos cotidianos."
   },
   "occ-finance-hc-m4": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de actualizar las instrucciones de reserva y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo tu tono es tan tranquilo como siempre."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo claro que explicaste una frase larga del contrato. En tu interior estás muy feliz, pero respondes con cierta reserva."
   },
   "occ-medical-ei-p1": {
-   "tag": "Fin de un evento",
-   "text": "Has organizado junto con dos compañeros cercanos una charla de salud y quieres recuperar energía charlando un rato juntos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar una sesión de consultas de salud en la comunidad con dos compañeros conocidos. Charlar juntos de cosas ligeras te ayuda a recuperar energías."
   },
   "occ-medical-ei-p2": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te encargas de montar el mostrador de consultas, te resulta más fácil que te vengan ideas en la conversación de ida y vuelta con dos compañeros de tu equipo."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre al grupo de caminatas del mediodía del trabajo. Intercambiar ideas con tus compañeros, una frase cada uno, te ayuda a dar con un buen nombre."
   },
   "occ-medical-ei-p3": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos en mitad de la sesión de intercambio del departamento, sientes que charlar unos minutos con la persona que acabas de conocer a tu lado te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una charla sobre salud. Charlar con el compañero conocido que tienes al lado te relaja más."
   },
   "occ-medical-ei-p4": {
-   "tag": "Intercambiar opiniones",
-   "text": "Tras ver el manual de salud, te gusta ir aclarando tu opinión mientras charlas con varios compañeros con los que trabajas."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta dónde se vería mejor el letrero de orientación en la sala de espera. Te gusta pensar mientras lo comentas con él."
   },
   "occ-medical-ei-m1": {
-   "tag": "Pausa en un evento",
-   "text": "Has estado toda la mañana hablando con gente en una actividad de consultas gratuitas y en el descanso del mediodía prefieres salir a pasear a solas."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana guiando a los visitantes con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres estar un rato a solas."
   },
   "occ-medical-ei-m2": {
-   "tag": "Expresar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu sugerencia sobre la guía de visitas médicas y prefieres escribir tus ideas a solas antes de hablarlas."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el nuevo mapa de los pisos se entiende bien, sin prisa por la respuesta. Prefieres pensarlo bien por tu cuenta antes de hablarlo."
   },
   "occ-medical-ei-m3": {
-   "tag": "Antes de ponerte manos a la obra",
-   "text": "Dos compañeros de tu equipo y tú tenéis que hacer juntos las señales de orientación. Quieres probarlo primero por tu cuenta y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que quienes vienen por primera vez encuentren más fácil el área de registro. Prefieres pensar primero algunas ideas por tu cuenta y luego reunirte con ellos."
   },
   "occ-medical-ei-m4": {
-   "tag": "Cierre de un evento",
-   "text": "Terminó una agradable jornada de asesoramiento de salud y todavía queda media hora para volver a casa. Prefieres quedarte en silencio a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó una comida del departamento y la pasaste muy bien charlando con conocidos. Quieres reservarte la siguiente media hora para ti."
   },
   "occ-medical-sn-p1": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos de la última jornada de consultas gratuitas, lo primero que piensas es qué historia pudo haber ocurrido allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, a quienes vienen a las clases de salud les gusta más traer a su familia. Lo primero que te preguntas es qué ha hecho que todos cambien de hábito."
   },
   "occ-medical-sn-p2": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la formación anterior de voluntarios, primero piensas qué idea nueva podrías tomar prestada de ahí."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero guiar a los visitantes con huellas de colores diferentes, enseguida piensas en dónde más podrías usar ese truco."
   },
   "occ-medical-sn-p3": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las charlas de salud de años anteriores, te gusta contar primero qué cambios hubo en estos años y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "Hoy varias personas mayores vinieron a preguntar cómo llegar a la misma esquina. Lo primero que piensas es por qué todos se pierden con facilidad en ese lugar."
   },
   "occ-medical-sn-p4": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero cercano demostrar cómo organizar las cartas de los lectores, primero te preguntas qué otros problemas podría resolver ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra el pasillo de un hospital viejo. Lo primero que haces es imaginar cómo sería un día de la gente de aquí en aquella época."
   },
   "occ-medical-sn-m1": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar el último encuentro de intercambio entre departamentos, lo primero que te viene a la mente es la escena que viste con tus propios ojos."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves el plano de un centro de exámenes médicos, lo primero en lo que te fijas es en dónde están la entrada y el ascensor."
   },
   "occ-medical-sn-m2": {
-   "tag": "Recordar después de la reunión",
-   "text": "Al recordar la jornada anterior de puertas abiertas de la comunidad, lo primero que te viene a la mente es una escena del lugar."
+   "tag": "Recordar el momento",
+   "text": "Al recordar la última vez que hiciste promoción de la salud en la comunidad, lo primero que recuerdas es qué preguntó un vecino en aquel momento."
   },
   "occ-medical-sn-m3": {
-   "tag": "Aprender una tarea nueva",
-   "text": "Es la primera vez que tienes que grabar un vídeo de presentación y prefieres ver primero una demostración en persona."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a registrarte en la máquina de autoservicio. Prefieres ver primero cómo lo hace y luego escuchar la razón de cada paso."
   },
   "occ-medical-sn-m4": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el resumen de la actividad. Primero miras qué partes concretas son distintas de la vez anterior."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del horario de consultas externas. Lo primero que buscas con la mirada es qué días cambiaron de horario de apertura."
   },
   "occ-medical-tf-p1": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas un club de lectura recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres hablar primero con él de qué cambiar la próxima vez y luego de cómo se siente."
+   "text": "Un buen amigo que conoces desde hace cinco años se equivocó de fecha al reservar un examen para un familiar. Quiere desahogarse y también escuchar consejos. Prefieres averiguar primero con él cómo volver a reservar y luego hablar de cómo se siente."
   },
   "occ-medical-tf-p2": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos presentaciones de servicios sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros. Te inclinas por elegir según los requisitos originales."
+   "tag": "Qué elegir",
+   "text": "Dos lugares para la actividad son de fácil acceso: en uno caben diez personas más y el otro les gusta más a los voluntarios. Te importa más cuántas personas pueden caber."
   },
   "occ-medical-tf-p3": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de diseñar la página promocional y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa a quién le toca esta vez por orden."
+   "text": "Dos compañeros conocidos quieren representar al grupo en un encuentro de intercambio y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Prefieres seguir el orden previsto."
   },
   "occ-medical-tf-p4": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la feria de salud y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te importa más cuánto se puede ahorrar en el alquiler del sitio."
+   "tag": "Cómo elegir",
+   "text": "Solo se puede agregar una charla de salud más. Los vecinos que conoces quieren escuchar la del sábado, pero más gente eligió el domingo. Te inclinas por decidir según el número de inscritos."
   },
   "occ-medical-tf-m1": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas la infografía larga de divulgación, propone cambiar de método. Prefieres escuchar primero qué es lo que más le importa en lo personal y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de organizar las preguntas después de la charla. Prefieres escuchar primero qué le preocupa y luego comparar el efecto de las dos opciones."
   },
   "occ-medical-tf-m2": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién redactará los consejos para la visita, más que quién lo hace más rápido, te importa quién quiere hacerlo."
+   "tag": "Qué importa más",
+   "text": "Hay que cambiar las sillas para las personas mayores que suelen venir a la sala de actividades y los dos modelos son cómodos. Más que cuál se guarda con más facilidad, te importa cuál les gusta a ellas."
   },
   "occ-medical-tf-m3": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una charla de salud, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te inclinas por dejar que cada uno elija lo que le gusta hacer."
+   "tag": "Una despedida",
+   "text": "Al despedir a un compañero con el que trabajaste tres años, prefieres regalarle una bata blanca firmada por todos como recuerdo, aunque un termo sea más práctico."
   },
   "occ-medical-tf-m4": {
-   "tag": "Un amigo se desahoga",
-   "text": "No eligieron la ilustración que un viejo amigo dibujó para la charla. Quiere desahogarse y también escuchar consejos. Prefieres escuchar primero la decepción que siente por dentro y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "A la charla de salud que un viejo amigo preparó con mucho cuidado solo vinieron unas pocas personas. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero cómo se siente por dentro y luego buscar juntos una solución."
   },
   "occ-medical-jp-p1": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene tienes que montar el mostrador de consultas y tú decides la hora. Te gusta elegir esta semana el día concreto en el que lo harás."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que reponer las revistas de la sala de espera y cualquier día sirve. Te gusta decidir ahora mismo qué día concreto lo harás."
   },
   "occ-medical-jp-p2": {
-   "tag": "Preparar un evento",
-   "text": "Todavía faltan dos semanas para la sesión de intercambio del departamento y te gusta ordenar ahora el orden de cada preparación."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una jornada de puertas abiertas en el hospital y hay tiempo de sobra. Te gusta ordenar ahora mismo los preparativos por orden."
   },
   "occ-medical-jp-p3": {
-   "tag": "Organizar material",
-   "text": "Tienes que organizar el manual de salud junto con un compañero cercano y tiendes a repartir de qué se encarga cada uno antes de empezar."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a colocar juntos los materiales en el mostrador de información y ambos conocen bien la tarea. Te gusta repartir antes de empezar qué parte hará cada uno."
   },
   "occ-medical-jp-p4": {
-   "tag": "Plan al terminar",
-   "text": "Tras la actividad de consultas gratuitas, el equipo quiere reunirse y prefieres decidir el sitio antes del evento."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de productos para la salud y medio día basta para verla. Quieres elegir antes de salir qué verás primero."
   },
   "occ-medical-jp-m1": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: hacer las señales de orientación. Prefieres ir decidiendo el siguiente paso mientras trabajas."
+   "tag": "Orden para empezar",
+   "text": "Tienes que ajustar el diseño de un cartel de divulgación; hay varias partes que se pueden cambiar y da igual por cuál empezar. Te gusta terminar de cambiar una parte antes de decidir la siguiente."
   },
   "occ-medical-jp-m2": {
-   "tag": "Orden",
-   "text": "Hay varias partes de la guía de visitas médicas que ajustar y no hay ningún orden obligatorio. Prefieres terminar una parte y luego elegir la siguiente."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres haces un álbum con las flores y plantas que fotografiaste al caminar, sin fecha límite. Te gusta dedicarle un rato cuando te apetece."
   },
   "occ-medical-jp-m3": {
    "tag": "Tiempo libre",
-   "text": "En mitad de la jornada de asesoramiento de salud hay una hora libre. Te gusta decidir cómo pasarla cuando empiece el descanso."
+   "text": "La próxima semana participarás en un encuentro de divulgación sobre salud, con una hora libre en el medio. Te gusta decidirlo en el momento según cómo te sientas."
   },
   "occ-medical-jp-m4": {
-   "tag": "Organización libre",
-   "text": "Esta semana tienes que organizar las cartas de los lectores y cualquier día vale. Prefieres organizarlo sobre la marcha según cómo vaya cada día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que clasificar las fotos de la actividad y organizar los folletos, y da igual qué hagas primero. Te gusta decidir en el momento qué hacer primero según lo que te resulte más cómodo."
   },
   "occ-medical-ao-p1": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el día de consultas de salud ya está decidido y tu compañero prefiere otro. Sigues confiando en tu criterio."
+   "tag": "Tras elegir",
+   "text": "Elegiste señales azules para los pisos y un compañero conocido piensa que las verdes serían mejores. Sigues pensando que tu elección es la adecuada."
   },
   "occ-medical-ao-p2": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el sitio para la formación de voluntarios. Si no surge nada nuevo, tiendes a mantener tu elección de hace un momento."
+   "tag": "Un pequeño incidente",
+   "text": "En un encuentro de voluntarios llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. En tu interior sientes que el asunto ya quedó atrás."
   },
   "occ-medical-ao-p3": {
-   "tag": "Método de prueba",
-   "text": "Hay dos métodos conocidos para grabar un vídeo de presentación y el resultado es parecido. Una vez elegido uno, te apetece ponerte manos a la obra directamente."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca guiar solo a los visitantes por la sala de exposiciones. Confías en que podrás con ello."
   },
   "occ-medical-ao-p4": {
-   "tag": "Oír una opinión distinta",
-   "text": "El cartel de la sala de espera que elegiste ya fue adoptado. Al escuchar que un compañero que acaba de unirse al equipo prefiere otra versión, sigues tendiendo a mantener tu elección original."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste poner una pequeña estantería en la sala de espera, pero al final todos eligieron otra opción. Sigues pensando que tu sugerencia tiene sentido."
   },
   "occ-medical-ao-m1": {
-   "tag": "Repasar después de la reunión",
-   "text": "La sugerencia que diste en la jornada de puertas abiertas de la comunidad ya fue adoptada. Al volver, repasas mentalmente la otra opción."
+   "tag": "Tras enviar el mensaje",
+   "text": "Pediste en el grupo que los voluntarios confirmaran su hora de llegada y todos lo entendieron. Luego vuelves a pensar si tu tono de hace un momento fue el adecuado."
   },
   "occ-medical-ao-m2": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo montar el puesto de consultas y tu viejo compañero menciona de pasada otro método. Empiezas a dudar de tu elección."
+   "tag": "Tras decidir",
+   "text": "Piensas programar la charla de salud para el sábado y tu compañero de siempre dice que el domingo también estaría bien. Empiezas a darle vueltas a si acabas de elegir mal."
   },
   "occ-medical-ao-m3": {
-   "tag": "Elegir método",
-   "text": "Después de elegir cómo diseñar el folleto, aunque no haya noticias nuevas, te apetece buscar a un compañero cercano para escuchar otra opinión."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la ilustración para la invitación de la actividad y estás bastante conforme. Todavía quieres escuchar qué dicen tus compañeros conocidos para quedarte con tranquilidad."
   },
   "occ-medical-ao-m4": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en un club de lectura y la reacción del público fue buena. Al llegar a casa sigues pensando si alguna frase sonó inadecuada."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir lecturas, después de tu presentación todos dijeron que lo habían entendido. Al volver a casa, sigues pensando si habría sido mejor decirlo de otra manera."
   },
   "occ-medical-hc-p1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acaba de unirse al equipo te ayuda a encontrar el resumen de la actividad. Al darle las gracias, le cuentas cuánto te alegra esa ayuda."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a recuperar el teléfono que habías dejado en la sala de descanso y sentiste alivio. Al darle las gracias, dejas que note lo feliz que estás."
   },
   "occ-medical-hc-p2": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de redactar los consejos para la visita. Te gusta mucho el resultado y, al elogiarlo, le dices directamente cuánto te gusta."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre puso algunas plantas verdes en la sala de descanso y te encanta. Al elogiarlo, expresas directamente cuánto te gusta."
   },
   "occ-medical-hc-p3": {
-   "tag": "Encontrarte con un conocido",
-   "text": "Te encuentras en la exposición de salud con un antiguo compañero al que no veías desde hace medio año y al saludarlo le dices directamente que te alegra verlo."
+   "tag": "Cuánto tiempo",
+   "text": "En una feria comunitaria de salud te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Al saludarlo, dejas que note tu alegría."
   },
   "occ-medical-hc-p4": {
-   "tag": "Recibir una buena noticia",
-   "text": "Tu compañero de equipo desde hace medio año dice que la presentación del servicio que hizo recibió un elogio. Al felicitarlo, dejas que se note que tú también estás emocionado."
+   "tag": "Una buena noticia",
+   "text": "El primer artículo de divulgación de un compañero con el que llevas medio año en el mismo equipo salió en el periódico. Al felicitarlo, dejas ver tu entusiasmo."
   },
   "occ-medical-hc-m1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acabas de conocer te ayuda a preparar las ilustraciones de la charla. Prefieres expresar tu gratitud con un breve «muchas gracias por la ayuda»."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a guardar las sillas plegables. Sientes mucha gratitud, pero sueles dar las gracias con pocas palabras."
   },
   "occ-medical-hc-m2": {
-   "tag": "Forma de elogiar",
-   "text": "Tu compañero desde hace medio año hizo una infografía divulgativa larga excelente. Sueles contar con calma el punto que admiras."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó el proceso de reserva con unas pequeñas historietas y lo admiras mucho. Prefieres elogiarlo con el tono de una conversación normal."
   },
   "occ-medical-hc-m3": {
-   "tag": "Tu compañero termina su jornada",
-   "text": "Tu compañero de equipo desde hace dos años ha estado todo el día ayudándote a organizar las fotos de las consultas gratuitas. Al cuidarlo, le acercas en silencio un vaso de agua."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían hacer juntos promoción de la salud en la comunidad. Cuando lo extrañas, sueles esconder ese sentimiento en los saludos cotidianos."
   },
   "occ-medical-hc-m4": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de ordenar las fotos de las consultas gratuitas y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo tu tono es tan tranquilo como siempre."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia que el mapa de orientación que dibujaste se entiende de inmediato. En tu interior estás muy feliz, pero respondes con cierta reserva."
   },
   "occ-edu-ei-p1": {
-   "tag": "Fin de un evento",
-   "text": "Has organizado junto con dos compañeros cercanos una clase abierta y quieres recuperar energía charlando un rato juntos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar de recibir a los alumnos nuevos con dos compañeros conocidos. Charlar juntos de cosas ligeras te ayuda a recuperar energías."
   },
   "occ-edu-ei-p2": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te encargas de diseñar un juego para la clase, te resulta más fácil que te vengan ideas en la conversación de ida y vuelta con dos compañeros de tu equipo."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a un grupo de lectura. Intercambiar ideas con tus compañeros, una frase cada uno, te ayuda a dar con un buen nombre."
   },
   "occ-edu-ei-p3": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos en mitad de la sesión de intercambio sobre enseñanza, sientes que charlar unos minutos con la persona que acabas de conocer a tu lado te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una clase abierta. Charlar con el compañero conocido que tienes al lado te relaja más."
   },
   "occ-edu-ei-p4": {
-   "tag": "Intercambiar opiniones",
-   "text": "Tras ver el plan de clase, te gusta ir aclarando tu opinión mientras charlas con varios compañeros con los que trabajas."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta cómo explicar un concepto nuevo de forma fácil de entender. Te gusta pensar mientras lo comentas con él."
   },
   "occ-edu-ei-m1": {
-   "tag": "Pausa en un evento",
-   "text": "Has estado toda la mañana hablando con gente en una charla académica y en el descanso del mediodía prefieres salir a pasear a solas."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana organizando el rincón de lectura con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres estar un rato a solas."
   },
   "occ-edu-ei-m2": {
-   "tag": "Expresar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu sugerencia sobre la presentación del curso y prefieres escribir tus ideas a solas antes de hablarlas."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el horario de clases ordenado por días de la semana se lee bien, sin prisa por la respuesta. Prefieres pensarlo bien por tu cuenta antes de hablarlo."
   },
   "occ-edu-ei-m3": {
-   "tag": "Antes de ponerte manos a la obra",
-   "text": "Dos compañeros de tu equipo y tú tenéis que montar juntos el panel de exposición. Quieres probarlo primero por tu cuenta y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que quienes asisten a la clase se animen más a hacer preguntas. Prefieres pensar primero algunas ideas por tu cuenta y luego reunirte con ellos."
   },
   "occ-edu-ei-m4": {
-   "tag": "Cierre de un evento",
-   "text": "Terminó un agradable club de lectura y todavía queda media hora para volver a casa. Prefieres quedarte en silencio a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó la actividad de intercambio después de la clase y la pasaste muy bien charlando con conocidos. Quieres reservarte la siguiente media hora para ti."
   },
   "occ-edu-sn-p1": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos de la última charla académica, lo primero que piensas es qué historia pudo haber ocurrido allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, a quienes vienen a las charlas les gusta más hacer preguntas en papelitos y menos levantan la mano. Lo primero que te preguntas es qué ha hecho que todos cambien de hábito."
   },
   "occ-edu-sn-p2": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la jornada anterior de puertas abiertas de la escuela, primero piensas qué idea nueva podrías tomar prestada de ahí."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero demostrar con un manojo de llaves cómo se produce el sonido, enseguida piensas en dónde más podrías usar ese truco."
   },
   "occ-edu-sn-p3": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las clases abiertas de años anteriores, te gusta contar primero qué cambios hubo en estos años y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "Varios alumnos se equivocan en el último paso del mismo tipo de problema. Prefieres entender primero si todos tienen la misma idea equivocada."
   },
   "occ-edu-sn-p4": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero cercano demostrar cómo organizar la bibliografía, primero te preguntas qué otros problemas podría resolver ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra un aula de una universidad. Lo primero que haces es imaginar cómo sería un día de la gente de aquí en aquella época."
   },
   "occ-edu-sn-m1": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última sesión para compartir experiencias docentes, lo primero que te viene a la mente es la escena que viste con tus propios ojos."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves una página de notas escritas a mano, lo primero en lo que te fijas es en qué palabras están subrayadas."
   },
   "occ-edu-sn-m2": {
-   "tag": "Recordar después de la reunión",
-   "text": "Al recordar el encuentro anterior de inicio de curso, lo primero que te viene a la mente es una escena del lugar."
+   "tag": "Recordar el momento",
+   "text": "Al hablar con un compañero de la clase de ayer, lo primero que vuelve a tu mente es un ejemplo concreto que dio el profesor."
   },
   "occ-edu-sn-m3": {
-   "tag": "Aprender una tarea nueva",
-   "text": "Es la primera vez que tienes que preparar material de demostración y prefieres ver primero una demostración en persona."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a hacer una maqueta tridimensional con papel. Prefieres ver primero cómo lo hace y luego escuchar la razón de cada paso."
   },
   "occ-edu-sn-m4": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el informe de lectura. Primero miras qué partes concretas son distintas de la vez anterior."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión de la lista de lugares de clase. Lo primero que buscas con la mirada es qué clases cambiaron de aula."
   },
   "occ-edu-tf-p1": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas un encuentro de intercambio de proyectos recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres hablar primero con él de qué cambiar la próxima vez y luego de cómo se siente."
+   "text": "La clase de prueba que preparó un buen amigo que conoces desde hace cinco años no fue aprobada. Quiere desahogarse y también escuchar consejos. Prefieres pensar primero con él cómo explicarlo con más claridad la próxima vez y luego hablar de cómo se siente."
   },
   "occ-edu-tf-p2": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos horarios de clases sirven: uno cumple mejor los requisitos fijados de antemano y el otro gusta más a tus compañeros. Te inclinas por elegir según los requisitos originales."
+   "tag": "Qué elegir",
+   "text": "Dos juegos de clase sirven para repasar: en uno se pueden practicar más problemas y el otro les gusta más a todos. Te importa más cuántos problemas se pueden practicar."
   },
   "occ-edu-tf-p3": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de hacer las tarjetas de repaso y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa a quién le toca esta vez por orden."
+   "text": "Dos compañeros conocidos quieren ir a otra ciudad a escuchar la clase de un profesor reconocido y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Prefieres seguir el orden previsto."
   },
   "occ-edu-tf-p4": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la muestra de resultados y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te importa más cuánto se puede ahorrar en el alquiler del sitio."
+   "tag": "Cómo elegir",
+   "text": "Dos alumnos quieren representar al grupo al hablar. Uno explicó con más claridad en la práctica anterior y el otro lleva mucho tiempo esperando esta oportunidad. Te importa más cómo les fue en la práctica."
   },
   "occ-edu-tf-m1": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas los registros de experimentos, propone cambiar de método. Prefieres escuchar primero qué es lo que más le importa en lo personal y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de recoger opiniones sobre la clase. Prefieres escuchar primero qué le preocupa y luego comparar el efecto de las dos opciones."
   },
   "occ-edu-tf-m2": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién clasificará las preguntas anónimas, más que quién lo hace más rápido, te importa quién quiere hacerlo."
+   "tag": "Qué importa más",
+   "text": "El club de lectura tiene dos libros candidatos. Uno encaja mejor con el tema de este mes y el otro es el que más quieren leer todos. Te importa más por cuál sienten interés todos."
   },
   "occ-edu-tf-m3": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una clase abierta, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te inclinas por dejar que cada uno elija lo que le gusta hacer."
+   "tag": "Una despedida",
+   "text": "Al despedir a un compañero con el que trabajaste tres años, prefieres regalarle un álbum de graduación hecho entre todos, aunque una lámpara de escritorio sea más práctica."
   },
   "occ-edu-tf-m4": {
-   "tag": "Un amigo se desahoga",
-   "text": "Devolvieron la ilustración que un viejo amigo eligió para el libro de texto. Quiere desahogarse y también escuchar consejos. Prefieres escuchar primero la decepción que siente por dentro y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Le rechazaron a un viejo amigo un artículo que escribió durante varios meses. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero cómo se siente por dentro y luego buscar juntos una solución."
   },
   "occ-edu-jp-p1": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene tienes que diseñar un juego para la clase y tú decides la hora. Te gusta elegir esta semana el día concreto en el que lo harás."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que clasificar los libros de la estantería y cualquier día sirve. Te gusta decidir ahora mismo qué día concreto lo harás."
   },
   "occ-edu-jp-p2": {
-   "tag": "Preparar un evento",
-   "text": "Todavía faltan dos semanas para la sesión de intercambio sobre enseñanza y te gusta ordenar ahora el orden de cada preparación."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá un festival de lectura en el campus y hay tiempo de sobra. Te gusta ordenar ahora mismo los preparativos por orden."
   },
   "occ-edu-jp-p3": {
-   "tag": "Organizar material",
-   "text": "Tienes que organizar el plan de clase junto con un compañero cercano y tiendes a repartir de qué se encarga cada uno antes de empezar."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a organizar juntos las notas de todo un semestre y ambos conocen bien la tarea. Te gusta repartir antes de empezar qué parte hará cada uno."
   },
   "occ-edu-jp-p4": {
-   "tag": "Plan al terminar",
-   "text": "Tras la charla académica, el equipo quiere reunirse y prefieres decidir el sitio antes del evento."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de libros educativos y medio día basta para verla. Quieres elegir antes de salir qué verás primero."
   },
   "occ-edu-jp-m1": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: montar el panel de exposición. Prefieres ir decidiendo el siguiente paso mientras trabajas."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar la presentación del curso; hay varias partes que se pueden cambiar y da igual por cuál empezar. Te gusta terminar de cambiar una parte antes de decidir la siguiente."
   },
   "occ-edu-jp-m2": {
-   "tag": "Orden",
-   "text": "Hay varias partes de la presentación del curso que ajustar y no hay ningún orden obligatorio. Prefieres terminar una parte y luego elegir la siguiente."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres copias en una libreta las frases que te gustan, sin fecha límite. Te gusta dedicarle un rato cuando te apetece."
   },
   "occ-edu-jp-m3": {
    "tag": "Tiempo libre",
-   "text": "En mitad del club de lectura hay una hora libre. Te gusta decidir cómo pasarla cuando empiece el descanso."
+   "text": "La próxima semana participarás en un encuentro entre escuelas, con una hora libre en el medio. Te gusta decidirlo en el momento según cómo te sientas."
   },
   "occ-edu-jp-m4": {
-   "tag": "Organización libre",
-   "text": "Esta semana tienes que organizar la bibliografía y cualquier día vale. Prefieres organizarlo sobre la marcha según cómo vaya cada día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que colocar los libros nuevos en los estantes y organizar los marcadores de la pizarra, y da igual qué hagas primero. Te gusta decidir en el momento qué hacer primero según lo que te resulte más cómodo."
   },
   "occ-edu-ao-p1": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el club de lectura ya está decidido y tu compañero prefiere otro. Sigues confiando en tu criterio."
+   "tag": "Tras elegir",
+   "text": "Elegiste un libro introductorio con ilustraciones y un compañero conocido piensa que el de solo texto sería mejor. Sigues pensando que tu elección es la adecuada."
   },
   "occ-edu-ao-p2": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el sitio para la jornada de puertas abiertas de la escuela. Si no surge nada nuevo, tiendes a mantener tu elección de hace un momento."
+   "tag": "Un pequeño incidente",
+   "text": "En el encuentro del nuevo semestre llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. En tu interior sientes que el asunto ya quedó atrás."
   },
   "occ-edu-ao-p3": {
-   "tag": "Método de prueba",
-   "text": "Hay dos métodos conocidos para preparar material de demostración y el resultado es parecido. Una vez elegido uno, te apetece ponerte manos a la obra directamente."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca guiar solo la conversación de todos sobre un texto corto. Confías en que podrás con ello."
   },
   "occ-edu-ao-p4": {
-   "tag": "Oír una opinión distinta",
-   "text": "Los comentarios de aprendizaje que elegiste ya fueron adoptados. Al escuchar que un compañero que acaba de unirse al equipo prefiere otra versión, sigues tendiendo a mantener tu elección original."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste poner el tiempo de preguntas antes de la clase, pero al final todos eligieron otra opción. Sigues pensando que tu sugerencia tiene sentido."
   },
   "occ-edu-ao-m1": {
-   "tag": "Repasar después de la reunión",
-   "text": "La sugerencia que diste en el encuentro de inicio de curso ya fue adoptada. Al volver, repasas mentalmente la otra opción."
+   "tag": "Tras enviar el mensaje",
+   "text": "Invitaste en el grupo a recomendar el próximo libro para leer y todos lo entendieron. Luego vuelves a pensar si tu tono de hace un momento fue el adecuado."
   },
   "occ-edu-ao-m2": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo diseñar el juego de clase y tu viejo compañero menciona de pasada otro método. Empiezas a dudar de tu elección."
+   "tag": "Tras decidir",
+   "text": "Piensas dar primero un ejemplo y luego explicar la idea, y tu compañero de siempre dice que explicar primero la idea y luego dar el ejemplo también estaría bien. Empiezas a darle vueltas a si acabas de elegir mal."
   },
   "occ-edu-ao-m3": {
-   "tag": "Elegir método",
-   "text": "Después de elegir cómo hacer las tarjetas de repaso, aunque no haya noticias nuevas, te apetece buscar a un compañero cercano para escuchar otra opinión."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste el título para el folleto del club de lectura y estás bastante conforme. Todavía quieres escuchar qué dicen tus compañeros conocidos para quedarte con tranquilidad."
   },
   "occ-edu-ao-m4": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en un encuentro de intercambio de proyectos y la reacción del público fue buena. Al llegar a casa sigues pensando si alguna frase sonó inadecuada."
+   "tag": "Tras hablar",
+   "text": "En el encuentro de intercambio sobre enseñanza, después de tu presentación todos dijeron que lo habían entendido. Al volver a casa, sigues pensando si habría sido mejor decirlo de otra manera."
   },
   "occ-edu-hc-p1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acaba de unirse al equipo te ayuda a encontrar el informe de lectura. Al darle las gracias, le cuentas cuánto te alegra esa ayuda."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar la libreta que habías olvidado en el aula y sentiste alivio. Al darle las gracias, dejas que note lo feliz que estás."
   },
   "occ-edu-hc-p2": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de clasificar las preguntas anónimas. Te gusta mucho el resultado y, al elogiarlo, le dices directamente cuánto te gusta."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre convirtió las preguntas más frecuentes de todos en cuentos cortos y te encanta. Al elogiarlo, expresas directamente cuánto te gusta."
   },
   "occ-edu-hc-p3": {
-   "tag": "Encontrarte con un conocido",
-   "text": "Te encuentras en la presentación de resultados con un antiguo compañero al que no veías desde hace medio año y al saludarlo le dices directamente que te alegra verlo."
+   "tag": "Cuánto tiempo",
+   "text": "En la jornada de puertas abiertas del campus te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Al saludarlo, dejas que note tu alegría."
   },
   "occ-edu-hc-p4": {
-   "tag": "Recibir una buena noticia",
-   "text": "Tu compañero de equipo desde hace medio año dice que el horario de clases que hizo recibió un elogio. Al felicitarlo, dejas que se note que tú también estás emocionado."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo recibió buenas opiniones en su primera clase en solitario. Al felicitarlo, dejas ver tu entusiasmo."
   },
   "occ-edu-hc-m1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acabas de conocer te ayuda a elegir las ilustraciones. Prefieres expresar tu gratitud con un breve «muchas gracias por la ayuda»."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a llevar una pila de libros al aula. Sientes mucha gratitud, pero sueles dar las gracias con pocas palabras."
   },
   "occ-edu-hc-m2": {
-   "tag": "Forma de elogiar",
-   "text": "Tu compañero desde hace medio año hizo un registro de experimentos excelente. Sueles contar con calma el punto que admiras."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó una fórmula difícil de forma muy clara y lo admiras mucho. Prefieres elogiarlo con el tono de una conversación normal."
   },
   "occ-edu-hc-m3": {
-   "tag": "Tu compañero termina su jornada",
-   "text": "Tu compañero de equipo desde hace dos años ha estado todo el día ayudándote a montar el rincón de lectura. Al cuidarlo, le acercas en silencio un vaso de agua."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían preparar las clases juntos. Cuando lo extrañas, sueles esconder ese sentimiento en los saludos cotidianos."
   },
   "occ-edu-hc-m4": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de montar el rincón de lectura y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo tu tono es tan tranquilo como siempre."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia que el ejemplo que diste se entiende de inmediato. En tu interior estás muy feliz, pero respondes con cierta reserva."
   },
   "occ-public-ei-p1": {
-   "tag": "Fin de un evento",
-   "text": "Has organizado junto con dos compañeros cercanos una reunión de debate comunitario y quieres recuperar energía charlando un rato juntos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar una actividad comunitaria con dos compañeros conocidos. Charlar juntos de cosas ligeras te ayuda a recuperar energías."
   },
   "occ-public-ei-p2": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te encargas de montar la zona de consultas de trámites, te resulta más fácil que te vengan ideas en la conversación de ida y vuelta con dos compañeros de tu equipo."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre al equipo de bádminton del trabajo. Intercambiar ideas con tus compañeros, una frase cada uno, te ayuda a dar con un buen nombre."
   },
   "occ-public-ei-p3": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos en mitad de la formación profesional, sientes que charlar unos minutos con la persona que acabas de conocer a tu lado te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una capacitación sobre servicios para los vecinos. Charlar con el compañero conocido que tienes al lado te relaja más."
   },
   "occ-public-ei-p4": {
-   "tag": "Intercambiar opiniones",
-   "text": "Tras ver la guía de trámites, te gusta ir aclarando tu opinión mientras charlas con varios compañeros con los que trabajas."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta dónde se vería fácil un aviso del barrio. Te gusta pensar mientras lo comentas con él."
   },
   "occ-public-ei-m1": {
-   "tag": "Pausa en un evento",
-   "text": "Has estado toda la mañana hablando con gente en un encuentro de voluntarios y en el descanso del mediodía prefieres salir a pasear a solas."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana presentando el programa de actividades a los visitantes con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres estar un rato a solas."
   },
   "occ-public-ei-m2": {
-   "tag": "Expresar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu sugerencia sobre el plan de actividades y prefieres escribir tus ideas a solas antes de hablarlas."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si los nuevos letreros de orientación son fáciles de encontrar, sin prisa por la respuesta. Prefieres pensarlo bien por tu cuenta antes de hablarlo."
   },
   "occ-public-ei-m3": {
-   "tag": "Antes de ponerte manos a la obra",
-   "text": "Dos compañeros de tu equipo y tú tenéis que organizar juntos las fotos de la actividad. Quieres probarlo primero por tu cuenta y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que a los vecinos les resulte más fácil inscribirse en las actividades. Prefieres pensar primero algunas ideas por tu cuenta y luego reunirte con ellos."
   },
   "occ-public-ei-m4": {
-   "tag": "Cierre de un evento",
-   "text": "Terminó una agradable jornada de consultas de trámites y todavía queda media hora para volver a casa. Prefieres quedarte en silencio a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó la jornada deportiva recreativa del trabajo y la pasaste muy bien charlando con conocidos. Quieres reservarte la siguiente media hora para ti."
   },
   "occ-public-sn-p1": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos del último encuentro de voluntarios, lo primero que piensas es qué historia pudo haber ocurrido allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, al inscribirse en actividades comunitarias, todos prefieren venir acompañados. Lo primero que te preguntas es qué ha hecho que todos cambien de hábito."
   },
   "occ-public-sn-p2": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la actividad anterior de servicios a la comunidad, primero piensas qué idea nueva podrías tomar prestada de ahí."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero dibujar los pasos de un trámite como una historieta, enseguida piensas en dónde más podrías usar ese truco."
   },
   "occ-public-sn-p3": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado los coloquios comunitarios de años anteriores, te gusta contar primero qué cambios hubo en estos años y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "La sala de lectura de la comunidad se llena al atardecer, pero de día está muy vacía. Lo primero que te preguntas es qué relación tiene eso con los horarios de los vecinos cercanos."
   },
   "occ-public-sn-p4": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero cercano demostrar cómo hacer las señales de orientación, primero te preguntas qué otros problemas podría resolver ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra el patio de una vieja oficina del barrio. Lo primero que haces es imaginar cómo sería un día de la gente de aquí en aquella época."
   },
   "occ-public-sn-m1": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última formación laboral, lo primero que te viene a la mente es la escena que viste con tus propios ojos."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves un mapa de la comunidad, lo primero en lo que te fijas es en qué instalaciones están marcadas cerca de la plaza."
   },
   "occ-public-sn-m2": {
-   "tag": "Recordar después de la reunión",
-   "text": "Al recordar la sesión anterior de explicación de políticas, lo primero que te viene a la mente es una escena del lugar."
+   "tag": "Recordar el momento",
+   "text": "Al recordar la última fiesta de vecinos, lo primero que aparece ante tus ojos es cómo estaba decorado el escenario en aquel momento."
   },
   "occ-public-sn-m3": {
-   "tag": "Aprender una tarea nueva",
-   "text": "Es la primera vez que tienes que clasificar las preguntas frecuentes y prefieres ver primero una demostración en persona."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a imprimir el número de turno en la máquina de autoservicio. Prefieres ver primero cómo lo hace y luego escuchar la razón de cada paso."
   },
   "occ-public-sn-m4": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el modelo de formulario de solicitud. Primero miras qué partes concretas son distintas de la vez anterior."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del plano del vestíbulo. Lo primero que buscas con la mirada es a dónde se cambió el mostrador de información."
   },
   "occ-public-tf-p1": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas un encuentro de intercambio entre departamentos recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres hablar primero con él de qué cambiar la próxima vez y luego de cómo se siente."
+   "text": "Un buen amigo que conoces desde hace cinco años se inscribió en una competencia comunitaria, pero no recibió el mensaje de confirmación. Quiere desahogarse y también escuchar consejos. Prefieres averiguar primero con él cómo contactar a los organizadores y luego hablar de cómo se siente."
   },
   "occ-public-tf-p2": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos resúmenes de trabajo sirven: uno cumple mejor los requisitos fijados de antemano y el otro gusta más a tus compañeros. Te inclinas por elegir según los requisitos originales."
+   "tag": "Qué elegir",
+   "text": "Dos rutas para llevar y traer a las personas mayores son cómodas para subir y bajar: una es más corta en total y el paisaje de la otra es más popular. Te importa más cuánta distancia hay que recorrer en todo el trayecto."
   },
   "occ-public-tf-p3": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de elegir las imágenes promocionales y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa a quién le toca esta vez por orden."
+   "text": "Dos compañeros conocidos quieren visitar una biblioteca en una ciudad vecina y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Prefieres seguir el orden previsto."
   },
   "occ-public-tf-p4": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la exposición cultural y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te importa más cuánto se puede ahorrar en el alquiler del sitio."
+   "tag": "Cómo elegir",
+   "text": "Todos saben usar dos formas de inscribirse en las actividades: una ahorra medio día de conteo y la otra es la que los vecinos de siempre están acostumbrados a usar. Te importa más cuánto tiempo se puede ahorrar."
   },
   "occ-public-tf-m1": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas el borrador del aviso, propone cambiar de método. Prefieres escuchar primero qué es lo que más le importa en lo personal y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de avisar a los vecinos que recojan las entradas de la actividad. Prefieres escuchar primero qué le preocupa y luego comparar el efecto de las dos opciones."
   },
   "occ-public-tf-m2": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién ordenará la información pública, más que quién lo hace más rápido, te importa quién quiere hacerlo."
+   "tag": "Qué importa más",
+   "text": "La comunidad va a ponerle nombre a una vieja sala de lectura. El nombre nuevo se entiende de inmediato y el viejo guarda los recuerdos de los vecinos. Te inclinas por conservar el nombre viejo."
   },
   "occ-public-tf-m3": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar un coloquio comunitario, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te inclinas por dejar que cada uno elija lo que le gusta hacer."
+   "tag": "Una despedida",
+   "text": "Al despedir a un compañero con el que trabajaste tres años, prefieres regalarle un álbum con fotos de la calle vieja como recuerdo, aunque una mochila sea más práctica."
   },
   "occ-public-tf-m4": {
-   "tag": "Un amigo se desahoga",
-   "text": "No eligieron el folleto de la actividad que diseñó un viejo amigo. Quiere desahogarse y también escuchar consejos. Prefieres escuchar primero la decepción que siente por dentro y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Se canceló por la lluvia la presentación al aire libre en la que un viejo amigo trabajó mucho tiempo. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero cómo se siente por dentro y luego buscar juntos una solución."
   },
   "occ-public-jp-p1": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene tienes que montar la zona de consultas de trámites y tú decides la hora. Te gusta elegir esta semana el día concreto en el que lo harás."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que archivar las fotos de las actividades del último año y cualquier día sirve. Te gusta decidir ahora mismo qué día concreto lo harás."
   },
   "occ-public-jp-p2": {
-   "tag": "Preparar un evento",
-   "text": "Todavía faltan dos semanas para la formación profesional y te gusta ordenar ahora el orden de cada preparación."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá un intercambio comunitario de objetos usados y hay tiempo de sobra. Te gusta ordenar ahora mismo los preparativos por orden."
   },
   "occ-public-jp-p3": {
-   "tag": "Organizar material",
-   "text": "Tienes que organizar la guía de trámites junto con un compañero cercano y tiendes a repartir de qué se encarga cada uno antes de empezar."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a preparar juntos el mostrador de servicios para los vecinos y ambos conocen bien la tarea. Te gusta repartir antes de empezar qué parte hará cada uno."
   },
   "occ-public-jp-p4": {
-   "tag": "Plan al terminar",
-   "text": "Tras el encuentro de voluntarios, el equipo quiere reunirse y prefieres decidir el sitio antes del evento."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una exposición de planificación urbana y medio día basta para verla. Quieres elegir antes de salir qué verás primero."
   },
   "occ-public-jp-m1": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: organizar las fotos de la actividad. Prefieres ir decidiendo el siguiente paso mientras trabajas."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar un aviso de la comunidad; hay varias partes que se pueden cambiar y da igual por cuál empezar. Te gusta terminar de cambiar una parte antes de decidir la siguiente."
   },
   "occ-public-jp-m2": {
-   "tag": "Orden",
-   "text": "Hay varias partes del plan de actividades que ajustar y no hay ningún orden obligatorio. Prefieres terminar una parte y luego elegir la siguiente."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres anotas las historias viejas que cuentan los vecinos, sin fecha límite. Te gusta dedicarle un rato cuando te apetece."
   },
   "occ-public-jp-m3": {
    "tag": "Tiempo libre",
-   "text": "En mitad de la jornada de consultas de trámites hay una hora libre. Te gusta decidir cómo pasarla cuando empiece el descanso."
+   "text": "La próxima semana participarás en un encuentro de voluntarios, con una hora libre en el medio. Te gusta decidirlo en el momento según cómo te sientas."
   },
   "occ-public-jp-m4": {
-   "tag": "Organización libre",
-   "text": "Esta semana tienes que hacer las señales de orientación y cualquier día vale. Prefieres organizarlo sobre la marcha según cómo vaya cada día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que contar las sillas para la actividad y organizar los carteles, y da igual qué hagas primero. Te gusta decidir en el momento qué hacer primero según lo que te resulte más cómodo."
   },
   "occ-public-ao-p1": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el día de consultas de trámites ya está decidido y tu compañero prefiere otro. Sigues confiando en tu criterio."
+   "tag": "Tras elegir",
+   "text": "Elegiste hacer la fiesta el sábado por la tarde y un compañero conocido piensa que el domingo por la mañana sería mejor. Sigues pensando que tu elección es la adecuada."
   },
   "occ-public-ao-p2": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el sitio para la actividad de servicios a la comunidad. Si no surge nada nuevo, tiendes a mantener tu elección de hace un momento."
+   "tag": "Un pequeño incidente",
+   "text": "En una reunión informal del trabajo llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. En tu interior sientes que el asunto ya quedó atrás."
   },
   "occ-public-ao-p3": {
-   "tag": "Método de prueba",
-   "text": "Hay dos métodos conocidos para clasificar las preguntas frecuentes y el resultado es parecido. Una vez elegido uno, te apetece ponerte manos a la obra directamente."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca presentar solo la exposición cultural a los vecinos. Confías en que podrás con ello."
   },
   "occ-public-ao-p4": {
-   "tag": "Oír una opinión distinta",
-   "text": "El formulario de opiniones ciudadanas que elegiste ya fue adoptado. Al escuchar que un compañero que acaba de unirse al equipo prefiere otra versión, sigues tendiendo a mantener tu elección original."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste imprimir el programa de actividades en el reverso del aviso, pero al final todos eligieron otra opción. Sigues pensando que tu sugerencia tiene sentido."
   },
   "occ-public-ao-m1": {
-   "tag": "Repasar después de la reunión",
-   "text": "La sugerencia que diste en la sesión de explicación de políticas ya fue adoptada. Al volver, repasas mentalmente la otra opción."
+   "tag": "Tras enviar el mensaje",
+   "text": "Pediste en el grupo que dijeran cuántas personas participarán en la actividad y todos lo entendieron. Luego vuelves a pensar si tu tono de hace un momento fue el adecuado."
   },
   "occ-public-ao-m2": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo montar la zona de consultas de trámites y tu viejo compañero menciona de pasada otro método. Empiezas a dudar de tu elección."
+   "tag": "Tras decidir",
+   "text": "Piensas poner el rincón de lectura junto a la ventana y tu compañero de siempre dice que junto a la puerta también estaría bien. Empiezas a darle vueltas a si acabas de elegir mal."
   },
   "occ-public-ao-m3": {
-   "tag": "Elegir método",
-   "text": "Después de elegir cómo seleccionar las imágenes promocionales, aunque no haya noticias nuevas, te apetece buscar a un compañero cercano para escuchar otra opinión."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la foto de portada del boletín mensual de la comunidad y estás bastante conforme. Todavía quieres escuchar qué dicen tus compañeros conocidos para quedarte con tranquilidad."
   },
   "occ-public-ao-m4": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en un encuentro de intercambio entre departamentos y la reacción del público fue buena. Al llegar a casa sigues pensando si alguna frase sonó inadecuada."
+   "tag": "Tras hablar",
+   "text": "En la reunión regular de voluntarios, después de tu presentación todos dijeron que lo habían entendido. Al volver a casa, sigues pensando si habría sido mejor decirlo de otra manera."
   },
   "occ-public-hc-p1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acaba de unirse al equipo te ayuda a encontrar el modelo de formulario de solicitud. Al darle las gracias, le cuentas cuánto te alegra esa ayuda."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a recuperar las llaves que habías dejado en la sala de actividades y sentiste alivio. Al darle las gracias, dejas que note lo feliz que estás."
   },
   "occ-public-hc-p2": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de ordenar la información pública. Te gusta mucho el resultado y, al elogiarlo, le dices directamente cuánto te gusta."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre convirtió una pared vacía en un muro de fotos antiguas y te encanta. Al elogiarlo, expresas directamente cuánto te gusta."
   },
   "occ-public-hc-p3": {
-   "tag": "Encontrarte con un conocido",
-   "text": "Te encuentras en la exposición cultural con un antiguo compañero al que no veías desde hace medio año y al saludarlo le dices directamente que te alegra verlo."
+   "tag": "Cuánto tiempo",
+   "text": "En una presentación artística de la comunidad te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Al saludarlo, dejas que note tu alegría."
   },
   "occ-public-hc-p4": {
-   "tag": "Recibir una buena noticia",
-   "text": "Tu compañero de equipo desde hace medio año dice que el resumen de trabajo que hizo recibió un elogio. Al felicitarlo, dejas que se note que tú también estás emocionado."
+   "tag": "Una buena noticia",
+   "text": "El primer intercambio de objetos usados que organizó un compañero con el que llevas medio año en el mismo equipo salió muy bien. Al felicitarlo, dejas ver tu entusiasmo."
   },
   "occ-public-hc-m1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acabas de conocer te ayuda a diseñar el folleto de la actividad. Prefieres expresar tu gratitud con un breve «muchas gracias por la ayuda»."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a llevar los paneles de exposición de vuelta al almacén. Sientes mucha gratitud, pero sueles dar las gracias con pocas palabras."
   },
   "occ-public-hc-m2": {
-   "tag": "Forma de elogiar",
-   "text": "Tu compañero desde hace medio año hizo un borrador del anuncio excelente. Sueles contar con calma el punto que admiras."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó todos los servicios del centro vecinal con un solo gráfico y lo admiras mucho. Prefieres elogiarlo con el tono de una conversación normal."
   },
   "occ-public-hc-m3": {
-   "tag": "Tu compañero termina su jornada",
-   "text": "Tu compañero de equipo desde hace dos años ha estado todo el día ayudándote a actualizar el tablón de anuncios. Al cuidarlo, le acercas en silencio un vaso de agua."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían visitar juntos a los vecinos de siempre. Cuando lo extrañas, sueles esconder ese sentimiento en los saludos cotidianos."
   },
   "occ-public-hc-m4": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de actualizar el tablón de anuncios y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo tu tono es tan tranquilo como siempre."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo breve y fácil de entender que es el aviso que escribiste. En tu interior estás muy feliz, pero respondes con cierta reserva."
   },
   "occ-biz-ei-p1": {
-   "tag": "Fin de un evento",
-   "text": "Has organizado junto con dos compañeros cercanos una jornada de puertas abiertas de la tienda y quieres recuperar energía charlando un rato juntos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar una tanda de pedidos de la temporada festiva con dos compañeros conocidos. Charlar juntos de cosas ligeras te ayuda a recuperar energías."
   },
   "occ-biz-ei-p2": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te encargas de exponer las muestras, te resulta más fácil que te vengan ideas en la conversación de ida y vuelta con dos compañeros de tu equipo."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a tu nueva tienda pequeña. Intercambiar ideas con tus compañeros, una frase cada uno, te ayuda a dar con un buen nombre."
   },
   "occ-biz-ei-p3": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos en mitad del encuentro con clientes, sientes que charlar unos minutos con la persona que acabas de conocer a tu lado te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de un encuentro de emprendimiento. Charlar con el compañero conocido que tienes al lado te relaja más."
   },
   "occ-biz-ei-p4": {
-   "tag": "Intercambiar opiniones",
-   "text": "Tras ver la lista de precios de servicios, te gusta ir aclarando tu opinión mientras charlas con varios compañeros con los que trabajas."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta cómo usar esa pared vacía de la tienda. Te gusta pensar mientras lo comentas con él."
   },
   "occ-biz-ei-m1": {
-   "tag": "Pausa en un evento",
-   "text": "Has estado toda la mañana hablando con gente en una sesión de prueba de un producto nuevo y en el descanso del mediodía prefieres salir a pasear a solas."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana fotografiando la mercancía recién llegada con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres estar un rato a solas."
   },
   "occ-biz-ei-m2": {
-   "tag": "Expresar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu sugerencia sobre el catálogo de productos y prefieres escribir tus ideas a solas antes de hablarlas."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si la nueva lista de precios se ve clara, sin prisa por la respuesta. Prefieres pensarlo bien por tu cuenta antes de hablarlo."
   },
   "occ-biz-ei-m3": {
-   "tag": "Antes de ponerte manos a la obra",
-   "text": "Dos compañeros de tu equipo y tú tenéis que fotografiar juntos los productos. Quieres probarlo primero por tu cuenta y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que quienes esperan en la entrada estén más cómodos. Prefieres pensar primero algunas ideas por tu cuenta y luego reunirte con ellos."
   },
   "occ-biz-ei-m4": {
-   "tag": "Cierre de un evento",
-   "text": "Terminó un agradable mercadillo y todavía queda media hora para volver a casa. Prefieres quedarte en silencio a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó el mercado creativo del fin de semana y la pasaste muy bien charlando con conocidos. Quieres reservarte la siguiente media hora para ti."
   },
   "occ-biz-sn-p1": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos de la última sesión de prueba de productos nuevos, lo primero que piensas es qué historia pudo haber ocurrido allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, los clientes habituales prefieren pedir antes y venir a recogerlo, y rara vez entran a elegir con calma. Lo primero que te preguntas es qué ha hecho que todos cambien de hábito."
   },
   "occ-biz-sn-p2": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la sesión anterior de intercambio de colaboración, primero piensas qué idea nueva podrías tomar prestada de ahí."
+   "tag": "Un uso nuevo",
+   "text": "Al ver que la tienda de al lado convirtió las cajas de empaque en cajas para guardar cosas, enseguida piensas en dónde más podrías usar ese truco."
   },
   "occ-biz-sn-p3": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las jornadas de puertas abiertas de la tienda de años anteriores, te gusta contar primero qué cambios hubo en estos años y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "Dos artículos pequeños que antes se vendían por separado últimamente los clientes se los llevan juntos con frecuencia. Lo primero que piensas es qué uso nuevo pueden tener combinados."
   },
   "occ-biz-sn-p4": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero cercano demostrar cómo organizar las sugerencias de los clientes, primero te preguntas qué otros problemas podría resolver ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra un mercado de artículos usados. Lo primero que haces es imaginar cómo sería un día de la gente de aquí en aquella época."
   },
   "occ-biz-sn-m1": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar el último encuentro con clientes, lo primero que te viene a la mente es la escena que viste con tus propios ojos."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves una orden de compra de mercancía, lo primero en lo que te fijas es en qué artículo se pidió en mayor cantidad."
   },
   "occ-biz-sn-m2": {
-   "tag": "Recordar después de la reunión",
-   "text": "Al recordar la reunión anterior con clientes habituales, lo primero que te viene a la mente es una escena del lugar."
+   "tag": "Recordar el momento",
+   "text": "Al hablar con tu compañero de la primera vez que pusieron un puesto, lo primero que recuerdas es el primer artículo que se vendió."
   },
   "occ-biz-sn-m3": {
-   "tag": "Aprender una tarea nueva",
-   "text": "Es la primera vez que tienes que redactar la presentación de la tienda y prefieres ver primero una demostración en persona."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a hacer un moño en una caja de regalo. Prefieres ver primero cómo lo hace y luego escuchar la razón de cada paso."
   },
   "occ-biz-sn-m4": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el plan de colaboración. Primero miras qué partes concretas son distintas de la vez anterior."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del letrero de la tienda. Lo primero que buscas con la mirada es cuánto más grandes se hicieron las letras del nombre."
   },
   "occ-biz-tf-p1": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas una sesión para compartir experiencias de emprendimiento recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres hablar primero con él de qué cambiar la próxima vez y luego de cómo se siente."
+   "text": "La tienda pequeña de un buen amigo que conoces desde hace cinco años lleva varios días seguidos sin clientes. Quiere desahogarse y también escuchar consejos. Prefieres buscar primero con él una forma de atraer clientes a la tienda y luego hablar de cómo se siente."
   },
   "occ-biz-tf-p2": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos folletos promocionales sirven: uno cumple mejor los requisitos fijados de antemano y el otro gusta más a tus compañeros. Te inclinas por elegir según los requisitos originales."
+   "tag": "Qué elegir",
+   "text": "Dos tipos de bolsa de papel son igual de resistentes: una cuesta dos mao menos por unidad y la otra les gusta más a los clientes habituales. Te importa más cuánto dinero se puede ahorrar al mes."
   },
   "occ-biz-tf-p3": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de preparar las muestras de prueba y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa a quién le toca esta vez por orden."
+   "text": "Dos compañeros conocidos quieren ir a otra ciudad a elegir mercancía nueva y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Prefieres seguir el orden previsto."
   },
   "occ-biz-tf-p4": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la feria de ventas y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te importa más cuánto se puede ahorrar en el alquiler del sitio."
+   "tag": "Cómo elegir",
+   "text": "Dos proveedores pueden entregar a tiempo. Uno cobra cinco yuanes menos por caja y el otro es un conocido de siempre. Primero calculas cuánto se puede ahorrar a largo plazo."
   },
   "occ-biz-tf-m1": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas la lista de gastos, propone cambiar de método. Prefieres escuchar primero qué es lo que más le importa en lo personal y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de programar las entregas de la temporada festiva. Prefieres escuchar primero qué le preocupa y luego comparar el efecto de las dos opciones."
   },
   "occ-biz-tf-m2": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién diseñará el embalaje, más que quién lo hace más rápido, te importa quién quiere hacerlo."
+   "tag": "Qué importa más",
+   "text": "En el aniversario de la tienda quieres dar un regalito a los clientes de siempre. Los dos artículos cuestan lo mismo. Prefieres elegir el que les recuerde el año en que abrió la tienda, aunque se use menos."
   },
   "occ-biz-tf-m3": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar la jornada de puertas abiertas de la tienda, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te inclinas por dejar que cada uno elija lo que le gusta hacer."
+   "tag": "Una despedida",
+   "text": "Al despedir a un compañero con el que trabajaste tres años, prefieres regalarle la foto de grupo del primer día de apertura de la tienda como recuerdo, aunque un juego de cajas para guardar cosas sea más práctico."
   },
   "occ-biz-tf-m4": {
-   "tag": "Un amigo se desahoga",
-   "text": "El expositor que eligió un viejo amigo llegó y resultó que no cabía. Quiere desahogarse y también escuchar consejos. Prefieres escuchar primero la decepción que siente por dentro y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Se canceló de improviso un pedido que un viejo amigo estuvo negociando durante un mes. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero cómo se siente por dentro y luego buscar juntos una solución."
   },
   "occ-biz-jp-p1": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene tienes que exponer las muestras y tú decides la hora. Te gusta elegir esta semana el día concreto en el que lo harás."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que cambiar las etiquetas de precio de los estantes y cualquier día sirve. Te gusta decidir ahora mismo qué día concreto lo harás."
   },
   "occ-biz-jp-p2": {
-   "tag": "Preparar un evento",
-   "text": "Todavía faltan dos semanas para el encuentro con clientes y te gusta ordenar ahora el orden de cada preparación."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una actividad de apertura de la nueva tienda y hay tiempo de sobra. Te gusta ordenar ahora mismo los preparativos por orden."
   },
   "occ-biz-jp-p3": {
-   "tag": "Organizar material",
-   "text": "Tienes que organizar la lista de precios de servicios junto con un compañero cercano y tiendes a repartir de qué se encarga cada uno antes de empezar."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a poner juntos las etiquetas a la mercancía recién llegada y ambos conocen bien la tarea. Te gusta repartir antes de empezar qué parte hará cada uno."
   },
   "occ-biz-jp-p4": {
-   "tag": "Plan al terminar",
-   "text": "Tras la sesión de prueba de un producto nuevo, el equipo quiere reunirse y prefieres decidir el sitio antes del evento."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de artículos pequeños y medio día basta para verla. Quieres elegir antes de salir qué verás primero."
   },
   "occ-biz-jp-m1": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: fotografiar los productos. Prefieres ir decidiendo el siguiente paso mientras trabajas."
+   "tag": "Orden para empezar",
+   "text": "Tienes que reorganizar la vitrina; hay varias partes que se pueden cambiar y da igual por cuál empezar. Te gusta terminar de cambiar una parte antes de decidir la siguiente."
   },
   "occ-biz-jp-m2": {
-   "tag": "Orden",
-   "text": "Hay varias partes del catálogo de productos que ajustar y no hay ningún orden obligatorio. Prefieres terminar una parte y luego elegir la siguiente."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres dibujas una postal para tu tienda pequeña, sin fecha límite. Te gusta dedicarle un rato cuando te apetece."
   },
   "occ-biz-jp-m3": {
    "tag": "Tiempo libre",
-   "text": "En mitad del mercadillo hay una hora libre. Te gusta decidir cómo pasarla cuando empiece el descanso."
+   "text": "La próxima semana participarás en una jornada de intercambio para emprendedores, con una hora libre en el medio. Te gusta decidirlo en el momento según cómo te sientas."
   },
   "occ-biz-jp-m4": {
-   "tag": "Organización libre",
-   "text": "Esta semana tienes que organizar las sugerencias de los clientes y cualquier día vale. Prefieres organizarlo sobre la marcha según cómo vaya cada día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que organizar las bolsas de empaque y contar las muestras en exhibición, y da igual qué hagas primero. Te gusta decidir en el momento qué hacer primero según lo que te resulte más cómodo."
   },
   "occ-biz-ao-p1": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el pequeño mercado ya está decidido y tu compañero prefiere otro. Sigues confiando en tu criterio."
+   "tag": "Tras elegir",
+   "text": "Elegiste un mantel de color claro para la mesa de exhibición y un compañero conocido piensa que uno oscuro sería mejor. Sigues pensando que tu elección es la adecuada."
   },
   "occ-biz-ao-p2": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el sitio para la sesión de intercambio de colaboración. Si no surge nada nuevo, tiendes a mantener tu elección de hace un momento."
+   "tag": "Un pequeño incidente",
+   "text": "En una reunión de colegas llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. En tu interior sientes que el asunto ya quedó atrás."
   },
   "occ-biz-ao-p3": {
-   "tag": "Método de prueba",
-   "text": "Hay dos métodos conocidos para redactar la presentación de la tienda y el resultado es parecido. Una vez elegido uno, te apetece ponerte manos a la obra directamente."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca presentar solo el producto nuevo a una mesa de clientes. Confías en que podrás con ello."
   },
   "occ-biz-ao-p4": {
-   "tag": "Oír una opinión distinta",
-   "text": "El registro de ventas que elegiste ya fue adoptado. Al escuchar que un compañero que acaba de unirse al equipo prefiere otra versión, sigues tendiendo a mantener tu elección original."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste poner el producto más vendido en la entrada, pero al final todos eligieron otra opción. Sigues pensando que tu sugerencia tiene sentido."
   },
   "occ-biz-ao-m1": {
-   "tag": "Repasar después de la reunión",
-   "text": "La sugerencia que diste en la reunión con clientes habituales ya fue adoptada. Al volver, repasas mentalmente la otra opción."
+   "tag": "Tras enviar el mensaje",
+   "text": "Recordaste en el grupo que vinieran a recoger las cajas de regalo reservadas y todos lo entendieron. Luego vuelves a pensar si tu tono de hace un momento fue el adecuado."
   },
   "occ-biz-ao-m2": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo exponer las muestras y tu viejo compañero menciona de pasada otro método. Empiezas a dudar de tu elección."
+   "tag": "Tras decidir",
+   "text": "Piensas lanzar el producto nuevo el viernes por la noche y tu compañero de siempre dice que el sábado por la mañana también estaría bien. Empiezas a darle vueltas a si acabas de elegir mal."
   },
   "occ-biz-ao-m3": {
-   "tag": "Elegir método",
-   "text": "Después de elegir cómo preparar las muestras de prueba, aunque no haya noticias nuevas, te apetece buscar a un compañero cercano para escuchar otra opinión."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la imagen principal del folleto de tu tienda pequeña y estás bastante conforme. Todavía quieres escuchar qué dicen tus compañeros conocidos para quedarte con tranquilidad."
   },
   "occ-biz-ao-m4": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en una sesión para compartir experiencias de emprendimiento y la reacción del público fue buena. Al llegar a casa sigues pensando si alguna frase sonó inadecuada."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir experiencias de tiendas pequeñas, después de tu presentación todos dijeron que lo habían entendido. Al volver a casa, sigues pensando si habría sido mejor decirlo de otra manera."
   },
   "occ-biz-hc-p1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acaba de unirse al equipo te ayuda a encontrar el plan de colaboración. Al darle las gracias, le cuentas cuánto te alegra esa ayuda."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar el permiso del puesto que necesitabas ese día y sentiste alivio. Al darle las gracias, dejas que note lo feliz que estás."
   },
   "occ-biz-hc-p2": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de diseñar el embalaje. Te gusta mucho el resultado y, al elogiarlo, le dices directamente cuánto te gusta."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre escribió una tarjeta de agradecimiento dibujada a mano para los clientes de siempre y te encanta. Al elogiarlo, expresas directamente cuánto te gusta."
   },
   "occ-biz-hc-p3": {
-   "tag": "Encontrarte con un conocido",
-   "text": "Te encuentras en la feria de ventas con un antiguo compañero al que no veías desde hace medio año y al saludarlo le dices directamente que te alegra verlo."
+   "tag": "Cuánto tiempo",
+   "text": "En una feria de pedidos te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Al saludarlo, dejas que note tu alegría."
   },
   "occ-biz-hc-p4": {
-   "tag": "Recibir una buena noticia",
-   "text": "Tu compañero de equipo desde hace medio año dice que el folleto promocional que hizo recibió un elogio. Al felicitarlo, dejas que se note que tú también estás emocionado."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo recibió el primer pedido grande desde que abrió la tienda. Al felicitarlo, dejas ver tu entusiasmo."
   },
   "occ-biz-hc-m1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acabas de conocer te ayuda a elegir el expositor. Prefieres expresar tu gratitud con un breve «muchas gracias por la ayuda»."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a mover una caja de papel de empaque. Sientes mucha gratitud, pero sueles dar las gracias con pocas palabras."
   },
   "occ-biz-hc-m2": {
-   "tag": "Forma de elogiar",
-   "text": "Tu compañero desde hace medio año hizo una lista de tarifas excelente. Sueles contar con calma el punto que admiras."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre convirtió un rincón sin uso en una zona de exhibición muy popular y lo admiras mucho. Prefieres elogiarlo con el tono de una conversación normal."
   },
   "occ-biz-hc-m3": {
-   "tag": "Tu compañero termina su jornada",
-   "text": "Tu compañero de equipo desde hace dos años ha estado todo el día ayudándote a montar el escaparate. Al cuidarlo, le acercas en silencio un vaso de agua."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían poner un puesto juntos. Cuando lo extrañas, sueles esconder ese sentimiento en los saludos cotidianos."
   },
   "occ-biz-hc-m4": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de montar el escaparate y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo tu tono es tan tranquilo como siempre."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo considerado que es el empaque de regalo que elegiste. En tu interior estás muy feliz, pero respondes con cierta reserva."
   },
   "occ-media-ei-p1": {
-   "tag": "Fin de un evento",
-   "text": "Has organizado junto con dos compañeros cercanos una exposición de fotografía y quieres recuperar energía charlando un rato juntos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar una sesión de fotos en exteriores con dos compañeros conocidos. Charlar juntos de cosas ligeras te ayuda a recuperar energías."
   },
   "occ-media-ei-p2": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te encargas de elegir la música de la cabecera, te resulta más fácil que te vengan ideas en la conversación de ida y vuelta con dos compañeros de tu equipo."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a una nueva columna de viajes. Intercambiar ideas con tus compañeros, una frase cada uno, te ayuda a dar con un buen nombre."
   },
   "occ-media-ei-p3": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos en mitad de la proyección de obras, sientes que charlar unos minutos con la persona que acabas de conocer a tu lado te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una clase de fotografía. Charlar con el compañero conocido que tienes al lado te relaja más."
   },
   "occ-media-ei-p4": {
-   "tag": "Intercambiar opiniones",
-   "text": "Tras ver el guion de rodaje, te gusta ir aclarando tu opinión mientras charlas con varios compañeros con los que trabajas."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta qué parte poner al principio del video para atraer más. Te gusta pensar mientras lo comentas con él."
   },
   "occ-media-ei-m1": {
-   "tag": "Pausa en un evento",
-   "text": "Has estado toda la mañana hablando con gente en un encuentro con lectores y en el descanso del mediodía prefieres salir a pasear a solas."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana probándote la ropa para la sesión de fotos con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres estar un rato a solas."
   },
   "occ-media-ei-m2": {
-   "tag": "Expresar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu sugerencia sobre la portada de la obra y prefieres escribir tus ideas a solas antes de hablarlas."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el ritmo de la presentación que acabas de editar es rápido, sin prisa por la respuesta. Prefieres pensarlo bien por tu cuenta antes de hablarlo."
   },
   "occ-media-ei-m3": {
-   "tag": "Antes de ponerte manos a la obra",
-   "text": "Dos compañeros de tu equipo y tú tenéis que montar juntos el fondo de rodaje. Quieres probarlo primero por tu cuenta y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer más interesante una entrevista. Prefieres pensar primero algunas ideas por tu cuenta y luego reunirte con ellos."
   },
   "occ-media-ei-m4": {
-   "tag": "Cierre de un evento",
-   "text": "Terminó un agradable desfile de moda y todavía queda media hora para volver a casa. Prefieres quedarte en silencio a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó una pequeña proyección y la pasaste muy bien charlando con conocidos. Quieres reservarte la siguiente media hora para ti."
   },
   "occ-media-sn-p1": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos del último encuentro con lectores, lo primero que piensas es qué historia pudo haber ocurrido allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, el público prefiere ver las escenas detrás de cámaras y rara vez ve la obra terminada. Lo primero que te preguntas es qué ha hecho que todos cambien de hábito."
   },
   "occ-media-sn-p2": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la sesión anterior de intercambio creativo, primero piensas qué idea nueva podrías tomar prestada de ahí."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un amigo iluminar a la persona fotografiada con una lámpara de escritorio de su casa, enseguida piensas en dónde más podrías usar ese truco."
   },
   "occ-media-sn-p3": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las exposiciones de fotografía de años anteriores, te gusta contar primero qué cambios hubo en estos años y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "En un cortometraje sin diálogos aparecieron varios finales distintos en los comentarios. Lo primero que piensas es qué detalle hizo que todos imaginaran cosas diferentes."
   },
   "occ-media-sn-p4": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero cercano demostrar cómo diseñar una portada, primero te preguntas qué otros problemas podría resolver ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra un cine al aire libre. Lo primero que haces es imaginar cómo sería un día de la gente de aquí en aquella época."
   },
   "occ-media-sn-m1": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última proyección de obras, lo primero que te viene a la mente es la escena que viste con tus propios ojos."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves la portada de una revista, lo primero en lo que te fijas es en la ropa de la persona."
   },
   "occ-media-sn-m2": {
-   "tag": "Recordar después de la reunión",
-   "text": "Al recordar la sesión anterior de visionado de programas, lo primero que te viene a la mente es una escena del lugar."
+   "tag": "Recordar el momento",
+   "text": "Al hablar de la presentación de la semana pasada, lo primero que recuerdas es la ropa que llevaba el actor al salir a escena."
   },
   "occ-media-sn-m3": {
-   "tag": "Aprender una tarea nueva",
-   "text": "Es la primera vez que tienes que organizar las grabaciones de una entrevista y prefieres ver primero una demostración en persona."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a poner subtítulos a un cortometraje. Prefieres ver primero cómo lo hace y luego escuchar la razón de cada paso."
   },
   "occ-media-sn-m4": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el borrador del cartel. Primero miras qué partes concretas son distintas de la vez anterior."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del cartel de la presentación. Lo primero que buscas con la mirada es de qué color quedó el título."
   },
   "occ-media-tf-p1": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas la presentación de un libro nuevo recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres hablar primero con él de qué cambiar la próxima vez y luego de cómo se siente."
+   "text": "Un buen amigo que conoces desde hace cinco años no encuentra en su teléfono el video que grabó durante todo un día. Quiere desahogarse y también escuchar consejos. Prefieres ver primero con él si hay una copia de seguridad y luego hablar de cómo se siente."
   },
   "occ-media-tf-p2": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos planes de sección sirven: uno cumple mejor los requisitos fijados de antemano y el otro gusta más a tus compañeros. Te inclinas por elegir según los requisitos originales."
+   "tag": "Qué elegir",
+   "text": "Dos fragmentos de entrevista sirven: uno explica con más claridad y el otro le gusta más a la persona entrevistada. Te importa más cuál se entiende con mayor facilidad."
   },
   "occ-media-tf-p3": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de hacer el tráiler y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa a quién le toca esta vez por orden."
+   "text": "Dos compañeros conocidos quieren ir a entrevistar en persona a un cantante y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Prefieres seguir el orden previsto."
   },
   "occ-media-tf-p4": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para el encuentro de intercambio de medios y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te importa más cuánto se puede ahorrar en el alquiler del sitio."
+   "tag": "Cómo elegir",
+   "text": "Un amigo te pide ayuda para elegir un lugar de grabación. Ambos son gratis: en uno la luz es más estable y el otro tiene un significado especial para él. Te importa más si la imagen grabada se verá clara."
   },
   "occ-media-tf-m1": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas las fotos de muestra, propone cambiar de método. Prefieres escuchar primero qué es lo que más le importa en lo personal y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de elegir la ropa para la próxima sesión. Prefieres escuchar primero qué le preocupa y luego comparar el efecto de las dos opciones."
   },
   "occ-media-tf-m2": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién grabará el detrás de cámaras, más que quién lo hace más rápido, te importa quién quiere hacerlo."
+   "tag": "Qué importa más",
+   "text": "Después de grabar una entrevista, dos finales sirven. Uno cuenta todo con más detalle y el otro expresa mejor cómo se siente la persona entrevistada. Te gusta más el segundo."
   },
   "occ-media-tf-m3": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una exposición de fotografía, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te inclinas por dejar que cada uno elija lo que le gusta hacer."
+   "tag": "Una despedida",
+   "text": "Al despedir a un compañero con el que trabajaste tres años, prefieres regalarle una recopilación de escenas detrás de cámaras grabadas entre todos como recuerdo, aunque unos audífonos sean más prácticos."
   },
   "occ-media-tf-m4": {
-   "tag": "Un amigo se desahoga",
-   "text": "Eliminaron los créditos finales que un viejo amigo había editado con esmero. Quiere desahogarse y también escuchar consejos. Prefieres escuchar primero la decepción que siente por dentro y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Reemplazaron de improviso a un viejo amigo en una presentación para la que se preparó mucho tiempo. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero cómo se siente por dentro y luego buscar juntos una solución."
   },
   "occ-media-jp-p1": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene tienes que elegir la música de la cabecera y tú decides la hora. Te gusta elegir esta semana el día concreto en el que lo harás."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que clasificar las fotos de la última sesión y cualquier día sirve. Te gusta decidir ahora mismo qué día concreto lo harás."
   },
   "occ-media-jp-p2": {
-   "tag": "Preparar un evento",
-   "text": "Todavía faltan dos semanas para la proyección de obras y te gusta ordenar ahora el orden de cada preparación."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una pequeña exposición de fotografía y hay tiempo de sobra. Te gusta ordenar ahora mismo los preparativos por orden."
   },
   "occ-media-jp-p3": {
-   "tag": "Organizar material",
-   "text": "Tienes que organizar el guion de rodaje junto con un compañero cercano y tiendes a repartir de qué se encarga cada uno antes de empezar."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a elegir juntos la música de fondo para el programa y ambos conocen bien la tarea. Te gusta repartir antes de empezar qué parte hará cada uno."
   },
   "occ-media-jp-p4": {
-   "tag": "Plan al terminar",
-   "text": "Tras el encuentro con lectores, el equipo quiere reunirse y prefieres decidir el sitio antes del evento."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una exposición de diseño de moda y medio día basta para verla. Quieres elegir antes de salir qué verás primero."
   },
   "occ-media-jp-m1": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: montar el fondo de rodaje. Prefieres ir decidiendo el siguiente paso mientras trabajas."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar los subtítulos de un video; hay varias partes que se pueden cambiar y da igual por cuál empezar. Te gusta terminar de cambiar una parte antes de decidir la siguiente."
   },
   "occ-media-jp-m2": {
-   "tag": "Orden",
-   "text": "Hay varias partes de la portada de la obra que ajustar y no hay ningún orden obligatorio. Prefieres terminar una parte y luego elegir la siguiente."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres editas un cortometraje de tu viaje, sin fecha límite. Te gusta dedicarle un rato cuando te apetece."
   },
   "occ-media-jp-m3": {
    "tag": "Tiempo libre",
-   "text": "En mitad del desfile de moda hay una hora libre. Te gusta decidir cómo pasarla cuando empiece el descanso."
+   "text": "La próxima semana participarás en un encuentro de creadores, con una hora libre en el medio. Te gusta decidirlo en el momento según cómo te sientas."
   },
   "occ-media-jp-m4": {
-   "tag": "Organización libre",
-   "text": "Esta semana tienes que diseñar una portada y cualquier día vale. Prefieres organizarlo sobre la marcha según cómo vaya cada día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que devolver los accesorios de grabación y organizar la ropa, y da igual qué hagas primero. Te gusta decidir en el momento qué hacer primero según lo que te resulte más cómodo."
   },
   "occ-media-ao-p1": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el desfile de moda ya está decidido y tu compañero prefiere otro. Sigues confiando en tu criterio."
+   "tag": "Tras elegir",
+   "text": "Elegiste una foto en blanco y negro para la portada y un compañero conocido piensa que una a color sería mejor. Sigues pensando que tu elección es la adecuada."
   },
   "occ-media-ao-p2": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el sitio para la sesión de intercambio creativo. Si no surge nada nuevo, tiendes a mantener tu elección de hace un momento."
+   "tag": "Un pequeño incidente",
+   "text": "En un encuentro con lectores llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. En tu interior sientes que el asunto ya quedó atrás."
   },
   "occ-media-ao-p3": {
-   "tag": "Método de prueba",
-   "text": "Hay dos métodos conocidos para organizar las grabaciones de una entrevista y el resultado es parecido. Una vez elegido uno, te apetece ponerte manos a la obra directamente."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca presentar solo una obra ante la cámara. Confías en que podrás con ello."
   },
   "occ-media-ao-p4": {
-   "tag": "Oír una opinión distinta",
-   "text": "Las cartas de los lectores que elegiste ya fueron adoptadas. Al escuchar que un compañero que acaba de unirse al equipo prefiere otra versión, sigues tendiendo a mantener tu elección original."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste dejar las escenas detrás de cámaras para el final, pero al final todos eligieron otra opción. Sigues pensando que tu sugerencia tiene sentido."
   },
   "occ-media-ao-m1": {
-   "tag": "Repasar después de la reunión",
-   "text": "La sugerencia que diste en la sesión de visionado de programas ya fue adoptada. Al volver, repasas mentalmente la otra opción."
+   "tag": "Tras enviar el mensaje",
+   "text": "Invitaste en el grupo a grabar juntos en exteriores la próxima semana y todos lo entendieron. Luego vuelves a pensar si tu tono de hace un momento fue el adecuado."
   },
   "occ-media-ao-m2": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo elegir la música de la cabecera y tu viejo compañero menciona de pasada otro método. Empiezas a dudar de tu elección."
+   "tag": "Tras decidir",
+   "text": "Piensas abrir con un fragmento de música y tu compañero de siempre dice que empezar directamente con la entrevista también estaría bien. Empiezas a darle vueltas a si acabas de elegir mal."
   },
   "occ-media-ao-m3": {
-   "tag": "Elegir método",
-   "text": "Después de elegir cómo hacer el tráiler, aunque no haya noticias nuevas, te apetece buscar a un compañero cercano para escuchar otra opinión."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste el nombre de tu nueva columna y estás bastante conforme. Todavía quieres escuchar qué dicen tus compañeros conocidos para quedarte con tranquilidad."
   },
   "occ-media-ao-m4": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en la presentación de un libro nuevo y la reacción del público fue buena. Al llegar a casa sigues pensando si alguna frase sonó inadecuada."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir obras, después de tu presentación todos dijeron que lo habían entendido. Al volver a casa, sigues pensando si habría sido mejor decirlo de otra manera."
   },
   "occ-media-hc-p1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acaba de unirse al equipo te ayuda a encontrar el borrador del cartel. Al darle las gracias, le cuentas cuánto te alegra esa ayuda."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a recuperar una grabación que habías borrado por error y sentiste alivio. Al darle las gracias, dejas que note lo feliz que estás."
   },
   "occ-media-hc-p2": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de grabar el detrás de cámaras. Te gusta mucho el resultado y, al elogiarlo, le dices directamente cuánto te gusta."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre puso música a tu cortometraje y te encanta. Al elogiarlo, expresas directamente cuánto te gusta."
   },
   "occ-media-hc-p3": {
-   "tag": "Encontrarte con un conocido",
-   "text": "Te encuentras en la sesión de intercambio con medios con un antiguo compañero al que no veías desde hace medio año y al saludarlo le dices directamente que te alegra verlo."
+   "tag": "Cuánto tiempo",
+   "text": "En una exposición de moda te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Al saludarlo, dejas que note tu alegría."
   },
   "occ-media-hc-p4": {
-   "tag": "Recibir una buena noticia",
-   "text": "Tu compañero de equipo desde hace medio año dice que el plan de la sección que hizo recibió un elogio. Al felicitarlo, dejas que se note que tú también estás emocionado."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo recibió por primera vez una invitación de una revista para una sesión de fotos. Al felicitarlo, dejas ver tu entusiasmo."
   },
   "occ-media-hc-m1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acabas de conocer te ayuda a elegir la imagen de los créditos finales. Prefieres expresar tu gratitud con un breve «muchas gracias por la ayuda»."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a subir la ropa al auto. Sientes mucha gratitud, pero sueles dar las gracias con pocas palabras."
   },
   "occ-media-hc-m2": {
-   "tag": "Forma de elogiar",
-   "text": "Tu compañero desde hace medio año hizo unas fotos de muestra excelentes. Sueles contar con calma el punto que admiras."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre grabó una escena nocturna con mucho ambiente usando un teléfono y lo admiras mucho. Prefieres elogiarlo con el tono de una conversación normal."
   },
   "occ-media-hc-m3": {
-   "tag": "Tu compañero termina su jornada",
-   "text": "Tu compañero de equipo desde hace dos años ha estado todo el día ayudándote a redactar la presentación del programa. Al cuidarlo, le acercas en silencio un vaso de agua."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían grabar programas juntos. Cuando lo extrañas, sueles esconder ese sentimiento en los saludos cotidianos."
   },
   "occ-media-hc-m4": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de redactar la presentación del programa y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo tu tono es tan tranquilo como siempre."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo natural que es el retrato que tomaste. En tu interior estás muy feliz, pero respondes con cierta reserva."
   },
   "occ-ops-ei-p1": {
-   "tag": "Fin de un evento",
-   "text": "Has organizado junto con dos compañeros cercanos una actividad de promoción presencial y quieres recuperar energía charlando un rato juntos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar una promoción fuera de la tienda con dos compañeros conocidos. Charlar juntos de cosas ligeras te ayuda a recuperar energías."
   },
   "occ-ops-ei-p2": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te encargas de hacer las fotos promocionales, te resulta más fácil que te vengan ideas en la conversación de ida y vuelta con dos compañeros de tu equipo."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a un grupo de miembros. Intercambiar ideas con tus compañeros, una frase cada uno, te ayuda a dar con un buen nombre."
   },
   "occ-ops-ei-p3": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos en mitad del encuentro con clientes, sientes que charlar unos minutos con la persona que acabas de conocer a tu lado te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de la presentación de un producto nuevo. Charlar con el compañero conocido que tienes al lado te relaja más."
   },
   "occ-ops-ei-p4": {
-   "tag": "Intercambiar opiniones",
-   "text": "Tras ver la presentación de la actividad, te gusta ir aclarando tu opinión mientras charlas con varios compañeros con los que trabajas."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta cómo escribir el comienzo de una invitación para que suene más cercano. Te gusta pensar mientras lo comentas con él."
   },
   "occ-ops-ei-m1": {
-   "tag": "Pausa en un evento",
-   "text": "Has estado toda la mañana hablando con gente en una sesión de prueba de un producto nuevo y en el descanso del mediodía prefieres salir a pasear a solas."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana respondiendo mensajes de clientes con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres estar un rato a solas."
   },
   "occ-ops-ei-m2": {
-   "tag": "Expresar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu sugerencia sobre el cartel promocional y prefieres escribir tus ideas a solas antes de hablarlas."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si la nueva página de registro es fácil de usar, sin prisa por la respuesta. Prefieres pensarlo bien por tu cuenta antes de hablarlo."
   },
   "occ-ops-ei-m3": {
-   "tag": "Antes de ponerte manos a la obra",
-   "text": "Dos compañeros de tu equipo y tú tenéis que preparar juntos los artículos de exposición. Quieres probarlo primero por tu cuenta y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que quienes pasan por ahí quieran detenerse a mirar. Prefieres pensar primero algunas ideas por tu cuenta y luego reunirte con ellos."
   },
   "occ-ops-ei-m4": {
-   "tag": "Cierre de un evento",
-   "text": "Terminó una agradable sesión de intercambio con miembros y todavía queda media hora para volver a casa. Prefieres quedarte en silencio a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó la actividad de agradecimiento a los clientes y la pasaste muy bien charlando con conocidos. Quieres reservarte la siguiente media hora para ti."
   },
   "occ-ops-sn-p1": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos de la última sesión de prueba de productos nuevos, lo primero que piensas es qué historia pudo haber ocurrido allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, quienes se inscriben prefieren las sesiones de la noche y las del día rara vez se llenan. Lo primero que te preguntas es qué ha hecho que todos cambien de hábito."
   },
   "occ-ops-sn-p2": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la sesión anterior de presentación de producto, primero piensas qué idea nueva podrías tomar prestada de ahí."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero imprimir las preguntas frecuentes en el reverso del recibo de recogida, enseguida piensas en dónde más podrías usar ese truco."
   },
   "occ-ops-sn-p3": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las actividades promocionales presenciales de años anteriores, te gusta contar primero qué cambios hubo en estos años y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "Últimamente mucha gente compra el mismo producto para regalarlo. Lo primero que piensas es por qué de pronto se convirtió en un regalo."
   },
   "occ-ops-sn-p4": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero cercano demostrar cómo redactar una invitación, primero te preguntas qué otros problemas podría resolver ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra una vieja tienda departamental. Lo primero que haces es imaginar cómo sería un día de la gente de aquí en aquella época."
   },
   "occ-ops-sn-m1": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar el último encuentro con clientes, lo primero que te viene a la mente es la escena que viste con tus propios ojos."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves un formulario de registro para una actividad, lo primero en lo que te fijas es en qué horarios hay más inscritos."
   },
   "occ-ops-sn-m2": {
-   "tag": "Recordar después de la reunión",
-   "text": "Al recordar la jornada anterior de puertas abiertas de la tienda, lo primero que te viene a la mente es una escena del lugar."
+   "tag": "Recordar el momento",
+   "text": "Al recordar la última vez que pusiste un stand, lo primero que recuerdas es una pregunta concreta que hizo un cliente."
   },
   "occ-ops-sn-m3": {
-   "tag": "Aprender una tarea nueva",
-   "text": "Es la primera vez que tienes que hacer un cartel de actividad y prefieres ver primero una demostración en persona."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a grabar un video de presentación de un producto. Prefieres ver primero cómo lo hace y luego escuchar la razón de cada paso."
   },
   "occ-ops-sn-m4": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el catálogo de productos. Primero miras qué partes concretas son distintas de la vez anterior."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del cartel promocional. Lo primero que buscas con la mirada es a dónde se movió el precio."
   },
   "occ-ops-tf-p1": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas una recepción de agradecimiento para clientes recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres hablar primero con él de qué cambiar la próxima vez y luego de cómo se siente."
+   "text": "Todavía se inscribieron pocas personas en la actividad que un buen amigo que conoces desde hace cinco años preparó con mucho cuidado. Quiere desahogarse y también escuchar consejos. Prefieres pensar primero con él dónde más se pueden enviar invitaciones y luego hablar de cómo se siente."
   },
   "occ-ops-tf-p2": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos listas de premios sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros. Te inclinas por elegir según los requisitos originales."
+   "tag": "Qué elegir",
+   "text": "Dos stands cuestan lo mismo: por uno pasa más gente y el otro está decorado de una forma que les gusta más a tus compañeros. Te importa más cuánta gente puede ver el stand."
   },
   "occ-ops-tf-p3": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de ordenar las sugerencias de los usuarios y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa a quién le toca esta vez por orden."
+   "text": "Dos compañeros conocidos quieren representar al equipo en una feria y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Prefieres seguir el orden previsto."
   },
   "occ-ops-tf-p4": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la sesión para compartir experiencias de marketing y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te importa más cuánto se puede ahorrar en el alquiler del sitio."
+   "tag": "Cómo elegir",
+   "text": "Queda un solo regalo de la actividad y dos clientes habituales lo quieren. Uno se inscribió antes y el otro vino especialmente desde muy lejos. Te inclinas por entregarlo según el orden de inscripción."
   },
   "occ-ops-tf-m1": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas los textos promocionales, propone cambiar de método. Prefieres escuchar primero qué es lo que más le importa en lo personal y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de recoger las opiniones de los clientes de siempre. Prefieres escuchar primero qué le preocupa y luego comparar el efecto de las dos opciones."
   },
   "occ-ops-tf-m2": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién diseñará las entradas, más que quién lo hace más rápido, te importa quién quiere hacerlo."
+   "tag": "Qué importa más",
+   "text": "Dos descuentos les convienen igual a los clientes. Con uno, el pago es más rápido; al otro, los clientes de siempre están más acostumbrados. Prefieres conservar el que todos están acostumbrados a usar."
   },
   "occ-ops-tf-m3": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una actividad promocional presencial, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te inclinas por dejar que cada uno elija lo que le gusta hacer."
+   "tag": "Una despedida",
+   "text": "Al despedir a un compañero con el que trabajaste tres años, prefieres regalarle una bolsa de tela impresa con la foto de grupo del primer puesto que pusieron como recuerdo, aunque una batería externa sea más práctica."
   },
   "occ-ops-tf-m4": {
-   "tag": "Un amigo se desahoga",
-   "text": "Un viejo amigo montó la mesa de registro según el plan original y de repente le pidieron cambiarla de sitio. Quiere desahogarse y también escuchar consejos. Prefieres escuchar primero la decepción que siente por dentro y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Un cliente al que un viejo amigo siguió durante mucho tiempo al final eligió otra empresa. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero cómo se siente por dentro y luego buscar juntos una solución."
   },
   "occ-ops-jp-p1": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene tienes que hacer las fotos promocionales y tú decides la hora. Te gusta elegir esta semana el día concreto en el que lo harás."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que organizar los mensajes de clientes del mes pasado y cualquier día sirve. Te gusta decidir ahora mismo qué día concreto lo harás."
   },
   "occ-ops-jp-p2": {
-   "tag": "Preparar un evento",
-   "text": "Todavía faltan dos semanas para el encuentro con clientes y te gusta ordenar ahora el orden de cada preparación."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una jornada de experiencias de fin de semana y hay tiempo de sobra. Te gusta ordenar ahora mismo los preparativos por orden."
   },
   "occ-ops-jp-p3": {
-   "tag": "Organizar material",
-   "text": "Tienes que organizar la presentación de la actividad junto con un compañero cercano y tiendes a repartir de qué se encarga cada uno antes de empezar."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a preparar juntos los recuerdos para los invitados y ambos conocen bien la tarea. Te gusta repartir antes de empezar qué parte hará cada uno."
   },
   "occ-ops-jp-p4": {
-   "tag": "Plan al terminar",
-   "text": "Tras la sesión de prueba de un producto nuevo, el equipo quiere reunirse y prefieres decidir el sitio antes del evento."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de productos de venta al por menor y medio día basta para verla. Quieres elegir antes de salir qué verás primero."
   },
   "occ-ops-jp-m1": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: preparar los artículos de exposición. Prefieres ir decidiendo el siguiente paso mientras trabajas."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar el texto de presentación de un producto nuevo; hay varias partes que se pueden cambiar y da igual por cuál empezar. Te gusta terminar de cambiar una parte antes de decidir la siguiente."
   },
   "occ-ops-jp-m2": {
-   "tag": "Orden",
-   "text": "Hay varias partes del cartel promocional que ajustar y no hay ningún orden obligatorio. Prefieres terminar una parte y luego elegir la siguiente."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres grabas una recomendación de algo que te gusta, sin fecha límite. Te gusta dedicarle un rato cuando te apetece."
   },
   "occ-ops-jp-m3": {
    "tag": "Tiempo libre",
-   "text": "En mitad de la sesión de intercambio con miembros hay una hora libre. Te gusta decidir cómo pasarla cuando empiece el descanso."
+   "text": "La próxima semana participarás en un encuentro de marketing, con una hora libre en el medio. Te gusta decidirlo en el momento según cómo te sientas."
   },
   "occ-ops-jp-m4": {
-   "tag": "Organización libre",
-   "text": "Esta semana tienes que redactar una invitación y cualquier día vale. Prefieres organizarlo sobre la marcha según cómo vaya cada día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que organizar los accesorios de la actividad y contar los regalos que quedan, y da igual qué hagas primero. Te gusta decidir en el momento qué hacer primero según lo que te resulte más cómodo."
   },
   "occ-ops-ao-p1": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el encuentro de intercambio de miembros ya está decidido y tu compañero prefiere otro. Sigues confiando en tu criterio."
+   "tag": "Tras elegir",
+   "text": "Elegiste hacer la degustación el domingo por la tarde y un compañero conocido piensa que el sábado por la mañana sería mejor. Sigues pensando que tu elección es la adecuada."
   },
   "occ-ops-ao-p2": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el sitio para la sesión de presentación de producto. Si no surge nada nuevo, tiendes a mantener tu elección de hace un momento."
+   "tag": "Un pequeño incidente",
+   "text": "En el lanzamiento de un producto nuevo llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. En tu interior sientes que el asunto ya quedó atrás."
   },
   "occ-ops-ao-p3": {
-   "tag": "Método de prueba",
-   "text": "Hay dos métodos conocidos para hacer un cartel de actividad y el resultado es parecido. Una vez elegido uno, te apetece ponerte manos a la obra directamente."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca mostrar solo el producto a los clientes en el stand. Confías en que podrás con ello."
   },
   "occ-ops-ao-p4": {
-   "tag": "Oír una opinión distinta",
-   "text": "El formulario de inscripción que elegiste ya fue adoptado. Al escuchar que un compañero que acaba de unirse al equipo prefiere otra versión, sigues tendiendo a mantener tu elección original."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste poner el sorteo al principio de la actividad, pero al final todos eligieron otra opción. Sigues pensando que tu sugerencia tiene sentido."
   },
   "occ-ops-ao-m1": {
-   "tag": "Repasar después de la reunión",
-   "text": "La sugerencia que diste en la jornada de puertas abiertas de la tienda ya fue adoptada. Al volver, repasas mentalmente la otra opción."
+   "tag": "Tras enviar el mensaje",
+   "text": "Pediste en el grupo que confirmaran el turno del fin de semana y todos lo entendieron. Luego vuelves a pensar si tu tono de hace un momento fue el adecuado."
   },
   "occ-ops-ao-m2": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo hacer las fotos promocionales y tu viejo compañero menciona de pasada otro método. Empiezas a dudar de tu elección."
+   "tag": "Tras decidir",
+   "text": "Piensas presentar el producto con fotos y tu compañero de siempre dice que grabar un cortometraje también estaría bien. Empiezas a darle vueltas a si acabas de elegir mal."
   },
   "occ-ops-ao-m3": {
-   "tag": "Elegir método",
-   "text": "Después de elegir cómo organizar las sugerencias de los usuarios, aunque no haya noticias nuevas, te apetece buscar a un compañero cercano para escuchar otra opinión."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la imagen de fondo de la página de registro de la actividad y estás bastante conforme. Todavía quieres escuchar qué dicen tus compañeros conocidos para quedarte con tranquilidad."
   },
   "occ-ops-ao-m4": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en una recepción de agradecimiento para clientes y la reacción del público fue buena. Al llegar a casa sigues pensando si alguna frase sonó inadecuada."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir experiencias de ventas, después de tu presentación todos dijeron que lo habían entendido. Al volver a casa, sigues pensando si habría sido mejor decirlo de otra manera."
   },
   "occ-ops-hc-p1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acaba de unirse al equipo te ayuda a encontrar el catálogo de productos. Al darle las gracias, le cuentas cuánto te alegra esa ayuda."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar la credencial de trabajo que habías olvidado en el stand y sentiste alivio. Al darle las gracias, dejas que note lo feliz que estás."
   },
   "occ-ops-hc-p2": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de diseñar las entradas. Te gusta mucho el resultado y, al elogiarlo, le dices directamente cuánto te gusta."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre dibujó una tarjetita para cada tipo de regalo y te encanta. Al elogiarlo, expresas directamente cuánto te gusta."
   },
   "occ-ops-hc-p3": {
-   "tag": "Encontrarte con un conocido",
-   "text": "Te encuentras en la sesión de intercambio sobre marketing con un antiguo compañero al que no veías desde hace medio año y al saludarlo le dices directamente que te alegra verlo."
+   "tag": "Cuánto tiempo",
+   "text": "En una feria del sector te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Al saludarlo, dejas que note tu alegría."
   },
   "occ-ops-hc-p4": {
-   "tag": "Recibir una buena noticia",
-   "text": "Tu compañero de equipo desde hace medio año dice que la lista de premios que hizo recibió un elogio. Al felicitarlo, dejas que se note que tú también estás emocionado."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo consiguió su primer pedido desde que entró a trabajar. Al felicitarlo, dejas ver tu entusiasmo."
   },
   "occ-ops-hc-m1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acabas de conocer te ayuda a montar la mesa de registro. Prefieres expresar tu gratitud con un breve «muchas gracias por la ayuda»."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a empacar un lote de muestras. Sientes mucha gratitud, pero sueles dar las gracias con pocas palabras."
   },
   "occ-ops-hc-m2": {
-   "tag": "Forma de elogiar",
-   "text": "Tu compañero desde hace medio año hizo un texto promocional excelente. Sueles contar con calma el punto que admiras."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó en una frase un descuento complicado y lo admiras mucho. Prefieres elogiarlo con el tono de una conversación normal."
   },
   "occ-ops-hc-m3": {
-   "tag": "Tu compañero termina su jornada",
-   "text": "Tu compañero de equipo desde hace dos años ha estado todo el día ayudándote a diseñar los recuerdos. Al cuidarlo, le acercas en silencio un vaso de agua."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían ir juntos a ferias. Cuando lo extrañas, sueles esconder ese sentimiento en los saludos cotidianos."
   },
   "occ-ops-hc-m4": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de diseñar los recuerdos y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo tu tono es tan tranquilo como siempre."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo animado que presentaste el producto. En tu interior estás muy feliz, pero respondes con cierta reserva."
   },
   "occ-eng-ei-p1": {
-   "tag": "Fin de un evento",
-   "text": "Has organizado junto con dos compañeros cercanos una presentación de muestras y quieres recuperar energía charlando un rato juntos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar una exhibición de muestras con dos compañeros conocidos. Charlar juntos de cosas ligeras te ayuda a recuperar energías."
   },
   "occ-eng-ei-p2": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te encargas de montar la zona de muestras, te resulta más fácil que te vengan ideas en la conversación de ida y vuelta con dos compañeros de tu equipo."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a un grupo de interés de la fábrica. Intercambiar ideas con tus compañeros, una frase cada uno, te ayuda a dar con un buen nombre."
   },
   "occ-eng-ei-p3": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos en mitad de la jornada de puertas abiertas de la fábrica, sientes que charlar unos minutos con la persona que acabas de conocer a tu lado te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una charla sobre procesos de fabricación. Charlar con el compañero conocido que tienes al lado te relaja más."
   },
   "occ-eng-ei-p4": {
-   "tag": "Intercambiar opiniones",
-   "text": "Tras ver los planos de diseño, te gusta ir aclarando tu opinión mientras charlas con varios compañeros con los que trabajas."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta cómo ordenar la zona de exhibición de muestras para que sea más cómoda de visitar. Te gusta pensar mientras lo comentas con él."
   },
   "occ-eng-ei-m1": {
-   "tag": "Pausa en un evento",
-   "text": "Has estado toda la mañana hablando con gente en una sesión de intercambio sobre diseño y en el descanso del mediodía prefieres salir a pasear a solas."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana fotografiando las muestras terminadas con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres estar un rato a solas."
   },
   "occ-eng-ei-m2": {
-   "tag": "Expresar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu sugerencia sobre el registro de obra y prefieres escribir tus ideas a solas antes de hablarlas."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el nuevo mapa de la ruta de visita se entiende, sin prisa por la respuesta. Prefieres pensarlo bien por tu cuenta antes de hablarlo."
   },
   "occ-eng-ei-m3": {
-   "tag": "Antes de ponerte manos a la obra",
-   "text": "Dos compañeros de tu equipo y tú tenéis que grabar juntos un vídeo de presentación del proceso. Quieres probarlo primero por tu cuenta y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que los visitantes encuentren más fácil la sala de exposiciones. Prefieres pensar primero algunas ideas por tu cuenta y luego reunirte con ellos."
   },
   "occ-eng-ei-m4": {
-   "tag": "Cierre de un evento",
-   "text": "Terminó una agradable sesión de intercambio de experiencias de obra y todavía queda media hora para volver a casa. Prefieres quedarte en silencio a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó la fiesta del taller y la pasaste muy bien charlando con conocidos. Quieres reservarte la siguiente media hora para ti."
   },
   "occ-eng-sn-p1": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos del último encuentro de intercambio de diseño, lo primero que piensas es qué historia pudo haber ocurrido allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, quienes visitan la fábrica prefieren ver el proceso real de fabricación y rara vez van a ver la exhibición de productos terminados. Lo primero que te preguntas es qué ha hecho que todos cambien de hábito."
   },
   "occ-eng-sn-p2": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la charla anterior sobre el proceso, primero piensas qué idea nueva podrías tomar prestada de ahí."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero clasificar las herramientas con etiquetas de colores diferentes, enseguida piensas en dónde más podrías usar ese truco."
   },
   "occ-eng-sn-p3": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las exposiciones de muestras de años anteriores, te gusta contar primero qué cambios hubo en estos años y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "En distintos barrios ves varios edificios que dejan vacía la planta baja y lo primero que te preguntas es qué problema busca resolver ese diseño."
   },
   "occ-eng-sn-p4": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero cercano demostrar cómo organizar la ruta de visita, primero te preguntas qué otros problemas podría resolver ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra una vieja nave de fábrica. Lo primero que haces es imaginar cómo sería un día de la gente de aquí en aquella época."
   },
   "occ-eng-sn-m1": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última jornada de puertas abiertas de la fábrica, lo primero que te viene a la mente es la escena que viste con tus propios ojos."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves la maqueta de un puente, lo primero en lo que te fijas es en la forma de los pilares."
   },
   "occ-eng-sn-m2": {
-   "tag": "Recordar después de la reunión",
-   "text": "Al recordar la formación anterior de los nuevos, lo primero que te viene a la mente es una escena del lugar."
+   "tag": "Recordar el momento",
+   "text": "Al hablar de la primera visita a una fábrica, lo primero que recuerdas es el sonido de las máquinas en funcionamiento."
   },
   "occ-eng-sn-m3": {
-   "tag": "Aprender una tarea nueva",
-   "text": "Es la primera vez que tienes que redactar la descripción de la exposición y prefieres ver primero una demostración en persona."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a hacer una maqueta de una casa con cartón. Prefieres ver primero cómo lo hace y luego escuchar la razón de cada paso."
   },
   "occ-eng-sn-m4": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó las fotos de las muestras. Primero miras qué partes concretas son distintas de la vez anterior."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del plano del edificio de oficinas. Lo primero que buscas con la mirada es a qué lado se cambió la sala de reuniones."
   },
   "occ-eng-tf-p1": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas una sesión informativa del proyecto recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres hablar primero con él de qué cambiar la próxima vez y luego de cómo se siente."
+   "text": "La maqueta arquitectónica que un buen amigo que conoces desde hace cinco años hizo trasnochando se aplastó en el camino. Quiere desahogarse y también escuchar consejos. Prefieres ver primero con él qué partes todavía se pueden reparar y luego hablar de cómo se siente."
   },
   "occ-eng-tf-p2": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos tablas de avance del proyecto sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros. Te inclinas por elegir según los requisitos originales."
+   "tag": "Qué elegir",
+   "text": "Dos empaques protegen igual: uno ahorra más material y el otro les parece más bonito a los clientes. Te importa más cuál usa menos material."
   },
   "occ-eng-tf-p3": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de elegir las piezas para exponer y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa a quién le toca esta vez por orden."
+   "text": "Dos compañeros conocidos quieren visitar una fábrica nueva en otra ciudad y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Prefieres seguir el orden previsto."
   },
   "occ-eng-tf-p4": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la demostración de equipos y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te importa más cuánto se puede ahorrar en el alquiler del sitio."
+   "tag": "Cómo elegir",
+   "text": "Solo hay un lugar en el stand para poner una maqueta. Una muestra con claridad la estructura interna y la otra es la obra favorita de todo el grupo. Prefieres elegir la que deja ver la estructura."
   },
   "occ-eng-tf-m1": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas las presentaciones de equipos, propone cambiar de método. Prefieres escuchar primero qué es lo que más le importa en lo personal y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de clasificar los planos viejos. Prefieres escuchar primero qué le preocupa y luego comparar el efecto de las dos opciones."
   },
   "occ-eng-tf-m2": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién hará el esquema, más que quién lo hace más rápido, te importa quién quiere hacerlo."
+   "tag": "Qué importa más",
+   "text": "Se va a pintar de nuevo la vieja nave de la fábrica. Las dos pinturas duran lo mismo: el color nuevo es un poco más barato y el viejo les resulta muy familiar a todos. Prefieres conservar el color viejo."
   },
   "occ-eng-tf-m3": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una exposición de muestras, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te inclinas por dejar que cada uno elija lo que le gusta hacer."
+   "tag": "Una despedida",
+   "text": "Al despedir a un compañero con el que trabajaste tres años, prefieres regalarle una maqueta de la nave de la fábrica hecha entre todos como recuerdo, aunque un juego de herramientas sea más práctico."
   },
   "occ-eng-tf-m4": {
-   "tag": "Un amigo se desahoga",
-   "text": "No aparecen las fotos del proyecto que un viejo amigo había ordenado. Quiere desahogarse y también escuchar consejos. Prefieres escuchar primero la decepción que siente por dentro y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "La muestra que un viejo amigo preparó durante mucho tiempo no fue seleccionada para la exposición. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero cómo se siente por dentro y luego buscar juntos una solución."
   },
   "occ-eng-jp-p1": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene tienes que montar la zona de muestras y tú decides la hora. Te gusta elegir esta semana el día concreto en el que lo harás."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que guardar las muestras viejas en cajas y cualquier día sirve. Te gusta decidir ahora mismo qué día concreto lo harás."
   },
   "occ-eng-jp-p2": {
-   "tag": "Preparar un evento",
-   "text": "Todavía faltan dos semanas para la jornada de puertas abiertas de la fábrica y te gusta ordenar ahora el orden de cada preparación."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una jornada de puertas abiertas para las familias y hay tiempo de sobra. Te gusta ordenar ahora mismo los preparativos por orden."
   },
   "occ-eng-jp-p3": {
-   "tag": "Organizar material",
-   "text": "Tienes que organizar los planos de diseño junto con un compañero cercano y tiendes a repartir de qué se encarga cada uno antes de empezar."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a organizar juntos las fotos del proyecto y ambos conocen bien la tarea. Te gusta repartir antes de empezar qué parte hará cada uno."
   },
   "occ-eng-jp-p4": {
-   "tag": "Plan al terminar",
-   "text": "Tras la sesión de intercambio sobre diseño, el equipo quiere reunirse y prefieres decidir el sitio antes del evento."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una exposición de maquetas arquitectónicas y medio día basta para verla. Quieres elegir antes de salir qué verás primero."
   },
   "occ-eng-jp-m1": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: grabar un vídeo de presentación del proceso. Prefieres ir decidiendo el siguiente paso mientras trabajas."
+   "tag": "Orden para empezar",
+   "text": "Tienes que ajustar la disposición de la vitrina de muestras; hay varias partes que se pueden cambiar y da igual por cuál empezar. Te gusta terminar de cambiar una parte antes de decidir la siguiente."
   },
   "occ-eng-jp-m2": {
-   "tag": "Orden",
-   "text": "Hay varias partes del registro de obra que ajustar y no hay ningún orden obligatorio. Prefieres terminar una parte y luego elegir la siguiente."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres te haces un portalápices de madera, sin fecha límite. Te gusta dedicarle un rato cuando te apetece."
   },
   "occ-eng-jp-m3": {
    "tag": "Tiempo libre",
-   "text": "En mitad de la sesión de intercambio de experiencias de obra hay una hora libre. Te gusta decidir cómo pasarla cuando empiece el descanso."
+   "text": "La próxima semana participarás en un encuentro del sector manufacturero, con una hora libre en el medio. Te gusta decidirlo en el momento según cómo te sientas."
   },
   "occ-eng-jp-m4": {
-   "tag": "Organización libre",
-   "text": "Esta semana tienes que organizar la ruta de visita y cualquier día vale. Prefieres organizarlo sobre la marcha según cómo vaya cada día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que organizar el armario de herramientas y poner etiquetas a las muestras, y da igual qué hagas primero. Te gusta decidir en el momento qué hacer primero según lo que te resulte más cómodo."
   },
   "occ-eng-ao-p1": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para la sesión para compartir experiencias de construcción ya está decidido y tu compañero prefiere otro. Sigues confiando en tu criterio."
+   "tag": "Tras elegir",
+   "text": "Elegiste una base de madera para la maqueta y un compañero conocido piensa que una de metal sería mejor. Sigues pensando que tu elección es la adecuada."
   },
   "occ-eng-ao-p2": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el sitio para la charla sobre el proceso. Si no surge nada nuevo, tiendes a mantener tu elección de hace un momento."
+   "tag": "Un pequeño incidente",
+   "text": "En una comida del proyecto llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. En tu interior sientes que el asunto ya quedó atrás."
   },
   "occ-eng-ao-p3": {
-   "tag": "Método de prueba",
-   "text": "Hay dos métodos conocidos para redactar la descripción de la exposición y el resultado es parecido. Una vez elegido uno, te apetece ponerte manos a la obra directamente."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca presentar solo el proceso de producción a los visitantes. Confías en que podrás con ello."
   },
   "occ-eng-ao-p4": {
-   "tag": "Oír una opinión distinta",
-   "text": "El plano del recinto que elegiste ya fue adoptado. Al escuchar que un compañero que acaba de unirse al equipo prefiere otra versión, sigues tendiendo a mantener tu elección original."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste colgar fotos de la vieja nave de la fábrica en el vestíbulo, pero al final todos eligieron otra opción. Sigues pensando que tu sugerencia tiene sentido."
   },
   "occ-eng-ao-m1": {
-   "tag": "Repasar después de la reunión",
-   "text": "La sugerencia que diste en la formación de los nuevos ya fue adoptada. Al volver, repasas mentalmente la otra opción."
+   "tag": "Tras enviar el mensaje",
+   "text": "Avisaste en el grupo la hora de encuentro para la visita y todos lo entendieron. Luego vuelves a pensar si tu tono de hace un momento fue el adecuado."
   },
   "occ-eng-ao-m2": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo montar la zona de muestras y tu viejo compañero menciona de pasada otro método. Empiezas a dudar de tu elección."
+   "tag": "Tras decidir",
+   "text": "Piensas explicar el proceso de fabricación con objetos reales y tu compañero de siempre dice que mostrar un cortometraje también estaría bien. Empiezas a darle vueltas a si acabas de elegir mal."
   },
   "occ-eng-ao-m3": {
-   "tag": "Elegir método",
-   "text": "Después de elegir cómo seleccionar las piezas de exposición, aunque no haya noticias nuevas, te apetece buscar a un compañero cercano para escuchar otra opinión."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la tipografía para el letrero explicativo del stand y estás bastante conforme. Todavía quieres escuchar qué dicen tus compañeros conocidos para quedarte con tranquilidad."
   },
   "occ-eng-ao-m4": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en una sesión informativa del proyecto y la reacción del público fue buena. Al llegar a casa sigues pensando si alguna frase sonó inadecuada."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir experiencias del proyecto, después de tu presentación todos dijeron que lo habían entendido. Al volver a casa, sigues pensando si habría sido mejor decirlo de otra manera."
   },
   "occ-eng-hc-p1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acaba de unirse al equipo te ayuda a encontrar las fotos de las muestras. Al darle las gracias, le cuentas cuánto te alegra esa ayuda."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar los planos que necesitabas con urgencia y sentiste alivio. Al darle las gracias, dejas que note lo feliz que estás."
   },
   "occ-eng-hc-p2": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de hacer el esquema. Te gusta mucho el resultado y, al elogiarlo, le dices directamente cuánto te gusta."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre hizo un pequeño adorno de escritorio con madera de desecho y te encanta. Al elogiarlo, expresas directamente cuánto te gusta."
   },
   "occ-eng-hc-p3": {
-   "tag": "Encontrarte con un conocido",
-   "text": "Te encuentras en la demostración de equipos con un antiguo compañero al que no veías desde hace medio año y al saludarlo le dices directamente que te alegra verlo."
+   "tag": "Cuánto tiempo",
+   "text": "En una feria de equipos te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Al saludarlo, dejas que note tu alegría."
   },
   "occ-eng-hc-p4": {
-   "tag": "Recibir una buena noticia",
-   "text": "Tu compañero de equipo desde hace medio año dice que el cronograma del proyecto que hizo recibió un elogio. Al felicitarlo, dejas que se note que tú también estás emocionado."
+   "tag": "Una buena noticia",
+   "text": "La primera pieza que diseñó solo un compañero con el que llevas medio año en el mismo equipo pasó la inspección. Al felicitarlo, dejas ver tu entusiasmo."
   },
   "occ-eng-hc-m1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero que acabas de conocer te ayuda a organizar las fotos del proyecto. Prefieres expresar tu gratitud con un breve «muchas gracias por la ayuda»."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a mover una caja de materiales para maquetas. Sientes mucha gratitud, pero sueles dar las gracias con pocas palabras."
   },
   "occ-eng-hc-m2": {
-   "tag": "Forma de elogiar",
-   "text": "Tu compañero desde hace medio año hizo una presentación de equipos excelente. Sueles contar con calma el punto que admiras."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó una estructura complicada con un solo boceto y lo admiras mucho. Prefieres elogiarlo con el tono de una conversación normal."
   },
   "occ-eng-hc-m3": {
-   "tag": "Tu compañero termina su jornada",
-   "text": "Tu compañero de equipo desde hace dos años ha estado todo el día ayudándote a diseñar el stand de exposición. Al cuidarlo, le acercas en silencio un vaso de agua."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían ir juntos a la obra a ver el avance. Cuando lo extrañas, sueles esconder ese sentimiento en los saludos cotidianos."
   },
   "occ-eng-hc-m4": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de diseñar el stand y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo tu tono es tan tranquilo como siempre."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo práctico que es el estante de exhibición que diseñaste. En tu interior estás muy feliz, pero respondes con cierta reserva."
   },
   "occ-service-ei-p1": {
-   "tag": "Fin de un evento",
-   "text": "Has organizado junto con dos compañeros cercanos una formación de servicio y quieres recuperar energía charlando un rato juntos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar el registro de un grupo de viaje con dos compañeros conocidos. Charlar juntos de cosas ligeras te ayuda a recuperar energías."
   },
   "occ-service-ei-p2": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te encargas de montar el mostrador de recepción, te resulta más fácil que te vengan ideas en la conversación de ida y vuelta con dos compañeros de tu equipo."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre al coro de los empleados. Intercambiar ideas con tus compañeros, una frase cada uno, te ayuda a dar con un buen nombre."
   },
   "occ-service-ei-p3": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos en mitad de la sesión de intercambio de los nuevos, sientes que charlar unos minutos con la persona que acabas de conocer a tu lado te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una capacitación de servicio. Charlar con el compañero conocido que tienes al lado te relaja más."
   },
   "occ-service-ei-p4": {
-   "tag": "Intercambiar opiniones",
-   "text": "Tras ver el manual de servicio, te gusta ir aclarando tu opinión mientras charlas con varios compañeros con los que trabajas."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta dónde conviene poner el mapa de la ciudad en el vestíbulo del hotel. Te gusta pensar mientras lo comentas con él."
   },
   "occ-service-ei-m1": {
-   "tag": "Pausa en un evento",
-   "text": "Has estado toda la mañana hablando con gente en una reunión con viajeros y en el descanso del mediodía prefieres salir a pasear a solas."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana presentando los lugares de interés cercanos a los turistas con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres estar un rato a solas."
   },
   "occ-service-ei-m2": {
-   "tag": "Expresar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu sugerencia sobre la guía de registro y prefieres escribir tus ideas a solas antes de hablarlas."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si esta guía de registro explica con claridad la hora del desayuno, sin prisa por la respuesta. Prefieres pensarlo bien por tu cuenta antes de hablarlo."
   },
   "occ-service-ei-m3": {
-   "tag": "Antes de ponerte manos a la obra",
-   "text": "Dos compañeros de tu equipo y tú tenéis que organizar juntos las sugerencias de los viajeros. Quieres probarlo primero por tu cuenta y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que los viajeros que vienen por primera vez encuentren más fácil el punto de recogida. Prefieres pensar primero algunas ideas por tu cuenta y luego reunirte con ellos."
   },
   "occ-service-ei-m4": {
-   "tag": "Cierre de un evento",
-   "text": "Terminó una agradable jornada de puertas abiertas del hotel y todavía queda media hora para volver a casa. Prefieres quedarte en silencio a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó una comida con compañeros y la pasaste muy bien charlando con conocidos. Quieres reservarte la siguiente media hora para ti."
   },
   "occ-service-sn-p1": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos del último coloquio de viajeros, lo primero que piensas es qué historia pudo haber ocurrido allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, los huéspedes prefieren buscar restaurantes por su cuenta y rara vez vienen a preguntar a la recepción. Lo primero que te preguntas es qué ha hecho que todos cambien de hábito."
   },
   "occ-service-sn-p2": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la fiesta anterior de agradecimiento a huéspedes, primero piensas qué idea nueva podrías tomar prestada de ahí."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero distinguir los distintos grupos de viaje por el color de las etiquetas del equipaje, enseguida piensas en dónde más podrías usar ese truco."
   },
   "occ-service-sn-p3": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las formaciones de servicio de años anteriores, te gusta contar primero qué cambios hubo en estos años y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "Últimamente varios huéspedes vinieron a preguntar dónde pueden sentarse un rato en silencio. Lo primero que piensas es cómo más se podría organizar el vestíbulo."
   },
   "occ-service-sn-p4": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero cercano demostrar cómo actualizar la tarjeta de bienvenida, primero te preguntas qué otros problemas podría resolver ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra la sala de espera de una vieja estación de tren. Lo primero que haces es imaginar cómo sería un día de la gente de aquí en aquella época."
   },
   "occ-service-sn-m1": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar el último encuentro de intercambio para los nuevos, lo primero que te viene a la mente es la escena que viste con tus propios ojos."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves el plano de un aeropuerto, lo primero en lo que te fijas es en dónde están la sala de salidas y la salida."
   },
   "occ-service-sn-m2": {
-   "tag": "Recordar después de la reunión",
-   "text": "Al recordar la sesión anterior de intercambio profesional, lo primero que te viene a la mente es una escena del lugar."
+   "tag": "Recordar el momento",
+   "text": "Al recordar la primera vez que recibiste a un grupo de viaje, lo primero que recuerdas es una frase que dijo un cliente en aquel momento."
   },
   "occ-service-sn-m3": {
-   "tag": "Aprender una tarea nueva",
-   "text": "Es la primera vez que tienes que grabar un vídeo de presentación de las instalaciones y prefieres ver primero una demostración en persona."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a doblar una toalla en forma de animalito. Prefieres ver primero cómo lo hace y luego escuchar la razón de cada paso."
   },
   "occ-service-sn-m4": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el diagrama del recinto. Primero miras qué partes concretas son distintas de la vez anterior."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del horario del autobús del hotel. Lo primero que buscas con la mirada es a qué hora quedó el primer autobús."
   },
   "occ-service-tf-p1": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas una feria de presentación turística recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres hablar primero con él de qué cambiar la próxima vez y luego de cómo se siente."
+   "text": "Se canceló el vuelo de un viejo amigo y esta noche ya tiene dónde quedarse. Quiere desahogarse y también escuchar consejos. Prefieres averiguar primero con él a qué vuelo puede cambiarse mañana y luego hablar de cómo se siente."
   },
   "occ-service-tf-p2": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos presentaciones de instalaciones sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros. Te inclinas por elegir según los requisitos originales."
+   "tag": "Qué elegir",
+   "text": "Dos hoteles cuestan lo mismo: uno está más cerca del aeropuerto y a tu amigo le gusta más la decoración del otro. Te importa más cuánto tiempo lleva ir y volver del aeropuerto."
   },
   "occ-service-tf-p3": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de preparar los recuerdos y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa a quién le toca esta vez por orden."
+   "text": "Dos compañeros conocidos quieren ir a visitar y aprender en un hotel nuevo y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Prefieres seguir el orden previsto."
   },
   "occ-service-tf-p4": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para el día de prueba del servicio y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te importa más cuánto se puede ahorrar en el alquiler del sitio."
+   "tag": "Cómo elegir",
+   "text": "El autobús puede llegar a tiempo por dos rutas. Una ahorra diez minutos y la otra es la ruta panorámica que les gusta a los clientes habituales. Prefieres elegir la que ahorra tiempo."
   },
   "occ-service-tf-m1": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas el horario de actividades, propone cambiar de método. Prefieres escuchar primero qué es lo que más le importa en lo personal y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de presentar los lugares de interés cercanos. Prefieres escuchar primero qué le preocupa y luego comparar el efecto de las dos opciones."
   },
   "occ-service-tf-m2": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién diseñará las señales de dirección, más que quién lo hace más rápido, te importa quién quiere hacerlo."
+   "tag": "Qué importa más",
+   "text": "Ayudas a un viejo amigo a elegir hotel y ambos cuestan lo mismo. Uno está cerca de los lugares de interés y en el otro se hospedó de niño con su familia. Te importa más lo que siente por el lugar de antes."
   },
   "occ-service-tf-m3": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una formación de servicio, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te inclinas por dejar que cada uno elija lo que le gusta hacer."
+   "tag": "Una despedida",
+   "text": "Al despedir a un compañero con el que trabajaste tres años, prefieres regalarle un álbum de viaje con buenos deseos de todos los compañeros como recuerdo, aunque una maleta de cabina sea más práctica."
   },
   "occ-service-tf-m4": {
-   "tag": "Un amigo se desahoga",
-   "text": "Devolvieron la guía de visitas que hizo un viejo amigo. Quiere desahogarse y también escuchar consejos. Prefieres escuchar primero la decepción que siente por dentro y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Se arruinó de improviso el viaje que un viejo amigo logró organizar con mucho esfuerzo. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero cómo se siente por dentro y luego buscar juntos una solución."
   },
   "occ-service-jp-p1": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene tienes que montar el mostrador de recepción y tú decides la hora. Te gusta elegir esta semana el día concreto en el que lo harás."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que actualizar el mapa de los alrededores en el vestíbulo y cualquier día sirve. Te gusta decidir ahora mismo qué día concreto lo harás."
   },
   "occ-service-jp-p2": {
-   "tag": "Preparar un evento",
-   "text": "Todavía faltan dos semanas para la sesión de intercambio de los nuevos y te gusta ordenar ahora el orden de cada preparación."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá un encuentro con viajeros y hay tiempo de sobra. Te gusta ordenar ahora mismo los preparativos por orden."
   },
   "occ-service-jp-p3": {
-   "tag": "Organizar material",
-   "text": "Tienes que organizar el manual de servicio junto con un compañero cercano y tiendes a repartir de qué se encarga cada uno antes de empezar."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a preparar juntos los paquetes de bienvenida para el grupo de viaje y ambos conocen bien la tarea. Te gusta repartir antes de empezar qué parte hará cada uno."
   },
   "occ-service-jp-p4": {
-   "tag": "Plan al terminar",
-   "text": "Tras la reunión con viajeros, el equipo quiere reunirse y prefieres decidir el sitio antes del evento."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de turismo y medio día basta para verla. Quieres elegir antes de salir qué verás primero."
   },
   "occ-service-jp-m1": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: organizar las sugerencias de los viajeros. Prefieres ir decidiendo el siguiente paso mientras trabajas."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar la tarjeta de bienvenida de la habitación; hay varias partes que se pueden cambiar y da igual por cuál empezar. Te gusta terminar de cambiar una parte antes de decidir la siguiente."
   },
   "occ-service-jp-m2": {
-   "tag": "Orden",
-   "text": "Hay varias partes de la guía de registro que ajustar y no hay ningún orden obligatorio. Prefieres terminar una parte y luego elegir la siguiente."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres organizas las fotos que tomaste en tus viajes, sin fecha límite. Te gusta dedicarle un rato cuando te apetece."
   },
   "occ-service-jp-m3": {
    "tag": "Tiempo libre",
-   "text": "En mitad de la jornada de puertas abiertas del hotel hay una hora libre. Te gusta decidir cómo pasarla cuando empiece el descanso."
+   "text": "La próxima semana participarás en un encuentro del sector hotelero, con una hora libre en el medio. Te gusta decidirlo en el momento según cómo te sientas."
   },
   "occ-service-jp-m4": {
-   "tag": "Organización libre",
-   "text": "Esta semana tienes que actualizar la tarjeta de bienvenida y cualquier día vale. Prefieres organizarlo sobre la marcha según cómo vaya cada día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que organizar los carritos de equipaje vacíos y reponer los folletos de viaje, y da igual qué hagas primero. Te gusta decidir en el momento qué hacer primero según lo que te resulte más cómodo."
   },
   "occ-service-ao-p1": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para la jornada de puertas abiertas del hotel ya está decidido y tu compañero prefiere otro. Sigues confiando en tu criterio."
+   "tag": "Tras elegir",
+   "text": "Elegiste poner el revistero junto a la ventana y un compañero conocido piensa que junto a la puerta sería mejor. Sigues pensando que tu elección es la adecuada."
   },
   "occ-service-ao-p2": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el sitio para la fiesta de agradecimiento a huéspedes. Si no surge nada nuevo, tiendes a mantener tu elección de hace un momento."
+   "tag": "Un pequeño incidente",
+   "text": "En la fiesta de los empleados llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. En tu interior sientes que el asunto ya quedó atrás."
   },
   "occ-service-ao-p3": {
-   "tag": "Método de prueba",
-   "text": "Hay dos métodos conocidos para grabar un vídeo de presentación de las instalaciones y el resultado es parecido. Una vez elegido uno, te apetece ponerte manos a la obra directamente."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca mostrar solo el hotel a los huéspedes. Confías en que podrás con ello."
   },
   "occ-service-ao-p4": {
-   "tag": "Oír una opinión distinta",
-   "text": "Las instrucciones de reserva que elegiste ya fueron adoptadas. Al escuchar que un compañero que acaba de unirse al equipo prefiere otra versión, sigues tendiendo a mantener tu elección original."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste imprimir el punto de recogida en la funda de la tarjeta de la habitación, pero al final todos eligieron otra opción. Sigues pensando que tu sugerencia tiene sentido."
   },
   "occ-service-ao-m1": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en la sesión de intercambio profesional ya fue aceptada. Al volver, repasas mentalmente la otra opción."
+   "tag": "Tras enviar el mensaje",
+   "text": "Pediste en el grupo que tus compañeros confirmaran la hora del cambio de turno y todos lo entendieron. Luego vuelves a pensar si tu tono de hace un momento fue el adecuado."
   },
   "occ-service-ao-m2": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo montar el mostrador de recepción y tu viejo compañero menciona de pasada otro método. Empiezas a dudar de tu elección."
+   "tag": "Tras decidir",
+   "text": "Piensas marcar el depósito de equipaje en el mapa y tu compañero de siempre dice que hacer un letrero aparte también estaría bien. Empiezas a darle vueltas a si acabas de elegir mal."
   },
   "occ-service-ao-m3": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo preparar los recuerdos, aunque no haya novedades, quieres buscar a un compañero de confianza para escuchar otro punto de vista."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste el cuadro decorativo para la zona de descanso de los viajeros y estás bastante conforme. Todavía quieres escuchar qué dicen tus compañeros conocidos para quedarte con tranquilidad."
   },
   "occ-service-ao-m4": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en una feria de presentación turística y la reacción del público fue buena. Al llegar a casa sigues pensando si alguna frase sonó inadecuada."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir experiencias de servicio, después de tu presentación todos dijeron que lo habían entendido. Al volver a casa, sigues pensando si habría sido mejor decirlo de otra manera."
   },
   "occ-service-hc-p1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar el plano del recinto. Al darle las gracias, le dices lo contento que te hizo su ayuda."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a recuperar la mochila que habías dejado en el autobús y sentiste alivio. Al darle las gracias, dejas que note lo feliz que estás."
   },
   "occ-service-hc-p2": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de diseñar las señales de dirección. Te gusta mucho el resultado y, al elogiarlo, le dices directamente cuánto te gusta."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre dibujó a mano un mapa de paseo para los niños hospedados y te encanta. Al elogiarlo, expresas directamente cuánto te gusta."
   },
   "occ-service-hc-p3": {
-   "tag": "Encontrar a un conocido",
-   "text": "En el día de experiencia del servicio te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, le dices directamente que te alegra verlo."
+   "tag": "Cuánto tiempo",
+   "text": "En una presentación de turismo te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Al saludarlo, dejas que note tu alegría."
   },
   "occ-service-hc-p4": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su presentación de las instalaciones recibió elogios. Al felicitarlo, dejas que note que tú también estás entusiasmado."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo recibió por primera vez una carta de agradecimiento escrita a mano por un huésped. Al felicitarlo, dejas ver tu entusiasmo."
   },
   "occ-service-hc-m1": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a preparar el folleto de la visita. Prefieres expresar tu gratitud con un breve «gracias por la ayuda»."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a ordenar una fila de sillas para la actividad. Sientes mucha gratitud, pero sueles dar las gracias con pocas palabras."
   },
   "occ-service-hc-m2": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo un excelente programa de actividades. Sueles decir con calma el detalle concreto que aprecias."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó en unas frases una ruta complicada con transbordos y lo admiras mucho. Prefieres elogiarlo con el tono de una conversación normal."
   },
   "occ-service-hc-m3": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a ordenar fotos del hotel. Para mostrarle tu cuidado, le acercas en silencio un vaso de agua."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían hacer juntos el turno de noche. Cuando lo extrañas, sueles esconder ese sentimiento en los saludos cotidianos."
   },
   "occ-service-hc-m4": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de ordenar las fotos del hotel y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo tu tono es tan tranquilo como siempre."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo considerada que es la ruta que recomendaste a los huéspedes. En tu interior estás muy feliz, pero respondes con cierta reserva."
   },
   "occ-fitness-ei-p1": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros conocidos el día de experiencia para miembros, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar un partido de fin de semana con dos compañeros conocidos. Charlar juntos de cosas ligeras te ayuda a recuperar energías."
   },
   "occ-fitness-ei-p2": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca grabar el vídeo de presentación de un curso, te resulta más fácil dar con ideas conversando de ida y vuelta con dos compañeros de tu equipo."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a un grupo de corredores recién formado. Intercambiar ideas con tus compañeros, una frase cada uno, te ayuda a dar con un buen nombre."
   },
   "occ-fitness-ei-p3": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos de la sesión de intercambio de entrenamiento, sientes que charlar unos minutos con la persona de al lado, a quien acabas de conocer, te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una clase de capacitación para entrenadores. Charlar con el compañero conocido que tienes al lado te relaja más."
   },
   "occ-fitness-ei-p4": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver la presentación de un curso, te gusta aclarar tus ideas mientras charlas con varios compañeros de trabajo."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta a qué hora de la noche conviene poner la clase nueva. Te gusta pensar mientras lo comentas con él."
   },
   "occ-fitness-ei-m1": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en la presentación de cursos nuevos, en el descanso del mediodía prefieres salir a caminar a solas."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana preparando la cancha de la competencia con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres estar un rato a solas."
   },
   "occ-fitness-ei-m2": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre el cartel de la actividad; prefieres escribir tus ideas a solas antes de hablarlas."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el punto de encuentro en el cartel de la actividad se ve lo bastante, sin prisa por la respuesta. Prefieres pensarlo bien por tu cuenta antes de hablarlo."
   },
   "occ-fitness-ei-m3": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a montar juntos el espacio de la actividad. Quieres probarlo primero por tu cuenta y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que los miembros que vienen por primera vez conozcan más rápido a todos. Prefieres pensar primero algunas ideas por tu cuenta y luego reunirte con ellos."
   },
   "occ-fitness-ei-m4": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó una agradable charla sobre fitness y aún falta media hora para volver a casa. Prefieres quedarte un rato en silencio para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó una comida del grupo de corredores y la pasaste muy bien charlando con conocidos. Quieres reservarte la siguiente media hora para ti."
   },
   "occ-fitness-sn-p1": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos de la última presentación de clases nuevas, lo primero que piensas es qué historia pudo haber ocurrido allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente viene menos gente a correr por la mañana y más se inscriben para correr de noche. Lo primero que te preguntas es qué ha hecho que todos cambien de hábito."
   },
   "occ-fitness-sn-p2": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la actividad al aire libre anterior, piensas primero qué idea nueva puedes tomar de ella."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero de equipo agrupar a los participantes con pulseras de colores diferentes, enseguida piensas en dónde más podrías usar ese truco."
   },
   "occ-fitness-sn-p3": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado los días de prueba para miembros de años anteriores, te gusta contar primero qué cambios hubo en estos años y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "El mismo grupo de compañeros de juego, después de dividirse en equipos pequeños, viene a jugar con más frecuencia. Lo primero que te preguntas es por qué dividirse en equipos hizo que todos quieran venir más."
   },
   "occ-fitness-sn-p4": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo ordenar las sugerencias de los miembros, piensas primero qué otros problemas podría resolver ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra un viejo estadio. Lo primero que haces es imaginar cómo sería un día de la gente de aquí en aquella época."
   },
   "occ-fitness-sn-m1": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última sesión para compartir experiencias de entrenamiento, lo primero que te viene a la mente es la escena que viste con tus propios ojos."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves el mapa de una carrera a campo traviesa, lo primero en lo que te fijas es en dónde están los tramos de subida."
   },
   "occ-fitness-sn-m2": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar el último encuentro con los miembros, lo primero que te viene a la mente es una escena concreta del lugar."
+   "tag": "Recordar el momento",
+   "text": "Al recordar la primera vez que participaste en una competencia deportiva, lo primero que recuerdas es cómo se veía la cancha antes de que empezara."
   },
   "occ-fitness-sn-m3": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que diseñar una tarjeta de registro, prefieres ver antes una demostración en persona."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a registrar tu ruta de carrera con el teléfono. Prefieres ver primero cómo lo hace y luego escuchar la razón de cada paso."
   },
   "occ-fitness-sn-m4": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó la guía de inscripción. Primero miras qué puntos concretos cambiaron respecto a la vez anterior."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del horario de clases del centro deportivo. Lo primero que buscas con la mirada es qué clases cambiaron de hora."
   },
   "occ-fitness-tf-p1": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas unos juegos deportivos recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres hablar primero con él de qué cambiar la próxima vez y luego de cómo se siente."
+   "text": "Un buen amigo que conoces desde hace cinco años se perdió la fecha de inscripción del maratón. Quiere desahogarse y también escuchar consejos. Prefieres averiguar primero con él si todavía quedan lugares en la lista de espera y luego hablar de cómo se siente."
   },
   "occ-fitness-tf-p2": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos registros de actividades sirven: uno cumple mejor los requisitos fijados de antemano y el otro gusta más a tus compañeros. Te inclinas por elegir según los requisitos originales."
+   "tag": "Qué elegir",
+   "text": "Dos centros deportivos cuestan lo mismo de renta: en uno se puede abrir una cancha más y la decoración del otro les gusta más a tus compañeros de equipo. Te importa más cuántas personas pueden jugar al mismo tiempo."
   },
   "occ-fitness-tf-p3": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de elegir la música de calentamiento y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa a quién le toca esta vez por orden."
+   "text": "Dos compañeros conocidos quieren ir a otra ciudad a participar en un encuentro de entrenadores y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Prefieres seguir el orden previsto."
   },
   "occ-fitness-tf-p4": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la jornada de puertas abiertas del gimnasio y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te importa más cuánto se puede ahorrar en el alquiler del sitio."
+   "tag": "Cómo elegir",
+   "text": "Hay dos telas para el uniforme del equipo y cuestan lo mismo. Una se seca rápido después de lavarla y con la otra a todos les gusta más cómo se ve puesta. Te importa más si se seca rápido después de lavarla."
   },
   "occ-fitness-tf-m1": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas el registro de entrenamientos, propone cambiar de método. Prefieres escuchar primero qué es lo que más le importa en lo personal y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de dar horarios a los grupos de entrenamiento. Prefieres escuchar primero qué le preocupa y luego comparar el efecto de las dos opciones."
   },
   "occ-fitness-tf-m2": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién hará el mapa del gimnasio, más que quién lo hace más rápido, te importa quién quiere hacerlo."
+   "tag": "Qué importa más",
+   "text": "Un viejo compañero de equipo se va a mudar y espera jugar el último partido en la cancha a la que solían ir. Ambos lugares se pueden reservar y estás dispuesto a caminar un trecho más por ese recuerdo."
   },
   "occ-fitness-tf-m3": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar el día de prueba para miembros, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te inclinas por dejar que cada uno elija lo que le gusta hacer."
+   "tag": "Una despedida",
+   "text": "Al despedir a un compañero con el que trabajaste tres años, prefieres regalarle una camiseta firmada por todo el equipo como recuerdo, aunque una mochila deportiva sea más práctica."
   },
   "occ-fitness-tf-m4": {
-   "tag": "Un amigo se desahoga",
-   "text": "Los recuerdos que un viejo amigo encargó para la competición llegaron tarde. Quiere desahogarse y también escuchar consejos. Prefieres escuchar primero la decepción que siente por dentro y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Un viejo amigo entrenó durante varios meses, pero no logró llegar a la final. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero cómo se siente por dentro y luego buscar juntos una solución."
   },
   "occ-fitness-jp-p1": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que grabar el vídeo de presentación de un curso y tú decides cuándo. Te gusta elegir ya esta semana el día concreto."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que organizar las fotos de la última competencia y cualquier día sirve. Te gusta decidir ahora mismo qué día concreto lo harás."
   },
   "occ-fitness-jp-p2": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para la sesión de intercambio de entrenamiento y te gusta ordenar ahora la secuencia de los preparativos."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una jornada de puertas abiertas en el centro deportivo y hay tiempo de sobra. Te gusta ordenar ahora mismo los preparativos por orden."
   },
   "occ-fitness-jp-p3": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar la presentación de un curso con un compañero conocido; tiendes a repartir antes de empezar la parte de cada uno."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a preparar juntos los dorsales para la competencia y ambos conocen bien la tarea. Te gusta repartir antes de empezar qué parte hará cada uno."
   },
   "occ-fitness-jp-p4": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras la presentación de cursos nuevos, el equipo quiere reunirse; esperas dejar decidido el lugar antes de la actividad."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de artículos deportivos y medio día basta para verla. Quieres elegir antes de salir qué verás primero."
   },
   "occ-fitness-jp-m1": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: montar el espacio de la actividad. Prefieres decidir el siguiente paso sobre la marcha."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar el cartel para reclutar miembros del grupo de corredores; hay varias partes que se pueden cambiar y da igual por cuál empezar. Te gusta terminar de cambiar una parte antes de decidir la siguiente."
   },
   "occ-fitness-jp-m2": {
-   "tag": "Orden de pasos",
-   "text": "El cartel de la actividad necesita varios ajustes sin un orden obligatorio. Prefieres terminar un ajuste y luego elegir el siguiente."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres organizas tu diario de ejercicio, sin fecha límite. Te gusta dedicarle un rato cuando te apetece."
   },
   "occ-fitness-jp-m3": {
    "tag": "Tiempo libre",
-   "text": "En medio de la charla sobre fitness hay una hora libre. Te gusta esperar a que empiece el descanso para decidir cómo pasarla."
+   "text": "La próxima semana participarás en un encuentro de entrenadores, con una hora libre en el medio. Te gusta decidirlo en el momento según cómo te sientas."
   },
   "occ-fitness-jp-m4": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que ordenar las sugerencias de los miembros y da igual qué día. Prefieres organizarlo sobre la marcha según cómo venga cada día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que clasificar las pelotas y ordenar los chalecos con número, y da igual qué hagas primero. Te gusta decidir en el momento qué hacer primero según lo que te resulte más cómodo."
   },
   "occ-fitness-ao-p1": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para la charla de fitness ya está decidido y tu compañero prefiere otro. Sigues confiando en tu criterio."
+   "tag": "Tras elegir",
+   "text": "Elegiste la puerta sur del parque como punto de encuentro y un compañero conocido piensa que la puerta norte sería mejor. Sigues pensando que tu elección es la adecuada."
   },
   "occ-fitness-ao-p2": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para la actividad al aire libre. Si no hay novedades, tiendes a mantener la elección que acabas de hacer."
+   "tag": "Un pequeño incidente",
+   "text": "En la comida después del partido llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. En tu interior sientes que el asunto ya quedó atrás."
   },
   "occ-fitness-ao-p3": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para diseñar la tarjeta de registro y funcionan igual de bien. Tras elegir uno, quieres ponerte manos a la obra directamente."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca mostrar solo el centro deportivo a los nuevos. Confías en que podrás con ello."
   },
   "occ-fitness-ao-p4": {
-   "tag": "Escuchar otra opinión",
-   "text": "El horario de cursos que elegiste ya fue adoptado. Al oír que un compañero recién incorporado prefiere la otra versión, sigues inclinándote por mantener tu elección original."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste hacer la foto de grupo antes del partido, pero al final todos eligieron otra opción. Sigues pensando que tu sugerencia tiene sentido."
   },
   "occ-fitness-ao-m1": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en el encuentro con los miembros ya fue aceptada. Al volver, repasas mentalmente la otra opción."
+   "tag": "Tras enviar el mensaje",
+   "text": "Preguntaste en el grupo si vendrán a jugar el fin de semana y todos lo entendieron. Luego vuelves a pensar si tu tono de hace un momento fue el adecuado."
   },
   "occ-fitness-ao-m2": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo grabar el vídeo de presentación de la clase y tu viejo compañero menciona de pasada otro método. Empiezas a dudar de tu elección."
+   "tag": "Tras decidir",
+   "text": "Piensas hacer el partido amistoso por la mañana y tu compañero de siempre dice que por la tarde también estaría bien. Empiezas a darle vueltas a si acabas de elegir mal."
   },
   "occ-fitness-ao-m3": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo elegir la música de calentamiento, aunque no haya novedades, quieres buscar a un compañero de confianza para escuchar otro punto de vista."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste el color del nuevo uniforme del grupo de corredores y estás bastante conforme. Todavía quieres escuchar qué dicen tus compañeros conocidos para quedarte con tranquilidad."
   },
   "occ-fitness-ao-m4": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en unos juegos deportivos y la reacción del público fue buena. Al llegar a casa sigues pensando si alguna frase sonó inadecuada."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir experiencias del grupo de corredores, después de tu presentación todos dijeron que lo habían entendido. Al volver a casa, sigues pensando si habría sido mejor decirlo de otra manera."
   },
   "occ-fitness-hc-p1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar la guía de inscripción. Al darle las gracias, le dices lo contento que te hizo su ayuda."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar la mochila que habías dejado junto a la cancha y sentiste alivio. Al darle las gracias, dejas que note lo feliz que estás."
   },
   "occ-fitness-hc-p2": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de hacer el mapa del gimnasio. Te gusta mucho el resultado y, al elogiarlo, le dices directamente cuánto te gusta."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre convirtió las fotos del partido en un cortometraje y te encanta. Al elogiarlo, expresas directamente cuánto te gusta."
   },
   "occ-fitness-hc-p3": {
-   "tag": "Encontrar a un conocido",
-   "text": "En la jornada de puertas abiertas del recinto te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, le dices directamente que te alegra verlo."
+   "tag": "Cuánto tiempo",
+   "text": "En la competencia deportiva de la ciudad te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Al saludarlo, dejas que note tu alegría."
   },
   "occ-fitness-hc-p4": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su registro de la actividad recibió elogios. Al felicitarlo, dejas que note que tú también estás entusiasmado."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo corrió por primera vez un medio maratón completo. Al felicitarlo, dejas ver tu entusiasmo."
   },
   "occ-fitness-hc-m1": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a preparar los recuerdos. Prefieres expresar tu gratitud con un breve «gracias por la ayuda»."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a llevar una bolsa de pelotas al cuarto de equipos. Sientes mucha gratitud, pero sueles dar las gracias con pocas palabras."
   },
   "occ-fitness-hc-m2": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo un excelente registro de entrenamiento. Sueles decir con calma el detalle concreto que aprecias."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre logró que un grupo de personas que no se conocían se divirtieran juntas muy pronto y lo admiras mucho. Prefieres elogiarlo con el tono de una conversación normal."
   },
   "occ-fitness-hc-m3": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a diseñar la invitación de la actividad. Para mostrarle tu cuidado, le acercas en silencio un vaso de agua."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían guiar juntos al grupo en las carreras de la mañana. Cuando lo extrañas, sueles esconder ese sentimiento en los saludos cotidianos."
   },
   "occ-fitness-hc-m4": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de diseñar la invitación de la actividad y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo tu tono es tan tranquilo como siempre."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo animada que es la música de calentamiento que elegiste. En tu interior estás muy feliz, pero respondes con cierta reserva."
   },
   "occ-student-ei-p1": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros conocidos la captación de miembros del club, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar de reclutar miembros para un club con dos compañeros de clase conocidos. Charlar juntos de cosas ligeras te ayuda a recuperar energías."
   },
   "occ-student-ei-p2": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca grabar el vídeo de presentación del club, te resulta más fácil dar con ideas conversando de ida y vuelta con dos compañeros de tu equipo."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre al coro de la clase. Intercambiar ideas con tus compañeros, una frase cada uno, te ayuda a dar con un buen nombre."
   },
   "occ-student-ei-p3": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos de la sesión de intercambio de la clase, sientes que charlar unos minutos con la persona de al lado, a quien acabas de conocer, te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una clase optativa. Charlar con el compañero de clase conocido que tienes al lado te relaja más."
   },
   "occ-student-ei-p4": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver los apuntes del curso, te gusta aclarar tus ideas mientras charlas con varios compañeros de estudio."
+   "tag": "Coméntalo",
+   "text": "Un compañero de clase te pregunta cómo empezar la presentación en clase para que sea más interesante. Te gusta pensar mientras lo comentas con él."
   },
   "occ-student-ei-m1": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en la presentación de cursos, en el descanso del mediodía prefieres salir a caminar a solas."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana preparando el trabajo en grupo con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres estar un rato a solas."
   },
   "occ-student-ei-m2": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre el cartel del club; prefieres escribir tus ideas a solas antes de hablarlas."
+   "tag": "Mensaje recibido",
+   "text": "Un buen amigo de tu grupo te escribe para preguntarte si el próximo semestre tomarán juntos la clase de fotografía, sin prisa por la respuesta. Prefieres pensarlo bien por tu cuenta antes de hablarlo."
   },
   "occ-student-ei-m3": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a montar juntos el stand de la clase. Quieres probarlo primero por tu cuenta y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros de clase conocidos deben pensar juntos cómo hacer que más gente venga al club de lectura. Prefieres pensar primero algunas ideas por tu cuenta y luego reunirte con ellos."
   },
   "occ-student-ei-m4": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó un agradable encuentro de lectura y aún falta media hora para volver a casa. Prefieres quedarte un rato en silencio para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó una comida con compañeros de clase y la pasaste muy bien charlando con conocidos. Quieres reservarte la siguiente media hora para ti."
   },
   "occ-student-sn-p1": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos de la última muestra de cursos, lo primero que piensas es qué historia pudo haber ocurrido allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente hay más grupos que repasan juntos en la sala de estudio y menos personas que leen solas. Lo primero que te preguntas es qué ha hecho que todos cambien de hábito."
   },
   "occ-student-sn-p2": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la jornada de puertas abiertas anterior de la facultad, piensas primero qué idea nueva puedes tomar de ella."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a tu compañero de cuarto anotar las tareas de cada materia en notas adhesivas de colores, enseguida piensas en dónde más podrías usar ese truco."
   },
   "occ-student-sn-p3": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las captaciones de miembros de clubes de años anteriores, te gusta contar primero qué cambios hubo en estos años y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "En la misma materia, varios compañeros se atascan en el mismo punto. Lo primero que te preguntas es si todos entendieron mal el mismo concepto."
   },
   "occ-student-sn-p4": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo ordenar el material de repaso, piensas primero qué otros problemas podría resolver ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra el comedor de la escuela. Lo primero que haces es imaginar cómo sería un día de la gente de aquí en aquella época."
   },
   "occ-student-sn-m1": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última sesión para compartir en clase, lo primero que te viene a la mente es la escena que viste con tus propios ojos."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves un mapa del campus, lo primero en lo que te fijas es en la distancia de la biblioteca a la residencia."
   },
   "occ-student-sn-m2": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar el último mercadillo del campus, lo primero que te viene a la mente es una escena concreta del lugar."
+   "tag": "Recordar el momento",
+   "text": "Al hablar con tu compañero de cuarto del día en que se registraron, lo primero que recuerdas es cómo se veía la residencia al entrar por primera vez."
   },
   "occ-student-sn-m3": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que diseñar la insignia de una actividad, prefieres ver antes una demostración en persona."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero de clase conocido te enseña a editar un cortometraje con el teléfono. Prefieres ver primero cómo lo hace y luego escuchar la razón de cada paso."
   },
   "occ-student-sn-m4": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el plan de la actividad. Primero miras qué puntos concretos cambiaron respecto a la vez anterior."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero de clase te muestra la nueva versión de la guía para elegir materias. Lo primero que buscas con la mirada es qué clases cambiaron de horario."
   },
   "occ-student-tf-p1": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas la actividad de bienvenida recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres hablar primero con él de qué cambiar la próxima vez y luego de cómo se siente."
+   "text": "Un buen amigo que conoces desde hace cinco años se perdió el horario para elegir materias. Quiere desahogarse y también escuchar consejos. Prefieres averiguar primero con él si todavía puede inscribirse después y luego hablar de cómo se siente."
   },
   "occ-student-tf-p2": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos guías de elección de cursos sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros de clase. Te inclinas por elegir según los requisitos originales."
+   "tag": "Qué elegir",
+   "text": "Dos salas de estudio tienen lugares libres: una está más cerca de las residencias de todos y la decoración de la otra les gusta más a tus compañeros de cuarto. Te importa más cuánto tiempo pasarán todos en el camino."
   },
   "occ-student-tf-p3": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros de clase quieren encargarse de redactar la presentación de captación y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa a quién le toca esta vez por orden."
+   "text": "Dos compañeros de clase conocidos quieren representar al club en un intercambio en otra escuela y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Prefieres seguir el orden previsto."
   },
   "occ-student-tf-p4": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la exposición de trabajos de graduación y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te importa más cuánto se puede ahorrar en el alquiler del sitio."
+   "tag": "Cómo elegir",
+   "text": "El grupo tiene dos formas de hacer el trabajo. Con una se hacen dos reuniones menos y la otra es la que todos están acostumbrados a usar. Prefieres elegir la forma con menos reuniones."
   },
   "occ-student-tf-m1": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas los registros de la encuesta, propone cambiar de método. Prefieres escuchar primero qué es lo que más le importa en lo personal y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Un buen amigo de tu grupo propone cambiar la forma de organizar los materiales de repaso del grupo. Prefieres escuchar primero qué le preocupa y luego comparar el efecto de las dos opciones."
   },
   "occ-student-tf-m2": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién hará el mapa del campus, más que quién lo hace más rápido, te importa quién quiere hacerlo."
+   "tag": "Qué importa más",
+   "text": "Hay dos restaurantes para la comida de graduación y cuestan parecido. Uno está cerca de la escuela y en el otro fue la primera comida de toda la clase. Prefieres volver al restaurante de la primera comida."
   },
   "occ-student-tf-m3": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar la captación de miembros del club, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te inclinas por dejar que cada uno elija lo que le gusta hacer."
+   "tag": "Una despedida",
+   "text": "Al despedir a un compañero de cuarto con el que viviste tres años, prefieres regalarle un álbum hecho entre los de la residencia como recuerdo, aunque unos audífonos sean más prácticos."
   },
   "occ-student-tf-m4": {
-   "tag": "Un amigo se desahoga",
-   "text": "No se usó el atrezo que un viejo amigo hizo para la actuación. Quiere desahogarse y también escuchar consejos. Prefieres escuchar primero la decepción que siente por dentro y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "No aprobaron la solicitud de intercambio en el extranjero que un viejo amigo preparó durante mucho tiempo. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero cómo se siente por dentro y luego buscar juntos una solución."
   },
   "occ-student-jp-p1": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que grabar el vídeo de presentación del club y tú decides cuándo. Te gusta elegir ya esta semana el día concreto."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que devolver a la biblioteca los libros prestados y cualquier día sirve. Te gusta decidir ahora mismo qué día concreto lo harás."
   },
   "occ-student-jp-p2": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para la sesión de intercambio de la clase y te gusta ordenar ahora la secuencia de los preparativos."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una venta benéfica en el campus y hay tiempo de sobra. Te gusta ordenar ahora mismo los preparativos por orden."
   },
   "occ-student-jp-p3": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar los apuntes del curso con un compañero conocido; tiendes a repartir antes de empezar la parte de cada uno."
+   "tag": "Trabajar juntos",
+   "text": "Tú y un buen amigo de tu grupo van a preparar juntos el stand de la clase y ambos conocen bien la tarea. Te gusta repartir antes de empezar qué parte hará cada uno."
   },
   "occ-student-jp-p4": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras la presentación de cursos, el equipo quiere reunirse; esperas dejar decidido el lugar antes de la actividad."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una exposición de trabajos de graduación y medio día basta para verla. Quieres elegir antes de salir qué verás primero."
   },
   "occ-student-jp-m1": {
-   "tag": "Ritmo de estudio",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: montar el stand de la clase. Prefieres decidir el siguiente paso sobre la marcha."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar el texto de tu presentación en clase; hay varias partes que se pueden cambiar y da igual por cuál empezar. Te gusta terminar de cambiar una parte antes de decidir la siguiente."
   },
   "occ-student-jp-m2": {
-   "tag": "Orden de pasos",
-   "text": "El cartel del club necesita varios ajustes sin un orden obligatorio. Prefieres terminar un ajuste y luego elegir el siguiente."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres organizas tus fotos del campus, sin fecha límite. Te gusta dedicarle un rato cuando te apetece."
   },
   "occ-student-jp-m3": {
    "tag": "Tiempo libre",
-   "text": "En medio del encuentro de lectura hay una hora libre. Te gusta esperar a que empiece el descanso para decidir cómo pasarla."
+   "text": "La próxima semana participarás en un encuentro de clubes, con una hora libre en el medio. Te gusta decidirlo en el momento según cómo te sientas."
   },
   "occ-student-jp-m4": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que ordenar el material de repaso y da igual qué día. Prefieres organizarlo sobre la marcha según cómo venga cada día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que clasificar tus notas y ordenar tu escritorio, y da igual qué hagas primero. Te gusta decidir en el momento qué hacer primero según lo que te resulte más cómodo."
   },
   "occ-student-ao-p1": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el encuentro de intercambio de lectura ya está decidido y tu compañero prefiere otro. Sigues confiando en tu criterio."
+   "tag": "Tras elegir",
+   "text": "Elegiste ensayar el jueves por la noche y un compañero de clase conocido piensa que el viernes por la noche sería mejor. Sigues pensando que tu elección es la adecuada."
   },
   "occ-student-ao-p2": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para la jornada de puertas abiertas de la facultad. Si no hay novedades, tiendes a mantener la elección que acabas de hacer."
+   "tag": "Un pequeño incidente",
+   "text": "En una reunión de la clase llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. En tu interior sientes que el asunto ya quedó atrás."
   },
   "occ-student-ao-p3": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para diseñar la insignia de una actividad y funcionan igual de bien. Tras elegir uno, quieres ponerte manos a la obra directamente."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con un buen amigo de tu grupo, hoy te toca hacer solo el experimento frente a toda la clase. Confías en que podrás con ello."
   },
   "occ-student-ao-p4": {
-   "tag": "Escuchar otra opinión",
-   "text": "El guion de exposición en clase que elegiste ya fue adoptado. Al oír que un compañero recién incorporado al equipo prefiere la otra versión, sigues inclinándote por mantener tu elección original."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste convertir el trabajo en grupo en un video corto, pero al final todos eligieron otra opción. Sigues pensando que tu sugerencia tiene sentido."
   },
   "occ-student-ao-m1": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en el mercadillo del campus ya fue aceptada. Al volver, repasas mentalmente la otra opción."
+   "tag": "Tras enviar el mensaje",
+   "text": "Pediste en el grupo que entregaran la foto de la clase y todos lo entendieron. Luego vuelves a pensar si tu tono de hace un momento fue el adecuado."
   },
   "occ-student-ao-m2": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo grabar el vídeo de presentación del club y tu viejo compañero menciona de pasada otro método. Empiezas a dudar de tu elección."
+   "tag": "Tras decidir",
+   "text": "Piensas tomar la clase de inglés del lunes y un buen amigo de tu grupo dice que la del miércoles también estaría bien. Empiezas a darle vueltas a si acabas de elegir mal."
   },
   "occ-student-ao-m3": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo redactar la presentación de captación, aunque no haya novedades, quieres buscar a un compañero de confianza para escuchar otro punto de vista."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la foto de portada del álbum de graduación y estás bastante conforme. Todavía quieres escuchar qué dicen tus compañeros de clase conocidos para quedarte con tranquilidad."
   },
   "occ-student-ao-m4": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en la actividad de bienvenida y la reacción del público fue buena. Al llegar a casa sigues pensando si alguna frase sonó inadecuada."
+   "tag": "Tras hablar",
+   "text": "En el club de lectura de la clase, después de tu presentación todos dijeron que lo habían entendido. Al volver a casa, sigues pensando si habría sido mejor decirlo de otra manera."
   },
   "occ-student-hc-p1": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado al equipo te ayudó a encontrar el plan de la actividad. Al darle las gracias, le dices lo contento que te hizo su ayuda."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero de clase conocido te ayudó a recuperar tu tarjeta del campus perdida y sentiste alivio. Al darle las gracias, dejas que note lo feliz que estás."
   },
   "occ-student-hc-p2": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de hacer el mapa del campus. Te gusta mucho el resultado y, al elogiarlo, le dices directamente cuánto te gusta."
+   "tag": "Decir que te gusta",
+   "text": "Un buen amigo de tu grupo convirtió la vida diaria de la residencia en una historieta y te encanta. Al elogiarlo, expresas directamente cuánto te gusta."
   },
   "occ-student-hc-p3": {
-   "tag": "Encontrar a un conocido",
-   "text": "En la exposición de trabajos de fin de carrera te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, le dices directamente que te alegra verlo."
+   "tag": "Cuánto tiempo",
+   "text": "En el festival de arte del campus te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Al saludarlo, dejas que note tu alegría."
   },
   "occ-student-hc-p4": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su guía de elección de asignaturas recibió elogios. Al felicitarlo, dejas que note que tú también estás entusiasmado."
+   "tag": "Una buena noticia",
+   "text": "Un amigo con el que llevas medio año en la misma clase recibió su primera invitación a unas prácticas. Al felicitarlo, dejas ver tu entusiasmo."
   },
   "occ-student-hc-m1": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a preparar el atrezo de la actuación. Prefieres expresar tu gratitud con un breve «gracias por la ayuda»."
+   "tag": "Echar una mano",
+   "text": "Un compañero de clase que acabas de conocer te ayudó a llevar varias cajas de libros a la residencia. Sientes mucha gratitud, pero sueles dar las gracias con pocas palabras."
   },
   "occ-student-hc-m2": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo un excelente registro de la encuesta. Sueles decir con calma el detalle concreto que aprecias."
+   "tag": "Elogiar a tu compañero",
+   "text": "Un buen amigo de tu grupo explicó con un ejemplo un punto que todo el grupo no había entendido y lo admiras mucho. Prefieres elogiarlo con el tono de una conversación normal."
   },
   "occ-student-hc-m3": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a ordenar fotos de la actividad. Para mostrarle tu cuidado, le acercas en silencio un vaso de agua."
+   "tag": "Extrañar a tu compañero",
+   "text": "El buen amigo con el que solías pasar mucho tiempo en la biblioteca se fue a otra ciudad. Cuando lo extrañas, sueles esconder ese sentimiento en los saludos cotidianos."
   },
   "occ-student-hc-m4": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero de clase nuevo se encargó esta vez de ordenar las fotos de la actividad y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo tu tono es tan tranquilo como siempre."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero de clase conocido elogia lo interesante que es la presentación que hiciste en clase. En tu interior estás muy feliz, pero respondes con cierta reserva."
   },
   "occ-tech-ei-p1-g": {
    "tag": "Antes de salir del trabajo",
@@ -5784,2308 +5784,2308 @@ window.MBTI_I18N['es'] = {
    "text": "Un compañero nuevo propone añadir la fecha a los archivos y crees que es una idea buenísima. Sueles expresar tu acuerdo con el tono de una conversación normal."
   },
   "occ-design-ei-p1-g": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros de tu equipo desde hace medio año la exposición de obras, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar de imprimir una tanda de carteles con dos compañeros conocidos. Prefieres charlar un rato con ellos para relajarte."
   },
   "occ-design-ei-p2-g": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca elegir la música de fondo, te resulta más fácil dar con ideas conversando de ida y vuelta con el compañero con quien llevas medio año trabajando."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a un nuevo paquete de stickers. Te gusta buscar inspiración mientras charlas con tu compañero."
   },
   "occ-design-ei-p3-g": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos de la presentación de un producto nuevo, sientes que unirte a la conversación de varias personas que acabas de conocer te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de la sesión para compartir ilustraciones. Sientes que charlar unas frases con conocidos en ese momento te renueva."
   },
   "occ-design-ei-p4-g": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver el diseño, te gusta aclarar tus ideas mientras charlas con dos compañeros conocidos de tu equipo."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta si poner una persona en la portada. Al charlar con él, te resulta más fácil ordenar tus ideas."
   },
   "occ-design-ei-m1-g": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en el encuentro de fotografía, en el descanso del mediodía prefieres sentarte un rato a solas y en silencio."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana fotografiando muestras con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres descansar un rato en silencio a solas."
   },
   "occ-design-ei-m2-g": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre el cartel de la exposición; prefieres ordenar primero tus puntos por tu cuenta antes de reunirte con él."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el texto de este cartel se lee bien, sin prisa por la respuesta. Sueles darle vueltas a solas un rato antes de comentarlo con él."
   },
   "occ-design-ei-m3-g": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a fotografiar juntos las obras. Quieres explorarlo primero por tu cuenta un rato y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer más llamativo el letrero de la entrada de la tienda. Te resulta más fácil dar con una buena solución cuando estás a solas."
   },
   "occ-design-ei-m4-g": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó una agradable reunión de revisión con el cliente y aún falta media hora para volver a casa. Prefieres dar un paseo tranquilo a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó el mercado artesanal del fin de semana y la pasaste muy bien charlando con conocidos. En ese momento, estar un rato a solas es lo que más te ayuda a recuperar energías."
   },
   "occ-design-sn-p1-g": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos del último encuentro para compartir fotografía, lo primero que piensas es qué habría pasado si hubieras estado allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, los clientes que vienen a hacerse fotos prefieren fotos de la vida cotidiana y pocos eligen retratos formales en grupo. Lo primero que piensas es por qué todos tuvieron ese cambio."
   },
   "occ-design-sn-p2-g": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar el encuentro anterior de diseño, piensas primero dónde más podría usarse ese formato."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero comparar dos bocetos superponiéndolos con papel transparente, lo primero que piensas es qué otros problemas podría resolver esta forma de hacerlo."
   },
   "occ-design-sn-p3-g": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las exposiciones de años anteriores, te gusta contar primero qué tienen en común todas las ediciones y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "Al pasar junto a una fila de tiendas pequeñas, descubres que tres tiendas nuevas usan letreros escritos a mano. Lo primero que te preguntas es si después más tiendas cambiarán también sus letreros."
   },
   "occ-design-sn-p4-g": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo diseñar las cartelas de la exposición, piensas primero en qué otros lugares podría usarse ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra un viejo estudio fotográfico. Te atraen más las historias que podrían haber ocurrido detrás de la foto."
   },
   "occ-design-sn-m1-g": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última presentación de un producto nuevo, lo primero que te viene a la mente es una frase que escuchaste allí."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves un empaque nuevo, lo que primero te atrae es el color de la caja."
   },
   "occ-design-sn-m2-g": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar la última presentación de muestras, lo primero que te viene a la mente es una frase concreta que escuchaste allí."
+   "tag": "Recordar el momento",
+   "text": "Al recordar la última exposición de ilustraciones que viste, lo primero que recuerdas es cómo era el personaje que más te impresionó."
   },
   "occ-design-sn-m3-g": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que montar un stand, prefieres tomar como referencia un ejemplo ya terminado."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a cambiar la cubierta de un libro viejo. Más que escuchar primero por qué hay que hacerlo así, prefieres ver primero una demostración."
   },
   "occ-design-sn-m4-g": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó la foto del producto. Primero miras cómo quedó cambiado uno de los detalles."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del mapa de la sala de exposiciones. Lo primero en lo que te fijas es en dónde se movió la marca de la entrada."
   },
   "occ-design-tf-p1-g": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas una charla creativa recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a pensar cómo manejar este asunto y luego hablar de cómo se siente."
+   "text": "A un buen amigo que conoces desde hace cinco años se le averió la computadora y no puede abrir una ilustración sin terminar. Quiere desahogarse y también escuchar consejos. Más que hablar primero de cómo se siente, prefieres ayudarlo primero a recuperar el dibujo."
   },
   "occ-design-tf-p2-g": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos portadas de catálogo sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros. Te inclinas por elegir la que cumple mejor los requisitos."
+   "tag": "Qué elegir",
+   "text": "Hay dos portadas: en una, el título se lee mejor al reducirla; la otra le gusta más al autor. Si tuvieras que elegir, darías prioridad a si el título se seguirá leyendo al reducirla."
   },
   "occ-design-tf-p3-g": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de hacer las muestras y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa el orden de rotación acordado antes."
+   "text": "Dos compañeros conocidos quieren ir a otra ciudad a ver muestras de impresión y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Le das más importancia al orden que ya estaba previsto."
   },
   "occ-design-tf-p4-g": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la reunión de selección de temas y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te inclinas por elegir el día con el alquiler del sitio más bajo."
+   "tag": "Cómo elegir",
+   "text": "Hay prisa por imprimir un lote de invitaciones y dos tiendas pueden tenerlas listas a tiempo. Prefieres elegir la que imprime con mayor claridad, aunque tengas más confianza con la otra."
   },
   "occ-design-tf-m1-g": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas la paleta de colores, propone cambiar de método. Prefieres escuchar primero qué reparos tiene sobre el método original y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de organizar las imágenes que envían los clientes. Más que comparar primero el efecto de las dos opciones, prefieres saber primero qué le importa a él."
   },
   "occ-design-tf-m2-g": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién ordenará el material, más que quién lo hace más rápido, te importa a quién le apetece más esta tarea."
+   "tag": "Qué importa más",
+   "text": "Un amigo te pide ayuda para elegir una foto de perfil. Una tiene mejor luz y en la otra siente que se parece más a sí mismo. Le recomendarías la foto en la que siente que se parece más a sí mismo."
   },
   "occ-design-tf-m3-g": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una exposición, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te importa más que cada uno pueda hacer lo que quiere hacer."
+   "tag": "Una despedida",
+   "text": "Vas a darle un regalo de despedida a un compañero con el que trabajaste tres años. Prefieres regalarle un retrato dibujado entre todos como recuerdo, aunque un juego nuevo de pinceles se use más a menudo."
   },
   "occ-design-tf-m4-g": {
-   "tag": "Un amigo se desahoga",
-   "text": "Un cliente devolvió el papel que un viejo amigo eligió para un catálogo. Quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a hablar de lo que más le duele y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "A un viejo amigo le rechazaron un retrato que dibujó para otra persona. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero qué es lo que más le duele y luego pensar qué hacer."
   },
   "occ-design-jp-p1-g": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que elegir la música de fondo y tú decides cuándo. Te gusta fijarle primero una hora en el calendario."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que recoger un libro de muestra en la imprenta y cualquier día sirve. Prefieres reservar de antemano un momento para esto en el calendario."
   },
   "occ-design-jp-p2-g": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para la presentación del producto nuevo y te gusta escribir de antemano qué hay que hacer en cada paso."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una exposición de fotografía y hay tiempo de sobra. Sientes que enumerar primero los pasos de preparación hace que lo demás salga con más facilidad."
   },
   "occ-design-jp-p3-g": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar el diseño con un compañero conocido; tiendes a decidir antes de empezar quién hace cada parte."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a decorar juntos un escaparate y ambos conocen bien la tarea. Prefieres acordar primero cómo repartirse el trabajo antes de empezar."
   },
   "occ-design-jp-p4-g": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras el encuentro de fotografía, el equipo quiere reunirse; esperas elegir el lugar de encuentro antes de salir."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de papelería y medio día basta para verla. Te gusta pensar esta misma noche el orden general de la visita."
   },
   "occ-design-jp-m1-g": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: fotografiar las obras. Prefieres cambiar el orden en cualquier momento según avance el trabajo."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar el diseño de una invitación; hay varias partes que se pueden cambiar y da igual por cuál empezar. Prefieres ir viendo qué hacer después mientras vas cambiando las cosas."
   },
   "occ-design-jp-m2-g": {
-   "tag": "Orden de pasos",
-   "text": "El cartel de la exposición necesita varios ajustes sin un orden obligatorio. Prefieres ordenar los pasos mientras trabajas."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres te dibujas un avatar, sin fecha límite. Prefieres decidir cuándo ponerte manos a la obra según cómo te sientas ese día."
   },
   "occ-design-jp-m3-g": {
    "tag": "Tiempo libre",
-   "text": "En medio de la reunión de revisión con el cliente hay una hora libre. Te gusta organizarla allí mismo según tu estado de ánimo."
+   "text": "La próxima semana participarás en una clase de manualidades, con una hora libre en el medio. Prefieres dejar primero ese tiempo libre y decidir cuando estés en el lugar."
   },
   "occ-design-jp-m4-g": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que diseñar las cartelas de la exposición y da igual qué día. Prefieres dejar la hora concreta para decidirla ese mismo día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que organizar las muestras de color y ordenar el caballete, y da igual qué hagas primero. Prefieres esperar a mañana, cuando te pongas manos a la obra, para decidir el orden."
   },
   "occ-design-ao-p1-g": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para la reunión de presentación al cliente ya está decidido y tu compañero prefiere otro. Sigues pensando que tu elección es adecuada."
+   "tag": "Tras elegir",
+   "text": "Elegiste un marco blanco y un compañero conocido piensa que uno de madera sería mejor. Sigues seguro de la elección que acabas de hacer."
   },
   "occ-design-ao-p2-g": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para el encuentro de diseño. Si no hay novedades, tiendes a seguir preparándolo todo en el lugar elegido."
+   "tag": "Un pequeño incidente",
+   "text": "En la inauguración de una exposición llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. Puedes seguir hablando del tema de hace un momento con tranquilidad."
   },
   "occ-design-ao-p3-g": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para montar un stand y funcionan igual de bien. Tras elegir uno, empiezas a trabajar según tu propio criterio."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca presentar solo el catálogo de muestras a los clientes. Estás seguro de que puedes hacer bien esto."
   },
   "occ-design-ao-p4-g": {
-   "tag": "Escuchar otra opinión",
-   "text": "El catálogo de muestras que elegiste ya fue adoptado. Al oír que un compañero recién incorporado prefiere la otra versión, sigues confiando en tu propio criterio."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste imprimir la hora de inauguración en el frente del boleto, pero al final todos eligieron otra opción. Sigues confiando en el criterio que tuviste en aquel momento."
   },
   "occ-design-ao-m1-g": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en la presentación de muestras ya fue aceptada. Al volver, vuelves a pensar si habría una opción más adecuada."
+   "tag": "Tras enviar el mensaje",
+   "text": "Recordaste en el grupo que entregaran las fotos y todos lo entendieron. Lo vuelves a leer, dándole vueltas a si alguna frase suena mal."
   },
   "occ-design-ao-m2-g": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo elegir la música de fondo y tu viejo compañero menciona de pasada otro método. Vuelves a plantearte si elegiste bien."
+   "tag": "Tras decidir",
+   "text": "Piensas colocar las obras por color y tu compañero de siempre dice que por tamaño también estaría bien. Al escucharlo decir eso, ya no estás tan seguro de tu decisión."
   },
   "occ-design-ao-m3-g": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo fabricar las muestras, aunque no haya novedades, quieres escuchar una vez más la opinión de tu compañero para quedarte tranquilo."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la imagen de portada del nuevo álbum de ilustraciones y estás bastante conforme. Quieres que otro compañero de siempre lo vea para confirmar si esa elección es la adecuada."
   },
   "occ-design-ao-m4-g": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en una charla creativa y la reacción del público fue buena. Al llegar a casa sigues pensando si otra forma de decirlo habría sido mejor."
+   "tag": "Tras hablar",
+   "text": "En la reunión de revisión, después de tu presentación todos dijeron que lo habían entendido. Por la noche sigues recordando si alguna frase no quedó bien dicha."
   },
   "occ-design-hc-p1-g": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar la foto del producto. Al darle las gracias, le dices directamente que te sentiste aliviado."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar la tarjeta de memoria de la cámara que habías perdido y sentiste alivio. Al dar las gracias, dices directamente cuánta gratitud sientes."
   },
   "occ-design-hc-p2-g": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de ordenar el material. Te gusta mucho el resultado y, al elogiarlo, dejas que note cuánto aprecias su esmero."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre te dibujó un avatar de caricatura y te encanta. Haces que note de inmediato cuánto te gusta."
   },
   "occ-design-hc-p3-g": {
-   "tag": "Encontrar a un conocido",
-   "text": "En la reunión de selección de temas te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, expresas en voz alta la alegría del reencuentro."
+   "tag": "Cuánto tiempo",
+   "text": "En una feria del libro te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Le dices directamente lo feliz que estás de verlo."
   },
   "occ-design-hc-p4-g": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su portada del álbum ilustrado recibió elogios. Al felicitarlo, le dices sin rodeos lo contento que estás por él."
+   "tag": "Una buena noticia",
+   "text": "A un compañero con el que llevas medio año en el mismo equipo le compraron un cuadro por primera vez. Estás muy feliz por él y, al felicitarlo, expresas directamente esa alegría."
   },
   "occ-design-hc-m1-g": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a elegir el papel. Prefieres darle las gracias en un tono sereno."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a mover una pila de álbumes. Aprecias mucho el gesto, pero tu tono al dar las gracias es el de siempre."
   },
   "occ-design-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo una excelente paleta de colores. Sueles expresar tu aprecio con una frase breve de reconocimiento."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre hizo una bonita maqueta de un stand con unas hojas de papel usado y lo admiras mucho. Al elogiarlo, sueles expresar esa admiración con cierta reserva."
   },
   "occ-design-hc-m3-g": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a diseñar la invitación. Para mostrarle tu cuidado, le dejas una taza de té caliente al alcance de la mano."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían ir juntos a museos de arte. Lo extrañas mucho, pero al ponerte en contacto con él lo expresas con cierta reserva."
   },
   "occ-design-hc-m4-g": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de diseñar las invitaciones y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo sueles ser más discreto."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo agradable que es la combinación de colores que hiciste. Al escucharlo te pones muy feliz, pero tu tono al responder es casi el de siempre."
   },
   "occ-finance-ei-p1-g": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros de tu equipo desde hace medio año la charla para clientes, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar un día de atención a clientes con dos compañeros conocidos. Prefieres charlar un rato con ellos para relajarte."
   },
   "occ-finance-ei-p2-g": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca preparar el material de la charla, te resulta más fácil dar con ideas conversando de ida y vuelta con el compañero con quien llevas medio año trabajando."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a un grupo de preguntas y respuestas para los nuevos. Te gusta buscar inspiración mientras charlas con tu compañero."
   },
   "occ-finance-ei-p3-g": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos del encuentro de bienvenida, sientes que unirte a la conversación de varias personas que acabas de conocer te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de la reunión para analizar casos. Sientes que charlar unas frases con conocidos en ese momento te renueva."
   },
   "occ-finance-ei-p4-g": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver la descripción del servicio, te gusta aclarar tus ideas mientras charlas con dos compañeros conocidos de tu equipo."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta cómo explicar con claridad una hoja de tarifas. Al charlar con él, te resulta más fácil ordenar tus ideas."
   },
   "occ-finance-ei-m1-g": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en el encuentro de asesoramiento, en el descanso del mediodía prefieres sentarte un rato a solas y en silencio."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana revisando un lote de recibos con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres descansar un rato en silencio a solas."
   },
   "occ-finance-ei-m2-g": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre la tabla de tarifas; prefieres ordenar primero tus puntos por tu cuenta antes de reunirte con él."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el nuevo formulario de citas se ve bien, sin prisa por la respuesta. Sueles darle vueltas a solas un rato antes de comentarlo con él."
   },
   "occ-finance-ei-m3-g": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a ordenar juntos las preguntas de los clientes. Quieres explorarlo primero por tu cuenta un rato y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que quienes vienen a consultar esperen menos en la fila. Te resulta más fácil dar con una buena solución cuando estás a solas."
   },
   "occ-finance-ei-m4-g": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó una agradable charla sobre finanzas personales y aún falta media hora para volver a casa. Prefieres dar un paseo tranquilo a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó una comida con colegas y la pasaste muy bien charlando con conocidos. En ese momento, estar un rato a solas es lo que más te ayuda a recuperar energías."
   },
   "occ-finance-sn-p1-g": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos del último encuentro de intercambio de asesoría, lo primero que piensas es qué habría pasado si hubieras estado allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, quienes vienen a consultar prefieren dejar primero un mensaje en línea y menos vienen a preguntar en persona. Lo primero que piensas es por qué todos tuvieron ese cambio."
   },
   "occ-finance-sn-p2-g": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar el encuentro anterior del sector, piensas primero dónde más podría usarse ese formato."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero marcar en un calendario cuándo hay que pagar cada cantidad, lo primero que piensas es qué otros problemas podría resolver esta forma de hacerlo."
   },
   "occ-finance-sn-p3-g": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las charlas para clientes de años anteriores, te gusta contar primero qué tienen en común todas las ediciones y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "También preguntan por los costos, pero últimamente quienes vienen a consultar preguntan si se puede pagar por mes. Lo primero que piensas es si después más gente preguntará lo mismo."
   },
   "occ-finance-sn-p4-g": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo redactar la guía de trámites, piensas primero en qué otros lugares podría usarse ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra el vestíbulo de un banco viejo. Te atraen más las historias que podrían haber ocurrido detrás de la foto."
   },
   "occ-finance-sn-m1-g": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar el último encuentro de bienvenida para los nuevos, lo primero que te viene a la mente es una frase que escuchaste allí."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves una tabla de gastos familiares, lo que primero te atrae es en qué partida se gasta más."
   },
   "occ-finance-sn-m2-g": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar la última sesión de casos compartidos, lo primero que te viene a la mente es una frase concreta que escuchaste allí."
+   "tag": "Recordar el momento",
+   "text": "La última vez que fuiste con un viejo compañero a ver a un cliente, al hablar de aquel día lo primero que recuerdas es dónde estaba sentado cada uno."
   },
   "occ-finance-sn-m3-g": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que diseñar un formulario de registro, prefieres tomar como referencia un ejemplo ya terminado."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a calcular los gastos mensuales con una tabla. Más que escuchar primero por qué hay que hacerlo así, prefieres ver primero una demostración."
   },
   "occ-finance-sn-m4-g": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el registro de la consulta. Primero miras cómo quedó cambiado uno de los detalles."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión de la guía de trámites. Lo primero en lo que te fijas es en qué materiales cambiaron de nombre."
   },
   "occ-finance-tf-p1-g": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas una sesión de presentación de servicios recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a pensar cómo manejar este asunto y luego hablar de cómo se siente."
+   "text": "A un buen amigo que conoces desde hace cinco años le quedó poco dinero después de cambiar de trabajo. Quiere desahogarse y también escuchar consejos. Más que hablar primero de cómo se siente, prefieres ayudarlo primero a calcular qué gastos de este mes se pueden aplazar."
   },
   "occ-finance-tf-p2-g": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos hojas de presupuesto sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros. Te inclinas por elegir la que cumple mejor los requisitos."
+   "tag": "Qué elegir",
+   "text": "Hay dos salas de reuniones: una cuesta la mitad de renta, la otra les gusta más a los clientes y el equipo es el mismo. Si tuvieras que elegir, darías prioridad a cuánto se puede ahorrar en la renta."
   },
   "occ-finance-tf-p3-g": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de hacer la página de presentación y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa el orden de rotación acordado antes."
+   "text": "Dos compañeros conocidos quieren ir a un encuentro de intercambio en otra ciudad y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Le das más importancia al orden que ya estaba previsto."
   },
   "occ-finance-tf-p4-g": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la jornada de puertas abiertas de asesoría y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te inclinas por elegir el día con el alquiler del sitio más bajo."
+   "tag": "Cómo elegir",
+   "text": "Un buen amigo quiere terminar de pagar una deuda antes de tiempo para quedarse tranquilo. Al aconsejarlo, prefieres comparar primero el costo total de las dos formas de pagar."
   },
   "occ-finance-tf-m1-g": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas el resumen del proyecto, propone cambiar de método. Prefieres escuchar primero qué reparos tiene sobre el método original y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de dar horarios a quienes vienen a consultar. Más que comparar primero el efecto de las dos opciones, prefieres saber primero qué le importa a él."
   },
   "occ-finance-tf-m2-g": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién clasificará los casos, más que quién lo hace más rápido, te importa a quién le apetece más esta tarea."
+   "tag": "Qué importa más",
+   "text": "Tu compañero de siempre te pide ayuda para elegir un trabajo nuevo. Con ambos trabajos puede mantenerse; más que cuánto difieren al mes, prefieres saber primero qué trabajo le gusta."
   },
   "occ-finance-tf-m3-g": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una charla para clientes, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te importa más que cada uno pueda hacer lo que quiere hacer."
+   "tag": "Una despedida",
+   "text": "Vas a darle un regalo de despedida a un compañero con el que trabajaste tres años. Prefieres regalarle una libreta con mensajes de todos como recuerdo, aunque un maletín se use más a menudo."
   },
   "occ-finance-tf-m4-g": {
-   "tag": "Un amigo se desahoga",
-   "text": "Dijeron que las notas de formación que un viejo amigo ordenó para los nuevos no se entienden. Quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a hablar de lo que más le duele y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Un viejo amigo sacó dos puntos menos de lo necesario en un examen de certificación para el que se preparó mucho tiempo. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero qué es lo que más le duele y luego pensar qué hacer."
   },
   "occ-finance-jp-p1-g": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que preparar el material de la charla y tú decides cuándo. Te gusta fijarle primero una hora en el calendario."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que organizar los boletos del mes pasado y cualquier día sirve. Prefieres reservar de antemano un momento para esto en el calendario."
   },
   "occ-finance-jp-p2-g": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para el encuentro de bienvenida y te gusta escribir de antemano qué hay que hacer en cada paso."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una sesión de preguntas y respuestas para clientes y hay tiempo de sobra. Sientes que enumerar primero los pasos de preparación hace que lo demás salga con más facilidad."
   },
   "occ-finance-jp-p3-g": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar la descripción del servicio con un compañero conocido; tiendes a decidir antes de empezar quién hace cada parte."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a guardar juntos documentos viejos en cajas y ambos conocen bien la tarea. Prefieres acordar primero cómo repartirse el trabajo antes de empezar."
   },
   "occ-finance-jp-p4-g": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras el encuentro de asesoramiento, el equipo quiere reunirse; esperas elegir el lugar de encuentro antes de salir."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de servicios financieros y medio día basta para verla. Te gusta pensar esta misma noche el orden general de la visita."
   },
   "occ-finance-jp-m1-g": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: ordenar las preguntas de los clientes. Prefieres cambiar el orden en cualquier momento según avance el trabajo."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar la introducción de una charla; hay varias partes que se pueden cambiar y da igual por cuál empezar. Prefieres ir viendo qué hacer después mientras vas cambiando las cosas."
   },
   "occ-finance-jp-m2-g": {
-   "tag": "Orden de pasos",
-   "text": "La tabla de tarifas necesita varios ajustes sin un orden obligatorio. Prefieres ordenar los pasos mientras trabajas."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres organizas tus cuentas de viaje, sin fecha límite. Prefieres decidir cuándo ponerte manos a la obra según cómo te sientas ese día."
   },
   "occ-finance-jp-m3-g": {
    "tag": "Tiempo libre",
-   "text": "En medio de la charla sobre finanzas personales hay una hora libre. Te gusta organizarla allí mismo según tu estado de ánimo."
+   "text": "La próxima semana participarás en la reunión anual del sector, con una hora libre en el medio. Prefieres dejar primero ese tiempo libre y decidir cuando estés en el lugar."
   },
   "occ-finance-jp-m4-g": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que redactar la guía de trámites y da igual qué día. Prefieres dejar la hora concreta para decidirla ese mismo día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que organizar tarjetas de presentación y reponer papel y plumas en la sala de reuniones, y da igual qué hagas primero. Prefieres esperar a mañana, cuando te pongas manos a la obra, para decidir el orden."
   },
   "occ-finance-ao-p1-g": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para la charla de conocimientos financieros ya está decidido y tu compañero prefiere otro. Sigues pensando que tu elección es adecuada."
+   "tag": "Tras elegir",
+   "text": "Elegiste la sala de reuniones pequeña para recibir a dos visitantes y un compañero conocido piensa que la grande sería mejor. Sigues seguro de la elección que acabas de hacer."
   },
   "occ-finance-ao-p2-g": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para el encuentro del sector. Si no hay novedades, tiendes a seguir preparándolo todo en el lugar elegido."
+   "tag": "Un pequeño incidente",
+   "text": "En un encuentro con clientes llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. Puedes seguir hablando del tema de hace un momento con tranquilidad."
   },
   "occ-finance-ao-p3-g": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para diseñar un formulario de registro y funcionan igual de bien. Tras elegir uno, empiezas a trabajar según tu propio criterio."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca mostrar solo a los nuevos cómo es el proceso de trámite. Estás seguro de que puedes hacer bien esto."
   },
   "occ-finance-ao-p4-g": {
-   "tag": "Escuchar otra opinión",
-   "text": "La lista de tarifas que elegiste ya fue adoptada. Al oír que un compañero recién incorporado prefiere la otra versión, sigues confiando en tu propio criterio."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste poner el detalle de los costos en la primera página, pero al final todos eligieron otra opción. Sigues confiando en el criterio que tuviste en aquel momento."
   },
   "occ-finance-ao-m1-g": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en la sesión de casos compartidos ya fue aceptada. Al volver, vuelves a pensar si habría una opción más adecuada."
+   "tag": "Tras enviar el mensaje",
+   "text": "Pediste en el grupo que entregaran los boletos que faltaban y todos lo entendieron. Lo vuelves a leer, dándole vueltas a si alguna frase suena mal."
   },
   "occ-finance-ao-m2-g": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo preparar el material de la charla y tu viejo compañero menciona de pasada otro método. Vuelves a plantearte si elegiste bien."
+   "tag": "Tras decidir",
+   "text": "Piensas explicar primero los costos y tu compañero de siempre dice que empezar por los tiempos de trámite también estaría bien. Al escucharlo decir eso, ya no estás tan seguro de tu decisión."
   },
   "occ-finance-ao-m3-g": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo crear la página de presentación, aunque no haya novedades, quieres escuchar una vez más la opinión de tu compañero para quedarte tranquilo."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste el color de fondo de la portada del manual de consultas y estás bastante conforme. Quieres que otro compañero de siempre lo vea para confirmar si esa elección es la adecuada."
   },
   "occ-finance-ao-m4-g": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en una sesión de presentación de servicios y la reacción del público fue buena. Al llegar a casa sigues pensando si otra forma de decirlo habría sido mejor."
+   "tag": "Tras hablar",
+   "text": "En la sesión donde los nuevos comparten su experiencia, después de tu presentación todos dijeron que lo habían entendido. Por la noche sigues recordando si alguna frase no quedó bien dicha."
   },
   "occ-finance-hc-p1-g": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar el registro de la consulta. Al darle las gracias, le dices directamente que te sentiste aliviado."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar la carpeta que habías olvidado en la sala de reuniones y sentiste alivio. Al dar las gracias, dices directamente cuánta gratitud sientes."
   },
   "occ-finance-hc-p2-g": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de clasificar los casos. Te gusta mucho el resultado y, al elogiarlo, dejas que note cuánto aprecias su esmero."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre convirtió una página de cuentas complicada en un gráfico y te encanta. Haces que note de inmediato cuánto te gusta."
   },
   "occ-finance-hc-p3-g": {
-   "tag": "Encontrar a un conocido",
-   "text": "En la jornada de puertas abiertas de asesoramiento te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, expresas en voz alta la alegría del reencuentro."
+   "tag": "Cuánto tiempo",
+   "text": "En un encuentro de orientación profesional de exalumnos te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Le dices directamente lo feliz que estás de verlo."
   },
   "occ-finance-hc-p4-g": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su tabla de presupuesto recibió elogios. Al felicitarlo, le dices sin rodeos lo contento que estás por él."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo recibió buenas opiniones por la primera charla que dio solo. Estás muy feliz por él y, al felicitarlo, expresas directamente esa alegría."
   },
   "occ-finance-hc-m1-g": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a ordenar las notas de formación. Prefieres darle las gracias en un tono sereno."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a bajar una caja de documentos. Aprecias mucho el gesto, pero tu tono al dar las gracias es el de siempre."
   },
   "occ-finance-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo un excelente informe del proyecto. Sueles expresar tu aprecio con una frase breve de reconocimiento."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó cómo se calcula el interés con ejemplos de compras del mercado y lo admiras mucho. Al elogiarlo, sueles expresar esa admiración con cierta reserva."
   },
   "occ-finance-hc-m3-g": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a actualizar las instrucciones de reserva de cita. Para mostrarle tu cuidado, le dejas una taza de té caliente al alcance de la mano."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían recibir juntos a los clientes que venían. Lo extrañas mucho, pero al ponerte en contacto con él lo expresas con cierta reserva."
   },
   "occ-finance-hc-m4-g": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de actualizar las instrucciones de reserva y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo sueles ser más discreto."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo claro que explicaste una frase larga del contrato. Al escucharlo te pones muy feliz, pero tu tono al responder es casi el de siempre."
   },
   "occ-medical-ei-p1-g": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros de tu equipo desde hace medio año la charla sobre salud, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar una sesión de consultas de salud en la comunidad con dos compañeros conocidos. Prefieres charlar un rato con ellos para relajarte."
   },
   "occ-medical-ei-p2-g": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca montar el puesto de consulta, te resulta más fácil dar con ideas conversando de ida y vuelta con el compañero con quien llevas medio año trabajando."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre al grupo de caminatas del mediodía del trabajo. Te gusta buscar inspiración mientras charlas con tu compañero."
   },
   "occ-medical-ei-p3-g": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos del encuentro entre departamentos, sientes que unirte a la conversación de varias personas que acabas de conocer te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una charla sobre salud. Sientes que charlar unas frases con conocidos en ese momento te renueva."
   },
   "occ-medical-ei-p4-g": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver el manual de salud, te gusta aclarar tus ideas mientras charlas con dos compañeros conocidos de tu equipo."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta dónde se vería mejor el letrero de orientación en la sala de espera. Al charlar con él, te resulta más fácil ordenar tus ideas."
   },
   "occ-medical-ei-m1-g": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en la jornada de consultas gratuitas, en el descanso del mediodía prefieres sentarte un rato a solas y en silencio."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana guiando a los visitantes con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres descansar un rato en silencio a solas."
   },
   "occ-medical-ei-m2-g": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre la guía de atención médica; prefieres ordenar primero tus puntos por tu cuenta antes de reunirte con él."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el nuevo mapa de los pisos se entiende bien, sin prisa por la respuesta. Sueles darle vueltas a solas un rato antes de comentarlo con él."
   },
   "occ-medical-ei-m3-g": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a hacer juntos las señales de orientación. Quieres explorarlo primero por tu cuenta un rato y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que quienes vienen por primera vez encuentren más fácil el área de registro. Te resulta más fácil dar con una buena solución cuando estás a solas."
   },
   "occ-medical-ei-m4-g": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó una agradable jornada de consulta de salud y aún falta media hora para volver a casa. Prefieres dar un paseo tranquilo a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó una comida del departamento y la pasaste muy bien charlando con conocidos. En ese momento, estar un rato a solas es lo que más te ayuda a recuperar energías."
   },
   "occ-medical-sn-p1-g": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos de la última jornada de consultas gratuitas, lo primero que piensas es qué habría pasado si hubieras estado allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, a quienes vienen a las clases de salud les gusta más traer a su familia. Lo primero que piensas es por qué todos tuvieron ese cambio."
   },
   "occ-medical-sn-p2-g": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la formación anterior de voluntarios, piensas primero dónde más podría usarse ese formato."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero guiar a los visitantes con huellas de colores diferentes, lo primero que piensas es qué otros problemas podría resolver esta forma de hacerlo."
   },
   "occ-medical-sn-p3-g": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las charlas de salud de años anteriores, te gusta contar primero qué tienen en común todas las ediciones y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "Hoy varias personas mayores vinieron a preguntar cómo llegar a la misma esquina. Lo primero que piensas es cómo más podría cambiar la forma de orientar a la gente en el hospital."
   },
   "occ-medical-sn-p4-g": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo ordenar las cartas de los lectores, piensas primero en qué otros lugares podría usarse ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra el pasillo de un hospital viejo. Te atraen más las historias que podrían haber ocurrido detrás de la foto."
   },
   "occ-medical-sn-m1-g": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar el último encuentro de intercambio entre departamentos, lo primero que te viene a la mente es una frase que escuchaste allí."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves el plano de un centro de exámenes médicos, lo que primero te atrae es dónde están la entrada y el ascensor."
   },
   "occ-medical-sn-m2-g": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar la última jornada de puertas abiertas de la comunidad, lo primero que te viene a la mente es una frase concreta que escuchaste allí."
+   "tag": "Recordar el momento",
+   "text": "Al recordar la última vez que hiciste promoción de la salud en la comunidad, lo primero que recuerdas es cómo estaba colocado el mostrador de información en el lugar."
   },
   "occ-medical-sn-m3-g": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que grabar un vídeo de presentación, prefieres tomar como referencia un ejemplo ya terminado."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a registrarte en la máquina de autoservicio. Más que escuchar primero por qué hay que hacerlo así, prefieres ver primero una demostración."
   },
   "occ-medical-sn-m4-g": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el informe de la actividad. Primero miras cómo quedó cambiado uno de los detalles."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del horario de consultas externas. Lo primero en lo que te fijas es en qué días cambiaron de horario de apertura."
   },
   "occ-medical-tf-p1-g": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas un club de lectura recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a pensar cómo manejar este asunto y luego hablar de cómo se siente."
+   "text": "Un buen amigo que conoces desde hace cinco años se equivocó de fecha al reservar un examen para un familiar. Quiere desahogarse y también escuchar consejos. Más que hablar primero de cómo se siente, prefieres averiguar primero con él cómo volver a reservar."
   },
   "occ-medical-tf-p2-g": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos presentaciones de servicios sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros. Te inclinas por elegir la que cumple mejor los requisitos."
+   "tag": "Qué elegir",
+   "text": "Dos lugares para la actividad son de fácil acceso: en uno caben diez personas más y el otro les gusta más a los voluntarios. Si tuvieras que elegir, darías prioridad a cuántas personas pueden caber."
   },
   "occ-medical-tf-p3-g": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de diseñar la página promocional y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa el orden de rotación acordado antes."
+   "text": "Dos compañeros conocidos quieren representar al grupo en un encuentro de intercambio y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Le das más importancia al orden que ya estaba previsto."
   },
   "occ-medical-tf-p4-g": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la feria de salud y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te inclinas por elegir el día con el alquiler del sitio más bajo."
+   "tag": "Cómo elegir",
+   "text": "Solo se puede agregar una charla de salud más. Los vecinos que conoces quieren escuchar la del sábado, pero más gente eligió el domingo. Te importa más qué día permitirá que participe más gente."
   },
   "occ-medical-tf-m1-g": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas la infografía larga de divulgación, propone cambiar de método. Prefieres escuchar primero qué reparos tiene sobre el método original y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de organizar las preguntas después de la charla. Más que comparar primero el efecto de las dos opciones, prefieres saber primero qué le importa a él."
   },
   "occ-medical-tf-m2-g": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién redactará los consejos para la visita, más que quién lo hace más rápido, te importa a quién le apetece más esta tarea."
+   "tag": "Qué importa más",
+   "text": "Hay que cambiar las sillas para las personas mayores que suelen venir a la sala de actividades y los dos modelos son cómodos. Prefieres elegir el modelo que les gusta a las personas mayores, aunque guardarlo sea un poco más complicado."
   },
   "occ-medical-tf-m3-g": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una charla de salud, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te importa más que cada uno pueda hacer lo que quiere hacer."
+   "tag": "Una despedida",
+   "text": "Vas a darle un regalo de despedida a un compañero con el que trabajaste tres años. Prefieres regalarle una bata blanca firmada por todos como recuerdo, aunque un termo se use más a menudo."
   },
   "occ-medical-tf-m4-g": {
-   "tag": "Un amigo se desahoga",
-   "text": "No eligieron la ilustración que un viejo amigo dibujó para la charla. Quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a hablar de lo que más le duele y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "A la charla de salud que un viejo amigo preparó con mucho cuidado solo vinieron unas pocas personas. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero qué es lo que más le duele y luego pensar qué hacer."
   },
   "occ-medical-jp-p1-g": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que montar el puesto de consulta y tú decides cuándo. Te gusta fijarle primero una hora en el calendario."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que reponer las revistas de la sala de espera y cualquier día sirve. Prefieres reservar de antemano un momento para esto en el calendario."
   },
   "occ-medical-jp-p2-g": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para el encuentro entre departamentos y te gusta escribir de antemano qué hay que hacer en cada paso."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una jornada de puertas abiertas en el hospital y hay tiempo de sobra. Sientes que enumerar primero los pasos de preparación hace que lo demás salga con más facilidad."
   },
   "occ-medical-jp-p3-g": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar el manual de salud con un compañero conocido; tiendes a decidir antes de empezar quién hace cada parte."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a colocar juntos los materiales en el mostrador de información y ambos conocen bien la tarea. Prefieres acordar primero cómo repartirse el trabajo antes de empezar."
   },
   "occ-medical-jp-p4-g": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras la jornada de consultas gratuitas, el equipo quiere reunirse; esperas elegir el lugar de encuentro antes de salir."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de productos para la salud y medio día basta para verla. Te gusta pensar esta misma noche el orden general de la visita."
   },
   "occ-medical-jp-m1-g": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: hacer las señales de orientación. Prefieres cambiar el orden en cualquier momento según avance el trabajo."
+   "tag": "Orden para empezar",
+   "text": "Tienes que ajustar el diseño de un cartel de divulgación; hay varias partes que se pueden cambiar y da igual por cuál empezar. Prefieres ir viendo qué hacer después mientras vas cambiando las cosas."
   },
   "occ-medical-jp-m2-g": {
-   "tag": "Orden de pasos",
-   "text": "La guía de atención médica necesita varios ajustes sin un orden obligatorio. Prefieres ordenar los pasos mientras trabajas."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres haces un álbum con las flores y plantas que fotografiaste al caminar, sin fecha límite. Prefieres decidir cuándo ponerte manos a la obra según cómo te sientas ese día."
   },
   "occ-medical-jp-m3-g": {
    "tag": "Tiempo libre",
-   "text": "En medio de la jornada de consulta de salud hay una hora libre. Te gusta organizarla allí mismo según tu estado de ánimo."
+   "text": "La próxima semana participarás en un encuentro de divulgación sobre salud, con una hora libre en el medio. Prefieres dejar primero ese tiempo libre y decidir cuando estés en el lugar."
   },
   "occ-medical-jp-m4-g": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que ordenar las cartas de los lectores y da igual qué día. Prefieres dejar la hora concreta para decidirla ese mismo día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que clasificar las fotos de la actividad y organizar los folletos, y da igual qué hagas primero. Prefieres esperar a mañana, cuando te pongas manos a la obra, para decidir el orden."
   },
   "occ-medical-ao-p1-g": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el día de consultas de salud ya está decidido y tu compañero prefiere otro. Sigues pensando que tu elección es adecuada."
+   "tag": "Tras elegir",
+   "text": "Elegiste señales azules para los pisos y un compañero conocido piensa que las verdes serían mejores. Sigues seguro de la elección que acabas de hacer."
   },
   "occ-medical-ao-p2-g": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para la formación de voluntarios. Si no hay novedades, tiendes a seguir preparándolo todo en el lugar elegido."
+   "tag": "Un pequeño incidente",
+   "text": "En un encuentro de voluntarios llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. Puedes seguir hablando del tema de hace un momento con tranquilidad."
   },
   "occ-medical-ao-p3-g": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para grabar un vídeo de presentación y funcionan igual de bien. Tras elegir uno, empiezas a trabajar según tu propio criterio."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca guiar solo a los visitantes por la sala de exposiciones. Estás seguro de que puedes hacer bien esto."
   },
   "occ-medical-ao-p4-g": {
-   "tag": "Escuchar otra opinión",
-   "text": "El cartel de la sala de espera que elegiste ya fue adoptado. Al oír que un compañero recién incorporado prefiere la otra versión, sigues confiando en tu propio criterio."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste poner una pequeña estantería en la sala de espera, pero al final todos eligieron otra opción. Sigues confiando en el criterio que tuviste en aquel momento."
   },
   "occ-medical-ao-m1-g": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en la jornada de puertas abiertas de la comunidad ya fue aceptada. Al volver, vuelves a pensar si habría una opción más adecuada."
+   "tag": "Tras enviar el mensaje",
+   "text": "Pediste en el grupo que los voluntarios confirmaran su hora de llegada y todos lo entendieron. Lo vuelves a leer, dándole vueltas a si alguna frase suena mal."
   },
   "occ-medical-ao-m2-g": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo montar el puesto de consultas y tu viejo compañero menciona de pasada otro método. Vuelves a plantearte si elegiste bien."
+   "tag": "Tras decidir",
+   "text": "Piensas programar la charla de salud para el sábado y tu compañero de siempre dice que el domingo también estaría bien. Al escucharlo decir eso, ya no estás tan seguro de tu decisión."
   },
   "occ-medical-ao-m3-g": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo diseñar la página promocional, aunque no haya novedades, quieres escuchar una vez más la opinión de tu compañero para quedarte tranquilo."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la ilustración para la invitación de la actividad y estás bastante conforme. Quieres que otro compañero de siempre lo vea para confirmar si esa elección es la adecuada."
   },
   "occ-medical-ao-m4-g": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en un club de lectura y la reacción del público fue buena. Al llegar a casa sigues pensando si otra forma de decirlo habría sido mejor."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir lecturas, después de tu presentación todos dijeron que lo habían entendido. Por la noche sigues recordando si alguna frase no quedó bien dicha."
   },
   "occ-medical-hc-p1-g": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar el informe de la actividad. Al darle las gracias, le dices directamente que te sentiste aliviado."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a recuperar el teléfono que habías dejado en la sala de descanso y sentiste alivio. Al dar las gracias, dices directamente cuánta gratitud sientes."
   },
   "occ-medical-hc-p2-g": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de redactar los consejos para la visita. Te gusta mucho el resultado y, al elogiarlo, dejas que note cuánto aprecias su esmero."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre puso algunas plantas verdes en la sala de descanso y te encanta. Haces que note de inmediato cuánto te gusta."
   },
   "occ-medical-hc-p3-g": {
-   "tag": "Encontrar a un conocido",
-   "text": "En la feria de salud te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, expresas en voz alta la alegría del reencuentro."
+   "tag": "Cuánto tiempo",
+   "text": "En una feria comunitaria de salud te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Le dices directamente lo feliz que estás de verlo."
   },
   "occ-medical-hc-p4-g": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su presentación del servicio recibió elogios. Al felicitarlo, le dices sin rodeos lo contento que estás por él."
+   "tag": "Una buena noticia",
+   "text": "El primer artículo de divulgación de un compañero con el que llevas medio año en el mismo equipo salió en el periódico. Estás muy feliz por él y, al felicitarlo, expresas directamente esa alegría."
   },
   "occ-medical-hc-m1-g": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a preparar las ilustraciones de la charla. Prefieres darle las gracias en un tono sereno."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a guardar las sillas plegables. Aprecias mucho el gesto, pero tu tono al dar las gracias es el de siempre."
   },
   "occ-medical-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo una excelente infografía divulgativa larga. Sueles expresar tu aprecio con una frase breve de reconocimiento."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó el proceso de reserva con unas pequeñas historietas y lo admiras mucho. Al elogiarlo, sueles expresar esa admiración con cierta reserva."
   },
   "occ-medical-hc-m3-g": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a ordenar las fotos de las consultas gratuitas. Para mostrarle tu cuidado, le dejas una taza de té caliente al alcance de la mano."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían hacer juntos promoción de la salud en la comunidad. Lo extrañas mucho, pero al ponerte en contacto con él lo expresas con cierta reserva."
   },
   "occ-medical-hc-m4-g": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de ordenar las fotos de las consultas gratuitas y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo sueles ser más discreto."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia que el mapa de orientación que dibujaste se entiende de inmediato. Al escucharlo te pones muy feliz, pero tu tono al responder es casi el de siempre."
   },
   "occ-edu-ei-p1-g": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros de tu equipo desde hace medio año la clase abierta, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar de recibir a los alumnos nuevos con dos compañeros conocidos. Prefieres charlar un rato con ellos para relajarte."
   },
   "occ-edu-ei-p2-g": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca diseñar un juego para la clase, te resulta más fácil dar con ideas conversando de ida y vuelta con el compañero con quien llevas medio año trabajando."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a un grupo de lectura. Te gusta buscar inspiración mientras charlas con tu compañero."
   },
   "occ-edu-ei-p3-g": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos del encuentro de intercambio docente, sientes que unirte a la conversación de varias personas que acabas de conocer te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una clase abierta. Sientes que charlar unas frases con conocidos en ese momento te renueva."
   },
   "occ-edu-ei-p4-g": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver el plan de clase, te gusta aclarar tus ideas mientras charlas con dos compañeros conocidos de tu equipo."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta cómo explicar un concepto nuevo de forma fácil de entender. Al charlar con él, te resulta más fácil ordenar tus ideas."
   },
   "occ-edu-ei-m1-g": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en la conferencia académica, en el descanso del mediodía prefieres sentarte un rato a solas y en silencio."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana organizando el rincón de lectura con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres descansar un rato en silencio a solas."
   },
   "occ-edu-ei-m2-g": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre la presentación del curso; prefieres ordenar primero tus puntos por tu cuenta antes de reunirte con él."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el horario de clases ordenado por días de la semana se lee bien, sin prisa por la respuesta. Sueles darle vueltas a solas un rato antes de comentarlo con él."
   },
   "occ-edu-ei-m3-g": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a montar juntos el panel de exposición. Quieres explorarlo primero por tu cuenta un rato y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que quienes asisten a la clase se animen más a hacer preguntas. Te resulta más fácil dar con una buena solución cuando estás a solas."
   },
   "occ-edu-ei-m4-g": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó un agradable club de lectura y aún falta media hora para volver a casa. Prefieres dar un paseo tranquilo a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó la actividad de intercambio después de la clase y la pasaste muy bien charlando con conocidos. En ese momento, estar un rato a solas es lo que más te ayuda a recuperar energías."
   },
   "occ-edu-sn-p1-g": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos de la última charla académica, lo primero que piensas es qué habría pasado si hubieras estado allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, a quienes vienen a las charlas les gusta más hacer preguntas en papelitos y menos levantan la mano. Lo primero que piensas es por qué todos tuvieron ese cambio."
   },
   "occ-edu-sn-p2-g": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la jornada de puertas abiertas anterior de la escuela, piensas primero dónde más podría usarse ese formato."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero demostrar con un manojo de llaves cómo se produce el sonido, lo primero que piensas es qué otros problemas podría resolver esta forma de hacerlo."
   },
   "occ-edu-sn-p3-g": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las clases abiertas de años anteriores, te gusta contar primero qué tienen en común todas las ediciones y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "Varios alumnos se equivocan en el último paso del mismo tipo de problema. Prefieres entender primero qué relación hay entre esas formas de equivocarse."
   },
   "occ-edu-sn-p4-g": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo ordenar la bibliografía, piensas primero en qué otros lugares podría usarse ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra un aula de una universidad. Te atraen más las historias que podrían haber ocurrido detrás de la foto."
   },
   "occ-edu-sn-m1-g": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última sesión para compartir experiencias docentes, lo primero que te viene a la mente es una frase que escuchaste allí."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves una página de notas escritas a mano, lo que primero te atrae es qué palabras están subrayadas."
   },
   "occ-edu-sn-m2-g": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar el último encuentro de inicio de curso, lo primero que te viene a la mente es una frase concreta que escuchaste allí."
+   "tag": "Recordar el momento",
+   "text": "Al hablar con un compañero de la clase de ayer, lo primero que vuelve a tu mente es el dibujo que había en la pizarra."
   },
   "occ-edu-sn-m3-g": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que preparar material de demostración, prefieres tomar como referencia un ejemplo ya terminado."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a hacer una maqueta tridimensional con papel. Más que escuchar primero por qué hay que hacerlo así, prefieres ver primero una demostración."
   },
   "occ-edu-sn-m4-g": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el informe de lectura. Primero miras cómo quedó cambiado uno de los detalles."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión de la lista de lugares de clase. Lo primero en lo que te fijas es en qué clases cambiaron de aula."
   },
   "occ-edu-tf-p1-g": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas un encuentro de intercambio de proyectos recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a pensar cómo manejar este asunto y luego hablar de cómo se siente."
+   "text": "La clase de prueba que preparó un buen amigo que conoces desde hace cinco años no fue aprobada. Quiere desahogarse y también escuchar consejos. Más que hablar primero de cómo se siente, prefieres pensar primero con él cómo explicarlo con más claridad la próxima vez."
   },
   "occ-edu-tf-p2-g": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos horarios de clases sirven: uno cumple mejor los requisitos fijados de antemano y el otro gusta más a tus compañeros. Te inclinas por elegir el que cumple mejor los requisitos."
+   "tag": "Qué elegir",
+   "text": "Dos juegos de clase sirven para repasar: en uno se pueden practicar más problemas y el otro les gusta más a todos. Si tuvieras que elegir, darías prioridad a cuántos problemas se pueden practicar."
   },
   "occ-edu-tf-p3-g": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de hacer las tarjetas de repaso y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa el orden de rotación acordado antes."
+   "text": "Dos compañeros conocidos quieren ir a otra ciudad a escuchar la clase de un profesor reconocido y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Le das más importancia al orden que ya estaba previsto."
   },
   "occ-edu-tf-p4-g": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la muestra de resultados y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te inclinas por elegir el día con el alquiler del sitio más bajo."
+   "tag": "Cómo elegir",
+   "text": "Dos alumnos quieren representar al grupo al hablar. Uno explicó con más claridad en la práctica anterior y el otro lleva mucho tiempo esperando esta oportunidad. Te inclinas por que suba a hablar el que explica con más claridad."
   },
   "occ-edu-tf-m1-g": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas los registros de experimentos, propone cambiar de método. Prefieres escuchar primero qué reparos tiene sobre el método original y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de recoger opiniones sobre la clase. Más que comparar primero el efecto de las dos opciones, prefieres saber primero qué le importa a él."
   },
   "occ-edu-tf-m2-g": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién clasificará las preguntas anónimas, más que quién lo hace más rápido, te importa a quién le apetece más esta tarea."
+   "tag": "Qué importa más",
+   "text": "El club de lectura tiene dos libros candidatos. Uno encaja mejor con el tema de este mes y el otro es el que más quieren leer todos. Prefieres elegir el libro que todos esperan leer."
   },
   "occ-edu-tf-m3-g": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una clase abierta, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te importa más que cada uno pueda hacer lo que quiere hacer."
+   "tag": "Una despedida",
+   "text": "Vas a darle un regalo de despedida a un compañero con el que trabajaste tres años. Prefieres regalarle un álbum de graduación hecho entre todos como recuerdo, aunque una lámpara de escritorio se use más a menudo."
   },
   "occ-edu-tf-m4-g": {
-   "tag": "Un amigo se desahoga",
-   "text": "Devolvieron la ilustración que un viejo amigo eligió para el libro de texto. Quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a hablar de lo que más le duele y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Le rechazaron a un viejo amigo un artículo que escribió durante varios meses. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero qué es lo que más le duele y luego pensar qué hacer."
   },
   "occ-edu-jp-p1-g": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que diseñar un juego para la clase y tú decides cuándo. Te gusta fijarle primero una hora en el calendario."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que clasificar los libros de la estantería y cualquier día sirve. Prefieres reservar de antemano un momento para esto en el calendario."
   },
   "occ-edu-jp-p2-g": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para el encuentro de intercambio docente y te gusta escribir de antemano qué hay que hacer en cada paso."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá un festival de lectura en el campus y hay tiempo de sobra. Sientes que enumerar primero los pasos de preparación hace que lo demás salga con más facilidad."
   },
   "occ-edu-jp-p3-g": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar el plan de clase con un compañero conocido; tiendes a decidir antes de empezar quién hace cada parte."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a organizar juntos las notas de todo un semestre y ambos conocen bien la tarea. Prefieres acordar primero cómo repartirse el trabajo antes de empezar."
   },
   "occ-edu-jp-p4-g": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras la conferencia académica, el equipo quiere reunirse; esperas elegir el lugar de encuentro antes de salir."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de libros educativos y medio día basta para verla. Te gusta pensar esta misma noche el orden general de la visita."
   },
   "occ-edu-jp-m1-g": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: montar el panel de exposición. Prefieres cambiar el orden en cualquier momento según avance el trabajo."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar la presentación del curso; hay varias partes que se pueden cambiar y da igual por cuál empezar. Prefieres ir viendo qué hacer después mientras vas cambiando las cosas."
   },
   "occ-edu-jp-m2-g": {
-   "tag": "Orden de pasos",
-   "text": "La presentación del curso necesita varios ajustes sin un orden obligatorio. Prefieres ordenar los pasos mientras trabajas."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres copias en una libreta las frases que te gustan, sin fecha límite. Prefieres decidir cuándo ponerte manos a la obra según cómo te sientas ese día."
   },
   "occ-edu-jp-m3-g": {
    "tag": "Tiempo libre",
-   "text": "En medio del club de lectura hay una hora libre. Te gusta organizarla allí mismo según tu estado de ánimo."
+   "text": "La próxima semana participarás en un encuentro entre escuelas, con una hora libre en el medio. Prefieres dejar primero ese tiempo libre y decidir cuando estés en el lugar."
   },
   "occ-edu-jp-m4-g": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que ordenar la bibliografía y da igual qué día. Prefieres dejar la hora concreta para decidirla ese mismo día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que colocar los libros nuevos en los estantes y organizar los marcadores de la pizarra, y da igual qué hagas primero. Prefieres esperar a mañana, cuando te pongas manos a la obra, para decidir el orden."
   },
   "occ-edu-ao-p1-g": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el club de lectura ya está decidido y tu compañero prefiere otro. Sigues pensando que tu elección es adecuada."
+   "tag": "Tras elegir",
+   "text": "Elegiste un libro introductorio con ilustraciones y un compañero conocido piensa que el de solo texto sería mejor. Sigues seguro de la elección que acabas de hacer."
   },
   "occ-edu-ao-p2-g": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para la jornada de puertas abiertas de la escuela. Si no hay novedades, tiendes a seguir preparándolo todo en el lugar elegido."
+   "tag": "Un pequeño incidente",
+   "text": "En el encuentro del nuevo semestre llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. Puedes seguir hablando del tema de hace un momento con tranquilidad."
   },
   "occ-edu-ao-p3-g": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para preparar material de demostración y funcionan igual de bien. Tras elegir uno, empiezas a trabajar según tu propio criterio."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca guiar solo la conversación de todos sobre un texto corto. Estás seguro de que puedes hacer bien esto."
   },
   "occ-edu-ao-p4-g": {
-   "tag": "Escuchar otra opinión",
-   "text": "Los comentarios de aprendizaje que elegiste ya fueron adoptados. Al oír que un compañero recién incorporado prefiere la otra versión, sigues confiando en tu propio criterio."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste poner el tiempo de preguntas antes de la clase, pero al final todos eligieron otra opción. Sigues confiando en el criterio que tuviste en aquel momento."
   },
   "occ-edu-ao-m1-g": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en el encuentro de inicio de curso ya fue aceptada. Al volver, vuelves a pensar si habría una opción más adecuada."
+   "tag": "Tras enviar el mensaje",
+   "text": "Invitaste en el grupo a recomendar el próximo libro para leer y todos lo entendieron. Lo vuelves a leer, dándole vueltas a si alguna frase suena mal."
   },
   "occ-edu-ao-m2-g": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo diseñar el juego de clase y tu viejo compañero menciona de pasada otro método. Vuelves a plantearte si elegiste bien."
+   "tag": "Tras decidir",
+   "text": "Piensas dar primero un ejemplo y luego explicar la idea, y tu compañero de siempre dice que explicar primero la idea y luego dar el ejemplo también estaría bien. Al escucharlo decir eso, ya no estás tan seguro de tu decisión."
   },
   "occ-edu-ao-m3-g": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo hacer las tarjetas de repaso, aunque no haya novedades, quieres escuchar una vez más la opinión de tu compañero para quedarte tranquilo."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste el título para el folleto del club de lectura y estás bastante conforme. Quieres que otro compañero de siempre lo vea para confirmar si esa elección es la adecuada."
   },
   "occ-edu-ao-m4-g": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en un encuentro de intercambio de proyectos y la reacción del público fue buena. Al llegar a casa sigues pensando si otra forma de decirlo habría sido mejor."
+   "tag": "Tras hablar",
+   "text": "En el encuentro de intercambio sobre enseñanza, después de tu presentación todos dijeron que lo habían entendido. Por la noche sigues recordando si alguna frase no quedó bien dicha."
   },
   "occ-edu-hc-p1-g": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar el informe de lectura. Al darle las gracias, le dices directamente que te sentiste aliviado."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar la libreta que habías olvidado en el aula y sentiste alivio. Al dar las gracias, dices directamente cuánta gratitud sientes."
   },
   "occ-edu-hc-p2-g": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de clasificar las preguntas anónimas. Te gusta mucho el resultado y, al elogiarlo, dejas que note cuánto aprecias su esmero."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre convirtió las preguntas más frecuentes de todos en cuentos cortos y te encanta. Haces que note de inmediato cuánto te gusta."
   },
   "occ-edu-hc-p3-g": {
-   "tag": "Encontrar a un conocido",
-   "text": "En la presentación de resultados te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, expresas en voz alta la alegría del reencuentro."
+   "tag": "Cuánto tiempo",
+   "text": "En la jornada de puertas abiertas del campus te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Le dices directamente lo feliz que estás de verlo."
   },
   "occ-edu-hc-p4-g": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su horario de cursos recibió elogios. Al felicitarlo, le dices sin rodeos lo contento que estás por él."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo recibió buenas opiniones en su primera clase en solitario. Estás muy feliz por él y, al felicitarlo, expresas directamente esa alegría."
   },
   "occ-edu-hc-m1-g": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a elegir las ilustraciones. Prefieres darle las gracias en un tono sereno."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a llevar una pila de libros al aula. Aprecias mucho el gesto, pero tu tono al dar las gracias es el de siempre."
   },
   "occ-edu-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo un excelente registro del experimento. Sueles expresar tu aprecio con una frase breve de reconocimiento."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó una fórmula difícil de forma muy clara y lo admiras mucho. Al elogiarlo, sueles expresar esa admiración con cierta reserva."
   },
   "occ-edu-hc-m3-g": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a montar el rincón de lectura. Para mostrarle tu cuidado, le dejas una taza de té caliente al alcance de la mano."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían preparar las clases juntos. Lo extrañas mucho, pero al ponerte en contacto con él lo expresas con cierta reserva."
   },
   "occ-edu-hc-m4-g": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de montar el rincón de lectura y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo sueles ser más discreto."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia que el ejemplo que diste se entiende de inmediato. Al escucharlo te pones muy feliz, pero tu tono al responder es casi el de siempre."
   },
   "occ-public-ei-p1-g": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros de tu equipo desde hace medio año la mesa redonda comunitaria, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar una actividad comunitaria con dos compañeros conocidos. Prefieres charlar un rato con ellos para relajarte."
   },
   "occ-public-ei-p2-g": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca montar la zona de consulta de trámites, te resulta más fácil dar con ideas conversando de ida y vuelta con el compañero con quien llevas medio año trabajando."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre al equipo de bádminton del trabajo. Te gusta buscar inspiración mientras charlas con tu compañero."
   },
   "occ-public-ei-p3-g": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos de la formación profesional, sientes que unirte a la conversación de varias personas que acabas de conocer te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una capacitación sobre servicios para los vecinos. Sientes que charlar unas frases con conocidos en ese momento te renueva."
   },
   "occ-public-ei-p4-g": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver la guía de trámites, te gusta aclarar tus ideas mientras charlas con dos compañeros conocidos de tu equipo."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta dónde se vería fácil un aviso del barrio. Al charlar con él, te resulta más fácil ordenar tus ideas."
   },
   "occ-public-ei-m1-g": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en el encuentro de voluntarios, en el descanso del mediodía prefieres sentarte un rato a solas y en silencio."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana presentando el programa de actividades a los visitantes con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres descansar un rato en silencio a solas."
   },
   "occ-public-ei-m2-g": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre el plan de la actividad; prefieres ordenar primero tus puntos por tu cuenta antes de reunirte con él."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si los nuevos letreros de orientación son fáciles de encontrar, sin prisa por la respuesta. Sueles darle vueltas a solas un rato antes de comentarlo con él."
   },
   "occ-public-ei-m3-g": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a ordenar juntos las fotos de la actividad. Quieres explorarlo primero por tu cuenta un rato y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que a los vecinos les resulte más fácil inscribirse en las actividades. Te resulta más fácil dar con una buena solución cuando estás a solas."
   },
   "occ-public-ei-m4-g": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó una agradable jornada de consulta de trámites y aún falta media hora para volver a casa. Prefieres dar un paseo tranquilo a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó la jornada deportiva recreativa del trabajo y la pasaste muy bien charlando con conocidos. En ese momento, estar un rato a solas es lo que más te ayuda a recuperar energías."
   },
   "occ-public-sn-p1-g": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos del último encuentro de voluntarios, lo primero que piensas es qué habría pasado si hubieras estado allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, al inscribirse en actividades comunitarias, todos prefieren venir acompañados. Lo primero que piensas es por qué todos tuvieron ese cambio."
   },
   "occ-public-sn-p2-g": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la actividad anterior de servicios a la comunidad, piensas primero dónde más podría usarse ese formato."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero dibujar los pasos de un trámite como una historieta, lo primero que piensas es qué otros problemas podría resolver esta forma de hacerlo."
   },
   "occ-public-sn-p3-g": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado los coloquios comunitarios de años anteriores, te gusta contar primero qué tienen en común todas las ediciones y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "La sala de lectura de la comunidad se llena al atardecer, pero de día está muy vacía. Lo primero que te preguntas es quiénes vendrían si cerraran más tarde."
   },
   "occ-public-sn-p4-g": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo hacer las señales de orientación, piensas primero en qué otros lugares podría usarse ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra el patio de una vieja oficina del barrio. Te atraen más las historias que podrían haber ocurrido detrás de la foto."
   },
   "occ-public-sn-m1-g": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última formación laboral, lo primero que te viene a la mente es una frase que escuchaste allí."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves un mapa de la comunidad, lo que primero te atrae es qué instalaciones están marcadas cerca de la plaza."
   },
   "occ-public-sn-m2-g": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar la última sesión informativa sobre políticas, lo primero que te viene a la mente es una frase concreta que escuchaste allí."
+   "tag": "Recordar el momento",
+   "text": "Al recordar la última fiesta de vecinos, lo primero que aparece ante tus ojos es una escena concreta de una de las presentaciones."
   },
   "occ-public-sn-m3-g": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que clasificar las preguntas frecuentes, prefieres tomar como referencia un ejemplo ya terminado."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a imprimir el número de turno en la máquina de autoservicio. Más que escuchar primero por qué hay que hacerlo así, prefieres ver primero una demostración."
   },
   "occ-public-sn-m4-g": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el modelo de formulario de solicitud. Primero miras cómo quedó cambiado uno de los detalles."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del plano del vestíbulo. Lo primero en lo que te fijas es en a dónde se cambió el mostrador de información."
   },
   "occ-public-tf-p1-g": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas un encuentro de intercambio entre departamentos recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a pensar cómo manejar este asunto y luego hablar de cómo se siente."
+   "text": "Un buen amigo que conoces desde hace cinco años se inscribió en una competencia comunitaria, pero no recibió el mensaje de confirmación. Quiere desahogarse y también escuchar consejos. Más que hablar primero de cómo se siente, prefieres averiguar primero con él cómo contactar a los organizadores."
   },
   "occ-public-tf-p2-g": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos resúmenes de trabajo sirven: uno cumple mejor los requisitos fijados de antemano y el otro gusta más a tus compañeros. Te inclinas por elegir el que cumple mejor los requisitos."
+   "tag": "Qué elegir",
+   "text": "Dos rutas para llevar y traer a las personas mayores son cómodas para subir y bajar: una es más corta en total y el paisaje de la otra es más popular. Si tuvieras que elegir, darías prioridad a cuánta distancia hay que recorrer en todo el trayecto."
   },
   "occ-public-tf-p3-g": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de elegir las imágenes promocionales y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa el orden de rotación acordado antes."
+   "text": "Dos compañeros conocidos quieren visitar una biblioteca en una ciudad vecina y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Le das más importancia al orden que ya estaba previsto."
   },
   "occ-public-tf-p4-g": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la exposición cultural y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te inclinas por elegir el día con el alquiler del sitio más bajo."
+   "tag": "Cómo elegir",
+   "text": "Todos saben usar dos formas de inscribirse en las actividades: una ahorra medio día de conteo y la otra es la que los vecinos de siempre están acostumbrados a usar. Prefieres elegir la forma en que el conteo sea más rápido."
   },
   "occ-public-tf-m1-g": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas el borrador del aviso, propone cambiar de método. Prefieres escuchar primero qué reparos tiene sobre el método original y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de avisar a los vecinos que recojan las entradas de la actividad. Más que comparar primero el efecto de las dos opciones, prefieres saber primero qué le importa a él."
   },
   "occ-public-tf-m2-g": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién ordenará la información pública, más que quién lo hace más rápido, te importa a quién le apetece más esta tarea."
+   "tag": "Qué importa más",
+   "text": "La comunidad va a ponerle nombre a una vieja sala de lectura. El nombre nuevo se entiende de inmediato y el viejo guarda los recuerdos de los vecinos. Lo que los vecinos sienten por el nombre viejo te conmueve más."
   },
   "occ-public-tf-m3-g": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar un coloquio comunitario, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te importa más que cada uno pueda hacer lo que quiere hacer."
+   "tag": "Una despedida",
+   "text": "Vas a darle un regalo de despedida a un compañero con el que trabajaste tres años. Prefieres regalarle un álbum con fotos de la calle vieja como recuerdo, aunque una mochila se use más a menudo."
   },
   "occ-public-tf-m4-g": {
-   "tag": "Un amigo se desahoga",
-   "text": "No eligieron el folleto de la actividad que diseñó un viejo amigo. Quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a hablar de lo que más le duele y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Se canceló por la lluvia la presentación al aire libre en la que un viejo amigo trabajó mucho tiempo. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero qué es lo que más le duele y luego pensar qué hacer."
   },
   "occ-public-jp-p1-g": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que montar la zona de consulta de trámites y tú decides cuándo. Te gusta fijarle primero una hora en el calendario."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que archivar las fotos de las actividades del último año y cualquier día sirve. Prefieres reservar de antemano un momento para esto en el calendario."
   },
   "occ-public-jp-p2-g": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para la formación profesional y te gusta escribir de antemano qué hay que hacer en cada paso."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá un intercambio comunitario de objetos usados y hay tiempo de sobra. Sientes que enumerar primero los pasos de preparación hace que lo demás salga con más facilidad."
   },
   "occ-public-jp-p3-g": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar la guía de trámites con un compañero conocido; tiendes a decidir antes de empezar quién hace cada parte."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a preparar juntos el mostrador de servicios para los vecinos y ambos conocen bien la tarea. Prefieres acordar primero cómo repartirse el trabajo antes de empezar."
   },
   "occ-public-jp-p4-g": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras el encuentro de voluntarios, el equipo quiere reunirse; esperas elegir el lugar de encuentro antes de salir."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una exposición de planificación urbana y medio día basta para verla. Te gusta pensar esta misma noche el orden general de la visita."
   },
   "occ-public-jp-m1-g": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: ordenar las fotos de la actividad. Prefieres cambiar el orden en cualquier momento según avance el trabajo."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar un aviso de la comunidad; hay varias partes que se pueden cambiar y da igual por cuál empezar. Prefieres ir viendo qué hacer después mientras vas cambiando las cosas."
   },
   "occ-public-jp-m2-g": {
-   "tag": "Orden de pasos",
-   "text": "El plan de la actividad necesita varios ajustes sin un orden obligatorio. Prefieres ordenar los pasos mientras trabajas."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres anotas las historias viejas que cuentan los vecinos, sin fecha límite. Prefieres decidir cuándo ponerte manos a la obra según cómo te sientas ese día."
   },
   "occ-public-jp-m3-g": {
    "tag": "Tiempo libre",
-   "text": "En medio de la jornada de consulta de trámites hay una hora libre. Te gusta organizarla allí mismo según tu estado de ánimo."
+   "text": "La próxima semana participarás en un encuentro de voluntarios, con una hora libre en el medio. Prefieres dejar primero ese tiempo libre y decidir cuando estés en el lugar."
   },
   "occ-public-jp-m4-g": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que hacer las señales de orientación y da igual qué día. Prefieres dejar la hora concreta para decidirla ese mismo día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que contar las sillas para la actividad y organizar los carteles, y da igual qué hagas primero. Prefieres esperar a mañana, cuando te pongas manos a la obra, para decidir el orden."
   },
   "occ-public-ao-p1-g": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el día de consultas de trámites ya está decidido y tu compañero prefiere otro. Sigues pensando que tu elección es adecuada."
+   "tag": "Tras elegir",
+   "text": "Elegiste hacer la fiesta el sábado por la tarde y un compañero conocido piensa que el domingo por la mañana sería mejor. Sigues seguro de la elección que acabas de hacer."
   },
   "occ-public-ao-p2-g": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para la actividad de servicios a la comunidad. Si no hay novedades, tiendes a seguir preparándolo todo en el lugar elegido."
+   "tag": "Un pequeño incidente",
+   "text": "En una reunión informal del trabajo llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. Puedes seguir hablando del tema de hace un momento con tranquilidad."
   },
   "occ-public-ao-p3-g": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para clasificar las preguntas frecuentes y funcionan igual de bien. Tras elegir uno, empiezas a trabajar según tu propio criterio."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca presentar solo la exposición cultural a los vecinos. Estás seguro de que puedes hacer bien esto."
   },
   "occ-public-ao-p4-g": {
-   "tag": "Escuchar otra opinión",
-   "text": "El formulario de opiniones de la ciudadanía que elegiste ya fue adoptado. Al oír que un compañero recién incorporado prefiere la otra versión, sigues confiando en tu propio criterio."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste imprimir el programa de actividades en el reverso del aviso, pero al final todos eligieron otra opción. Sigues confiando en el criterio que tuviste en aquel momento."
   },
   "occ-public-ao-m1-g": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en la sesión informativa sobre políticas ya fue aceptada. Al volver, vuelves a pensar si habría una opción más adecuada."
+   "tag": "Tras enviar el mensaje",
+   "text": "Pediste en el grupo que dijeran cuántas personas participarán en la actividad y todos lo entendieron. Lo vuelves a leer, dándole vueltas a si alguna frase suena mal."
   },
   "occ-public-ao-m2-g": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo montar la zona de consultas de trámites y tu viejo compañero menciona de pasada otro método. Vuelves a plantearte si elegiste bien."
+   "tag": "Tras decidir",
+   "text": "Piensas poner el rincón de lectura junto a la ventana y tu compañero de siempre dice que junto a la puerta también estaría bien. Al escucharlo decir eso, ya no estás tan seguro de tu decisión."
   },
   "occ-public-ao-m3-g": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo elegir las imágenes promocionales, aunque no haya novedades, quieres escuchar una vez más la opinión de tu compañero para quedarte tranquilo."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la foto de portada del boletín mensual de la comunidad y estás bastante conforme. Quieres que otro compañero de siempre lo vea para confirmar si esa elección es la adecuada."
   },
   "occ-public-ao-m4-g": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en un encuentro de intercambio entre departamentos y la reacción del público fue buena. Al llegar a casa sigues pensando si otra forma de decirlo habría sido mejor."
+   "tag": "Tras hablar",
+   "text": "En la reunión regular de voluntarios, después de tu presentación todos dijeron que lo habían entendido. Por la noche sigues recordando si alguna frase no quedó bien dicha."
   },
   "occ-public-hc-p1-g": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar el modelo de formulario de solicitud. Al darle las gracias, le dices directamente que te sentiste aliviado."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a recuperar las llaves que habías dejado en la sala de actividades y sentiste alivio. Al dar las gracias, dices directamente cuánta gratitud sientes."
   },
   "occ-public-hc-p2-g": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de ordenar la información pública. Te gusta mucho el resultado y, al elogiarlo, dejas que note cuánto aprecias su esmero."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre convirtió una pared vacía en un muro de fotos antiguas y te encanta. Haces que note de inmediato cuánto te gusta."
   },
   "occ-public-hc-p3-g": {
-   "tag": "Encontrar a un conocido",
-   "text": "En la exposición cultural te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, expresas en voz alta la alegría del reencuentro."
+   "tag": "Cuánto tiempo",
+   "text": "En una presentación artística de la comunidad te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Le dices directamente lo feliz que estás de verlo."
   },
   "occ-public-hc-p4-g": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su informe de trabajo recibió elogios. Al felicitarlo, le dices sin rodeos lo contento que estás por él."
+   "tag": "Una buena noticia",
+   "text": "El primer intercambio de objetos usados que organizó un compañero con el que llevas medio año en el mismo equipo salió muy bien. Estás muy feliz por él y, al felicitarlo, expresas directamente esa alegría."
   },
   "occ-public-hc-m1-g": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a diseñar el folleto de la actividad. Prefieres darle las gracias en un tono sereno."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a llevar los paneles de exposición de vuelta al almacén. Aprecias mucho el gesto, pero tu tono al dar las gracias es el de siempre."
   },
   "occ-public-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo un excelente borrador del anuncio. Sueles expresar tu aprecio con una frase breve de reconocimiento."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó todos los servicios del centro vecinal con un solo gráfico y lo admiras mucho. Al elogiarlo, sueles expresar esa admiración con cierta reserva."
   },
   "occ-public-hc-m3-g": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a actualizar el tablón de anuncios. Para mostrarle tu cuidado, le dejas una taza de té caliente al alcance de la mano."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían visitar juntos a los vecinos de siempre. Lo extrañas mucho, pero al ponerte en contacto con él lo expresas con cierta reserva."
   },
   "occ-public-hc-m4-g": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de actualizar el tablón de anuncios y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo sueles ser más discreto."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo breve y fácil de entender que es el aviso que escribiste. Al escucharlo te pones muy feliz, pero tu tono al responder es casi el de siempre."
   },
   "occ-biz-ei-p1-g": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros de tu equipo desde hace medio año la jornada de puertas abiertas de la tienda, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar una tanda de pedidos de la temporada festiva con dos compañeros conocidos. Prefieres charlar un rato con ellos para relajarte."
   },
   "occ-biz-ei-p2-g": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca exponer las muestras, te resulta más fácil dar con ideas conversando de ida y vuelta con el compañero con quien llevas medio año trabajando."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a tu nueva tienda pequeña. Te gusta buscar inspiración mientras charlas con tu compañero."
   },
   "occ-biz-ei-p3-g": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos del encuentro con clientes, sientes que unirte a la conversación de varias personas que acabas de conocer te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de un encuentro de emprendimiento. Sientes que charlar unas frases con conocidos en ese momento te renueva."
   },
   "occ-biz-ei-p4-g": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver la lista de precios del servicio, te gusta aclarar tus ideas mientras charlas con dos compañeros conocidos de tu equipo."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta cómo usar esa pared vacía de la tienda. Al charlar con él, te resulta más fácil ordenar tus ideas."
   },
   "occ-biz-ei-m1-g": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en la sesión de prueba del producto nuevo, en el descanso del mediodía prefieres sentarte un rato a solas y en silencio."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana fotografiando la mercancía recién llegada con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres descansar un rato en silencio a solas."
   },
   "occ-biz-ei-m2-g": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre el catálogo de productos; prefieres ordenar primero tus puntos por tu cuenta antes de reunirte con él."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si la nueva lista de precios se ve clara, sin prisa por la respuesta. Sueles darle vueltas a solas un rato antes de comentarlo con él."
   },
   "occ-biz-ei-m3-g": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a fotografiar juntos los productos. Quieres explorarlo primero por tu cuenta un rato y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que quienes esperan en la entrada estén más cómodos. Te resulta más fácil dar con una buena solución cuando estás a solas."
   },
   "occ-biz-ei-m4-g": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó un agradable mercadillo pequeño y aún falta media hora para volver a casa. Prefieres dar un paseo tranquilo a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó el mercado creativo del fin de semana y la pasaste muy bien charlando con conocidos. En ese momento, estar un rato a solas es lo que más te ayuda a recuperar energías."
   },
   "occ-biz-sn-p1-g": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos de la última sesión de prueba de productos nuevos, lo primero que piensas es qué habría pasado si hubieras estado allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, los clientes habituales prefieren pedir antes y venir a recogerlo, y rara vez entran a elegir con calma. Lo primero que piensas es por qué todos tuvieron ese cambio."
   },
   "occ-biz-sn-p2-g": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar el encuentro anterior de colaboración, piensas primero dónde más podría usarse ese formato."
+   "tag": "Un uso nuevo",
+   "text": "Al ver que la tienda de al lado convirtió las cajas de empaque en cajas para guardar cosas, lo primero que piensas es qué otros problemas podría resolver esta forma de hacerlo."
   },
   "occ-biz-sn-p3-g": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las jornadas de puertas abiertas de la tienda de años anteriores, te gusta contar primero qué tienen en común todas las ediciones y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "Dos artículos pequeños que antes se vendían por separado últimamente los clientes se los llevan juntos con frecuencia. Lo primero que piensas es qué otras cosas se podrían vender juntas en el futuro."
   },
   "occ-biz-sn-p4-g": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo ordenar las sugerencias de los clientes, piensas primero en qué otros lugares podría usarse ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra un mercado de artículos usados. Te atraen más las historias que podrían haber ocurrido detrás de la foto."
   },
   "occ-biz-sn-m1-g": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar el último encuentro con clientes, lo primero que te viene a la mente es una frase que escuchaste allí."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves una orden de compra de mercancía, lo que primero te atrae es qué artículo se pidió en mayor cantidad."
   },
   "occ-biz-sn-m2-g": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar la última mesa redonda con clientes habituales, lo primero que te viene a la mente es una frase concreta que escuchaste allí."
+   "tag": "Recordar el momento",
+   "text": "Al hablar con tu compañero de la primera vez que pusieron un puesto, lo primero que recuerdas es lo que dijo el primer cliente."
   },
   "occ-biz-sn-m3-g": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que redactar la presentación de la tienda, prefieres tomar como referencia un ejemplo ya terminado."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a hacer un moño en una caja de regalo. Más que escuchar primero por qué hay que hacerlo así, prefieres ver primero una demostración."
   },
   "occ-biz-sn-m4-g": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el plan de colaboración. Primero miras cómo quedó cambiado uno de los detalles."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del letrero de la tienda. Lo primero en lo que te fijas es en cuánto más grandes se hicieron las letras del nombre de la tienda."
   },
   "occ-biz-tf-p1-g": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas una sesión para compartir experiencias de emprendimiento recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a pensar cómo manejar este asunto y luego hablar de cómo se siente."
+   "text": "La tienda pequeña de un buen amigo que conoces desde hace cinco años lleva varios días seguidos sin clientes. Quiere desahogarse y también escuchar consejos. Más que hablar primero de cómo se siente, prefieres buscar primero con él una forma de atraer clientes a la tienda."
   },
   "occ-biz-tf-p2-g": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos folletos promocionales sirven: uno cumple mejor los requisitos fijados de antemano y el otro gusta más a tus compañeros. Te inclinas por elegir el que cumple mejor los requisitos."
+   "tag": "Qué elegir",
+   "text": "Dos tipos de bolsa de papel son igual de resistentes: una cuesta dos mao menos por unidad y la otra les gusta más a los clientes habituales. Si tuvieras que elegir, darías prioridad a cuánto dinero se puede ahorrar al mes."
   },
   "occ-biz-tf-p3-g": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de preparar las muestras de prueba y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa el orden de rotación acordado antes."
+   "text": "Dos compañeros conocidos quieren ir a otra ciudad a elegir mercancía nueva y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Le das más importancia al orden que ya estaba previsto."
   },
   "occ-biz-tf-p4-g": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la feria de ventas y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te inclinas por elegir el día con el alquiler del sitio más bajo."
+   "tag": "Cómo elegir",
+   "text": "Dos proveedores pueden entregar a tiempo. Uno cobra cinco yuanes menos por caja y el otro es un conocido de siempre. Más que la amistad, te importa cuánto dinero de diferencia hay en un año."
   },
   "occ-biz-tf-m1-g": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas la lista de gastos, propone cambiar de método. Prefieres escuchar primero qué reparos tiene sobre el método original y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de programar las entregas de la temporada festiva. Más que comparar primero el efecto de las dos opciones, prefieres saber primero qué le importa a él."
   },
   "occ-biz-tf-m2-g": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién diseñará el embalaje, más que quién lo hace más rápido, te importa a quién le apetece más esta tarea."
+   "tag": "Qué importa más",
+   "text": "En el aniversario de la tienda quieres dar un regalito a los clientes de siempre. Los dos artículos cuestan lo mismo. Más que algo que se pueda usar todos los días, prefieres elegir algo con recuerdos compartidos."
   },
   "occ-biz-tf-m3-g": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar la jornada de puertas abiertas de la tienda, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te importa más que cada uno pueda hacer lo que quiere hacer."
+   "tag": "Una despedida",
+   "text": "Vas a darle un regalo de despedida a un compañero con el que trabajaste tres años. Prefieres regalarle la foto de grupo del primer día de apertura de la tienda como recuerdo, aunque un juego de cajas para guardar cosas se use más a menudo."
   },
   "occ-biz-tf-m4-g": {
-   "tag": "Un amigo se desahoga",
-   "text": "El expositor que eligió un viejo amigo llegó y resultó que no cabía. Quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a hablar de lo que más le duele y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Se canceló de improviso un pedido que un viejo amigo estuvo negociando durante un mes. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero qué es lo que más le duele y luego pensar qué hacer."
   },
   "occ-biz-jp-p1-g": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que exponer las muestras y tú decides cuándo. Te gusta fijarle primero una hora en el calendario."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que cambiar las etiquetas de precio de los estantes y cualquier día sirve. Prefieres reservar de antemano un momento para esto en el calendario."
   },
   "occ-biz-jp-p2-g": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para el encuentro con clientes y te gusta escribir de antemano qué hay que hacer en cada paso."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una actividad de apertura de la nueva tienda y hay tiempo de sobra. Sientes que enumerar primero los pasos de preparación hace que lo demás salga con más facilidad."
   },
   "occ-biz-jp-p3-g": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar la lista de precios del servicio con un compañero conocido; tiendes a decidir antes de empezar quién hace cada parte."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a poner juntos las etiquetas a la mercancía recién llegada y ambos conocen bien la tarea. Prefieres acordar primero cómo repartirse el trabajo antes de empezar."
   },
   "occ-biz-jp-p4-g": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras la sesión de prueba del producto nuevo, el equipo quiere reunirse; esperas elegir el lugar de encuentro antes de salir."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de artículos pequeños y medio día basta para verla. Te gusta pensar esta misma noche el orden general de la visita."
   },
   "occ-biz-jp-m1-g": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: fotografiar los productos. Prefieres cambiar el orden en cualquier momento según avance el trabajo."
+   "tag": "Orden para empezar",
+   "text": "Tienes que reorganizar la vitrina; hay varias partes que se pueden cambiar y da igual por cuál empezar. Prefieres ir viendo qué hacer después mientras vas cambiando las cosas."
   },
   "occ-biz-jp-m2-g": {
-   "tag": "Orden de pasos",
-   "text": "El catálogo de productos necesita varios ajustes sin un orden obligatorio. Prefieres ordenar los pasos mientras trabajas."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres dibujas una postal para tu tienda pequeña, sin fecha límite. Prefieres decidir cuándo ponerte manos a la obra según cómo te sientas ese día."
   },
   "occ-biz-jp-m3-g": {
    "tag": "Tiempo libre",
-   "text": "En medio del mercadillo pequeño hay una hora libre. Te gusta organizarla allí mismo según tu estado de ánimo."
+   "text": "La próxima semana participarás en una jornada de intercambio para emprendedores, con una hora libre en el medio. Prefieres dejar primero ese tiempo libre y decidir cuando estés en el lugar."
   },
   "occ-biz-jp-m4-g": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que ordenar las sugerencias de los clientes y da igual qué día. Prefieres dejar la hora concreta para decidirla ese mismo día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que organizar las bolsas de empaque y contar las muestras en exhibición, y da igual qué hagas primero. Prefieres esperar a mañana, cuando te pongas manos a la obra, para decidir el orden."
   },
   "occ-biz-ao-p1-g": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el pequeño mercado ya está decidido y tu compañero prefiere otro. Sigues pensando que tu elección es adecuada."
+   "tag": "Tras elegir",
+   "text": "Elegiste un mantel de color claro para la mesa de exhibición y un compañero conocido piensa que uno oscuro sería mejor. Sigues seguro de la elección que acabas de hacer."
   },
   "occ-biz-ao-p2-g": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para el encuentro de colaboración. Si no hay novedades, tiendes a seguir preparándolo todo en el lugar elegido."
+   "tag": "Un pequeño incidente",
+   "text": "En una reunión de colegas llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. Puedes seguir hablando del tema de hace un momento con tranquilidad."
   },
   "occ-biz-ao-p3-g": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para redactar la presentación de la tienda y funcionan igual de bien. Tras elegir uno, empiezas a trabajar según tu propio criterio."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca presentar solo el producto nuevo a una mesa de clientes. Estás seguro de que puedes hacer bien esto."
   },
   "occ-biz-ao-p4-g": {
-   "tag": "Escuchar otra opinión",
-   "text": "El registro de ventas que elegiste ya fue adoptado. Al oír que un compañero recién incorporado prefiere la otra versión, sigues confiando en tu propio criterio."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste poner el producto más vendido en la entrada, pero al final todos eligieron otra opción. Sigues confiando en el criterio que tuviste en aquel momento."
   },
   "occ-biz-ao-m1-g": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en la mesa redonda con clientes habituales ya fue aceptada. Al volver, vuelves a pensar si habría una opción más adecuada."
+   "tag": "Tras enviar el mensaje",
+   "text": "Recordaste en el grupo que vinieran a recoger las cajas de regalo reservadas y todos lo entendieron. Lo vuelves a leer, dándole vueltas a si alguna frase suena mal."
   },
   "occ-biz-ao-m2-g": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo exponer las muestras y tu viejo compañero menciona de pasada otro método. Vuelves a plantearte si elegiste bien."
+   "tag": "Tras decidir",
+   "text": "Piensas lanzar el producto nuevo el viernes por la noche y tu compañero de siempre dice que el sábado por la mañana también estaría bien. Al escucharlo decir eso, ya no estás tan seguro de tu decisión."
   },
   "occ-biz-ao-m3-g": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo preparar las muestras de prueba, aunque no haya novedades, quieres escuchar una vez más la opinión de tu compañero para quedarte tranquilo."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la imagen principal del folleto de tu tienda pequeña y estás bastante conforme. Quieres que otro compañero de siempre lo vea para confirmar si esa elección es la adecuada."
   },
   "occ-biz-ao-m4-g": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en una sesión para compartir experiencias de emprendimiento y la reacción del público fue buena. Al llegar a casa sigues pensando si otra forma de decirlo habría sido mejor."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir experiencias de tiendas pequeñas, después de tu presentación todos dijeron que lo habían entendido. Por la noche sigues recordando si alguna frase no quedó bien dicha."
   },
   "occ-biz-hc-p1-g": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar el plan de colaboración. Al darle las gracias, le dices directamente que te sentiste aliviado."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar el permiso del puesto que necesitabas ese día y sentiste alivio. Al dar las gracias, dices directamente cuánta gratitud sientes."
   },
   "occ-biz-hc-p2-g": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de diseñar el embalaje. Te gusta mucho el resultado y, al elogiarlo, dejas que note cuánto aprecias su esmero."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre escribió una tarjeta de agradecimiento dibujada a mano para los clientes de siempre y te encanta. Haces que note de inmediato cuánto te gusta."
   },
   "occ-biz-hc-p3-g": {
-   "tag": "Encontrar a un conocido",
-   "text": "En la feria comercial te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, expresas en voz alta la alegría del reencuentro."
+   "tag": "Cuánto tiempo",
+   "text": "En una feria de pedidos te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Le dices directamente lo feliz que estás de verlo."
   },
   "occ-biz-hc-p4-g": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su folleto promocional recibió elogios. Al felicitarlo, le dices sin rodeos lo contento que estás por él."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo recibió el primer pedido grande desde que abrió la tienda. Estás muy feliz por él y, al felicitarlo, expresas directamente esa alegría."
   },
   "occ-biz-hc-m1-g": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a elegir el expositor. Prefieres darle las gracias en un tono sereno."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a mover una caja de papel de empaque. Aprecias mucho el gesto, pero tu tono al dar las gracias es el de siempre."
   },
   "occ-biz-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo una excelente lista de tarifas. Sueles expresar tu aprecio con una frase breve de reconocimiento."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre convirtió un rincón sin uso en una zona de exhibición muy popular y lo admiras mucho. Al elogiarlo, sueles expresar esa admiración con cierta reserva."
   },
   "occ-biz-hc-m3-g": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a montar el escaparate. Para mostrarle tu cuidado, le dejas una taza de té caliente al alcance de la mano."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían poner un puesto juntos. Lo extrañas mucho, pero al ponerte en contacto con él lo expresas con cierta reserva."
   },
   "occ-biz-hc-m4-g": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de montar el escaparate y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo sueles ser más discreto."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo considerado que es el empaque de regalo que elegiste. Al escucharlo te pones muy feliz, pero tu tono al responder es casi el de siempre."
   },
   "occ-media-ei-p1-g": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros de tu equipo desde hace medio año la exposición de fotografía, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar una sesión de fotos en exteriores con dos compañeros conocidos. Prefieres charlar un rato con ellos para relajarte."
   },
   "occ-media-ei-p2-g": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca elegir la música de apertura, te resulta más fácil dar con ideas conversando de ida y vuelta con el compañero con quien llevas medio año trabajando."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a una nueva columna de viajes. Te gusta buscar inspiración mientras charlas con tu compañero."
   },
   "occ-media-ei-p3-g": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos de la proyección de obras, sientes que unirte a la conversación de varias personas que acabas de conocer te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una clase de fotografía. Sientes que charlar unas frases con conocidos en ese momento te renueva."
   },
   "occ-media-ei-p4-g": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver el guion de rodaje, te gusta aclarar tus ideas mientras charlas con dos compañeros conocidos de tu equipo."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta qué parte poner al principio del video para atraer más. Al charlar con él, te resulta más fácil ordenar tus ideas."
   },
   "occ-media-ei-m1-g": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en el encuentro con lectores, en el descanso del mediodía prefieres sentarte un rato a solas y en silencio."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana probándote la ropa para la sesión de fotos con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres descansar un rato en silencio a solas."
   },
   "occ-media-ei-m2-g": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre la portada de la obra; prefieres ordenar primero tus puntos por tu cuenta antes de reunirte con él."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el ritmo de la presentación que acabas de editar es rápido, sin prisa por la respuesta. Sueles darle vueltas a solas un rato antes de comentarlo con él."
   },
   "occ-media-ei-m3-g": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a montar juntos el fondo de rodaje. Quieres explorarlo primero por tu cuenta un rato y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer más interesante una entrevista. Te resulta más fácil dar con una buena solución cuando estás a solas."
   },
   "occ-media-ei-m4-g": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó un agradable desfile de moda y aún falta media hora para volver a casa. Prefieres dar un paseo tranquilo a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó una pequeña proyección y la pasaste muy bien charlando con conocidos. En ese momento, estar un rato a solas es lo que más te ayuda a recuperar energías."
   },
   "occ-media-sn-p1-g": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos del último encuentro con lectores, lo primero que piensas es qué habría pasado si hubieras estado allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, el público prefiere ver las escenas detrás de cámaras y rara vez ve la obra terminada. Lo primero que piensas es por qué todos tuvieron ese cambio."
   },
   "occ-media-sn-p2-g": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la sesión anterior de intercambio creativo, piensas primero dónde más podría usarse ese formato."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un amigo iluminar a la persona fotografiada con una lámpara de escritorio de su casa, lo primero que piensas es qué otros problemas podría resolver esta forma de hacerlo."
   },
   "occ-media-sn-p3-g": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las exposiciones de fotografía de años anteriores, te gusta contar primero qué tienen en común todas las ediciones y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "En un cortometraje sin diálogos aparecieron varios finales distintos en los comentarios. Lo primero que piensas es de qué otras formas se podría contar esta historia."
   },
   "occ-media-sn-p4-g": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo diseñar una portada, piensas primero en qué otros lugares podría usarse ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra un cine al aire libre. Te atraen más las historias que podrían haber ocurrido detrás de la foto."
   },
   "occ-media-sn-m1-g": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última proyección de obras, lo primero que te viene a la mente es una frase que escuchaste allí."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves la portada de una revista, lo que primero te atrae es la ropa de la persona."
   },
   "occ-media-sn-m2-g": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar la última sesión de visionado del programa, lo primero que te viene a la mente es una frase concreta que escuchaste allí."
+   "tag": "Recordar el momento",
+   "text": "Al hablar de la presentación de la semana pasada, lo primero que recuerdas es el momento en que cambió la iluminación del escenario."
   },
   "occ-media-sn-m3-g": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que ordenar las grabaciones de una entrevista, prefieres tomar como referencia un ejemplo ya terminado."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a poner subtítulos a un cortometraje. Más que escuchar primero por qué hay que hacerlo así, prefieres ver primero una demostración."
   },
   "occ-media-sn-m4-g": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el boceto del cartel. Primero miras cómo quedó cambiado uno de los detalles."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del cartel de la presentación. Lo primero en lo que te fijas es en de qué color quedó el título."
   },
   "occ-media-tf-p1-g": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas la presentación de un libro nuevo recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a pensar cómo manejar este asunto y luego hablar de cómo se siente."
+   "text": "Un buen amigo que conoces desde hace cinco años no encuentra en su teléfono el video que grabó durante todo un día. Quiere desahogarse y también escuchar consejos. Más que hablar primero de cómo se siente, prefieres ver primero con él si hay una copia de seguridad."
   },
   "occ-media-tf-p2-g": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos planes de sección sirven: uno cumple mejor los requisitos fijados de antemano y el otro gusta más a tus compañeros. Te inclinas por elegir el que cumple mejor los requisitos."
+   "tag": "Qué elegir",
+   "text": "Dos fragmentos de entrevista sirven: uno explica con más claridad y el otro le gusta más a la persona entrevistada. Si tuvieras que elegir, darías prioridad a qué fragmento se entiende con mayor facilidad."
   },
   "occ-media-tf-p3-g": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de hacer el tráiler y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa el orden de rotación acordado antes."
+   "text": "Dos compañeros conocidos quieren ir a entrevistar en persona a un cantante y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Le das más importancia al orden que ya estaba previsto."
   },
   "occ-media-tf-p4-g": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para el encuentro de intercambio de medios y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te inclinas por elegir el día con el alquiler del sitio más bajo."
+   "tag": "Cómo elegir",
+   "text": "Un amigo te pide ayuda para elegir un lugar de grabación. Ambos son gratis: en uno la luz es más estable y el otro tiene un significado especial para él. Te inclinas por elegir el lugar donde la luz es más estable."
   },
   "occ-media-tf-m1-g": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas las fotos de muestra, propone cambiar de método. Prefieres escuchar primero qué reparos tiene sobre el método original y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de elegir la ropa para la próxima sesión. Más que comparar primero el efecto de las dos opciones, prefieres saber primero qué le importa a él."
   },
   "occ-media-tf-m2-g": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién grabará el detrás de cámaras, más que quién lo hace más rápido, te importa a quién le apetece más esta tarea."
+   "tag": "Qué importa más",
+   "text": "Después de grabar una entrevista, dos finales sirven. Uno cuenta todo con más detalle y el otro expresa mejor cómo se siente la persona entrevistada. Te importa más si puede transmitir cómo se siente la persona entrevistada."
   },
   "occ-media-tf-m3-g": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una exposición de fotografía, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te importa más que cada uno pueda hacer lo que quiere hacer."
+   "tag": "Una despedida",
+   "text": "Vas a darle un regalo de despedida a un compañero con el que trabajaste tres años. Prefieres regalarle una recopilación de escenas detrás de cámaras grabadas entre todos como recuerdo, aunque unos audífonos se usen más a menudo."
   },
   "occ-media-tf-m4-g": {
-   "tag": "Un amigo se desahoga",
-   "text": "Eliminaron los créditos finales que un viejo amigo había editado con esmero. Quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a hablar de lo que más le duele y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Reemplazaron de improviso a un viejo amigo en una presentación para la que se preparó mucho tiempo. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero qué es lo que más le duele y luego pensar qué hacer."
   },
   "occ-media-jp-p1-g": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que elegir la música de apertura y tú decides cuándo. Te gusta fijarle primero una hora en el calendario."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que clasificar las fotos de la última sesión y cualquier día sirve. Prefieres reservar de antemano un momento para esto en el calendario."
   },
   "occ-media-jp-p2-g": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para la proyección de obras y te gusta escribir de antemano qué hay que hacer en cada paso."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una pequeña exposición de fotografía y hay tiempo de sobra. Sientes que enumerar primero los pasos de preparación hace que lo demás salga con más facilidad."
   },
   "occ-media-jp-p3-g": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar el guion de rodaje con un compañero conocido; tiendes a decidir antes de empezar quién hace cada parte."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a elegir juntos la música de fondo para el programa y ambos conocen bien la tarea. Prefieres acordar primero cómo repartirse el trabajo antes de empezar."
   },
   "occ-media-jp-p4-g": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras el encuentro con lectores, el equipo quiere reunirse; esperas elegir el lugar de encuentro antes de salir."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una exposición de diseño de moda y medio día basta para verla. Te gusta pensar esta misma noche el orden general de la visita."
   },
   "occ-media-jp-m1-g": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: montar el fondo de rodaje. Prefieres cambiar el orden en cualquier momento según avance el trabajo."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar los subtítulos de un video; hay varias partes que se pueden cambiar y da igual por cuál empezar. Prefieres ir viendo qué hacer después mientras vas cambiando las cosas."
   },
   "occ-media-jp-m2-g": {
-   "tag": "Orden de pasos",
-   "text": "La portada de la obra necesita varios ajustes sin un orden obligatorio. Prefieres ordenar los pasos mientras trabajas."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres editas un cortometraje de tu viaje, sin fecha límite. Prefieres decidir cuándo ponerte manos a la obra según cómo te sientas ese día."
   },
   "occ-media-jp-m3-g": {
    "tag": "Tiempo libre",
-   "text": "En medio del desfile de moda hay una hora libre. Te gusta organizarla allí mismo según tu estado de ánimo."
+   "text": "La próxima semana participarás en un encuentro de creadores, con una hora libre en el medio. Prefieres dejar primero ese tiempo libre y decidir cuando estés en el lugar."
   },
   "occ-media-jp-m4-g": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que diseñar una portada y da igual qué día. Prefieres dejar la hora concreta para decidirla ese mismo día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que devolver los accesorios de grabación y organizar la ropa, y da igual qué hagas primero. Prefieres esperar a mañana, cuando te pongas manos a la obra, para decidir el orden."
   },
   "occ-media-ao-p1-g": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el desfile de moda ya está decidido y tu compañero prefiere otro. Sigues pensando que tu elección es adecuada."
+   "tag": "Tras elegir",
+   "text": "Elegiste una foto en blanco y negro para la portada y un compañero conocido piensa que una a color sería mejor. Sigues seguro de la elección que acabas de hacer."
   },
   "occ-media-ao-p2-g": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para la sesión de intercambio creativo. Si no hay novedades, tiendes a seguir preparándolo todo en el lugar elegido."
+   "tag": "Un pequeño incidente",
+   "text": "En un encuentro con lectores llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. Puedes seguir hablando del tema de hace un momento con tranquilidad."
   },
   "occ-media-ao-p3-g": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para ordenar las grabaciones de una entrevista y funcionan igual de bien. Tras elegir uno, empiezas a trabajar según tu propio criterio."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca presentar solo una obra ante la cámara. Estás seguro de que puedes hacer bien esto."
   },
   "occ-media-ao-p4-g": {
-   "tag": "Escuchar otra opinión",
-   "text": "Las cartas de los lectores que elegiste ya fueron adoptadas. Al oír que un compañero recién incorporado prefiere la otra versión, sigues confiando en tu propio criterio."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste dejar las escenas detrás de cámaras para el final, pero al final todos eligieron otra opción. Sigues confiando en el criterio que tuviste en aquel momento."
   },
   "occ-media-ao-m1-g": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en la sesión de visionado del programa ya fue aceptada. Al volver, vuelves a pensar si habría una opción más adecuada."
+   "tag": "Tras enviar el mensaje",
+   "text": "Invitaste en el grupo a grabar juntos en exteriores la próxima semana y todos lo entendieron. Lo vuelves a leer, dándole vueltas a si alguna frase suena mal."
   },
   "occ-media-ao-m2-g": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo elegir la música de la cabecera y tu viejo compañero menciona de pasada otro método. Vuelves a plantearte si elegiste bien."
+   "tag": "Tras decidir",
+   "text": "Piensas abrir con un fragmento de música y tu compañero de siempre dice que empezar directamente con la entrevista también estaría bien. Al escucharlo decir eso, ya no estás tan seguro de tu decisión."
   },
   "occ-media-ao-m3-g": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo hacer el tráiler, aunque no haya novedades, quieres escuchar una vez más la opinión de tu compañero para quedarte tranquilo."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste el nombre de tu nueva columna y estás bastante conforme. Quieres que otro compañero de siempre lo vea para confirmar si esa elección es la adecuada."
   },
   "occ-media-ao-m4-g": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en la presentación de un libro nuevo y la reacción del público fue buena. Al llegar a casa sigues pensando si otra forma de decirlo habría sido mejor."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir obras, después de tu presentación todos dijeron que lo habían entendido. Por la noche sigues recordando si alguna frase no quedó bien dicha."
   },
   "occ-media-hc-p1-g": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar el boceto del cartel. Al darle las gracias, le dices directamente que te sentiste aliviado."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a recuperar una grabación que habías borrado por error y sentiste alivio. Al dar las gracias, dices directamente cuánta gratitud sientes."
   },
   "occ-media-hc-p2-g": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de grabar el detrás de cámaras. Te gusta mucho el resultado y, al elogiarlo, dejas que note cuánto aprecias su esmero."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre puso música a tu cortometraje y te encanta. Haces que note de inmediato cuánto te gusta."
   },
   "occ-media-hc-p3-g": {
-   "tag": "Encontrar a un conocido",
-   "text": "En el encuentro con medios te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, expresas en voz alta la alegría del reencuentro."
+   "tag": "Cuánto tiempo",
+   "text": "En una exposición de moda te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Le dices directamente lo feliz que estás de verlo."
   },
   "occ-media-hc-p4-g": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su plan de la sección recibió elogios. Al felicitarlo, le dices sin rodeos lo contento que estás por él."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo recibió por primera vez una invitación de una revista para una sesión de fotos. Estás muy feliz por él y, al felicitarlo, expresas directamente esa alegría."
   },
   "occ-media-hc-m1-g": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a elegir la imagen final. Prefieres darle las gracias en un tono sereno."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a subir la ropa al auto. Aprecias mucho el gesto, pero tu tono al dar las gracias es el de siempre."
   },
   "occ-media-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo unas excelentes fotos de muestra. Sueles expresar tu aprecio con una frase breve de reconocimiento."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre grabó una escena nocturna con mucho ambiente usando un teléfono y lo admiras mucho. Al elogiarlo, sueles expresar esa admiración con cierta reserva."
   },
   "occ-media-hc-m3-g": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a redactar la presentación del programa. Para mostrarle tu cuidado, le dejas una taza de té caliente al alcance de la mano."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían grabar programas juntos. Lo extrañas mucho, pero al ponerte en contacto con él lo expresas con cierta reserva."
   },
   "occ-media-hc-m4-g": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de redactar la presentación del programa y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo sueles ser más discreto."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo natural que es el retrato que tomaste. Al escucharlo te pones muy feliz, pero tu tono al responder es casi el de siempre."
   },
   "occ-ops-ei-p1-g": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros de tu equipo desde hace medio año la actividad promocional presencial, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar una promoción fuera de la tienda con dos compañeros conocidos. Prefieres charlar un rato con ellos para relajarte."
   },
   "occ-ops-ei-p2-g": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca hacer las fotos promocionales, te resulta más fácil dar con ideas conversando de ida y vuelta con el compañero con quien llevas medio año trabajando."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a un grupo de miembros. Te gusta buscar inspiración mientras charlas con tu compañero."
   },
   "occ-ops-ei-p3-g": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos del encuentro con clientes, sientes que unirte a la conversación de varias personas que acabas de conocer te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de la presentación de un producto nuevo. Sientes que charlar unas frases con conocidos en ese momento te renueva."
   },
   "occ-ops-ei-p4-g": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver la presentación de la actividad, te gusta aclarar tus ideas mientras charlas con dos compañeros conocidos de tu equipo."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta cómo escribir el comienzo de una invitación para que suene más cercano. Al charlar con él, te resulta más fácil ordenar tus ideas."
   },
   "occ-ops-ei-m1-g": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en la sesión de prueba del producto nuevo, en el descanso del mediodía prefieres sentarte un rato a solas y en silencio."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana respondiendo mensajes de clientes con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres descansar un rato en silencio a solas."
   },
   "occ-ops-ei-m2-g": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre el cartel promocional; prefieres ordenar primero tus puntos por tu cuenta antes de reunirte con él."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si la nueva página de registro es fácil de usar, sin prisa por la respuesta. Sueles darle vueltas a solas un rato antes de comentarlo con él."
   },
   "occ-ops-ei-m3-g": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a preparar juntos los artículos de exposición. Quieres explorarlo primero por tu cuenta un rato y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que quienes pasan por ahí quieran detenerse a mirar. Te resulta más fácil dar con una buena solución cuando estás a solas."
   },
   "occ-ops-ei-m4-g": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó un agradable encuentro con los miembros y aún falta media hora para volver a casa. Prefieres dar un paseo tranquilo a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó la actividad de agradecimiento a los clientes y la pasaste muy bien charlando con conocidos. En ese momento, estar un rato a solas es lo que más te ayuda a recuperar energías."
   },
   "occ-ops-sn-p1-g": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos de la última sesión de prueba de productos nuevos, lo primero que piensas es qué habría pasado si hubieras estado allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, quienes se inscriben prefieren las sesiones de la noche y las del día rara vez se llenan. Lo primero que piensas es por qué todos tuvieron ese cambio."
   },
   "occ-ops-sn-p2-g": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la sesión anterior de presentación del producto, piensas primero dónde más podría usarse ese formato."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero imprimir las preguntas frecuentes en el reverso del recibo de recogida, lo primero que piensas es qué otros problemas podría resolver esta forma de hacerlo."
   },
   "occ-ops-sn-p3-g": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las actividades promocionales presenciales de años anteriores, te gusta contar primero qué tienen en común todas las ediciones y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "Últimamente mucha gente compra el mismo producto para regalarlo. Lo primero que piensas es en qué otras ocasiones alguien querría regalar esto."
   },
   "occ-ops-sn-p4-g": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo redactar una invitación, piensas primero en qué otros lugares podría usarse ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra una vieja tienda departamental. Te atraen más las historias que podrían haber ocurrido detrás de la foto."
   },
   "occ-ops-sn-m1-g": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar el último encuentro con clientes, lo primero que te viene a la mente es una frase que escuchaste allí."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves un formulario de registro para una actividad, lo que primero te atrae es en qué horarios hay más inscritos."
   },
   "occ-ops-sn-m2-g": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar la última jornada de puertas abiertas de la tienda, lo primero que te viene a la mente es una frase concreta que escuchaste allí."
+   "tag": "Recordar el momento",
+   "text": "Al recordar la última vez que pusiste un stand, lo primero que recuerdas es el producto que estaba colocado al frente en aquel momento."
   },
   "occ-ops-sn-m3-g": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que hacer el cartel de una actividad, prefieres tomar como referencia un ejemplo ya terminado."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a grabar un video de presentación de un producto. Más que escuchar primero por qué hay que hacerlo así, prefieres ver primero una demostración."
   },
   "occ-ops-sn-m4-g": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el catálogo de productos. Primero miras cómo quedó cambiado uno de los detalles."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del cartel promocional. Lo primero en lo que te fijas es en a dónde se movió el precio."
   },
   "occ-ops-tf-p1-g": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas una recepción de agradecimiento para clientes recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a pensar cómo manejar este asunto y luego hablar de cómo se siente."
+   "text": "Todavía se inscribieron pocas personas en la actividad que un buen amigo que conoces desde hace cinco años preparó con mucho cuidado. Quiere desahogarse y también escuchar consejos. Más que hablar primero de cómo se siente, prefieres pensar primero con él dónde más se pueden enviar invitaciones."
   },
   "occ-ops-tf-p2-g": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos listas de premios sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros. Te inclinas por elegir la que cumple mejor los requisitos."
+   "tag": "Qué elegir",
+   "text": "Dos stands cuestan lo mismo: por uno pasa más gente y el otro está decorado de una forma que les gusta más a tus compañeros. Si tuvieras que elegir, darías prioridad a cuánta gente puede ver el stand."
   },
   "occ-ops-tf-p3-g": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de ordenar las sugerencias de los usuarios y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa el orden de rotación acordado antes."
+   "text": "Dos compañeros conocidos quieren representar al equipo en una feria y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Le das más importancia al orden que ya estaba previsto."
   },
   "occ-ops-tf-p4-g": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la sesión para compartir experiencias de marketing y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te inclinas por elegir el día con el alquiler del sitio más bajo."
+   "tag": "Cómo elegir",
+   "text": "Queda un solo regalo de la actividad y dos clientes habituales lo quieren. Uno se inscribió antes y el otro vino especialmente desde muy lejos. Te importa más quién se inscribió primero."
   },
   "occ-ops-tf-m1-g": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas los textos promocionales, propone cambiar de método. Prefieres escuchar primero qué reparos tiene sobre el método original y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de recoger las opiniones de los clientes de siempre. Más que comparar primero el efecto de las dos opciones, prefieres saber primero qué le importa a él."
   },
   "occ-ops-tf-m2-g": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién diseñará las entradas, más que quién lo hace más rápido, te importa a quién le apetece más esta tarea."
+   "tag": "Qué importa más",
+   "text": "Dos descuentos les convienen igual a los clientes. Con uno, el pago es más rápido; al otro, los clientes de siempre están más acostumbrados. Te importa más si a los clientes de siempre les resulta fácil de usar."
   },
   "occ-ops-tf-m3-g": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una actividad promocional presencial, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te importa más que cada uno pueda hacer lo que quiere hacer."
+   "tag": "Una despedida",
+   "text": "Vas a darle un regalo de despedida a un compañero con el que trabajaste tres años. Prefieres regalarle una bolsa de tela impresa con la foto de grupo del primer puesto que pusieron como recuerdo, aunque una batería externa se use más a menudo."
   },
   "occ-ops-tf-m4-g": {
-   "tag": "Un amigo se desahoga",
-   "text": "Un viejo amigo montó la mesa de registro según el plan original y de repente le pidieron cambiarla de sitio. Quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a hablar de lo que más le duele y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Un cliente al que un viejo amigo siguió durante mucho tiempo al final eligió otra empresa. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero qué es lo que más le duele y luego pensar qué hacer."
   },
   "occ-ops-jp-p1-g": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que hacer las fotos promocionales y tú decides cuándo. Te gusta fijarle primero una hora en el calendario."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que organizar los mensajes de clientes del mes pasado y cualquier día sirve. Prefieres reservar de antemano un momento para esto en el calendario."
   },
   "occ-ops-jp-p2-g": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para el encuentro con clientes y te gusta escribir de antemano qué hay que hacer en cada paso."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una jornada de experiencias de fin de semana y hay tiempo de sobra. Sientes que enumerar primero los pasos de preparación hace que lo demás salga con más facilidad."
   },
   "occ-ops-jp-p3-g": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar la presentación de la actividad con un compañero conocido; tiendes a decidir antes de empezar quién hace cada parte."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a preparar juntos los recuerdos para los invitados y ambos conocen bien la tarea. Prefieres acordar primero cómo repartirse el trabajo antes de empezar."
   },
   "occ-ops-jp-p4-g": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras la sesión de prueba del producto nuevo, el equipo quiere reunirse; esperas elegir el lugar de encuentro antes de salir."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de productos de venta al por menor y medio día basta para verla. Te gusta pensar esta misma noche el orden general de la visita."
   },
   "occ-ops-jp-m1-g": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: preparar los artículos de exposición. Prefieres cambiar el orden en cualquier momento según avance el trabajo."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar el texto de presentación de un producto nuevo; hay varias partes que se pueden cambiar y da igual por cuál empezar. Prefieres ir viendo qué hacer después mientras vas cambiando las cosas."
   },
   "occ-ops-jp-m2-g": {
-   "tag": "Orden de pasos",
-   "text": "El cartel promocional necesita varios ajustes sin un orden obligatorio. Prefieres ordenar los pasos mientras trabajas."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres grabas una recomendación de algo que te gusta, sin fecha límite. Prefieres decidir cuándo ponerte manos a la obra según cómo te sientas ese día."
   },
   "occ-ops-jp-m3-g": {
    "tag": "Tiempo libre",
-   "text": "En medio del encuentro con los miembros hay una hora libre. Te gusta organizarla allí mismo según tu estado de ánimo."
+   "text": "La próxima semana participarás en un encuentro de marketing, con una hora libre en el medio. Prefieres dejar primero ese tiempo libre y decidir cuando estés en el lugar."
   },
   "occ-ops-jp-m4-g": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que redactar una invitación y da igual qué día. Prefieres dejar la hora concreta para decidirla ese mismo día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que organizar los accesorios de la actividad y contar los regalos que quedan, y da igual qué hagas primero. Prefieres esperar a mañana, cuando te pongas manos a la obra, para decidir el orden."
   },
   "occ-ops-ao-p1-g": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el encuentro de intercambio de miembros ya está decidido y tu compañero prefiere otro. Sigues pensando que tu elección es adecuada."
+   "tag": "Tras elegir",
+   "text": "Elegiste hacer la degustación el domingo por la tarde y un compañero conocido piensa que el sábado por la mañana sería mejor. Sigues seguro de la elección que acabas de hacer."
   },
   "occ-ops-ao-p2-g": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para la sesión de presentación del producto. Si no hay novedades, tiendes a seguir preparándolo todo en el lugar elegido."
+   "tag": "Un pequeño incidente",
+   "text": "En el lanzamiento de un producto nuevo llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. Puedes seguir hablando del tema de hace un momento con tranquilidad."
   },
   "occ-ops-ao-p3-g": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para hacer el cartel de una actividad y funcionan igual de bien. Tras elegir uno, empiezas a trabajar según tu propio criterio."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca mostrar solo el producto a los clientes en el stand. Estás seguro de que puedes hacer bien esto."
   },
   "occ-ops-ao-p4-g": {
-   "tag": "Escuchar otra opinión",
-   "text": "El formulario de inscripción que elegiste ya fue adoptado. Al oír que un compañero recién incorporado prefiere la otra versión, sigues confiando en tu propio criterio."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste poner el sorteo al principio de la actividad, pero al final todos eligieron otra opción. Sigues confiando en el criterio que tuviste en aquel momento."
   },
   "occ-ops-ao-m1-g": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en la jornada de puertas abiertas de la tienda ya fue aceptada. Al volver, vuelves a pensar si habría una opción más adecuada."
+   "tag": "Tras enviar el mensaje",
+   "text": "Pediste en el grupo que confirmaran el turno del fin de semana y todos lo entendieron. Lo vuelves a leer, dándole vueltas a si alguna frase suena mal."
   },
   "occ-ops-ao-m2-g": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo hacer las fotos promocionales y tu viejo compañero menciona de pasada otro método. Vuelves a plantearte si elegiste bien."
+   "tag": "Tras decidir",
+   "text": "Piensas presentar el producto con fotos y tu compañero de siempre dice que grabar un cortometraje también estaría bien. Al escucharlo decir eso, ya no estás tan seguro de tu decisión."
   },
   "occ-ops-ao-m3-g": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo ordenar las sugerencias de los usuarios, aunque no haya novedades, quieres escuchar una vez más la opinión de tu compañero para quedarte tranquilo."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la imagen de fondo de la página de registro de la actividad y estás bastante conforme. Quieres que otro compañero de siempre lo vea para confirmar si esa elección es la adecuada."
   },
   "occ-ops-ao-m4-g": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en una recepción de agradecimiento para clientes y la reacción del público fue buena. Al llegar a casa sigues pensando si otra forma de decirlo habría sido mejor."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir experiencias de ventas, después de tu presentación todos dijeron que lo habían entendido. Por la noche sigues recordando si alguna frase no quedó bien dicha."
   },
   "occ-ops-hc-p1-g": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar el catálogo de productos. Al darle las gracias, le dices directamente que te sentiste aliviado."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar la credencial de trabajo que habías olvidado en el stand y sentiste alivio. Al dar las gracias, dices directamente cuánta gratitud sientes."
   },
   "occ-ops-hc-p2-g": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de diseñar las entradas. Te gusta mucho el resultado y, al elogiarlo, dejas que note cuánto aprecias su esmero."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre dibujó una tarjetita para cada tipo de regalo y te encanta. Haces que note de inmediato cuánto te gusta."
   },
   "occ-ops-hc-p3-g": {
-   "tag": "Encontrar a un conocido",
-   "text": "En la sesión de intercambio de marketing te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, expresas en voz alta la alegría del reencuentro."
+   "tag": "Cuánto tiempo",
+   "text": "En una feria del sector te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Le dices directamente lo feliz que estás de verlo."
   },
   "occ-ops-hc-p4-g": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su lista de premios recibió elogios. Al felicitarlo, le dices sin rodeos lo contento que estás por él."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo consiguió su primer pedido desde que entró a trabajar. Estás muy feliz por él y, al felicitarlo, expresas directamente esa alegría."
   },
   "occ-ops-hc-m1-g": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a montar la mesa de registro. Prefieres darle las gracias en un tono sereno."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a empacar un lote de muestras. Aprecias mucho el gesto, pero tu tono al dar las gracias es el de siempre."
   },
   "occ-ops-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo un excelente texto promocional. Sueles expresar tu aprecio con una frase breve de reconocimiento."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó en una frase un descuento complicado y lo admiras mucho. Al elogiarlo, sueles expresar esa admiración con cierta reserva."
   },
   "occ-ops-hc-m3-g": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a diseñar los recuerdos. Para mostrarle tu cuidado, le dejas una taza de té caliente al alcance de la mano."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían ir juntos a ferias. Lo extrañas mucho, pero al ponerte en contacto con él lo expresas con cierta reserva."
   },
   "occ-ops-hc-m4-g": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de diseñar los recuerdos y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo sueles ser más discreto."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo animado que presentaste el producto. Al escucharlo te pones muy feliz, pero tu tono al responder es casi el de siempre."
   },
   "occ-eng-ei-p1-g": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros de tu equipo desde hace medio año la presentación de muestras, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar una exhibición de muestras con dos compañeros conocidos. Prefieres charlar un rato con ellos para relajarte."
   },
   "occ-eng-ei-p2-g": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca montar la zona de muestras, te resulta más fácil dar con ideas conversando de ida y vuelta con el compañero con quien llevas medio año trabajando."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a un grupo de interés de la fábrica. Te gusta buscar inspiración mientras charlas con tu compañero."
   },
   "occ-eng-ei-p3-g": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos de la jornada de puertas abiertas de la fábrica, sientes que unirte a la conversación de varias personas que acabas de conocer te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una charla sobre procesos de fabricación. Sientes que charlar unas frases con conocidos en ese momento te renueva."
   },
   "occ-eng-ei-p4-g": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver el plano de diseño, te gusta aclarar tus ideas mientras charlas con dos compañeros conocidos de tu equipo."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta cómo ordenar la zona de exhibición de muestras para que sea más cómoda de visitar. Al charlar con él, te resulta más fácil ordenar tus ideas."
   },
   "occ-eng-ei-m1-g": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en el encuentro de diseño, en el descanso del mediodía prefieres sentarte un rato a solas y en silencio."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana fotografiando las muestras terminadas con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres descansar un rato en silencio a solas."
   },
   "occ-eng-ei-m2-g": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre el registro de obra; prefieres ordenar primero tus puntos por tu cuenta antes de reunirte con él."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el nuevo mapa de la ruta de visita se entiende, sin prisa por la respuesta. Sueles darle vueltas a solas un rato antes de comentarlo con él."
   },
   "occ-eng-ei-m3-g": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a grabar juntos el vídeo de presentación del proceso. Quieres explorarlo primero por tu cuenta un rato y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que los visitantes encuentren más fácil la sala de exposiciones. Te resulta más fácil dar con una buena solución cuando estás a solas."
   },
   "occ-eng-ei-m4-g": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó una agradable sesión de intercambio de experiencia en obra y aún falta media hora para volver a casa. Prefieres dar un paseo tranquilo a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó la fiesta del taller y la pasaste muy bien charlando con conocidos. En ese momento, estar un rato a solas es lo que más te ayuda a recuperar energías."
   },
   "occ-eng-sn-p1-g": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos del último encuentro de intercambio de diseño, lo primero que piensas es qué habría pasado si hubieras estado allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, quienes visitan la fábrica prefieren ver el proceso real de fabricación y rara vez van a ver la exhibición de productos terminados. Lo primero que piensas es por qué todos tuvieron ese cambio."
   },
   "occ-eng-sn-p2-g": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la charla anterior sobre el proceso, piensas primero dónde más podría usarse ese formato."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero clasificar las herramientas con etiquetas de colores diferentes, lo primero que piensas es qué otros problemas podría resolver esta forma de hacerlo."
   },
   "occ-eng-sn-p3-g": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las exposiciones de muestras de años anteriores, te gusta contar primero qué tienen en común todas las ediciones y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "En distintos barrios ves varios edificios que dejan vacía la planta baja y lo primero que te preguntas es para qué más se podrían usar esos espacios."
   },
   "occ-eng-sn-p4-g": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo ordenar la ruta de visita, piensas primero en qué otros lugares podría usarse ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra una vieja nave de fábrica. Te atraen más las historias que podrían haber ocurrido detrás de la foto."
   },
   "occ-eng-sn-m1-g": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última jornada de puertas abiertas de la fábrica, lo primero que te viene a la mente es una frase que escuchaste allí."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves la maqueta de un puente, lo que primero te atrae es la forma de los pilares."
   },
   "occ-eng-sn-m2-g": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar la última formación de recién llegados, lo primero que te viene a la mente es una frase concreta que escuchaste allí."
+   "tag": "Recordar el momento",
+   "text": "Al hablar de la primera visita a una fábrica, lo primero que recuerdas es cómo se veía una pieza recién hecha."
   },
   "occ-eng-sn-m3-g": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que redactar el texto de la exposición, prefieres tomar como referencia un ejemplo ya terminado."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a hacer una maqueta de una casa con cartón. Más que escuchar primero por qué hay que hacerlo así, prefieres ver primero una demostración."
   },
   "occ-eng-sn-m4-g": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó la foto de la muestra. Primero miras cómo quedó cambiado uno de los detalles."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del plano del edificio de oficinas. Lo primero en lo que te fijas es en a qué lado se cambió la sala de reuniones."
   },
   "occ-eng-tf-p1-g": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas una sesión informativa del proyecto recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a pensar cómo manejar este asunto y luego hablar de cómo se siente."
+   "text": "La maqueta arquitectónica que un buen amigo que conoces desde hace cinco años hizo trasnochando se aplastó en el camino. Quiere desahogarse y también escuchar consejos. Más que hablar primero de cómo se siente, prefieres ver primero con él qué partes todavía se pueden reparar."
   },
   "occ-eng-tf-p2-g": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos tablas de avance del proyecto sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros. Te inclinas por elegir la que cumple mejor los requisitos."
+   "tag": "Qué elegir",
+   "text": "Dos empaques protegen igual: uno ahorra más material y el otro les parece más bonito a los clientes. Si tuvieras que elegir, darías prioridad a cuál usa menos material."
   },
   "occ-eng-tf-p3-g": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de elegir las piezas para exponer y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa el orden de rotación acordado antes."
+   "text": "Dos compañeros conocidos quieren visitar una fábrica nueva en otra ciudad y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Le das más importancia al orden que ya estaba previsto."
   },
   "occ-eng-tf-p4-g": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la demostración de equipos y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te inclinas por elegir el día con el alquiler del sitio más bajo."
+   "tag": "Cómo elegir",
+   "text": "Solo hay un lugar en el stand para poner una maqueta. Una muestra con claridad la estructura interna y la otra es la obra favorita de todo el grupo. Te importa más si el público puede entender la estructura."
   },
   "occ-eng-tf-m1-g": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas las presentaciones de equipos, propone cambiar de método. Prefieres escuchar primero qué reparos tiene sobre el método original y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de clasificar los planos viejos. Más que comparar primero el efecto de las dos opciones, prefieres saber primero qué le importa a él."
   },
   "occ-eng-tf-m2-g": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién hará el esquema, más que quién lo hace más rápido, te importa a quién le apetece más esta tarea."
+   "tag": "Qué importa más",
+   "text": "Se va a pintar de nuevo la vieja nave de la fábrica. Las dos pinturas duran lo mismo: el color nuevo es un poco más barato y el viejo les resulta muy familiar a todos. Te importa más lo que todos sienten por el color viejo."
   },
   "occ-eng-tf-m3-g": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una exposición de muestras, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te importa más que cada uno pueda hacer lo que quiere hacer."
+   "tag": "Una despedida",
+   "text": "Vas a darle un regalo de despedida a un compañero con el que trabajaste tres años. Prefieres regalarle una maqueta de la nave de la fábrica hecha entre todos como recuerdo, aunque un juego de herramientas se use más a menudo."
   },
   "occ-eng-tf-m4-g": {
-   "tag": "Un amigo se desahoga",
-   "text": "No aparecen las fotos del proyecto que un viejo amigo había ordenado. Quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a hablar de lo que más le duele y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "La muestra que un viejo amigo preparó durante mucho tiempo no fue seleccionada para la exposición. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero qué es lo que más le duele y luego pensar qué hacer."
   },
   "occ-eng-jp-p1-g": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que montar la zona de muestras y tú decides cuándo. Te gusta fijarle primero una hora en el calendario."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que guardar las muestras viejas en cajas y cualquier día sirve. Prefieres reservar de antemano un momento para esto en el calendario."
   },
   "occ-eng-jp-p2-g": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para la jornada de puertas abiertas de la fábrica y te gusta escribir de antemano qué hay que hacer en cada paso."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una jornada de puertas abiertas para las familias y hay tiempo de sobra. Sientes que enumerar primero los pasos de preparación hace que lo demás salga con más facilidad."
   },
   "occ-eng-jp-p3-g": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar el plano de diseño con un compañero conocido; tiendes a decidir antes de empezar quién hace cada parte."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a organizar juntos las fotos del proyecto y ambos conocen bien la tarea. Prefieres acordar primero cómo repartirse el trabajo antes de empezar."
   },
   "occ-eng-jp-p4-g": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras el encuentro de diseño, el equipo quiere reunirse; esperas elegir el lugar de encuentro antes de salir."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una exposición de maquetas arquitectónicas y medio día basta para verla. Te gusta pensar esta misma noche el orden general de la visita."
   },
   "occ-eng-jp-m1-g": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: grabar el vídeo de presentación del proceso. Prefieres cambiar el orden en cualquier momento según avance el trabajo."
+   "tag": "Orden para empezar",
+   "text": "Tienes que ajustar la disposición de la vitrina de muestras; hay varias partes que se pueden cambiar y da igual por cuál empezar. Prefieres ir viendo qué hacer después mientras vas cambiando las cosas."
   },
   "occ-eng-jp-m2-g": {
-   "tag": "Orden de pasos",
-   "text": "El registro de obra necesita varios ajustes sin un orden obligatorio. Prefieres ordenar los pasos mientras trabajas."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres te haces un portalápices de madera, sin fecha límite. Prefieres decidir cuándo ponerte manos a la obra según cómo te sientas ese día."
   },
   "occ-eng-jp-m3-g": {
    "tag": "Tiempo libre",
-   "text": "En medio de la sesión de intercambio de experiencia en obra hay una hora libre. Te gusta organizarla allí mismo según tu estado de ánimo."
+   "text": "La próxima semana participarás en un encuentro del sector manufacturero, con una hora libre en el medio. Prefieres dejar primero ese tiempo libre y decidir cuando estés en el lugar."
   },
   "occ-eng-jp-m4-g": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que ordenar la ruta de visita y da igual qué día. Prefieres dejar la hora concreta para decidirla ese mismo día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que organizar el armario de herramientas y poner etiquetas a las muestras, y da igual qué hagas primero. Prefieres esperar a mañana, cuando te pongas manos a la obra, para decidir el orden."
   },
   "occ-eng-ao-p1-g": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para la sesión para compartir experiencias de construcción ya está decidido y tu compañero prefiere otro. Sigues pensando que tu elección es adecuada."
+   "tag": "Tras elegir",
+   "text": "Elegiste una base de madera para la maqueta y un compañero conocido piensa que una de metal sería mejor. Sigues seguro de la elección que acabas de hacer."
   },
   "occ-eng-ao-p2-g": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para la charla sobre el proceso. Si no hay novedades, tiendes a seguir preparándolo todo en el lugar elegido."
+   "tag": "Un pequeño incidente",
+   "text": "En una comida del proyecto llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. Puedes seguir hablando del tema de hace un momento con tranquilidad."
   },
   "occ-eng-ao-p3-g": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para redactar el texto de la exposición y funcionan igual de bien. Tras elegir uno, empiezas a trabajar según tu propio criterio."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca presentar solo el proceso de producción a los visitantes. Estás seguro de que puedes hacer bien esto."
   },
   "occ-eng-ao-p4-g": {
-   "tag": "Escuchar otra opinión",
-   "text": "El plano del recinto que elegiste ya fue adoptado. Al oír que un compañero recién incorporado prefiere la otra versión, sigues confiando en tu propio criterio."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste colgar fotos de la vieja nave de la fábrica en el vestíbulo, pero al final todos eligieron otra opción. Sigues confiando en el criterio que tuviste en aquel momento."
   },
   "occ-eng-ao-m1-g": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en la formación de recién llegados ya fue aceptada. Al volver, vuelves a pensar si habría una opción más adecuada."
+   "tag": "Tras enviar el mensaje",
+   "text": "Avisaste en el grupo la hora de encuentro para la visita y todos lo entendieron. Lo vuelves a leer, dándole vueltas a si alguna frase suena mal."
   },
   "occ-eng-ao-m2-g": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo montar la zona de muestras y tu viejo compañero menciona de pasada otro método. Vuelves a plantearte si elegiste bien."
+   "tag": "Tras decidir",
+   "text": "Piensas explicar el proceso de fabricación con objetos reales y tu compañero de siempre dice que mostrar un cortometraje también estaría bien. Al escucharlo decir eso, ya no estás tan seguro de tu decisión."
   },
   "occ-eng-ao-m3-g": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo elegir las piezas expuestas, aunque no haya novedades, quieres escuchar una vez más la opinión de tu compañero para quedarte tranquilo."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la tipografía para el letrero explicativo del stand y estás bastante conforme. Quieres que otro compañero de siempre lo vea para confirmar si esa elección es la adecuada."
   },
   "occ-eng-ao-m4-g": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en una sesión informativa del proyecto y la reacción del público fue buena. Al llegar a casa sigues pensando si otra forma de decirlo habría sido mejor."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir experiencias del proyecto, después de tu presentación todos dijeron que lo habían entendido. Por la noche sigues recordando si alguna frase no quedó bien dicha."
   },
   "occ-eng-hc-p1-g": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar la foto de la muestra. Al darle las gracias, le dices directamente que te sentiste aliviado."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar los planos que necesitabas con urgencia y sentiste alivio. Al dar las gracias, dices directamente cuánta gratitud sientes."
   },
   "occ-eng-hc-p2-g": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de hacer el esquema. Te gusta mucho el resultado y, al elogiarlo, dejas que note cuánto aprecias su esmero."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre hizo un pequeño adorno de escritorio con madera de desecho y te encanta. Haces que note de inmediato cuánto te gusta."
   },
   "occ-eng-hc-p3-g": {
-   "tag": "Encontrar a un conocido",
-   "text": "En la demostración de equipos te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, expresas en voz alta la alegría del reencuentro."
+   "tag": "Cuánto tiempo",
+   "text": "En una feria de equipos te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Le dices directamente lo feliz que estás de verlo."
   },
   "occ-eng-hc-p4-g": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su cronograma del proyecto recibió elogios. Al felicitarlo, le dices sin rodeos lo contento que estás por él."
+   "tag": "Una buena noticia",
+   "text": "La primera pieza que diseñó solo un compañero con el que llevas medio año en el mismo equipo pasó la inspección. Estás muy feliz por él y, al felicitarlo, expresas directamente esa alegría."
   },
   "occ-eng-hc-m1-g": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a ordenar las fotos del proyecto. Prefieres darle las gracias en un tono sereno."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a mover una caja de materiales para maquetas. Aprecias mucho el gesto, pero tu tono al dar las gracias es el de siempre."
   },
   "occ-eng-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo una excelente presentación de los equipos. Sueles expresar tu aprecio con una frase breve de reconocimiento."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó una estructura complicada con un solo boceto y lo admiras mucho. Al elogiarlo, sueles expresar esa admiración con cierta reserva."
   },
   "occ-eng-hc-m3-g": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a diseñar el stand. Para mostrarle tu cuidado, le dejas una taza de té caliente al alcance de la mano."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían ir juntos a la obra a ver el avance. Lo extrañas mucho, pero al ponerte en contacto con él lo expresas con cierta reserva."
   },
   "occ-eng-hc-m4-g": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de diseñar el stand y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo sueles ser más discreto."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo práctico que es el estante de exhibición que diseñaste. Al escucharlo te pones muy feliz, pero tu tono al responder es casi el de siempre."
   },
   "occ-service-ei-p1-g": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros de tu equipo desde hace medio año la formación de servicio, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar el registro de un grupo de viaje con dos compañeros conocidos. Prefieres charlar un rato con ellos para relajarte."
   },
   "occ-service-ei-p2-g": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca montar el mostrador de recepción, te resulta más fácil dar con ideas conversando de ida y vuelta con el compañero con quien llevas medio año trabajando."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre al coro de los empleados. Te gusta buscar inspiración mientras charlas con tu compañero."
   },
   "occ-service-ei-p3-g": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos del encuentro de recién llegados, sientes que unirte a la conversación de varias personas que acabas de conocer te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una capacitación de servicio. Sientes que charlar unas frases con conocidos en ese momento te renueva."
   },
   "occ-service-ei-p4-g": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver el manual de servicio, te gusta aclarar tus ideas mientras charlas con dos compañeros conocidos de tu equipo."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta dónde conviene poner el mapa de la ciudad en el vestíbulo del hotel. Al charlar con él, te resulta más fácil ordenar tus ideas."
   },
   "occ-service-ei-m1-g": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en la mesa redonda de viajeros, en el descanso del mediodía prefieres sentarte un rato a solas y en silencio."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana presentando los lugares de interés cercanos a los turistas con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres descansar un rato en silencio a solas."
   },
   "occ-service-ei-m2-g": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre la guía de estancia; prefieres ordenar primero tus puntos por tu cuenta antes de reunirte con él."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si esta guía de registro explica con claridad la hora del desayuno, sin prisa por la respuesta. Sueles darle vueltas a solas un rato antes de comentarlo con él."
   },
   "occ-service-ei-m3-g": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a ordenar juntos las sugerencias de los viajeros. Quieres explorarlo primero por tu cuenta un rato y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que los viajeros que vienen por primera vez encuentren más fácil el punto de recogida. Te resulta más fácil dar con una buena solución cuando estás a solas."
   },
   "occ-service-ei-m4-g": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó una agradable jornada de puertas abiertas del hotel y aún falta media hora para volver a casa. Prefieres dar un paseo tranquilo a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó una comida con compañeros y la pasaste muy bien charlando con conocidos. En ese momento, estar un rato a solas es lo que más te ayuda a recuperar energías."
   },
   "occ-service-sn-p1-g": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos del último coloquio de viajeros, lo primero que piensas es qué habría pasado si hubieras estado allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente, los huéspedes prefieren buscar restaurantes por su cuenta y rara vez vienen a preguntar a la recepción. Lo primero que piensas es por qué todos tuvieron ese cambio."
   },
   "occ-service-sn-p2-g": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la fiesta anterior de agradecimiento a huéspedes, piensas primero dónde más podría usarse ese formato."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero distinguir los distintos grupos de viaje por el color de las etiquetas del equipaje, lo primero que piensas es qué otros problemas podría resolver esta forma de hacerlo."
   },
   "occ-service-sn-p3-g": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las formaciones de servicio de años anteriores, te gusta contar primero qué tienen en común todas las ediciones y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "Últimamente varios huéspedes vinieron a preguntar dónde pueden sentarse un rato en silencio. Lo primero que piensas es qué necesidad común tienen todos al elegir un lugar para descansar."
   },
   "occ-service-sn-p4-g": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo actualizar la tarjeta de bienvenida, piensas primero en qué otros lugares podría usarse ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra la sala de espera de una vieja estación de tren. Te atraen más las historias que podrían haber ocurrido detrás de la foto."
   },
   "occ-service-sn-m1-g": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar el último encuentro de intercambio para los nuevos, lo primero que te viene a la mente es una frase que escuchaste allí."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves el plano de un aeropuerto, lo que primero te atrae es dónde están la sala de salidas y la salida."
   },
   "occ-service-sn-m2-g": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar la última sesión de intercambio profesional, lo primero que te viene a la mente es una frase concreta que escuchaste allí."
+   "tag": "Recordar el momento",
+   "text": "Al recordar la primera vez que recibiste a un grupo de viaje, lo primero que recuerdas es la escena de los clientes recién bajados del autobús."
   },
   "occ-service-sn-m3-g": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que grabar el vídeo de presentación de las instalaciones, prefieres tomar como referencia un ejemplo ya terminado."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a doblar una toalla en forma de animalito. Más que escuchar primero por qué hay que hacerlo así, prefieres ver primero una demostración."
   },
   "occ-service-sn-m4-g": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el plano del recinto. Primero miras cómo quedó cambiado uno de los detalles."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del horario del autobús del hotel. Lo primero en lo que te fijas es en a qué hora quedó el primer autobús."
   },
   "occ-service-tf-p1-g": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas una feria de presentación turística recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a pensar cómo manejar este asunto y luego hablar de cómo se siente."
+   "text": "Se canceló el vuelo de un viejo amigo y esta noche ya tiene dónde quedarse. Quiere desahogarse y también escuchar consejos. Más que hablar primero de cómo se siente, prefieres averiguar primero con él a qué vuelo puede cambiarse mañana."
   },
   "occ-service-tf-p2-g": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos presentaciones de instalaciones sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros. Te inclinas por elegir la que cumple mejor los requisitos."
+   "tag": "Qué elegir",
+   "text": "Dos hoteles cuestan lo mismo: uno está más cerca del aeropuerto y a tu amigo le gusta más la decoración del otro. Si tuvieras que elegir, darías prioridad a cuánto tiempo lleva ir y volver del aeropuerto."
   },
   "occ-service-tf-p3-g": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de preparar los recuerdos y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa el orden de rotación acordado antes."
+   "text": "Dos compañeros conocidos quieren ir a visitar y aprender en un hotel nuevo y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Le das más importancia al orden que ya estaba previsto."
   },
   "occ-service-tf-p4-g": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para el día de prueba del servicio y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te inclinas por elegir el día con el alquiler del sitio más bajo."
+   "tag": "Cómo elegir",
+   "text": "El autobús puede llegar a tiempo por dos rutas. Una ahorra diez minutos y la otra es la ruta panorámica que les gusta a los clientes habituales. Te importa más cuánto tiempo se puede ahorrar en el camino."
   },
   "occ-service-tf-m1-g": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas el horario de actividades, propone cambiar de método. Prefieres escuchar primero qué reparos tiene sobre el método original y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de presentar los lugares de interés cercanos. Más que comparar primero el efecto de las dos opciones, prefieres saber primero qué le importa a él."
   },
   "occ-service-tf-m2-g": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién diseñará las señales de dirección, más que quién lo hace más rápido, te importa a quién le apetece más esta tarea."
+   "tag": "Qué importa más",
+   "text": "Ayudas a un viejo amigo a elegir hotel y ambos cuestan lo mismo. Uno está cerca de los lugares de interés y en el otro se hospedó de niño con su familia. Prefieres recomendar el que guarda recuerdos de su infancia."
   },
   "occ-service-tf-m3-g": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar una formación de servicio, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te importa más que cada uno pueda hacer lo que quiere hacer."
+   "tag": "Una despedida",
+   "text": "Vas a darle un regalo de despedida a un compañero con el que trabajaste tres años. Prefieres regalarle un álbum de viaje con buenos deseos de todos los compañeros como recuerdo, aunque una maleta de cabina se use más a menudo."
   },
   "occ-service-tf-m4-g": {
-   "tag": "Un amigo se desahoga",
-   "text": "Devolvieron la guía de visitas que hizo un viejo amigo. Quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a hablar de lo que más le duele y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Se arruinó de improviso el viaje que un viejo amigo logró organizar con mucho esfuerzo. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero qué es lo que más le duele y luego pensar qué hacer."
   },
   "occ-service-jp-p1-g": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que montar el mostrador de recepción y tú decides cuándo. Te gusta fijarle primero una hora en el calendario."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que actualizar el mapa de los alrededores en el vestíbulo y cualquier día sirve. Prefieres reservar de antemano un momento para esto en el calendario."
   },
   "occ-service-jp-p2-g": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para el encuentro de recién llegados y te gusta escribir de antemano qué hay que hacer en cada paso."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá un encuentro con viajeros y hay tiempo de sobra. Sientes que enumerar primero los pasos de preparación hace que lo demás salga con más facilidad."
   },
   "occ-service-jp-p3-g": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar el manual de servicio con un compañero conocido; tiendes a decidir antes de empezar quién hace cada parte."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a preparar juntos los paquetes de bienvenida para el grupo de viaje y ambos conocen bien la tarea. Prefieres acordar primero cómo repartirse el trabajo antes de empezar."
   },
   "occ-service-jp-p4-g": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras la mesa redonda de viajeros, el equipo quiere reunirse; esperas elegir el lugar de encuentro antes de salir."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de turismo y medio día basta para verla. Te gusta pensar esta misma noche el orden general de la visita."
   },
   "occ-service-jp-m1-g": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: ordenar las sugerencias de los viajeros. Prefieres cambiar el orden en cualquier momento según avance el trabajo."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar la tarjeta de bienvenida de la habitación; hay varias partes que se pueden cambiar y da igual por cuál empezar. Prefieres ir viendo qué hacer después mientras vas cambiando las cosas."
   },
   "occ-service-jp-m2-g": {
-   "tag": "Orden de pasos",
-   "text": "La guía de estancia necesita varios ajustes sin un orden obligatorio. Prefieres ordenar los pasos mientras trabajas."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres organizas las fotos que tomaste en tus viajes, sin fecha límite. Prefieres decidir cuándo ponerte manos a la obra según cómo te sientas ese día."
   },
   "occ-service-jp-m3-g": {
    "tag": "Tiempo libre",
-   "text": "En medio de la jornada de puertas abiertas del hotel hay una hora libre. Te gusta organizarla allí mismo según tu estado de ánimo."
+   "text": "La próxima semana participarás en un encuentro del sector hotelero, con una hora libre en el medio. Prefieres dejar primero ese tiempo libre y decidir cuando estés en el lugar."
   },
   "occ-service-jp-m4-g": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que actualizar la tarjeta de bienvenida y da igual qué día. Prefieres dejar la hora concreta para decidirla ese mismo día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que organizar los carritos de equipaje vacíos y reponer los folletos de viaje, y da igual qué hagas primero. Prefieres esperar a mañana, cuando te pongas manos a la obra, para decidir el orden."
   },
   "occ-service-ao-p1-g": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para la jornada de puertas abiertas del hotel ya está decidido y tu compañero prefiere otro. Sigues pensando que tu elección es adecuada."
+   "tag": "Tras elegir",
+   "text": "Elegiste poner el revistero junto a la ventana y un compañero conocido piensa que junto a la puerta sería mejor. Sigues seguro de la elección que acabas de hacer."
   },
   "occ-service-ao-p2-g": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para la fiesta de agradecimiento a huéspedes. Si no hay novedades, tiendes a seguir preparándolo todo en el lugar elegido."
+   "tag": "Un pequeño incidente",
+   "text": "En la fiesta de los empleados llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. Puedes seguir hablando del tema de hace un momento con tranquilidad."
   },
   "occ-service-ao-p3-g": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para grabar el vídeo de presentación de las instalaciones y funcionan igual de bien. Tras elegir uno, empiezas a trabajar según tu propio criterio."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca mostrar solo el hotel a los huéspedes. Estás seguro de que puedes hacer bien esto."
   },
   "occ-service-ao-p4-g": {
-   "tag": "Escuchar otra opinión",
-   "text": "Las instrucciones de reserva que elegiste ya fueron adoptadas. Al oír que un compañero recién incorporado prefiere la otra versión, sigues confiando en tu propio criterio."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste imprimir el punto de recogida en la funda de la tarjeta de la habitación, pero al final todos eligieron otra opción. Sigues confiando en el criterio que tuviste en aquel momento."
   },
   "occ-service-ao-m1-g": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en la sesión de intercambio profesional ya fue aceptada. Al volver, vuelves a pensar si habría una opción más adecuada."
+   "tag": "Tras enviar el mensaje",
+   "text": "Pediste en el grupo que tus compañeros confirmaran la hora del cambio de turno y todos lo entendieron. Lo vuelves a leer, dándole vueltas a si alguna frase suena mal."
   },
   "occ-service-ao-m2-g": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo montar el mostrador de recepción y tu viejo compañero menciona de pasada otro método. Vuelves a plantearte si elegiste bien."
+   "tag": "Tras decidir",
+   "text": "Piensas marcar el depósito de equipaje en el mapa y tu compañero de siempre dice que hacer un letrero aparte también estaría bien. Al escucharlo decir eso, ya no estás tan seguro de tu decisión."
   },
   "occ-service-ao-m3-g": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo preparar los recuerdos, aunque no haya novedades, quieres escuchar una vez más la opinión de tu compañero para quedarte tranquilo."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste el cuadro decorativo para la zona de descanso de los viajeros y estás bastante conforme. Quieres que otro compañero de siempre lo vea para confirmar si esa elección es la adecuada."
   },
   "occ-service-ao-m4-g": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en una feria de presentación turística y la reacción del público fue buena. Al llegar a casa sigues pensando si otra forma de decirlo habría sido mejor."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir experiencias de servicio, después de tu presentación todos dijeron que lo habían entendido. Por la noche sigues recordando si alguna frase no quedó bien dicha."
   },
   "occ-service-hc-p1-g": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar el plano del recinto. Al darle las gracias, le dices directamente que te sentiste aliviado."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a recuperar la mochila que habías dejado en el autobús y sentiste alivio. Al dar las gracias, dices directamente cuánta gratitud sientes."
   },
   "occ-service-hc-p2-g": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de diseñar las señales de dirección. Te gusta mucho el resultado y, al elogiarlo, dejas que note cuánto aprecias su esmero."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre dibujó a mano un mapa de paseo para los niños hospedados y te encanta. Haces que note de inmediato cuánto te gusta."
   },
   "occ-service-hc-p3-g": {
-   "tag": "Encontrar a un conocido",
-   "text": "En el día de experiencia del servicio te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, expresas en voz alta la alegría del reencuentro."
+   "tag": "Cuánto tiempo",
+   "text": "En una presentación de turismo te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Le dices directamente lo feliz que estás de verlo."
   },
   "occ-service-hc-p4-g": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su presentación de las instalaciones recibió elogios. Al felicitarlo, le dices sin rodeos lo contento que estás por él."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo recibió por primera vez una carta de agradecimiento escrita a mano por un huésped. Estás muy feliz por él y, al felicitarlo, expresas directamente esa alegría."
   },
   "occ-service-hc-m1-g": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a hacer el folleto de la visita. Prefieres darle las gracias en un tono sereno."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a ordenar una fila de sillas para la actividad. Aprecias mucho el gesto, pero tu tono al dar las gracias es el de siempre."
   },
   "occ-service-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo un excelente programa de actividades. Sueles expresar tu aprecio con una frase breve de reconocimiento."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre explicó en unas frases una ruta complicada con transbordos y lo admiras mucho. Al elogiarlo, sueles expresar esa admiración con cierta reserva."
   },
   "occ-service-hc-m3-g": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a ordenar fotos del hotel. Para mostrarle tu cuidado, le dejas una taza de té caliente al alcance de la mano."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían hacer juntos el turno de noche. Lo extrañas mucho, pero al ponerte en contacto con él lo expresas con cierta reserva."
   },
   "occ-service-hc-m4-g": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de ordenar las fotos del hotel y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo sueles ser más discreto."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo considerada que es la ruta que recomendaste a los huéspedes. Al escucharlo te pones muy feliz, pero tu tono al responder es casi el de siempre."
   },
   "occ-fitness-ei-p1-g": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros de tu equipo desde hace medio año el día de experiencia para miembros, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar un partido de fin de semana con dos compañeros conocidos. Prefieres charlar un rato con ellos para relajarte."
   },
   "occ-fitness-ei-p2-g": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca grabar el vídeo de presentación de un curso, te resulta más fácil dar con ideas conversando de ida y vuelta con el compañero con quien llevas medio año trabajando."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre a un grupo de corredores recién formado. Te gusta buscar inspiración mientras charlas con tu compañero."
   },
   "occ-fitness-ei-p3-g": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos de la sesión de intercambio de entrenamiento, sientes que unirte a la conversación de varias personas que acabas de conocer te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una clase de capacitación para entrenadores. Sientes que charlar unas frases con conocidos en ese momento te renueva."
   },
   "occ-fitness-ei-p4-g": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver la presentación de un curso, te gusta aclarar tus ideas mientras charlas con dos compañeros conocidos de tu equipo."
+   "tag": "Coméntalo",
+   "text": "Un compañero te pregunta a qué hora de la noche conviene poner la clase nueva. Al charlar con él, te resulta más fácil ordenar tus ideas."
   },
   "occ-fitness-ei-m1-g": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en la presentación de cursos nuevos, en el descanso del mediodía prefieres sentarte un rato a solas y en silencio."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana preparando la cancha de la competencia con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres descansar un rato en silencio a solas."
   },
   "occ-fitness-ei-m2-g": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre el cartel de la actividad; prefieres ordenar primero tus puntos por tu cuenta antes de reunirte con él."
+   "tag": "Mensaje recibido",
+   "text": "Tu compañero de siempre te escribe para preguntarte si el punto de encuentro en el cartel de la actividad se ve lo bastante, sin prisa por la respuesta. Sueles darle vueltas a solas un rato antes de comentarlo con él."
   },
   "occ-fitness-ei-m3-g": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a montar juntos el espacio de la actividad. Quieres explorarlo primero por tu cuenta un rato y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros conocidos deben pensar juntos cómo hacer que los miembros que vienen por primera vez conozcan más rápido a todos. Te resulta más fácil dar con una buena solución cuando estás a solas."
   },
   "occ-fitness-ei-m4-g": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó una agradable charla sobre fitness y aún falta media hora para volver a casa. Prefieres dar un paseo tranquilo a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó una comida del grupo de corredores y la pasaste muy bien charlando con conocidos. En ese momento, estar un rato a solas es lo que más te ayuda a recuperar energías."
   },
   "occ-fitness-sn-p1-g": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos de la última presentación de clases nuevas, lo primero que piensas es qué habría pasado si hubieras estado allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente viene menos gente a correr por la mañana y más se inscriben para correr de noche. Lo primero que piensas es por qué todos tuvieron ese cambio."
   },
   "occ-fitness-sn-p2-g": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la actividad al aire libre anterior, piensas primero dónde más podría usarse ese formato."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a un compañero de equipo agrupar a los participantes con pulseras de colores diferentes, lo primero que piensas es qué otros problemas podría resolver esta forma de hacerlo."
   },
   "occ-fitness-sn-p3-g": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado los días de prueba para miembros de años anteriores, te gusta contar primero qué tienen en común todas las ediciones y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "El mismo grupo de compañeros de juego, después de dividirse en equipos pequeños, viene a jugar con más frecuencia. Lo primero que te preguntas es si ese cambio también aparecerá en otras actividades."
   },
   "occ-fitness-sn-p4-g": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo ordenar las sugerencias de los miembros, piensas primero en qué otros lugares podría usarse ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra un viejo estadio. Te atraen más las historias que podrían haber ocurrido detrás de la foto."
   },
   "occ-fitness-sn-m1-g": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última sesión para compartir experiencias de entrenamiento, lo primero que te viene a la mente es una frase que escuchaste allí."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves el mapa de una carrera a campo traviesa, lo que primero te atrae es dónde están los tramos de subida."
   },
   "occ-fitness-sn-m2-g": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar el último encuentro con los miembros, lo primero que te viene a la mente es una frase concreta que escuchaste allí."
+   "tag": "Recordar el momento",
+   "text": "Al recordar la primera vez que participaste en una competencia deportiva, lo primero que recuerdas son los gritos de ánimo que se escuchaban en el lugar."
   },
   "occ-fitness-sn-m3-g": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que diseñar una tarjeta de registro, prefieres tomar como referencia un ejemplo ya terminado."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero conocido te enseña a registrar tu ruta de carrera con el teléfono. Más que escuchar primero por qué hay que hacerlo así, prefieres ver primero una demostración."
   },
   "occ-fitness-sn-m4-g": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó la guía de inscripción. Primero miras cómo quedó cambiado uno de los detalles."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero te muestra la nueva versión del horario de clases del centro deportivo. Lo primero en lo que te fijas es en qué clases cambiaron de hora."
   },
   "occ-fitness-tf-p1-g": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas unos juegos deportivos recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a pensar cómo manejar este asunto y luego hablar de cómo se siente."
+   "text": "Un buen amigo que conoces desde hace cinco años se perdió la fecha de inscripción del maratón. Quiere desahogarse y también escuchar consejos. Más que hablar primero de cómo se siente, prefieres averiguar primero con él si todavía quedan lugares en la lista de espera."
   },
   "occ-fitness-tf-p2-g": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos registros de actividades sirven: uno cumple mejor los requisitos fijados de antemano y el otro gusta más a tus compañeros. Te inclinas por elegir el que cumple mejor los requisitos."
+   "tag": "Qué elegir",
+   "text": "Dos centros deportivos cuestan lo mismo de renta: en uno se puede abrir una cancha más y la decoración del otro les gusta más a tus compañeros de equipo. Si tuvieras que elegir, darías prioridad a cuántas personas pueden jugar al mismo tiempo."
   },
   "occ-fitness-tf-p3-g": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros quieren encargarse de elegir la música de calentamiento y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa el orden de rotación acordado antes."
+   "text": "Dos compañeros conocidos quieren ir a otra ciudad a participar en un encuentro de entrenadores y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Le das más importancia al orden que ya estaba previsto."
   },
   "occ-fitness-tf-p4-g": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la jornada de puertas abiertas del gimnasio y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te inclinas por elegir el día con el alquiler del sitio más bajo."
+   "tag": "Cómo elegir",
+   "text": "Hay dos telas para el uniforme del equipo y cuestan lo mismo. Una se seca rápido después de lavarla y con la otra a todos les gusta más cómo se ve puesta. Elegirías la tela que se seca con mayor facilidad."
   },
   "occ-fitness-tf-m1-g": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas el registro de entrenamientos, propone cambiar de método. Prefieres escuchar primero qué reparos tiene sobre el método original y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Tu compañero de siempre propone cambiar la forma de dar horarios a los grupos de entrenamiento. Más que comparar primero el efecto de las dos opciones, prefieres saber primero qué le importa a él."
   },
   "occ-fitness-tf-m2-g": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién hará el mapa del gimnasio, más que quién lo hace más rápido, te importa a quién le apetece más esta tarea."
+   "tag": "Qué importa más",
+   "text": "Un viejo compañero de equipo se va a mudar y espera jugar el último partido en la cancha a la que solían ir. Ambos lugares se pueden reservar; te importa más lo que esta despedida significa para él, aunque el camino sea un poco más largo."
   },
   "occ-fitness-tf-m3-g": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar el día de prueba para miembros, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te importa más que cada uno pueda hacer lo que quiere hacer."
+   "tag": "Una despedida",
+   "text": "Vas a darle un regalo de despedida a un compañero con el que trabajaste tres años. Prefieres regalarle una camiseta firmada por todo el equipo como recuerdo, aunque una mochila deportiva se use más a menudo."
   },
   "occ-fitness-tf-m4-g": {
-   "tag": "Un amigo se desahoga",
-   "text": "Los recuerdos que un viejo amigo encargó para la competición llegaron tarde. Quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a hablar de lo que más le duele y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "Un viejo amigo entrenó durante varios meses, pero no logró llegar a la final. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero qué es lo que más le duele y luego pensar qué hacer."
   },
   "occ-fitness-jp-p1-g": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que grabar el vídeo de presentación de un curso y tú decides cuándo. Te gusta fijarle primero una hora en el calendario."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que organizar las fotos de la última competencia y cualquier día sirve. Prefieres reservar de antemano un momento para esto en el calendario."
   },
   "occ-fitness-jp-p2-g": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para la sesión de intercambio de entrenamiento y te gusta escribir de antemano qué hay que hacer en cada paso."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una jornada de puertas abiertas en el centro deportivo y hay tiempo de sobra. Sientes que enumerar primero los pasos de preparación hace que lo demás salga con más facilidad."
   },
   "occ-fitness-jp-p3-g": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar la presentación de un curso con un compañero conocido; tiendes a decidir antes de empezar quién hace cada parte."
+   "tag": "Trabajar juntos",
+   "text": "Tú y tu compañero de siempre van a preparar juntos los dorsales para la competencia y ambos conocen bien la tarea. Prefieres acordar primero cómo repartirse el trabajo antes de empezar."
   },
   "occ-fitness-jp-p4-g": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras la presentación de cursos nuevos, el equipo quiere reunirse; esperas elegir el lugar de encuentro antes de salir."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una feria de artículos deportivos y medio día basta para verla. Te gusta pensar esta misma noche el orden general de la visita."
   },
   "occ-fitness-jp-m1-g": {
-   "tag": "Ritmo de trabajo",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: montar el espacio de la actividad. Prefieres cambiar el orden en cualquier momento según avance el trabajo."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar el cartel para reclutar miembros del grupo de corredores; hay varias partes que se pueden cambiar y da igual por cuál empezar. Prefieres ir viendo qué hacer después mientras vas cambiando las cosas."
   },
   "occ-fitness-jp-m2-g": {
-   "tag": "Orden de pasos",
-   "text": "El cartel de la actividad necesita varios ajustes sin un orden obligatorio. Prefieres ordenar los pasos mientras trabajas."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres organizas tu diario de ejercicio, sin fecha límite. Prefieres decidir cuándo ponerte manos a la obra según cómo te sientas ese día."
   },
   "occ-fitness-jp-m3-g": {
    "tag": "Tiempo libre",
-   "text": "En medio de la charla sobre fitness hay una hora libre. Te gusta organizarla allí mismo según tu estado de ánimo."
+   "text": "La próxima semana participarás en un encuentro de entrenadores, con una hora libre en el medio. Prefieres dejar primero ese tiempo libre y decidir cuando estés en el lugar."
   },
   "occ-fitness-jp-m4-g": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que ordenar las sugerencias de los miembros y da igual qué día. Prefieres dejar la hora concreta para decidirla ese mismo día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que clasificar las pelotas y ordenar los chalecos con número, y da igual qué hagas primero. Prefieres esperar a mañana, cuando te pongas manos a la obra, para decidir el orden."
   },
   "occ-fitness-ao-p1-g": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para la charla de fitness ya está decidido y tu compañero prefiere otro. Sigues pensando que tu elección es adecuada."
+   "tag": "Tras elegir",
+   "text": "Elegiste la puerta sur del parque como punto de encuentro y un compañero conocido piensa que la puerta norte sería mejor. Sigues seguro de la elección que acabas de hacer."
   },
   "occ-fitness-ao-p2-g": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para la actividad al aire libre. Si no hay novedades, tiendes a seguir preparándolo todo en el lugar elegido."
+   "tag": "Un pequeño incidente",
+   "text": "En la comida después del partido llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. Puedes seguir hablando del tema de hace un momento con tranquilidad."
   },
   "occ-fitness-ao-p3-g": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para diseñar una tarjeta de registro y funcionan igual de bien. Tras elegir uno, empiezas a trabajar según tu propio criterio."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con tu compañero de siempre, hoy te toca mostrar solo el centro deportivo a los nuevos. Estás seguro de que puedes hacer bien esto."
   },
   "occ-fitness-ao-p4-g": {
-   "tag": "Escuchar otra opinión",
-   "text": "El horario de cursos que elegiste ya fue adoptado. Al oír que un compañero recién incorporado prefiere la otra versión, sigues confiando en tu propio criterio."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste hacer la foto de grupo antes del partido, pero al final todos eligieron otra opción. Sigues confiando en el criterio que tuviste en aquel momento."
   },
   "occ-fitness-ao-m1-g": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en el encuentro con los miembros ya fue aceptada. Al volver, vuelves a pensar si habría una opción más adecuada."
+   "tag": "Tras enviar el mensaje",
+   "text": "Preguntaste en el grupo si vendrán a jugar el fin de semana y todos lo entendieron. Lo vuelves a leer, dándole vueltas a si alguna frase suena mal."
   },
   "occ-fitness-ao-m2-g": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo grabar el vídeo de presentación de la clase y tu viejo compañero menciona de pasada otro método. Vuelves a plantearte si elegiste bien."
+   "tag": "Tras decidir",
+   "text": "Piensas hacer el partido amistoso por la mañana y tu compañero de siempre dice que por la tarde también estaría bien. Al escucharlo decir eso, ya no estás tan seguro de tu decisión."
   },
   "occ-fitness-ao-m3-g": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo elegir la música de calentamiento, aunque no haya novedades, quieres escuchar una vez más la opinión de tu compañero para quedarte tranquilo."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste el color del nuevo uniforme del grupo de corredores y estás bastante conforme. Quieres que otro compañero de siempre lo vea para confirmar si esa elección es la adecuada."
   },
   "occ-fitness-ao-m4-g": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en unos juegos deportivos y la reacción del público fue buena. Al llegar a casa sigues pensando si otra forma de decirlo habría sido mejor."
+   "tag": "Tras hablar",
+   "text": "En el encuentro para compartir experiencias del grupo de corredores, después de tu presentación todos dijeron que lo habían entendido. Por la noche sigues recordando si alguna frase no quedó bien dicha."
   },
   "occ-fitness-hc-p1-g": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado te ayudó a encontrar la guía de inscripción. Al darle las gracias, le dices directamente que te sentiste aliviado."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero conocido te ayudó a encontrar la mochila que habías dejado junto a la cancha y sentiste alivio. Al dar las gracias, dices directamente cuánta gratitud sientes."
   },
   "occ-fitness-hc-p2-g": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de hacer el mapa del gimnasio. Te gusta mucho el resultado y, al elogiarlo, dejas que note cuánto aprecias su esmero."
+   "tag": "Decir que te gusta",
+   "text": "Tu compañero de siempre convirtió las fotos del partido en un cortometraje y te encanta. Haces que note de inmediato cuánto te gusta."
   },
   "occ-fitness-hc-p3-g": {
-   "tag": "Encontrar a un conocido",
-   "text": "En la jornada de puertas abiertas del recinto te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, expresas en voz alta la alegría del reencuentro."
+   "tag": "Cuánto tiempo",
+   "text": "En la competencia deportiva de la ciudad te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Le dices directamente lo feliz que estás de verlo."
   },
   "occ-fitness-hc-p4-g": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su registro de la actividad recibió elogios. Al felicitarlo, le dices sin rodeos lo contento que estás por él."
+   "tag": "Una buena noticia",
+   "text": "Un compañero con el que llevas medio año en el mismo equipo corrió por primera vez un medio maratón completo. Estás muy feliz por él y, al felicitarlo, expresas directamente esa alegría."
   },
   "occ-fitness-hc-m1-g": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a preparar los recuerdos. Prefieres darle las gracias en un tono sereno."
+   "tag": "Echar una mano",
+   "text": "Un compañero que acabas de conocer te ayudó a llevar una bolsa de pelotas al cuarto de equipos. Aprecias mucho el gesto, pero tu tono al dar las gracias es el de siempre."
   },
   "occ-fitness-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo un excelente registro de entrenamiento. Sueles expresar tu aprecio con una frase breve de reconocimiento."
+   "tag": "Elogiar a tu compañero",
+   "text": "Tu compañero de siempre logró que un grupo de personas que no se conocían se divirtieran juntas muy pronto y lo admiras mucho. Al elogiarlo, sueles expresar esa admiración con cierta reserva."
   },
   "occ-fitness-hc-m3-g": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a diseñar la invitación de la actividad. Para mostrarle tu cuidado, le dejas una taza de té caliente al alcance de la mano."
+   "tag": "Extrañar a tu compañero",
+   "text": "Tu compañero de siempre se fue a otra ciudad; antes solían guiar juntos al grupo en las carreras de la mañana. Lo extrañas mucho, pero al ponerte en contacto con él lo expresas con cierta reserva."
   },
   "occ-fitness-hc-m4-g": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero nuevo se encargó esta vez de diseñar la invitación de la actividad y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo sueles ser más discreto."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero conocido elogia lo animada que es la música de calentamiento que elegiste. Al escucharlo te pones muy feliz, pero tu tono al responder es casi el de siempre."
   },
   "occ-student-ei-p1-g": {
-   "tag": "Fin de la actividad",
-   "text": "Tras organizar con dos compañeros de tu equipo desde hace medio año la captación de miembros del club, quieres recuperar energía charlando un rato con ellos."
+   "tag": "Después de terminar",
+   "text": "Acabas de terminar de reclutar miembros para un club con dos compañeros de clase conocidos. Prefieres charlar un rato con ellos para relajarte."
   },
   "occ-student-ei-p2-g": {
-   "tag": "Buscar inspiración",
-   "text": "Cuando te toca grabar el vídeo de presentación del club, te resulta más fácil dar con ideas conversando de ida y vuelta con el compañero con quien llevas medio año trabajando."
+   "tag": "Pensar un nombre",
+   "text": "Hay que ponerle nombre al coro de la clase. Te gusta buscar inspiración mientras charlas con tu compañero."
   },
   "occ-student-ei-p3-g": {
-   "tag": "Tiempo de descanso",
-   "text": "En el descanso de diez minutos de la sesión de intercambio de la clase, sientes que unirte a la conversación de varias personas que acabas de conocer te relaja más."
+   "tag": "Pausa de diez minutos",
+   "text": "Hay una pausa de diez minutos en medio de una clase optativa. Sientes que charlar unas frases con conocidos en ese momento te renueva."
   },
   "occ-student-ei-p4-g": {
-   "tag": "Intercambiar opiniones",
-   "text": "Después de ver los apuntes del curso, te gusta aclarar tus ideas mientras charlas con dos compañeros conocidos de tu equipo."
+   "tag": "Coméntalo",
+   "text": "Un compañero de clase te pregunta cómo empezar la presentación en clase para que sea más interesante. Al charlar con él, te resulta más fácil ordenar tus ideas."
   },
   "occ-student-ei-m1-g": {
-   "tag": "Pausa en la actividad",
-   "text": "Tras pasar la mañana hablando con gente en la presentación de cursos, en el descanso del mediodía prefieres sentarte un rato a solas y en silencio."
+   "tag": "Pausa del mediodía",
+   "text": "Pasaste toda la mañana preparando el trabajo en grupo con tus compañeros y la colaboración fue muy agradable. En la pausa del mediodía prefieres descansar un rato en silencio a solas."
   },
   "occ-student-ei-m2-g": {
-   "tag": "Dar una sugerencia",
-   "text": "Un compañero de tu equipo quiere escuchar tu opinión sobre el cartel del club; prefieres ordenar primero tus puntos por tu cuenta antes de reunirte con él."
+   "tag": "Mensaje recibido",
+   "text": "Un buen amigo de tu grupo te escribe para preguntarte si el próximo semestre tomarán juntos la clase de fotografía, sin prisa por la respuesta. Sueles darle vueltas a solas un rato antes de comentarlo con él."
   },
   "occ-student-ei-m3-g": {
-   "tag": "Antes de empezar",
-   "text": "Tú y dos compañeros de tu equipo vais a montar juntos el stand de la clase. Quieres explorarlo primero por tu cuenta un rato y luego comentarlo con ellos."
+   "tag": "Pensar juntos",
+   "text": "Tú y dos compañeros de clase conocidos deben pensar juntos cómo hacer que más gente venga al club de lectura. Te resulta más fácil dar con una buena solución cuando estás a solas."
   },
   "occ-student-ei-m4-g": {
-   "tag": "Cierre de la actividad",
-   "text": "Terminó un agradable encuentro de lectura y aún falta media hora para volver a casa. Prefieres dar un paseo tranquilo a solas para recuperar energía."
+   "tag": "Al terminar",
+   "text": "Terminó una comida con compañeros de clase y la pasaste muy bien charlando con conocidos. En ese momento, estar un rato a solas es lo que más te ayuda a recuperar energías."
   },
   "occ-student-sn-p1-g": {
-   "tag": "Fotos de la actividad",
-   "text": "Al ver un conjunto de fotos de la última muestra de cursos, lo primero que piensas es qué habría pasado si hubieras estado allí."
+   "tag": "Ver un cambio",
+   "text": "Últimamente hay más grupos que repasan juntos en la sala de estudio y menos personas que leen solas. Lo primero que piensas es por qué todos tuvieron ese cambio."
   },
   "occ-student-sn-p2-g": {
-   "tag": "Escuchar una presentación",
-   "text": "Al escuchar a un compañero de tu equipo presentar la jornada de puertas abiertas anterior de la facultad, piensas primero dónde más podría usarse ese formato."
+   "tag": "Un uso nuevo",
+   "text": "Al ver a tu compañero de cuarto anotar las tareas de cada materia en notas adhesivas de colores, lo primero que piensas es qué otros problemas podría resolver esta forma de hacerlo."
   },
   "occ-student-sn-p3-g": {
-   "tag": "Compartir lo que has visto",
-   "text": "Al presentarle a un compañero recién llegado las captaciones de miembros de clubes de años anteriores, te gusta contar primero qué tienen en común todas las ediciones y luego poner ejemplos."
+   "tag": "Detectar un patrón",
+   "text": "En la misma materia, varios compañeros se atascan en el mismo punto. Lo primero que te preguntas es qué relación tiene esto con la parte de la clase anterior que no se entendió."
   },
   "occ-student-sn-p4-g": {
-   "tag": "Aprender un método",
-   "text": "Al ver a un compañero conocido mostrar cómo ordenar el material de repaso, piensas primero en qué otros lugares podría usarse ese método."
+   "tag": "Ver una foto",
+   "text": "Una foto antigua muestra el comedor de la escuela. Te atraen más las historias que podrían haber ocurrido detrás de la foto."
   },
   "occ-student-sn-m1-g": {
-   "tag": "Recordar la escena",
-   "text": "Al recordar la última sesión para compartir en clase, lo primero que te viene a la mente es una frase que escuchaste allí."
+   "tag": "Primera mirada",
+   "text": "La primera vez que ves un mapa del campus, lo que primero te atrae es la distancia de la biblioteca a la residencia."
   },
   "occ-student-sn-m2-g": {
-   "tag": "Recuerdo tras la reunión",
-   "text": "Al recordar el último mercadillo del campus, lo primero que te viene a la mente es una frase concreta que escuchaste allí."
+   "tag": "Recordar el momento",
+   "text": "Al hablar con tu compañero de cuarto del día en que se registraron, lo primero que recuerdas es lo que te dijo tu primer compañero de cuarto."
   },
   "occ-student-sn-m3-g": {
-   "tag": "Aprender una tarea nueva",
-   "text": "La primera vez que tienes que diseñar la insignia de una actividad, prefieres tomar como referencia un ejemplo ya terminado."
+   "tag": "Aprendiendo por primera vez",
+   "text": "Un compañero de clase conocido te enseña a editar un cortometraje con el teléfono. Más que escuchar primero por qué hay que hacerlo así, prefieres ver primero una demostración."
   },
   "occ-student-sn-m4-g": {
-   "tag": "Ver los cambios",
-   "text": "Un compañero de tu equipo modificó el plan de la actividad. Primero miras cómo quedó cambiado uno de los detalles."
+   "tag": "Qué ha cambiado",
+   "text": "Un compañero de clase te muestra la nueva versión de la guía para elegir materias. Lo primero en lo que te fijas es en qué clases cambiaron de horario."
   },
   "occ-student-tf-p1-g": {
    "tag": "Un amigo pide ayuda",
-   "text": "Un viejo amigo con el que organizas la actividad de bienvenida recibió críticas y quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a pensar cómo manejar este asunto y luego hablar de cómo se siente."
+   "text": "Un buen amigo que conoces desde hace cinco años se perdió el horario para elegir materias. Quiere desahogarse y también escuchar consejos. Más que hablar primero de cómo se siente, prefieres averiguar primero con él si todavía puede inscribirse después."
   },
   "occ-student-tf-p2-g": {
-   "tag": "Elegir una de las dos",
-   "text": "Dos guías de elección de cursos sirven: una cumple mejor los requisitos fijados de antemano y la otra gusta más a tus compañeros de clase. Te inclinas por elegir la que cumple mejor los requisitos."
+   "tag": "Qué elegir",
+   "text": "Dos salas de estudio tienen lugares libres: una está más cerca de las residencias de todos y la decoración de la otra les gusta más a tus compañeros de cuarto. Si tuvieras que elegir, darías prioridad a cuánto tiempo pasarán todos en el camino."
   },
   "occ-student-tf-p3-g": {
    "tag": "A quién le toca",
-   "text": "Dos compañeros de clase quieren encargarse de redactar la presentación de captación y tienen una capacidad parecida. Más que quién tiene más ganas de intentarlo, te importa el orden de rotación acordado antes."
+   "text": "Dos compañeros de clase conocidos quieren representar al club en un intercambio en otra escuela y solo hay un lugar. El que va después en el orden tiene más ganas de ir. Le das más importancia al orden que ya estaba previsto."
   },
   "occ-student-tf-p4-g": {
-   "tag": "Fijar la fecha",
-   "text": "Hay dos fechas posibles para la exposición de trabajos de graduación y todos pueden venir. Un día el sitio es barato y el otro día gusta más a todos. Te inclinas por elegir el día con el alquiler del sitio más bajo."
+   "tag": "Cómo elegir",
+   "text": "El grupo tiene dos formas de hacer el trabajo. Con una se hacen dos reuniones menos y la otra es la que todos están acostumbrados a usar. Te importa más cuánto tiempo puede ahorrar todo el grupo."
   },
   "occ-student-tf-m1-g": {
-   "tag": "Opiniones distintas",
-   "text": "Tu viejo compañero, con el que ordenas los registros de la encuesta, propone cambiar de método. Prefieres escuchar primero qué reparos tiene sobre el método original y luego comparar el efecto de los dos métodos."
+   "tag": "Escuchar una sugerencia",
+   "text": "Un buen amigo de tu grupo propone cambiar la forma de organizar los materiales de repaso del grupo. Más que comparar primero el efecto de las dos opciones, prefieres saber primero qué le importa a él."
   },
   "occ-student-tf-m2-g": {
-   "tag": "Reparto de tareas",
-   "text": "Dos personas del equipo pueden terminar la tarea a tiempo. Al decidir quién hará el mapa del campus, más que quién lo hace más rápido, te importa a quién le apetece más esta tarea."
+   "tag": "Qué importa más",
+   "text": "Hay dos restaurantes para la comida de graduación y cuestan parecido. Uno está cerca de la escuela y en el otro fue la primera comida de toda la clase. Te importa más el significado que ese restaurante guarda para todos."
   },
   "occ-student-tf-m3-g": {
-   "tag": "Reparto de tareas",
-   "text": "Al preparar la captación de miembros del club, repartir el trabajo según los gustos de cada uno llevaría medio día más y hay tiempo de sobra. Te importa más que cada uno pueda hacer lo que quiere hacer."
+   "tag": "Una despedida",
+   "text": "Vas a darle un regalo de despedida a un compañero de cuarto con el que viviste tres años. Prefieres regalarle un álbum hecho entre los de la residencia como recuerdo, aunque unos audífonos se usen más a menudo."
   },
   "occ-student-tf-m4-g": {
-   "tag": "Un amigo se desahoga",
-   "text": "No se usó el atrezo que un viejo amigo hizo para la actuación. Quiere desahogarse y también escuchar consejos. Prefieres acompañarlo primero a hablar de lo que más le duele y luego pensar en una solución."
+   "tag": "Contar una preocupación",
+   "text": "No aprobaron la solicitud de intercambio en el extranjero que un viejo amigo preparó durante mucho tiempo. Quiere desahogarse y también hablar de qué hacer después. Prefieres escuchar primero qué es lo que más le duele y luego pensar qué hacer."
   },
   "occ-student-jp-p1-g": {
-   "tag": "Organizar el tiempo",
-   "text": "La semana que viene hay que grabar el vídeo de presentación del club y tú decides cuándo. Te gusta fijarle primero una hora en el calendario."
+   "tag": "Fijar la fecha",
+   "text": "La próxima semana hay que devolver a la biblioteca los libros prestados y cualquier día sirve. Prefieres reservar de antemano un momento para esto en el calendario."
   },
   "occ-student-jp-p2-g": {
-   "tag": "Preparar la actividad",
-   "text": "Aún faltan dos semanas para la sesión de intercambio de la clase y te gusta escribir de antemano qué hay que hacer en cada paso."
+   "tag": "Preparativos",
+   "text": "Dentro de dos semanas habrá una venta benéfica en el campus y hay tiempo de sobra. Sientes que enumerar primero los pasos de preparación hace que lo demás salga con más facilidad."
   },
   "occ-student-jp-p3-g": {
-   "tag": "Ordenar material",
-   "text": "Tienes que ordenar los apuntes del curso con un compañero conocido; tiendes a decidir antes de empezar quién hace cada parte."
+   "tag": "Trabajar juntos",
+   "text": "Tú y un buen amigo de tu grupo van a preparar juntos el stand de la clase y ambos conocen bien la tarea. Prefieres acordar primero cómo repartirse el trabajo antes de empezar."
   },
   "occ-student-jp-p4-g": {
-   "tag": "Plan tras el cierre",
-   "text": "Tras la presentación de cursos, el equipo quiere reunirse; esperas elegir el lugar de encuentro antes de salir."
+   "tag": "Visitar de paso",
+   "text": "Mañana irás a una exposición de trabajos de graduación y medio día basta para verla. Te gusta pensar esta misma noche el orden general de la visita."
   },
   "occ-student-jp-m1-g": {
-   "tag": "Ritmo de estudio",
-   "text": "Hoy solo tienes que terminar una cosa antes del atardecer: montar el stand de la clase. Prefieres cambiar el orden en cualquier momento según avance el trabajo."
+   "tag": "Orden para empezar",
+   "text": "Tienes que modificar el texto de tu presentación en clase; hay varias partes que se pueden cambiar y da igual por cuál empezar. Prefieres ir viendo qué hacer después mientras vas cambiando las cosas."
   },
   "occ-student-jp-m2-g": {
-   "tag": "Orden de pasos",
-   "text": "El cartel del club necesita varios ajustes sin un orden obligatorio. Prefieres ordenar los pasos mientras trabajas."
+   "tag": "Hacer algo que te gusta",
+   "text": "En tus ratos libres organizas tus fotos del campus, sin fecha límite. Prefieres decidir cuándo ponerte manos a la obra según cómo te sientas ese día."
   },
   "occ-student-jp-m3-g": {
    "tag": "Tiempo libre",
-   "text": "En medio del encuentro de lectura hay una hora libre. Te gusta organizarla allí mismo según tu estado de ánimo."
+   "text": "La próxima semana participarás en un encuentro de clubes, con una hora libre en el medio. Prefieres dejar primero ese tiempo libre y decidir cuando estés en el lugar."
   },
   "occ-student-jp-m4-g": {
-   "tag": "Organización libre",
-   "text": "Esta semana hay que ordenar el material de repaso y da igual qué día. Prefieres dejar la hora concreta para decidirla ese mismo día."
+   "tag": "Varias cosas pequeñas",
+   "text": "Mañana tienes que clasificar tus notas y ordenar tu escritorio, y da igual qué hagas primero. Prefieres esperar a mañana, cuando te pongas manos a la obra, para decidir el orden."
   },
   "occ-student-ao-p1-g": {
-   "tag": "Elegir el sitio",
-   "text": "El sitio que elegiste para el encuentro de intercambio de lectura ya está decidido y tu compañero prefiere otro. Sigues pensando que tu elección es adecuada."
+   "tag": "Tras elegir",
+   "text": "Elegiste ensayar el jueves por la noche y un compañero de clase conocido piensa que el viernes por la noche sería mejor. Sigues seguro de la elección que acabas de hacer."
   },
   "occ-student-ao-p2-g": {
-   "tag": "Elección hecha",
-   "text": "Ya elegiste el lugar para la jornada de puertas abiertas de la facultad. Si no hay novedades, tiendes a seguir preparándolo todo en el lugar elegido."
+   "tag": "Un pequeño incidente",
+   "text": "En una reunión de la clase llamaste a un viejo compañero por un nombre equivocado; después de explicarlo, ambos se rieron. Puedes seguir hablando del tema de hace un momento con tranquilidad."
   },
   "occ-student-ao-p3-g": {
-   "tag": "Probar un método",
-   "text": "Hay dos métodos conocidos para diseñar la insignia de una actividad y funcionan igual de bien. Tras elegir uno, empiezas a trabajar según tu propio criterio."
+   "tag": "Te toca a ti",
+   "text": "Después de practicar varias veces con un buen amigo de tu grupo, hoy te toca hacer solo el experimento frente a toda la clase. Estás seguro de que puedes hacer bien esto."
   },
   "occ-student-ao-p4-g": {
-   "tag": "Escuchar otra opinión",
-   "text": "El guion de exposición en clase que elegiste ya fue adoptado. Al oír que un compañero recién incorporado al equipo prefiere la otra versión, sigues confiando en tu propio criterio."
+   "tag": "Una sugerencia tuya",
+   "text": "Sugeriste convertir el trabajo en grupo en un video corto, pero al final todos eligieron otra opción. Sigues confiando en el criterio que tuviste en aquel momento."
   },
   "occ-student-ao-m1-g": {
-   "tag": "Repaso tras la reunión",
-   "text": "Tu propuesta en el mercadillo del campus ya fue aceptada. Al volver, vuelves a pensar si habría una opción más adecuada."
+   "tag": "Tras enviar el mensaje",
+   "text": "Pediste en el grupo que entregaran la foto de la clase y todos lo entendieron. Lo vuelves a leer, dándole vueltas a si alguna frase suena mal."
   },
   "occ-student-ao-m2-g": {
-   "tag": "Escuchar opiniones",
-   "text": "Acabas de decidir cómo grabar el vídeo de presentación del club y tu viejo compañero menciona de pasada otro método. Vuelves a plantearte si elegiste bien."
+   "tag": "Tras decidir",
+   "text": "Piensas tomar la clase de inglés del lunes y un buen amigo de tu grupo dice que la del miércoles también estaría bien. Al escucharlo decir eso, ya no estás tan seguro de tu decisión."
   },
   "occ-student-ao-m3-g": {
-   "tag": "Elección del método",
-   "text": "Tras decidir cómo redactar la presentación de captación, aunque no haya novedades, quieres escuchar una vez más la opinión de tu compañero para quedarte tranquilo."
+   "tag": "Aún sin entregar",
+   "text": "Ya elegiste la foto de portada del álbum de graduación y estás bastante conforme. Quieres que otro compañero de clase conocido lo vea para confirmar si esa elección es la adecuada."
   },
   "occ-student-ao-m4-g": {
-   "tag": "Después de que termine",
-   "text": "Dijiste unas palabras en la actividad de bienvenida y la reacción del público fue buena. Al llegar a casa sigues pensando si otra forma de decirlo habría sido mejor."
+   "tag": "Tras hablar",
+   "text": "En el club de lectura de la clase, después de tu presentación todos dijeron que lo habían entendido. Por la noche sigues recordando si alguna frase no quedó bien dicha."
   },
   "occ-student-hc-p1-g": {
-   "tag": "Expresar gratitud",
-   "text": "Un compañero recién incorporado al equipo te ayudó a encontrar el plan de la actividad. Al darle las gracias, le dices directamente que te sentiste aliviado."
+   "tag": "Una gran ayuda",
+   "text": "Un compañero de clase conocido te ayudó a recuperar tu tarjeta del campus perdida y sentiste alivio. Al dar las gracias, dices directamente cuánta gratitud sientes."
   },
   "occ-student-hc-p2-g": {
-   "tag": "Expresar admiración",
-   "text": "Tu compañero, con el que llevas un año trabajando, se encargó esta vez de hacer el mapa del campus. Te gusta mucho el resultado y, al elogiarlo, dejas que note cuánto aprecias su esmero."
+   "tag": "Decir que te gusta",
+   "text": "Un buen amigo de tu grupo convirtió la vida diaria de la residencia en una historieta y te encanta. Haces que note de inmediato cuánto te gusta."
   },
   "occ-student-hc-p3-g": {
-   "tag": "Encontrar a un conocido",
-   "text": "En la exposición de trabajos de fin de carrera te encuentras con un antiguo compañero al que no veías desde hace medio año; al saludarlo, expresas en voz alta la alegría del reencuentro."
+   "tag": "Cuánto tiempo",
+   "text": "En el festival de arte del campus te encuentras con un viejo compañero al que no veías desde hace medio año y te alegras mucho. Le dices directamente lo feliz que estás de verlo."
   },
   "occ-student-hc-p4-g": {
-   "tag": "Recibir una buena noticia",
-   "text": "Un compañero de tu equipo desde hace medio año te cuenta que su guía de elección de asignaturas recibió elogios. Al felicitarlo, le dices sin rodeos lo contento que estás por él."
+   "tag": "Una buena noticia",
+   "text": "Un amigo con el que llevas medio año en la misma clase recibió su primera invitación a unas prácticas. Estás muy feliz por él y, al felicitarlo, expresas directamente esa alegría."
   },
   "occ-student-hc-m1-g": {
-   "tag": "Dar las gracias",
-   "text": "Un compañero que acabas de conocer te ayudó a preparar el atrezo de la actuación. Prefieres darle las gracias en un tono sereno."
+   "tag": "Echar una mano",
+   "text": "Un compañero de clase que acabas de conocer te ayudó a llevar varias cajas de libros a la residencia. Aprecias mucho el gesto, pero tu tono al dar las gracias es el de siempre."
   },
   "occ-student-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Un compañero con quien trabajas desde hace medio año hizo un excelente registro de la encuesta. Sueles expresar tu aprecio con una frase breve de reconocimiento."
+   "tag": "Elogiar a tu compañero",
+   "text": "Un buen amigo de tu grupo explicó con un ejemplo un punto que todo el grupo no había entendido y lo admiras mucho. Al elogiarlo, sueles expresar esa admiración con cierta reserva."
   },
   "occ-student-hc-m3-g": {
-   "tag": "Compañero al terminar",
-   "text": "Tu compañero de equipo de dos años pasó todo el día ayudándote a ordenar fotos de la actividad. Para mostrarle tu cuidado, le dejas una taza de té caliente al alcance de la mano."
+   "tag": "Extrañar a tu compañero",
+   "text": "El buen amigo con el que solías pasar mucho tiempo en la biblioteca se fue a otra ciudad. Lo extrañas mucho, pero al ponerte en contacto con él lo expresas con cierta reserva."
   },
   "occ-student-hc-m4-g": {
-   "tag": "Expresar reconocimiento",
-   "text": "Tu compañero de clase nuevo se encargó esta vez de ordenar las fotos de la actividad y lo hizo de maravilla. Por dentro lo admiras mucho, pero al elogiarlo sueles ser más discreto."
+   "tag": "Recibir un elogio",
+   "text": "Un compañero de clase conocido elogia lo interesante que es la presentación que hiciste en clase. Al escucharlo te pones muy feliz, pero tu tono al responder es casi el de siempre."
   },
   "role-top-ei-p1": {
    "tag": "Primer mensaje en Blued",
