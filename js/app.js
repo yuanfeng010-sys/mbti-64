@@ -100,7 +100,7 @@
     adultOn: true, // 18+ 成人话题开关，默认开启；关闭时成人配额为 0
     mode: '120',
     ageId: '25-34',
-    occId: 'tech',
+    occId: 'other', // 未主动选职业时使用通用场景，已保存的偏好优先。
     agePref: 'any',
     nickname: '',
     referrer: null, // decoded referral object { code, baseType, suffix, fullCode, persona, ageId, occId, nickname }
@@ -937,48 +937,33 @@
     // 选了角色时，成人配额至少一半优先从角色题包抽（60 题 ≥4、120 题 ≥8）
     const pickedAdults = [];
     const adultBucketCounts = {};
-    const shuffledDims = shuffleArray(dimsOrder);
     const roleTarget = ((persona === 'gay' && role && ROLE_BANK[role]) || (persona !== 'gay' && relStatus && REL_BANK[relStatus])) ? Math.ceil(targetAdult / 2) : 0;
 
+    // 先按来源平分方向配额，再在六维中轮流取题。两个池独立抽取，
+    // 共用每桶上限，避免快速版两次都从正向开始。
     function pickAdults(candidates, count) {
-      const byDimDir = {};
-      candidates.forEach((q) => {
-        const key = `${q.dim}_${q.dir}`;
-        if (!byDimDir[key]) byDimDir[key] = [];
-        byDimDir[key].push(q);
-      });
-      Object.keys(byDimDir).forEach((k) => { byDimDir[k] = shuffleArray(byDimDir[k]); });
-      let picked = 0;
-      let round = 0;
-      while (picked < count && round < 6) {
-        const dirPref = round % 2 === 0 ? 1 : -1;
-        for (const dim of shuffleArray(shuffledDims)) {
-          if (picked >= count) break;
-          const primaryKey = `${dim}_${dirPref}`;
-          const fallbackKey = `${dim}_${-dirPref}`;
-          const bucket = (byDimDir[primaryKey] && byDimDir[primaryKey].length > 0)
-            ? primaryKey
-            : (byDimDir[fallbackKey] && byDimDir[fallbackKey].length > 0)
-            ? fallbackKey
-            : null;
-          if (bucket && (adultBucketCounts[bucket] || 0) < Math.min(2, targetPerPole)) {
-            pickedAdults.push(byDimDir[bucket].pop());
-            adultBucketCounts[bucket] = (adultBucketCounts[bucket] || 0) + 1;
-            picked++;
+      for (const dir of [1, -1]) {
+        const buckets = dimsOrder.map((dim) => ({
+          key: dim + '_' + dir,
+          items: shuffleArray(candidates.filter((q) => q.dir === dir && q.dim === dim)),
+        }));
+        let need = count / 2;
+        while (need > 0) {
+          const available = buckets.filter(({ key, items }) => items.length && (adultBucketCounts[key] || 0) < 2);
+          if (!available.length) throw new Error('Incomplete adult question pack');
+          for (const { key, items } of shuffleArray(available)) {
+            pickedAdults.push(items.pop());
+            adultBucketCounts[key] = (adultBucketCounts[key] || 0) + 1;
+            if (--need === 0) break;
           }
         }
-        round++;
       }
-      return picked;
     }
 
-    const adultPool = masterPool.filter((q) => q.adult && !q.isOccupation);
-    if (roleTarget > 0) pickAdults(adultPool.filter((q) => q.isRole), roleTarget);
-    pickAdults(adultPool.filter((q) => !q.isRole), targetAdult - pickedAdults.length);
-    // 防御：任一池不足时从剩余成人题补齐（角色池每桶 2 道，正常不会触发）
-    if (pickedAdults.length < targetAdult) {
-      const pickedIds = new Set(pickedAdults.map((q) => q.id));
-      pickAdults(adultPool.filter((q) => !pickedIds.has(q.id)), targetAdult - pickedAdults.length);
+    if (targetAdult) {
+      const adultPool = masterPool.filter((q) => q.adult && !q.isOccupation);
+      if (roleTarget) pickAdults(adultPool.filter((q) => q.isRole), roleTarget);
+      pickAdults(adultPool.filter((q) => !q.isRole), targetAdult - roleTarget);
     }
 
     // 2. 为 12 个 (dim, dir) 桶随机抽取其余非成人题，严格保证每维正反向 1:1 配平
@@ -991,7 +976,7 @@
 
         const nonAdultCandidates = masterPool.filter((q) => !q.adult && q.dim === dim && q.dir === dir);
         // 职业题定额：60 题每桶 2 道（共 24）、120 题每桶 4 道（共 48）；
-        // 职业题不足时定额自动缩减，缺口由通用题补齐（防御）。
+        // 未选行业时走通用题。已选行业若缺包，在返回前拒绝残卷。
         const occCandidates = shuffleArray(nonAdultCandidates.filter((q) => q.isOccupation));
         const occQuota = Math.min(occCandidates.length, isQuick ? 2 : 4, remainingNeed);
         const pickedOcc = occCandidates.slice(0, occQuota);
@@ -1037,6 +1022,13 @@
       });
     }
 
+    const length = Number(mode);
+    const occCount = occId && occId !== 'other' ? length * 0.4 : 0;
+    if (assembled.length !== length || new Set(assembled.map((q) => q.id)).size !== length ||
+        assembled.filter((q) => q.isOccupation).length !== occCount ||
+        assembled.filter((q) => q.adult).length !== targetAdult) {
+      throw new Error('Incomplete question set');
+    }
     return assembled;
   }
 

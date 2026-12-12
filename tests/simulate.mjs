@@ -59,6 +59,8 @@ for (const persona of ['male', 'female', 'gay']) {
     assert.equal(qs.filter(q => q.isRole).length, pack && adult ? scale * 4 : 0, msg);
     assert.equal(qs.filter(q => q.isOccupation).length, occ === 'other' ? 0 : scale * 24, msg);
     assert(!qs.some(q => (q.isFemale && persona !== 'female') || (q.isMale && persona !== 'male')), msg);
+    assert.equal(qs.filter(q => q.adult && q.dir === 1).length, adult ? scale * 4 : 0, msg);
+    assert.equal(qs.filter(q => q.isRole && q.dir === 1).length, pack && adult ? scale * 2 : 0, msg);
     if (adult) positive.add(mode + '/' + qs.filter(q => q.adult && q.dir === 1).length);
     for (let k = 0; k < 5; k++) {
       const group = qs.slice(k * 12 * scale, (k + 1) * 12 * scale);
