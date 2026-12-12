@@ -118,6 +118,8 @@
     answers: {},
     lastStageId: 1,
     isAdvancing: false,
+    navigationTimer: null,
+    tbFirstPositive: true,
 
     // Adaptive Tie-Breaker runtime
     tieBreakerQueue: [],
@@ -855,7 +857,7 @@
       });
     }
 
-    els.nicknameInput.value = state.nickname || '';
+    if (!els.profileDialog.open) els.nicknameInput.value = state.nickname || '';
   }
 
   function renderOccDialogGrid() {
@@ -921,11 +923,16 @@
     const masterPool = getMasterPool(persona, ageId, occId, role, relStatus);
 
     // 若从断点续答恢复，按上次随机抽好的题目 ID 序列精确还原
-    if (Array.isArray(savedQuestionIds) && savedQuestionIds.length > 0) {
+    if (savedQuestionIds !== null) {
       const byId = new Map(masterPool.map((q) => [q.id, q]));
       const restored = savedQuestionIds.map((id) => byId.get(id)).filter(Boolean);
       const expectedTotal = mode === '60' ? 60 : 120;
-      if (restored.length === expectedTotal) return restored;
+      if (savedQuestionIds.length !== expectedTotal || restored.length !== expectedTotal ||
+          new Set(savedQuestionIds).size !== expectedTotal ||
+          (!adultOn && restored.some((q) => q.adult))) {
+        throw new Error('Cannot restore original paper');
+      }
+      return restored;
     }
 
     const dimsOrder = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
@@ -1042,6 +1049,19 @@
     state.questions = state.questions.map((q) => byId.get(q.id) || q);
   }
 
+  // Only one transition owns the cursor, including the outgoing card animation.
+  function scheduleMove(fn, delay) {
+    clearTimeout(state.navigationTimer);
+    state.navigationTimer = setTimeout(fn, delay);
+  }
+
+  function cancelMove() {
+    clearTimeout(state.navigationTimer);
+    state.isAdvancing = state.isTbAdvancing = false;
+    els.questionCard.classList.remove('anim-out-left', 'anim-out-right');
+    els.tbCard.classList.remove('anim-out');
+  }
+
   function saveProgress() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -1057,6 +1077,8 @@
         questionIds: state.questions.map((q) => q.id),
         currentIndex: state.currentIndex,
         answers: state.answers,
+        tbAnswers: state.tbAnswers,
+        tbFirstPositive: state.tbFirstPositive,
         updatedAt: Date.now(),
       }));
     } catch (e) {}
@@ -1076,7 +1098,7 @@
       const saved = JSON.parse(raw);
       const answeredCount = Object.keys(saved.answers || {}).length;
       const total = saved.mode === '60' ? 60 : 120;
-      if (answeredCount > 0 && answeredCount < total) {
+      if (answeredCount > 0 && answeredCount <= total) {
         const modeLabel = saved.persona === 'gay' ? t('Gay 彩蛋版') : t('常规版');
         els.resumeText.textContent = t('未完成进度（${modeLabel} · ${answeredCount}/${total} 题）', { 'modeLabel': modeLabel, 'answeredCount': answeredCount, 'total': total });
         els.resumeBanner.classList.remove('hidden');
@@ -1095,7 +1117,11 @@
     state.ambiguousDims = [];
     try { sessionStorage.removeItem(RESULT_COUNTED_KEY); } catch (e) {}
 
+    cancelMove();
+    state.tbFirstPositive = resumeData && typeof resumeData.tbFirstPositive === 'boolean'
+      ? resumeData.tbFirstPositive : Math.random() < 0.5;
     if (resumeData) {
+      if (!Array.isArray(resumeData.questionIds)) throw new Error('Missing paper');
       state.persona = resumeData.persona || 'male';
       state.mode = resumeData.mode || '120';
       state.ageId = resumeData.ageId || state.ageId;
@@ -1104,10 +1130,15 @@
       state.relStatus = (resumeData.relStatus && REL_LABELS[resumeData.relStatus]) ? resumeData.relStatus : null;
       state.adultOn = typeof resumeData.adultOn === 'boolean' ? resumeData.adultOn : true;
       state.agePref = resumeData.agePref || state.agePref;
-      state.nickname = resumeData.nickname || state.nickname;
+      state.nickname = resumeData.nickname || '';
       state.questions = buildQuestionSet(state.persona, state.mode, state.ageId, resumeData.questionIds || null, state.occId, state.role, state.relStatus, state.adultOn);
-      state.answers = resumeData.answers || {};
-      state.currentIndex = Math.min(resumeData.currentIndex || 0, state.questions.length - 1);
+      state.answers = {};
+      for (const q of state.questions) {
+        const value = (resumeData.answers || {})[q.id];
+        if (LIKERT_OPTIONS.some((o) => o.value === value)) state.answers[q.id] = value;
+      }
+      const gap = state.questions.findIndex((q) => state.answers[q.id] === undefined);
+      state.currentIndex = gap < 0 ? state.questions.length - 1 : gap;
       renderPersonaAndMode();
     } else {
       state.questions = buildQuestionSet(state.persona, state.mode, state.ageId, null, state.occId, state.role, state.relStatus, state.adultOn);
@@ -1118,6 +1149,10 @@
 
     state.lastStageId = getStageInfo(state.currentIndex, state.questions.length).id;
     renderMilestones();
+    if (resumeData && state.questions.every((q) => state.answers[q.id] !== undefined)) {
+      finishQuiz(resumeData.tbAnswers);
+      return;
+    }
     switchView('quiz');
     renderQuestion();
   }
@@ -1171,7 +1206,7 @@
       els.quizCounter.textContent = `${state.currentIndex + 1} / ${total}`;
       els.questionTag.textContent = state.persona === 'gay' ? `✨ ${q.tag}` : q.tag;
       els.questionModeChip.textContent = `${ageLabel} · ${state.mode === '60' ? t('快速版') : t('精准版')}`;
-      els.questionText.textContent = q.text;
+      els.questionText.textContent = state.questions[state.currentIndex].text;
 
       const pct = (state.currentIndex / total) * 100;
       els.quizProgressFill.style.transform = `scaleX(${Math.max(2, pct) / 100})`;
@@ -1183,7 +1218,8 @@
 
       const currentVal = state.answers[q.id];
       const hasAnswer = currentVal !== undefined;
-      els.likertScale.querySelectorAll('.likert-option').forEach((btn) => {
+      els.likertScale.querySelectorAll('.likert-option').forEach((btn, i) => {
+        btn.setAttribute('aria-label', t(LIKERT_OPTIONS[i].label));
         const isSel = hasAnswer && Number(btn.dataset.val) === currentVal;
         btn.setAttribute('aria-checked', String(isSel));
       });
@@ -1209,8 +1245,10 @@
 
     if (direction && !reducedMotion.matches) {
       const cls = direction === 'next' ? 'anim-out-left' : 'anim-out-right';
+      state.isAdvancing = true;
       els.questionCard.classList.add(cls);
-      setTimeout(() => {
+      scheduleMove(() => {
+        state.isAdvancing = false;
         updateDOM();
         els.questionCard.classList.remove(cls);
       }, 150);
@@ -1220,7 +1258,7 @@
   }
 
   function handleSelectAnswer(opt) {
-    if (state.isAdvancing) return;
+    if (state.isAdvancing || state.view !== 'quiz') return;
     const q = state.questions[state.currentIndex];
     state.answers[q.id] = opt.value;
     saveProgress();
@@ -1233,7 +1271,7 @@
     els.nextQuestionBtn.disabled = false;
 
     state.isAdvancing = true;
-    setTimeout(() => {
+    scheduleMove(() => {
       state.isAdvancing = false;
       if (state.currentIndex < state.questions.length - 1) {
         state.currentIndex += 1;
@@ -1265,7 +1303,7 @@
     dims.forEach((d) => { totals[d] = 0; maxPossible[d] = 0; });
 
     state.questions.forEach((q) => {
-      const ans = state.answers[q.id] ?? 0;
+      const ans = state.answers[q.id] === undefined ? 0 : state.answers[q.id];
       totals[q.dim] += ans * q.dir;
       maxPossible[q.dim] += 5; // 对应最大笃定权重 ±5
     });
@@ -1335,7 +1373,13 @@
     return res;
   }
 
-  function finishQuiz() {
+  function finishQuiz(savedPicks = {}) {
+    const gap = state.questions.findIndex((q) => state.answers[q.id] === undefined);
+    if (gap !== -1) {
+      state.currentIndex = gap;
+      renderQuestion();
+      return;
+    }
     // 扫描 6 个维度：落在 41%–59% 边缘模糊带的维度自动进入「强制二选一决胜追问」
     const { dims, prelimPct } = computeBaseDimStats();
     const ambiguous = dims.filter((d) => prelimPct[d] >= 41 && prelimPct[d] <= 59);
@@ -1350,8 +1394,17 @@
       if (queue.length > 0) {
         state.ambiguousDims = ambiguous;
         state.tieBreakerQueue = queue;
-        state.tbIndex = 0;
         state.tbAnswers = {};
+        for (const { id } of queue) {
+          const pick = (savedPicks || {})[id];
+          if (pick === 1 || pick === -1) state.tbAnswers[id] = pick;
+        }
+        state.tbIndex = queue.findIndex(({ id }) => !state.tbAnswers[id]);
+        if (state.tbIndex < 0) {
+          finalizeAndShowResult();
+          return;
+        }
+        saveProgress();
 
         const dimLabels = ambiguous.map((d) => d.split('').join('/')).join(MBTI_I18N.listSep());
         els.tbIntroText.textContent = t('检测到 ${dimLabels} 共 ${ambiguous.length} 个维度接近 50% 边缘带！接下来只需完成 ${queue.length} 道「强制二选一」情境题，即可彻底消除模糊、精准锁定你的人格。', { 'dimLabels': dimLabels, 'ambiguous.length': ambiguous.length, 'queue.length': queue.length });
@@ -1368,6 +1421,13 @@
     finalizeAndShowResult();
   }
 
+  // Keep the original option/pole pairs. Alternate presentation within each
+  // three-item block, and preserve the starting side through reloads.
+  function displayedChoices(item) {
+    const swap = (state.tbIndex % 2 === 0) !== state.tbFirstPositive;
+    return swap ? [item.optionB, item.optionA] : [item.optionA, item.optionB];
+  }
+
   function renderTieBreaker(animate = false) {
     const item = state.tieBreakerQueue[state.tbIndex];
     const total = state.tieBreakerQueue.length;
@@ -1380,20 +1440,23 @@
       els.tbTagChip.textContent = item.tag;
       els.tbPromptText.textContent = item.prompt;
 
-      els.tbOptATitle.textContent = item.optionA.title;
-      els.tbOptADesc.textContent = item.optionA.desc;
-      els.tbOptBTitle.textContent = item.optionB.title;
-      els.tbOptBDesc.textContent = item.optionB.desc;
+      const [first, second] = displayedChoices(item);
+      els.tbOptATitle.textContent = first.title;
+      els.tbOptADesc.textContent = first.desc;
+      els.tbOptBTitle.textContent = second.title;
+      els.tbOptBDesc.textContent = second.desc;
 
       const picked = state.tbAnswers[item.id];
-      els.tbOptABtn.setAttribute('aria-checked', String(picked === item.optionA.pole));
-      els.tbOptBBtn.setAttribute('aria-checked', String(picked === item.optionB.pole));
+      els.tbOptABtn.setAttribute('aria-checked', String(picked === first.pole));
+      els.tbOptBBtn.setAttribute('aria-checked', String(picked === second.pole));
       els.tbPrevBtn.disabled = state.tbIndex === 0;
     };
 
     if (animate && !reducedMotion.matches) {
+      state.isTbAdvancing = true;
       els.tbCard.classList.add('anim-out');
-      setTimeout(() => {
+      scheduleMove(() => {
+        state.isTbAdvancing = false;
         updateDOM();
         els.tbCard.classList.remove('anim-out');
       }, 150);
@@ -1403,15 +1466,17 @@
   }
 
   function handleTieBreakerPick(pole) {
-    if (state.isTbAdvancing) return;
+    if (state.isTbAdvancing || state.view !== 'tiebreaker') return;
     const item = state.tieBreakerQueue[state.tbIndex];
     state.tbAnswers[item.id] = pole;
+    saveProgress();
+    const [first, second] = displayedChoices(item);
 
-    els.tbOptABtn.setAttribute('aria-checked', String(pole === item.optionA.pole));
-    els.tbOptBBtn.setAttribute('aria-checked', String(pole === item.optionB.pole));
+    els.tbOptABtn.setAttribute('aria-checked', String(pole === first.pole));
+    els.tbOptBBtn.setAttribute('aria-checked', String(pole === second.pole));
 
     state.isTbAdvancing = true;
-    setTimeout(() => {
+    scheduleMove(() => {
       state.isTbAdvancing = false;
       if (state.tbIndex < state.tieBreakerQueue.length - 1) {
         state.tbIndex += 1;
@@ -3356,18 +3421,20 @@
 
     // Tie-Breaker Controls
     els.tbBackQuizBtn.addEventListener('click', () => {
+      cancelMove();
       switchView('quiz');
       renderQuestion();
     });
     els.tbOptABtn.addEventListener('click', () => {
       const item = state.tieBreakerQueue[state.tbIndex];
-      if (item) handleTieBreakerPick(item.optionA.pole);
+      if (item) handleTieBreakerPick(displayedChoices(item)[0].pole);
     });
     els.tbOptBBtn.addEventListener('click', () => {
       const item = state.tieBreakerQueue[state.tbIndex];
-      if (item) handleTieBreakerPick(item.optionB.pole);
+      if (item) handleTieBreakerPick(displayedChoices(item)[1].pole);
     });
     els.tbPrevBtn.addEventListener('click', () => {
+      if (state.isTbAdvancing || state.isAdvancing) return;
       if (state.tbIndex > 0) {
         state.tbIndex -= 1;
         renderTieBreaker(false);
@@ -3432,7 +3499,7 @@
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (saved) startQuiz(saved);
       } catch (e) {
-        els.profileDialog.showModal();
+        showToast(t('原试卷暂时无法恢复，请刷新重试，或重置后重新答题。'), '#fbbf24');
       }
     });
     els.resumeDiscardBtn.addEventListener('click', () => {
@@ -3478,17 +3545,20 @@
 
     // Quiz Nav
     els.quizBackHomeBtn.addEventListener('click', () => {
+      cancelMove();
       switchView('landing');
       checkSavedProgress();
       resetCarouselTimer();
     });
     els.prevQuestionBtn.addEventListener('click', () => {
+      if (state.isTbAdvancing || state.isAdvancing) return;
       if (state.currentIndex > 0) {
         state.currentIndex -= 1;
         renderQuestion('prev');
       }
     });
     els.nextQuestionBtn.addEventListener('click', () => {
+      if (state.isTbAdvancing || state.isAdvancing) return;
       const q = state.questions[state.currentIndex];
       if (state.answers[q.id] === undefined) return;
       if (state.currentIndex < state.questions.length - 1) {
@@ -3709,7 +3779,7 @@
 
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
-      if (state.view !== 'quiz') return;
+      if (state.view !== 'quiz' || e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
       if (e.key >= '1' && e.key <= '7') {
         handleSelectAnswer(LIKERT_OPTIONS[Number(e.key) - 1]);
       } else if (e.key === 'ArrowLeft' && !els.prevQuestionBtn.disabled) {
@@ -3722,7 +3792,10 @@
 
   function rerenderCurrentView() {
     if (els.refCodeDialog && els.refCodeDialog.open) renderRefRelationPicker();
-    if (state.view === 'quiz') { refreshQuestionTexts(); renderQuestion(); }
+    if (state.view === 'quiz') {
+      refreshQuestionTexts();
+      if (!state.isAdvancing) renderQuestion();
+    }
     else if (state.view === 'tiebreaker') { renderTieBreaker(); }
     else if (state.view === 'result' && state.result) { renderResultScreen(); }
     else if (state.view === 'articles') { renderArticlesList(); }
