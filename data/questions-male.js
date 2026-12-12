@@ -1,7 +1,7 @@
 /** MBTI 64 · 简体中文场景题。保留 v2.8.5 的 ID、计分方向和成人标记。 */
 window.MBTI_QUESTIONS_MALE = [
   { id: "male-ei-p1", dim: "EI", dir: 1, adult: true, tag: "状态掉线", text: "和女友开房那晚，你累得硬不起来。后来两人聊起这次经历，你发现一来一回聊着更容易放松。" },
-  { id: "male-ei-p2", dim: "EI", dir: 1, adult: true, tag: "第一次约炮", text: "约炮对象第一次见面就问你紧不紧张。两人聊起第一次开房的糗事，你越聊越有精神。" },
+  { id: "male-ei-p2", dim: "EI", dir: 1, adult: true, tag: "第一次约炮", text: "跟软件上认识的女生第一次约炮，她问你紧不紧张。两人聊起以前开房的糗事，你越聊越放松。" },
   { id: "male-ei-m1", dim: "EI", dir: -1, adult: true, tag: "太快结束", text: "第一次和女友上床，比你预计的快了很多。她愿意听你说说，你想先自己消化一下刚才的感受。" },
   { id: "male-ei-m2", dim: "EI", dir: -1, adult: true, tag: "做完再聊", text: "和固定炮友做完，两人都觉得挺合拍。这会儿你最想安静地靠在床头放空一阵。" },
   { id: "male-sn-p1", dim: "SN", dir: 1, adult: true, tag: "谁先主动", text: "一向等你开口的女友突然说“下次换我来”。你脑子里先冒出的是她主动时会是什么样。" },
@@ -11,7 +11,7 @@ window.MBTI_QUESTIONS_MALE = [
   { id: "male-tf-p1", dim: "TF", dir: 1, adult: true, tag: "避孕分工", text: "女友说避孕的事一直是她在操心。两人都想调整，你先提议把要做的事一件件列出来重新分。" },
   { id: "male-tf-p2", dim: "TF", dir: 1, adult: true, tag: "她提无套", text: "交往三个月的女友提议无套，你们最后说好戴套。再聊这件事，你先问“咱俩之前的约定是哪儿没说清？”" },
   { id: "male-tf-m1", dim: "TF", dir: -1, adult: true, tag: "她说装了", text: "女友告诉你上次是装高潮。你想弄明白发生了什么，第一句更想问“当时你是不是怕我失落？”" },
-  { id: "male-tf-m2", dim: "TF", dir: -1, adult: true, tag: "她没尽兴", text: "做完后女友说自己还没尽兴，想跟你聊聊。你更想先问她刚才哪一刻觉得自己的需要被忽略了。" },
+  { id: "male-tf-m2", dim: "TF", dir: -1, adult: true, tag: "她没尽兴", text: "做完后女友说自己还没尽兴，想跟你聊聊。你更想先问“刚才停下来的时候，你心里是什么感觉？”" },
   { id: "male-jp-p1", dim: "JP", dir: 1, adult: true, tag: "第一次过夜", text: "和交往两个月的女友约好第一次开房过夜。你喜欢出门前就定好住哪家酒店。" },
   { id: "male-jp-p2", dim: "JP", dir: 1, adult: true, tag: "私密照的去留", text: "和交往一年的女友商量怎么处理以前互发的私密照。你更愿意约定一个明确的清理日期。" },
   { id: "male-jp-m1", dim: "JP", dir: -1, adult: true, tag: "临时开房", text: "异地女友的车次改到了明天，你俩今晚都有空。你喜欢这种临时决定一起开房的约会。" },

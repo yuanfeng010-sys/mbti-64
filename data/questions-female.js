@@ -1,15 +1,15 @@
 /** MBTI 64 · 简体中文场景题。保留 v2.8.5 的 ID、计分方向和成人标记。 */
 window.MBTI_QUESTIONS_FEMALE = [
   { id: "fem-ei-p1", dim: "EI", dir: 1, adult: true, tag: "姨妈提前", text: "和男友开好房才发现姨妈提前来了，今晚不做了。把这场乌龙跟他聊成笑话，你反而又有了精神。" },
-  { id: "fem-ei-p2", dim: "EI", dir: 1, adult: true, tag: "假装高潮", text: "跟交往半年的男友坦白自己有时会装高潮。两人都愿意聊，你发现越聊越能说清自己当时为什么装。" },
+  { id: "fem-ei-p2", dim: "EI", dir: 1, adult: true, tag: "假装高潮", text: "和交往半年的男友聊起上次装高潮的事。你发现他跟你一问一答时，你更容易想清自己当时为什么装。" },
   { id: "fem-ei-m1", dim: "EI", dir: -1, adult: true, tag: "弄疼之后", text: "男友刚才弄疼了你，两人已经停下。要跟他谈这次经历，你想先自己静一会儿。" },
   { id: "fem-ei-m2", dim: "EI", dir: -1, adult: true, tag: "事后的安静", text: "和固定炮友做完，彼此都很满意。你想安静地躺一会儿，等缓过劲再聊天。" },
   { id: "fem-sn-p1", dim: "SN", dir: 1, adult: true, tag: "太快结束", text: "男友说自己每次都结束得太快。听到这句话，你先在脑海里想象换一种节奏会怎么样。" },
   { id: "fem-sn-p2", dim: "SN", dir: 1, adult: true, tag: "只想约炮", text: "见过两次的男生说他只想约炮，你却对他动了心。你会先想象真跟他谈起恋爱会是什么样。" },
   { id: "fem-sn-m1", dim: "SN", dir: -1, adult: true, tag: "时间太长", text: "男友觉得时间越久越好，你俩对此有分歧。回忆上次经历，你先想起自己从哪一刻开始觉得累。" },
-  { id: "fem-sn-m2", dim: "SN", dir: -1, adult: true, tag: "尺寸落差", text: "约炮前他把自己的尺寸夸大了，见面后落差明显。回想这次经历，你最先想到的是身体上合不合拍。" },
+  { id: "fem-sn-m2", dim: "SN", dir: -1, adult: true, tag: "尺寸落差", text: "头一次约炮，见面发现他的尺寸比他说的小了一截。回想这次落差，你最先想到的是自己当时身体上的感受。" },
   { id: "fem-tf-p1", dim: "TF", dir: 1, adult: true, tag: "避孕这笔账", text: "交往一年的男友和你商量怎么分担避孕成本。你想先理一理现在各自承担了哪些费用。" },
-  { id: "fem-tf-p2", dim: "TF", dir: 1, adult: true, tag: "临时想无套", text: "约过两次的男生临时提无套，你们已经谈妥戴套。再聊刚才的分歧，你先问他原来是怎么理解你们的约定的。" },
+  { id: "fem-tf-p2", dim: "TF", dir: 1, adult: true, tag: "临时想无套", text: "约过两次的男生问“都这么熟了，能无套了吧？”你已经拒绝。聊起刚才的分歧，你先问“咱俩之前是怎么约定的？”" },
   { id: "fem-tf-m1", dim: "TF", dir: -1, adult: true, tag: "不想再装", text: "你跟男友说上次装了高潮，他问你为什么。你想先说“那会儿我怕你觉得自己不够好”。" },
   { id: "fem-tf-m2", dim: "TF", dir: -1, adult: true, tag: "事后秒睡", text: "男友做完就睡了，第二天问起你昨晚怎么不高兴。你更想先说“你一翻身，我觉得自己被晾在那儿了”。" },
   { id: "fem-jp-p1", dim: "JP", dir: 1, adult: true, tag: "经期撞上开房", text: "经期碰上和异地男友约好的酒店周末，两人决定这次不做。你想出发前就把这两晚改成别的安排。" },
