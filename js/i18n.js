@@ -53,6 +53,7 @@
 
   var STORAGE_KEY = 'mbti64_lang';
   var LOAD_TIMEOUT_MS = 6000;
+  var assetQuery = document.currentScript ? new URL(document.currentScript.src).search : '';
 
   // List separator per language (dimension lists such as E/I、S/N).
   var LIST_SEP = {
@@ -77,7 +78,7 @@
 
   function langFileUrl(code) {
     // Main-site pages live at the site root; the tree-hole lives under /shudong/.
-    return (isTreeholePage() ? '/data/i18n/' : 'data/i18n/') + code + '.js?v=2.8.5';
+    return (isTreeholePage() ? '/data/i18n/' : 'data/i18n/') + code + '.js' + assetQuery;
   }
 
   function readStoredLang() {

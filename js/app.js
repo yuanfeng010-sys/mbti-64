@@ -30,7 +30,7 @@
   const STATS_RESULTS_URL = '/shudong/api/stats/results';
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
-  const ASSET_V = '?v=2.8.5'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
+  const ASSET_V = document.currentScript ? new URL(document.currentScript.src).search : '';
   const ARTICLES_URL = 'data/articles.js' + ASSET_V;
   const TYPEDEEP_URL = 'data/type-deep.js' + ASSET_V;
   const ROLEDEEP_URL = 'data/role-deep.js' + ASSET_V;
@@ -517,8 +517,11 @@
         const link = document.createElement('link');
         link.rel = 'stylesheet';
         link.href = 'css/result.css' + ASSET_V;
-        link.onload = resolve;
+        const timer = setTimeout(() => link.onerror(), 10000);
+        link.onload = () => { clearTimeout(timer); resolve(); };
         link.onerror = () => {
+          clearTimeout(timer);
+          link.remove();
           resultStyles = null;
           resolve();
         };
@@ -681,14 +684,16 @@
       requestAnimationFrame(paint);
     };
     window.addEventListener('scroll', update, { passive: true });
-    reducedMotion.addEventListener('change', () => {
+    const motionChanged = () => {
       if (reducedMotion.matches) {
         state.carouselPlaying = false;
         resetCarouselTimer();
         syncPlayback();
       }
       paint();
-    });
+    };
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', motionChanged);
+    else if (reducedMotion.addListener) reducedMotion.addListener(motionChanged);
     paint();
   }
 
@@ -2150,8 +2155,13 @@
       posterScript = new Promise((resolve, reject) => {
         const script = document.createElement('script');
         script.src = 'js/poster.js' + ASSET_V;
-        script.onload = () => window.MBTI_POSTER ? resolve() : reject();
-        script.onerror = reject;
+        const timer = setTimeout(() => script.onerror(), 12000);
+        script.onload = () => {
+          clearTimeout(timer);
+          if (window.MBTI_POSTER) resolve();
+          else reject(new Error('Poster renderer missing'));
+        };
+        script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error('Poster unavailable')); };
         document.head.appendChild(script);
       }).catch((err) => {
         posterScript = null; // Allow a retry after a transient load failure.
@@ -2285,8 +2295,14 @@
     const p = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = src;
-      script.onload = () => resolve();
-      script.onerror = () => { delete scriptLoadCache[src]; reject(new Error('script load failed: ' + src)); };
+      const timer = setTimeout(() => script.onerror(), 12000);
+      script.onload = () => { clearTimeout(timer); resolve(); };
+      script.onerror = () => {
+        clearTimeout(timer);
+        script.remove();
+        delete scriptLoadCache[src];
+        reject(new Error('script load failed: ' + src));
+      };
       document.head.appendChild(script);
     });
     scriptLoadCache[src] = p;
@@ -3383,6 +3399,69 @@
     dialog.addEventListener('close', reset);
   }
 
+  // Older embedded browsers may only expose an unknown <dialog> element.
+  // A stack preserves the profile sheet beneath the occupation picker.
+  function setupLegacyDialogs() {
+    const stack = [];
+    const top = () => stack[stack.length - 1];
+    const backdrop = document.createElement('div');
+    backdrop.className = 'legacy-backdrop';
+    const focusables = (node) => Array.from(node.querySelectorAll('button:not(:disabled),input:not(:disabled),[href]'))
+      .filter((el) => el.getClientRects().length > 0);
+    const all = Array.from(document.querySelectorAll('dialog'));
+    if (all.every((d) => typeof d.showModal === 'function' && typeof d.close === 'function')) return;
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener('click', () => { if (top()) top().close(); });
+    function sync() {
+      document.body.classList.toggle('legacy-modal', !!top());
+      backdrop.hidden = !top();
+      if (top()) {
+        backdrop.style.zIndex = 1000 + 2 * stack.length;
+        top().style.zIndex = 1001 + 2 * stack.length;
+      }
+    }
+    all.forEach((d) => {
+      let previous;
+      d.classList.add('legacy-dialog');
+      d.setAttribute('role', 'dialog');
+      d.setAttribute('aria-modal', 'true');
+      d.tabIndex = -1;
+      d.showModal = () => {
+        if (d.open) return;
+        previous = document.activeElement;
+        stack.push(d);
+        d.open = true;
+        d.setAttribute('open', '');
+        sync();
+        (focusables(d)[0] || d).focus();
+      };
+      d.close = () => {
+        if (!d.open || top() !== d) return;
+        stack.pop();
+        d.open = false;
+        d.removeAttribute('open');
+        sync();
+        if (previous && previous.isConnected && previous.getClientRects().length) previous.focus();
+        d.dispatchEvent(new Event('close'));
+      };
+      d.addEventListener('submit', (e) => {
+        if (e.target.getAttribute('method') === 'dialog') { e.preventDefault(); d.close(); }
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!top()) return;
+      if (e.key === 'Escape') { e.preventDefault(); top().close(); return; }
+      if (e.key !== 'Tab') return;
+      const items = focusables(top());
+      const index = items.indexOf(document.activeElement);
+      if (index < 0 || (e.shiftKey ? index === 0 : index === items.length - 1)) {
+        e.preventDefault();
+        (items[e.shiftKey ? items.length - 1 : 0] || top()).focus();
+      }
+    });
+    sync();
+  }
+
   function setupDialogLightDismissFallback() {
     if ('closedBy' in HTMLDialogElement.prototype) return;
     const outside = (e, dialog) => {
@@ -3486,9 +3565,11 @@
       state.nickname = els.nicknameInput.value.trim().slice(0, 8);
       saveProfilePrefs();
       try {
+        $('paperError').hidden = true;
         startQuiz(null);
         els.profileDialog.close();
       } catch (e) {
+        $('paperError').hidden = false;
         // 题库等文件没加载完时不要无声弹回首页：留在弹窗里提示重试
         switchView('landing');
         showToast(t('题库加载失败，请检查网络后重试'), '#f87171');
@@ -3816,6 +3897,10 @@
   }
 
   async function init() {
+    const required = ['CONFIG', 'QUESTIONS_GENERAL', 'QUESTIONS_GAY', 'EXTRA_GENERAL', 'EXTRA_GAY',
+      'QUESTIONS_OCC', 'QUESTIONS_ROLE', 'QUESTIONS_RELSTATUS', 'QUESTIONS_FEMALE', 'QUESTIONS_MALE',
+      'AGE_PACKS', 'TIEBREAKERS', 'PROFILES', 'I18N', 'MATCHMAKER'];
+    if (required.some((key) => !window['MBTI_' + key])) throw new Error('Missing static asset');
     const sharedStyles = new URLSearchParams(location.search).has('r') ? loadResultStyles() : null;
     if (window.MBTI_I18N && window.MBTI_I18N.init) {
       try { await window.MBTI_I18N.init(); } catch (e) {}
@@ -3848,6 +3933,7 @@
     initLikertScale();
     setupCarouselSwipe();
     setupGallerySheet();
+    setupLegacyDialogs();
     setupDialogLightDismissFallback();
     bindEvents();
 
@@ -3863,5 +3949,11 @@
     }
   }
 
-  init();
+  init().then(() => {
+    els.startQuizBtn.disabled = false;
+    window.quizBoot(true);
+  }).catch((err) => {
+    console.error('MBTI 64 startup failed', err);
+    window.quizBoot(false);
+  });
 })();

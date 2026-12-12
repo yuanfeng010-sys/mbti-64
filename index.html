@@ -38,23 +38,23 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=2.8.5" />
-  <script defer src="config.js?v=2.8.5"></script>
-  <script defer src="data/questions-general.js?v=2.8.5"></script>
-  <script defer src="data/questions-gay.js?v=2.8.5"></script>
-  <script defer src="data/questions-extra-general.js?v=2.8.5"></script>
-  <script defer src="data/questions-extra-gay.js?v=2.8.5"></script>
-  <script defer src="data/questions-occupation.js?v=2.8.5"></script>
-  <script defer src="data/questions-role.js?v=2.8.5"></script>
-  <script defer src="data/questions-relstatus.js?v=2.8.5"></script>
-  <script defer src="data/questions-female.js?v=2.8.5"></script>
-  <script defer src="data/questions-male.js?v=2.8.5"></script>
-  <script defer src="data/questions-age-packs.js?v=2.8.5"></script>
-  <script defer src="data/tiebreakers.js?v=2.8.5"></script>
-  <script defer src="data/profiles.js?v=2.8.5"></script>
-  <script defer src="js/i18n.js?v=2.8.5"></script>
-  <script defer src="js/matchmaker.js?v=2.8.5"></script>
-  <script defer src="js/app.js?v=2.8.5"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2.8.6" />
+  <script defer src="config.js?v=2.8.6"></script>
+  <script defer src="data/questions-general.js?v=2.8.6"></script>
+  <script defer src="data/questions-gay.js?v=2.8.6"></script>
+  <script defer src="data/questions-extra-general.js?v=2.8.6"></script>
+  <script defer src="data/questions-extra-gay.js?v=2.8.6"></script>
+  <script defer src="data/questions-occupation.js?v=2.8.6"></script>
+  <script defer src="data/questions-role.js?v=2.8.6"></script>
+  <script defer src="data/questions-relstatus.js?v=2.8.6"></script>
+  <script defer src="data/questions-female.js?v=2.8.6"></script>
+  <script defer src="data/questions-male.js?v=2.8.6"></script>
+  <script defer src="data/questions-age-packs.js?v=2.8.6"></script>
+  <script defer src="data/tiebreakers.js?v=2.8.6"></script>
+  <script defer src="data/profiles.js?v=2.8.6"></script>
+  <script defer src="js/i18n.js?v=2.8.6"></script>
+  <script defer src="js/matchmaker.js?v=2.8.6"></script>
+  <script defer src="js/app.js?v=2.8.6"></script>
 </head>
 <body>
   <!-- Content-Layer Ambient Aurora Canvas (over True OLED #000000 / Crisp #FFFFFF) -->
@@ -243,12 +243,17 @@
           </button>
         </div>
 
-        <button id="startQuizBtn" type="button" class="cta-primary-btn">
+        <button id="startQuizBtn" disabled type="button" class="cta-primary-btn">
           <span>开启我的人格测试</span>
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4.5 10h11M11 5.5 15.5 10 11 14.5"/>
           </svg>
         </button>
+
+        <div id="bootNotice" role="status">
+          <span id="bootText">正在准备题库…</span>
+          <button id="bootRetry" type="button" class="text-action-btn" hidden>刷新重试</button>
+        </div>
 
         <!-- Clean Secondary Row: Referral Code Entry + 18+ Note -->
         <div class="landing-sub-row">
@@ -1066,6 +1071,7 @@
       </div>
 
       <div class="dialog-footer">
+        <p id="paperError" role="alert" hidden>题库没有加载完整，请刷新后重试。</p>
         <button id="confirmStartQuizBtn" type="button" class="cta-primary-btn">
           <span>确认已满 18 岁 · 立即开始答题 →</span>
         </button>
@@ -1247,5 +1253,21 @@
       </div>
     </div>
   </dialog>
+  <script>
+    // Runs before deferred scripts, even if app.js itself is missing or cannot parse.
+    (function () {
+      var retry = document.getElementById('bootRetry');
+      retry.onclick = function () { window.location.reload(); };
+      var timer = setTimeout(function () { window.quizBoot(false); }, 12000);
+      window.quizBoot = function (ok) {
+        clearTimeout(timer);
+        document.getElementById('bootNotice').hidden = ok;
+        if (!ok) {
+          retry.hidden = false;
+          document.getElementById('bootText').textContent = '加载较慢或文件缺失，请稍候或刷新重试。';
+        }
+      };
+    }());
+  </script>
 </body>
 </html>

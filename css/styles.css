@@ -1086,6 +1086,7 @@ dialog::backdrop {
 
 .glass-dialog {
   width: min(450px, calc(100vw - 2 * var(--gutter)));
+  max-height: calc(100vh - 28px);
   max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 28px);
   inset-block: var(--safe-top) var(--safe-bottom);
   padding: 0;
@@ -1691,3 +1692,10 @@ dialog::backdrop {
 }
 .team-lines .page-card-text:last-child { margin-bottom: 0; }
 .history-actions { gap: 10px; flex-wrap: wrap; }
+
+.glass-dialog:not([open]), #bootNotice[hidden], #bootRetry[hidden] { display: none; }
+.legacy-modal { overflow: hidden; }
+.legacy-backdrop { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0,0,0,.65); }
+.legacy-dialog[open] { position: fixed; top: 5vh; left: 0; right: 0; bottom: auto; margin: auto; width: 92%; max-width: 450px; max-height: 90vh; }
+#bootNotice, #paperError { text-align: center; color: var(--ink-2); font-size: 14px; }
+#startQuizBtn:disabled { opacity: .6; cursor: progress; }
