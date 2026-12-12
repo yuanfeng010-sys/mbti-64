@@ -52,16 +52,16 @@ window.MBTI_TIEBREAKERS = {
     ],
     TF: [
       {
-        id: 'tb_g_tf_1', dim: 'TF', tag: '面试落选',
+        id: 'tb_g_tf_1', dim: 'TF', tag: '求职碰壁',
         prompt: '认识三年的好友找工作接连碰壁，想诉苦也想听建议。两件事你都愿意陪他做，你会先做哪件？',
         optionA: { pole: 1, title: '先想办法', desc: '跟他一起想下次找工作可以怎么调整。' },
         optionB: { pole: -1, title: '先聊感受', desc: '听他说说这些天最让他难受的是什么。' },
       },
       {
-        id: 'tb_g_tf_2', dim: 'TF', tag: '选照片',
-        prompt: '老同学请你帮忙选聚会合照。最清晰的那张有些拘谨，笑得最自然的那张有点糊。你更看重什么？',
-        optionA: { pole: 1, title: '照片的清晰度', desc: '每个人的脸都能看清。' },
-        optionB: { pole: -1, title: '照片里的气氛', desc: '能让大家想起那天的快乐。' },
+        id: 'tb_g_tf_2', dim: 'TF', tag: '改期的请求',
+        prompt: '四个老同学约好每月聚一次，这次轮到你定时间。一人临时要加班，改期后四人都能来，但另外两人得调整安排。你更看重什么？',
+        optionA: { pole: 1, title: '保持原约定', desc: '大家都按原定时间做了安排，尽量少让人改计划。' },
+        optionB: { pole: -1, title: '尽量聚齐', desc: '难得聚一回，尽量让加班的朋友也能参加。' },
       },
       {
         id: 'tb_g_tf_3', dim: 'TF', tag: '送别礼物',
