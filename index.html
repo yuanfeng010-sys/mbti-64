@@ -193,8 +193,8 @@
 
       <!-- Hero Typography -->
       <div class="hero-copy">
-        <h1 id="heroTitle" class="hero-title">探索你的 64 面真实人格</h1>
-        <p id="heroSubtitle" class="hero-subtitle">16 型经典角色 × 4 重进阶亚型 · 7 级精准量表</p>
+        <h1 id="heroTitle" class="hero-title">测一测你的 64 型人格</h1>
+        <p id="heroSubtitle" class="hero-subtitle">从日常选择，看你在六个维度上的偏好</p>
       </div>
 
       <!-- Resume Banner (auto-shown if unfinished progress exists) -->
@@ -212,7 +212,7 @@
       <div class="landing-controls">
         <div class="control-block">
           <div class="control-label-row">
-            <span>选择角色形象与题库风格</span>
+            <span>选择题库</span>
             <span id="personaHint" class="persona-hint">Plan A 经典版</span>
           </div>
           <div class="seg-track" role="group" aria-label="选择形象与模式">
@@ -232,19 +232,19 @@
               <span class="mode-name">快速测试</span>
               <span class="mode-badge">60 题</span>
             </div>
-            <div class="mode-desc">约 3 分钟 · 题库随机抽选</div>
+            <div class="mode-desc">轻松体验</div>
           </button>
           <button type="button" class="mode-tile" data-mode="120" aria-pressed="true">
             <div class="mode-tile-top">
-              <span class="mode-name">精准测试</span>
+              <span class="mode-name">完整测试</span>
               <span class="mode-badge mode-badge-accent">120 题</span>
             </div>
-            <div class="mode-desc">约 7 分钟 · 2064+题库随机</div>
+            <div class="mode-desc">多看一些场景</div>
           </button>
         </div>
 
         <button id="startQuizBtn" disabled type="button" class="cta-primary-btn">
-          <span>开启我的人格测试</span>
+          <span>开始测试</span>
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4.5 10h11M11 5.5 15.5 10 11 14.5"/>
           </svg>
@@ -256,15 +256,16 @@
         </div>
 
         <!-- Clean Secondary Row: Referral Code Entry + 18+ Note -->
+        <p class="local-note" lang="zh-CN">逐题答案仅存本机，完成后只提交分型计数。</p>
         <div class="landing-sub-row">
           <button id="openRefCodeLandingBtn" type="button" class="text-action-btn">
-            <span>💌 输入好友推荐码 · 测双人契合度</span>
+            <span>好友推荐码</span>
           </button>
           <button id="openHistoryBtn" type="button" class="text-action-btn">
-            <span>🕘 我的测试记录</span>
+            <span>测试记录</span>
           </button>
           <button id="openResearchBtn" type="button" class="text-action-btn">
-            <span>📊 研究数据</span>
+            <span>研究数据</span>
           </button>
         </div>
       </div>
@@ -306,18 +307,18 @@
           </div>
 
           <div class="question-body">
-            <h2 id="questionText" class="question-text" data-i18n-skip></h2>
+            <h2 aria-live="polite" id="questionText" class="question-text" data-i18n-skip></h2>
           </div>
 
           <div class="likert-section">
             <div class="likert-feedback">
-              <span id="likertSelectedLabel" class="likert-selected-pill">请凭第一直觉点选圆点</span>
+              <span id="likertSelectedLabel" class="likert-selected-pill">选一个最像你的程度</span>
             </div>
-            <div id="likertScale" class="likert-scale" role="radiogroup" aria-label="七级赞同程度量表"></div>
+            <div aria-describedby="questionText" id="likertScale" class="likert-scale" role="radiogroup" aria-label="七级赞同程度量表"></div>
             <div class="likert-anchors" aria-hidden="true">
-              <span class="anchor-agree">完全是</span>
-              <span class="anchor-neutral">中立</span>
-              <span class="anchor-disagree">完全反对</span>
+              <span class="anchor-agree">很像我</span>
+              <span class="anchor-neutral">居中</span>
+              <span class="anchor-disagree">很不像我</span>
             </div>
           </div>
         </article>
@@ -340,7 +341,7 @@
           <span>← 返回修改</span>
         </button>
         <div class="quiz-stage-center">
-          <span class="quiz-stage-title">🎯 边缘维度精准定型</span>
+          <span class="quiz-stage-title">补充场景</span>
           <span id="tbCounter" class="quiz-counter">1 / 3</span>
         </div>
         <div class="lang-menu-wrap" data-i18n-skip>
@@ -368,7 +369,7 @@
       <div class="tb-main">
         <article id="tbCard" class="tb-card">
           <div class="question-header">
-            <span id="tbDimBadge" class="question-tag">E 外向 vs I 内向</span>
+            <span hidden id="tbDimBadge" class="question-tag">E 外向 vs I 内向</span>
             <span id="tbTagChip" class="question-mode-chip">二选一决胜</span>
           </div>
 
@@ -411,7 +412,7 @@
         </div>
       </div>
       <h2 class="analyzing-title">正在汇聚你的 64 型人格与红娘图谱</h2>
-      <p id="analyzingSub" class="analyzing-sub">正在结合年龄阶段、职业节奏与 6 维量表计算精准解析…</p>
+      <p id="analyzingSub" class="analyzing-sub">正在整理你在六个维度上的选择…</p>
     </section>
 
     <!-- ==================== VIEW 4: RESULT SCREEN (COMPLETE & FREE) ==================== -->
@@ -1020,8 +1021,8 @@
     <div class="dialog-sheet">
       <div class="dialog-header">
         <div>
-          <h1 id="profileDialogTitle" class="dialog-title">定制你的 18+ 专属档案</h1>
-          <p class="dialog-sub">仅限 18 岁及以上成年人 · 系统将按年龄段自动匹配更精准的职场与生活题库</p>
+          <h1 id="profileDialogTitle" class="dialog-title">开始前，选一下适合你的场景</h1>
+          <p class="dialog-sub">仅限年满 18 岁的用户。按实际情况选择，选填项可跳过。</p>
         </div>
         <form method="dialog">
           <button type="submit" class="dialog-close-btn" aria-label="关闭档案设置">✕</button>
@@ -1030,16 +1031,17 @@
 
       <div class="profile-form-body">
         <div class="form-group">
-          <label class="form-label">1. 选择你的成年人年龄段 <span class="adult-pill">18+ 限定</span></label>
+          <label class="form-label">年龄段 <span class="adult-pill">18+ 限定</span></label>
           <div id="ageOptionsGrid" class="age-grid" role="radiogroup" aria-label="年龄段选择"></div>
         </div>
 
         <div class="form-group">
-          <label class="form-label">2. 你所在的职业 / 行业领域</label>
-          <button id="openOccPickerBtn" type="button" class="occ-picker-trigger">
-            <span id="selectedOccDisplay">💻 互联网 / 科技 / 研发</span>
+          <label class="form-label">职业或行业（选填）</label>
+          <button aria-describedby="occHelp" id="openOccPickerBtn" type="button" class="occ-picker-trigger">
+            <span id="selectedOccDisplay">✨ 其他行业 / 暂不透露</span>
             <span class="picker-arrow">切换 ▾</span>
           </button>
+          <p id="occHelp" class="form-hint" lang="zh-CN">保留“其他行业”可答通用题。选具体行业后，四成题目会换成工作或学习场景。</p>
         </div>
 
         <div class="form-group">
@@ -1047,27 +1049,30 @@
           <div id="adultToggleGrid" class="adult-toggle-grid" role="radiogroup" aria-label="本测试可能包含 18+ 成人话题"></div>
         </div>
 
+        <details id="extraProfile">
+          <summary>匹配偏好、关系与昵称（选填）</summary>
         <div class="form-group">
-          <label class="form-label">3. 红娘匹配 · 伴侣年龄偏好</label>
+          <label class="form-label">匹配时的年龄偏好</label>
           <div id="agePrefGrid" class="pref-grid" role="radiogroup" aria-label="伴侣年龄偏好"></div>
         </div>
 
         <div class="form-group hidden" id="roleGroup">
           <label class="form-label">你的角色（选填 · 只存本机，不上传）</label>
           <div id="roleGrid" class="role-grid" role="radiogroup" aria-label="角色选择"></div>
-          <p class="form-hint">不选也可以开始；选了会为你投喂角色视角的题目，并在结果页生成专属深度剖析。</p>
+          <p class="form-hint">可留空。关闭成人话题后不抽角色题。</p>
         </div>
 
         <div class="form-group hidden" id="relGroup">
           <label class="form-label">你的情感状态（选填 · 只存本机，不上传）</label>
           <div id="relGrid" class="rel-grid" role="radiogroup" aria-label="情感状态选择"></div>
-          <p class="form-hint">不选也可以开始；选了会为你投喂对应状态的题目，并在结果页生成专属深度剖析。</p>
+          <p class="form-hint">可留空。关闭成人话题后不抽关系题。</p>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="nicknameInput">4. 专属昵称（选填 · 用于推荐码与双人海报署名）</label>
+          <label class="form-label" for="nicknameInput">昵称（选填，分享前请确认）</label>
           <input id="nicknameInput" type="text" maxlength="8" placeholder="例如：林风（不填默认显示人格代码）" class="glass-input" />
         </div>
+        </details>
       </div>
 
       <div class="dialog-footer">

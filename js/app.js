@@ -57,13 +57,13 @@
 
   // 非线性笃定权重（强化“完全是/完全反对”核心本能，大幅减少轻微摇摆互相抵消回 50%）
   const LIKERT_OPTIONS = [
-    { value: 5,    label: '完全是',     size: 38, color: '#10b981' },
-    { value: 2.5,  label: '大部分是',   size: 31, color: '#34d399' },
-    { value: 1,    label: '小部分是',   size: 24, color: '#6ee7b7' },
-    { value: 0,    label: '中立',       size: 20, color: '#94a3b8' },
-    { value: -1,   label: '小部分反对', size: 24, color: '#c4b5fd' },
-    { value: -2.5, label: '大部分反对', size: 31, color: '#a78bfa' },
-    { value: -5,   label: '完全反对',   size: 38, color: '#8b5cf6' },
+    { value: 5,    label: '很像我',     size: 38, color: '#10b981' },
+    { value: 2.5,  label: '比较像我',   size: 31, color: '#34d399' },
+    { value: 1,    label: '有点像我',   size: 24, color: '#6ee7b7' },
+    { value: 0,    label: '居中',       size: 20, color: '#94a3b8' },
+    { value: -1,   label: '有点不像我', size: 24, color: '#c4b5fd' },
+    { value: -2.5, label: '比较不像我', size: 31, color: '#a78bfa' },
+    { value: -5,   label: '很不像我',   size: 38, color: '#8b5cf6' },
   ];
 
   const HERO_ROSTER = {
@@ -588,6 +588,10 @@
   }
 
   // ==================== LANDING & 3D CAROUSEL ====================
+  function isSimplifiedChinese() {
+    return currentLangCode() === 'zh-CN';
+  }
+
   function renderPersonaAndMode() {
     document.body.dataset.persona = state.persona;
     const segIdx = state.persona === 'male' ? 0 : state.persona === 'female' ? 1 : 2;
@@ -608,6 +612,11 @@
       els.heroTitle.textContent = t(CONFIG.copy.normalHeroTitle);
       els.heroSubtitle.textContent = t(CONFIG.copy.normalHeroSub);
       els.personaHint.textContent = t('Plan A 经典版');
+    }
+    if (isSimplifiedChinese()) {
+      els.heroTitle.textContent = '测一测你的 64 型人格';
+      els.heroSubtitle.textContent = '从日常选择，看你在六个维度上的偏好';
+      els.personaHint.textContent = state.persona === 'gay' ? 'Plan B' : 'Plan A';
     }
   }
 
@@ -773,6 +782,9 @@
 
   // ==================== 18+ PROFILE & OCCUPATION SHEETS ====================
   function renderProfileDialogUI() {
+    const previous = document.activeElement;
+    const group = previous && previous.closest('#profileDialog [role="radiogroup"]');
+    const focusIndex = group ? Array.from(group.children).indexOf(previous) : -1;
     els.ageOptionsGrid.innerHTML = '';
     CONFIG.ageGroups.forEach((ag) => {
       const btn = document.createElement('button');
@@ -862,7 +874,12 @@
       });
     }
 
-    if (!els.profileDialog.open) els.nicknameInput.value = state.nickname || '';
+    if (group && group.children[focusIndex]) group.children[focusIndex].focus({ preventScroll: true });
+    if (!els.profileDialog.open) {
+      els.nicknameInput.value = state.nickname || '';
+      $('extraProfile').open = !isSimplifiedChinese() || !!(state.nickname || state.role || state.relStatus || state.agePref !== 'any');
+      els.profileDialog.querySelector('.dialog-sheet').scrollTop = 0;
+    }
   }
 
   function renderOccDialogGrid() {
@@ -1179,7 +1196,7 @@
 
   function initLikertScale() {
     els.likertScale.innerHTML = '';
-    LIKERT_OPTIONS.forEach((opt) => {
+    LIKERT_OPTIONS.forEach((opt, index) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'likert-option';
@@ -1195,6 +1212,11 @@
       circle.style.color = opt.color;
 
       btn.appendChild(circle);
+      const tick = document.createElement('span');
+      tick.className = 'scale-tick';
+      tick.setAttribute('aria-hidden', 'true');
+      tick.textContent = String(index + 1);
+      btn.appendChild(tick);
       btn.addEventListener('click', () => handleSelectAnswer(opt));
       els.likertScale.appendChild(btn);
     });
@@ -1207,10 +1229,11 @@
     const ageLabel = t(MM.getAgeMeta(state.ageId, CONFIG).label);
 
     const updateDOM = () => {
-      els.quizStageTitle.textContent = t(stage.title);
+      els.quizStageTitle.textContent = isSimplifiedChinese() ? '第 ' + stage.id + ' / 5 组' : t(stage.title);
       els.quizCounter.textContent = `${state.currentIndex + 1} / ${total}`;
-      els.questionTag.textContent = state.persona === 'gay' ? `✨ ${q.tag}` : q.tag;
+      els.questionTag.textContent = state.questions[state.currentIndex].tag;
       els.questionModeChip.textContent = `${ageLabel} · ${state.mode === '60' ? t('快速版') : t('精准版')}`;
+      if (isSimplifiedChinese()) els.questionModeChip.textContent = state.mode + ' 题';
       els.questionText.textContent = state.questions[state.currentIndex].text;
 
       const pct = (state.currentIndex / total) * 100;
@@ -1234,15 +1257,15 @@
         els.likertSelectedLabel.textContent = t('已选：${found.label}', { 'found.label': t(found.label) });
         els.likertSelectedLabel.classList.add('active');
       } else {
-        els.likertSelectedLabel.textContent = t('请凭第一直觉点选圆点');
+        els.likertSelectedLabel.textContent = t('选一个最像你的程度');
         els.likertSelectedLabel.classList.remove('active');
       }
 
       els.prevQuestionBtn.disabled = state.currentIndex === 0;
       els.nextQuestionBtn.disabled = !hasAnswer;
-      els.nextQuestionBtn.textContent = state.currentIndex === total - 1 ? t('完成主测 · 进入精准定型 ✨') : t('下一题 →');
+      els.nextQuestionBtn.textContent = state.currentIndex === total - 1 ? t('完成主测') : t('下一题 →');
 
-      if (stage.id > state.lastStageId) {
+      if (stage.id > state.lastStageId && !isSimplifiedChinese()) {
         state.lastStageId = stage.id;
         showToast(t('进入 ${stage.title}', { 'stage.title': t(stage.title) }), '#34d399');
       }
@@ -1412,10 +1435,12 @@
         saveProgress();
 
         const dimLabels = ambiguous.map((d) => d.split('').join('/')).join(MBTI_I18N.listSep());
-        els.tbIntroText.textContent = t('检测到 ${dimLabels} 共 ${ambiguous.length} 个维度接近 50% 边缘带！接下来只需完成 ${queue.length} 道「强制二选一」情境题，即可彻底消除模糊、精准锁定你的人格。', { 'dimLabels': dimLabels, 'ambiguous.length': ambiguous.length, 'queue.length': queue.length });
+        els.tbIntroText.textContent = isSimplifiedChinese()
+          ? `有 ${ambiguous.length} 个维度的选择比较接近。再看 ${queue.length} 个场景，选更像你的回应。`
+          : t('检测到 ${dimLabels} 共 ${ambiguous.length} 个维度接近 50% 边缘带！接下来只需完成 ${queue.length} 道「强制二选一」情境题，即可彻底消除模糊、精准锁定你的人格。', { 'dimLabels': dimLabels, 'ambiguous.length': ambiguous.length, 'queue.length': queue.length });
         switchView('tiebreaker');
         renderTieBreaker();
-        showToast(t('🎯 触发 ${queue.length} 题边缘维度定型校准', { 'queue.length': queue.length }), '#34d399');
+        if (!isSimplifiedChinese()) showToast(t('🎯 触发 ${queue.length} 题边缘维度定型校准', { 'queue.length': queue.length }), '#34d399');
         return;
       }
     }
@@ -1522,7 +1547,7 @@
     setTimeout(() => {
       renderResultScreen();
       switchView('result');
-      showToast(t('已精准锁定你的 ${state.result.fullCode} 完整报告 ✨', { 'state.result.fullCode': state.result.fullCode }), PROFILES.groups[PROFILES.types[state.result.baseType].group].accent);
+      if (!isSimplifiedChinese()) showToast(t('已精准锁定你的 ${state.result.fullCode} 完整报告 ✨', { 'state.result.fullCode': state.result.fullCode }), PROFILES.groups[PROFILES.types[state.result.baseType].group].accent);
     }, 1450);
   }
 
@@ -1556,7 +1581,7 @@
     els.resultNameLine.textContent = `${nickPrefix}${base.name} · ${suffixCopy.badge}`;
     els.resultTagline.textContent = copy.tagline;
     els.resultQuote.textContent = `“${copy.quote}”`;
-    els.resultTestMeta.textContent = res.mode === '60' ? t('快速 60 题版') : t('精准 120 题版');
+    els.resultTestMeta.textContent = res.mode === '60' ? t('快速 60 题版') : t('完整 120 题版');
 
     // Age + Occupation chips
     els.resultProfileChips.innerHTML = `
@@ -1578,6 +1603,11 @@
       els.calibrationBanner.textContent = t("🎯 精准定型完成：已针对 ${res.tbDims.map((d) => d.split('').join('/')).join('、')} 边缘维度完成 ${res.tbCount} 题二选一决胜校准", { "res.tbDims.map((d) => d.split('').join('/')).join('、')": res.tbDims.map((d) => d.split('').join('/')).join(MBTI_I18N.listSep()), 'res.tbCount': res.tbCount });
     } else {
       els.calibrationBanner.textContent = t('✦ 高置信一次定型：你的 6 个人格维度倾向非常清晰明确');
+    }
+
+    if (isSimplifiedChinese()) {
+      els.calibrationBanner.textContent = (res.tbCount ? '含 ' + res.tbCount + ' 道补充题。' : '') +
+        '百分比表示这次作答的倾向强度，不代表准确率或人群排名。';
     }
 
     const barSpecs = [
@@ -1618,6 +1648,10 @@
     const detectedBal = barSpecs.filter((s) => balancedSet.has(s.dim) || Math.max(s.leftPct, 100 - s.leftPct) <= 56);
     if (detectedBal.length > 0) {
       els.balancedNote.textContent = t("⚖️ 说明：你在 ${detectedBal.map((s) => s.dim.split('').join('/')).join('、')} 维度呈现罕见的「平衡双修」特质——代表你在不同工作与生活场景里可以灵活切换两面，并非测不准。", { "detectedBal.map((s) => s.dim.split('').join('/')).join('、')": detectedBal.map((s) => s.dim.split('').join('/')).join(MBTI_I18N.listSep()) });
+      if (isSimplifiedChinese()) {
+        const near = detectedBal.map((spec) => spec.dim.split('').join('/')).join('、');
+        els.balancedNote.textContent = near + ' 两侧接近。换个场景或过段时间再测，字母可能变化。';
+      }
       els.balancedNote.classList.remove('hidden');
     } else {
       els.balancedNote.classList.add('hidden');
@@ -1661,7 +1695,7 @@
   function renderRefRelationPicker() {
     if (!els.refRelGrid || !MM.RELATION_MODES) return;
     els.refRelGrid.setAttribute('aria-label', t('选择双人关系模式'));
-    els.refRelGrid.replaceChildren();
+    els.refRelGrid.textContent = '';
     MM.RELATION_MODES.forEach((mode) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1707,7 +1741,7 @@
     // 4-Mode Apple Segmented Tabs with Live Score Comparison
     if (els.dualRelTabs && MM.RELATION_MODES) {
       els.dualRelTabs.setAttribute('aria-label', t('切换双人关系模式'));
-      els.dualRelTabs.replaceChildren();
+      els.dualRelTabs.textContent = '';
       MM.RELATION_MODES.forEach((mode) => {
         const isActive = mode.id === compat.relationMode;
         const isBest = mode.id === compat.bestModeId;
@@ -1777,7 +1811,7 @@
     els.dualTierTitle.textContent = compat.tierTitle;
 
     // 4 Sub-dimension Bars (Safe DOM rendering)
-    els.dualSubBars.replaceChildren();
+    els.dualSubBars.textContent = '';
     compat.subScores.forEach((s) => {
       const item = document.createElement('div');
       item.className = 'dual-sub-item';
@@ -1814,7 +1848,7 @@
         { k: rs.A >= 50 ? t('A 果断') : t('O 纠结'), v: Math.max(rs.A, rs.O), c: '#f472b6' },
         { k: rs.H >= 50 ? t('H 温暖') : t('C 高冷'), v: Math.max(rs.H, rs.C), c: '#60a5fa' },
       ];
-      els.dualOtherDimsGrid.replaceChildren();
+      els.dualOtherDimsGrid.textContent = '';
       items.forEach((it) => {
         const pill = document.createElement('div');
         pill.className = 'other-dim-pill';
@@ -1836,7 +1870,7 @@
 
     // Deep 4-Section Playbook (Strengths / Weaknesses / Activities / Future Roadmap)
     if (els.dualStrengthsList) {
-      els.dualStrengthsList.replaceChildren();
+      els.dualStrengthsList.textContent = '';
       (compat.strengths || []).forEach((line) => {
         const li = document.createElement('li');
         li.textContent = line;
@@ -1844,7 +1878,7 @@
       });
     }
     if (els.dualWeaknessesList) {
-      els.dualWeaknessesList.replaceChildren();
+      els.dualWeaknessesList.textContent = '';
       (compat.weaknesses || []).forEach((line) => {
         const li = document.createElement('li');
         li.textContent = line;
@@ -1852,7 +1886,7 @@
       });
     }
     if (els.dualActivitiesList) {
-      els.dualActivitiesList.replaceChildren();
+      els.dualActivitiesList.textContent = '';
       (compat.activities || []).forEach((line, idx) => {
         const li = document.createElement('li');
         li.className = 'dual-activity-item';
@@ -1867,7 +1901,7 @@
       });
     }
     if (els.dualFutureList) {
-      els.dualFutureList.replaceChildren();
+      els.dualFutureList.textContent = '';
       (compat.futurePlan || []).forEach((step) => {
         const li = document.createElement('li');
         li.className = 'dual-roadmap-step';
@@ -3187,7 +3221,7 @@
       name.textContent = prof ? prof.name : '';
       const mode = document.createElement('span');
       mode.className = 'history-item-mode';
-      mode.textContent = entry.mode === '60' ? t('快速 60 题版') : t('精准 120 题版');
+      mode.textContent = entry.mode === '60' ? t('快速 60 题版') : t('完整 120 题版');
       const chevron = document.createElement('span');
       chevron.className = 'history-item-chevron';
       chevron.setAttribute('aria-hidden', 'true');
@@ -3546,7 +3580,7 @@
       tile.addEventListener('click', () => {
         state.mode = tile.dataset.mode;
         renderPersonaAndMode();
-        showToast(state.mode === '60' ? t('已选快速测试 · 60 题') : t('已选精准测试 · 120 题'), '#a78bfa');
+        if (!isSimplifiedChinese()) showToast(state.mode === '60' ? t('已选快速测试 · 60 题') : t('已选完整测试 · 120 题'), '#a78bfa');
       });
     });
 
