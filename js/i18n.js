@@ -53,6 +53,7 @@
 
   var STORAGE_KEY = 'mbti64_lang';
   var LOAD_TIMEOUT_MS = 6000;
+  var assetQuery = document.currentScript ? new URL(document.currentScript.src).search : '';
 
   // List separator per language (dimension lists such as E/I、S/N).
   var LIST_SEP = {
@@ -77,7 +78,7 @@
 
   function langFileUrl(code) {
     // Main-site pages live at the site root; the tree-hole lives under /shudong/.
-    return (isTreeholePage() ? '/data/i18n/' : 'data/i18n/') + code + '.js?v=2.8.5';
+    return (isTreeholePage() ? '/data/i18n/' : 'data/i18n/') + code + '.js' + assetQuery;
   }
 
   function readStoredLang() {
@@ -97,7 +98,8 @@
   function questionMap() {
     var map = {};
     ['MBTI_QUESTIONS_GENERAL', 'MBTI_QUESTIONS_GAY',
-     'MBTI_EXTRA_GENERAL', 'MBTI_EXTRA_GAY'].forEach(function (name) {
+     'MBTI_EXTRA_GENERAL', 'MBTI_EXTRA_GAY',
+     'MBTI_QUESTIONS_FEMALE', 'MBTI_QUESTIONS_MALE'].forEach(function (name) {
       var arr = window[name];
       if (Array.isArray(arr)) {
         arr.forEach(function (q) { if (q && q.id) map[q.id] = q; });
@@ -482,6 +484,41 @@
     return Object.prototype.hasOwnProperty.call(obj, key);
   }
 
+  // Keep existing locale entries usable until translators replace a changed UI key.
+  // A newly translated key always wins.
+  var previousKeys = {
+    "生成分享海报": "✨ 生成我的杂志级高清长图海报",
+    "完整测试": "精准测试",
+    "轻松体验": "约 3 分钟 · 题库随机抽选",
+    "多看一些场景": "约 7 分钟 · 2064+题库随机",
+    "开始测试": "开启我的人格测试",
+    "选择题库": "选择角色形象与题库风格",
+    "好友推荐码": "💌 输入好友推荐码 · 测双人契合度",
+    "测试记录": "🕘 我的测试记录",
+    "研究数据": "📊 研究数据",
+    "开始前，选一下适合你的场景": "定制你的 18+ 专属档案",
+    "仅限年满 18 岁的用户。按实际情况选择，选填项可跳过。": "仅限 18 岁及以上成年人 · 系统将按年龄段自动匹配更精准的职场与生活题库",
+    "年龄段": "1. 选择你的成年人年龄段",
+    "职业或行业（选填）": "2. 你所在的职业 / 行业领域",
+    "匹配时的年龄偏好": "3. 红娘匹配 · 伴侣年龄偏好",
+    "昵称（选填，分享前请确认）": "4. 专属昵称（选填 · 用于推荐码与双人海报署名）",
+    "可留空。关闭成人话题后不抽角色题。": "不选也可以开始；选了会为你投喂角色视角的题目，并在结果页生成专属深度剖析。",
+    "可留空。关闭成人话题后不抽关系题。": "不选也可以开始；选了会为你投喂对应状态的题目，并在结果页生成专属深度剖析。",
+    "补充场景": "🎯 边缘维度精准定型",
+    "正在整理你在六个维度上的选择…": "正在结合年龄阶段、职业节奏与 6 维量表计算精准解析…",
+    "很像我": "完全是",
+    "很不像我": "完全反对",
+    "居中": "中立",
+    "选一个最像你的程度": "请凭第一直觉点选圆点",
+    "比较像我": "大部分是",
+    "有点像我": "小部分是",
+    "有点不像我": "小部分反对",
+    "比较不像我": "大部分反对",
+    "完成主测": "完成主测 · 进入精准定型 ✨",
+    "完整 120 题版": "精准 120 题版",
+    "已选完整测试 · 120 题": "已选精准测试 · 120 题"
+};
+
   function lookup(key) {
     if (!dict) return null;
     var ui = dict.ui || {};
@@ -501,6 +538,7 @@
     var s = key;
     if (typeof key !== 'string') return key;
     var found = lookup(key);
+    if (found == null && hasOwn(previousKeys, key)) found = lookup(previousKeys[key]);
     if (found !== null && found !== undefined) s = found;
     if (vars) {
       s = String(s).replace(/\$\{([^}]+)\}/g, function (m, name) {
@@ -552,6 +590,7 @@
   }
 
   function isUiKey(key) {
+    if (hasOwn(previousKeys, key)) return true;
     for (var i = 0; i < LANGS.length; i++) {
       if (lookupInDict(dictFor(LANGS[i].code), key) !== null) return true;
     }
@@ -562,6 +601,7 @@
     for (var i = 0; i < LANGS.length; i++) {
       var tr = lookupInDict(dictFor(LANGS[i].code), orig);
       if (tr !== null && tr === text) return true;
+      if (hasOwn(previousKeys, orig) && lookupInDict(dictFor(LANGS[i].code), previousKeys[orig]) === text) return true;
     }
     return false;
   }
@@ -575,7 +615,7 @@
       return null; // JS replaced the content; JS owns this node.
     }
     if (dict === null) return trimmed;
-    var tr = lookup(trimmed);
+    var tr = t(trimmed);
     return tr !== null && tr !== undefined ? tr : trimmed;
   }
 
@@ -772,7 +812,9 @@
     return initPromise;
   }
 
+  var languageRequest = 0;
   function setLang(code) {
+    var request = ++languageRequest;
     if (!LANG_CODES[code]) code = 'zh-CN';
     if (code === current && (code === 'zh-CN' ? dict === null : dict !== null)) {
       syncLangMenus();
@@ -785,6 +827,7 @@
         restoreOriginals();
       } else {
         var data = await loadLangFile(code);
+        if (request !== languageRequest) return current;
         if (data) {
           dict = data;
           restoreOriginals();

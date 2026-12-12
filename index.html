@@ -3,26 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>MBTI 64 · 探索你的 64 面真实人格</title>
-  <meta name="description" content="MBTI 64型免费测试：经典美国样本稀有程度排名，INFJ 最稀有（1.5%），测测你是哪型。" />
+  <title>MBTI 64 型人格测试 · 60 题快速版与 120 题完整版</title>
+  <meta name="description" content="用日常情境探索六个维度的偏好，免费生成 64 型人格报告和分享海报。提供九种语言，逐题答案仅保存在本机，限 18 岁及以上。" />
+  <link rel="canonical" href="https://64mbti.top/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://64mbti.top/" />
-  <meta property="og:site_name" content="64MBTI" />
-  <meta property="og:title" content="MBTI 64型 · 稀有程度排名" />
-  <meta property="og:description" content="INFJ 最稀有（1.5%），ISFJ 最常见（13.8%）。经典美国样本 16型排行 + 64子型总览，测测你是哪型。" />
-  <meta property="og:image" content="https://64mbti.top/assets/ranking/mbti64-rarity-ranking.png" />
-  <meta property="og:image:width" content="935" />
-  <meta property="og:image:height" content="1683" />
-  <meta property="og:image:alt" content="MBTI 64型稀有程度排名：INFJ 1.5% 最稀有，ISFJ 13.8% 最常见" />
+  <meta property="og:site_name" content="MBTI 64" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:title" content="你的 64 型人格 · 从日常选择看六维偏好" />
+  <meta property="og:description" content="60 题快速体验或 120 题完整测试。看自己的六维分布，也可以和朋友一起聊聊差异。" />
+  <meta property="og:image" content="https://64mbti.top/assets/share-64.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MBTI 64 人格测试，建筑师角色手持棋子，提供 60 题和 120 题两种模式" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="MBTI 64型 · 稀有程度排名" />
-  <meta name="twitter:description" content="INFJ 最稀有（1.5%），ISFJ 最常见（13.8%）。经典美国样本 16型排行 + 64子型总览，测测你是哪型。" />
-  <meta name="twitter:image" content="https://64mbti.top/assets/ranking/mbti64-rarity-ranking.png" />
-  <meta name="twitter:image:alt" content="MBTI 64型稀有程度排名：INFJ 1.5% 最稀有，ISFJ 13.8% 最常见" />
+  <meta name="twitter:title" content="你的 64 型人格 · 从日常选择看六维偏好" />
+  <meta name="twitter:description" content="用熟悉的生活场景，探索你在六个维度上的选择。" />
+  <meta name="twitter:image" content="https://64mbti.top/assets/share-64.jpg" />
+  <meta name="twitter:image:alt" content="MBTI 64 人格测试与手持棋子的建筑师角色" />
   <script>
     (function () {
       try {
@@ -38,30 +42,42 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=2.8.5" />
-  <script defer src="config.js?v=2.8.5"></script>
-  <script defer src="data/questions-general.js?v=2.8.5"></script>
-  <script defer src="data/questions-gay.js?v=2.8.5"></script>
-  <script defer src="data/questions-extra-general.js?v=2.8.5"></script>
-  <script defer src="data/questions-extra-gay.js?v=2.8.5"></script>
-  <script defer src="data/questions-occupation.js?v=2.8.5"></script>
-  <script defer src="data/questions-role.js?v=2.8.5"></script>
-  <script defer src="data/questions-relstatus.js?v=2.8.5"></script>
-  <script defer src="data/questions-female.js?v=2.8.5"></script>
-  <script defer src="data/questions-male.js?v=2.8.5"></script>
-  <script defer src="data/questions-age-packs.js?v=2.8.5"></script>
-  <script defer src="data/tiebreakers.js?v=2.8.5"></script>
-  <script defer src="data/profiles.js?v=2.8.5"></script>
-  <script defer src="js/i18n.js?v=2.8.5"></script>
-  <script defer src="js/matchmaker.js?v=2.8.5"></script>
-  <script defer src="js/app.js?v=2.8.5"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2.8.6" />
+  <script defer src="config.js?v=2.8.6"></script>
+  <script defer src="data/questions-general.js?v=2.8.6"></script>
+  <script defer src="data/questions-gay.js?v=2.8.6-r2"></script>
+  <script defer src="data/questions-extra-general.js?v=2.8.6-r2"></script>
+  <script defer src="data/questions-extra-gay.js?v=2.8.6-r2"></script>
+  <script defer src="data/questions-occupation.js?v=2.8.6"></script>
+  <script defer src="data/questions-role.js?v=2.8.6-r2"></script>
+  <script defer src="data/questions-relstatus.js?v=2.8.6-r2"></script>
+  <script defer src="data/questions-female.js?v=2.8.6-r2"></script>
+  <script defer src="data/questions-male.js?v=2.8.6-r2"></script>
+  <script defer src="data/questions-age-packs.js?v=2.8.6"></script>
+  <script defer src="data/tiebreakers.js?v=2.8.6"></script>
+  <script defer src="data/profiles.js?v=2.8.6"></script>
+  <script defer src="js/i18n.js?v=2.8.6"></script>
+  <script defer src="js/matchmaker.js?v=2.8.6"></script>
+  <script defer src="js/app.js?v=2.8.6-r2"></script>
 </head>
-<body>
+<body class="paused">
   <!-- Content-Layer Ambient Aurora Canvas (over True OLED #000000 / Crisp #FFFFFF) -->
   <div class="ambient-stage" aria-hidden="true">
     <div id="auroraPrimary" class="aurora-blob aurora-primary"></div>
     <div id="auroraSecondary" class="aurora-blob aurora-secondary"></div>
     <div id="auroraPrism" class="aurora-blob aurora-prism"></div>
+    <svg class="horizon" viewBox="0 0 500 95" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#384368"/><stop offset="1" stop-color="#101625"/></linearGradient>
+        <linearGradient id="dome"><stop stop-color="#343f67"/><stop offset=".65" stop-color="#161e38"/><stop offset="1" stop-color="#4d557a"/></linearGradient>
+      </defs>
+      <path fill="url(#ridge)" d="M0 29L28 14L85 47L108 43L186 74L258 64L312 47L355 51L403 32L463 44L500 21V95H0Z"/>
+      <path fill="#0b1022" d="M0 23L36 36L102 53L185 75L250 73L327 60L404 46L471 57L500 43V95H0Z"/>
+      <path fill="url(#dome)" d="M408 54V32H463V54ZM405 30A30 30 0 0 1 465 30Z"/>
+      <path d="M421 30Q423 2 435 1Q454 1 454 30M403 31H467" fill="none" stroke="#60698d"/>
+      <path d="M430 39V48M437 39V48M444 39V48" stroke="#ebd3c8" stroke-width="3"/>
+      <path fill="#070b15" d="M0 55L103 69L260 82L345 65L418 49L475 52L500 41V95H0Z"/>
+    </svg>
   </div>
 
   <!-- Dynamic Island Style Floating Toast -->
@@ -193,8 +209,8 @@
 
       <!-- Hero Typography -->
       <div class="hero-copy">
-        <h1 id="heroTitle" class="hero-title">探索你的 64 面真实人格</h1>
-        <p id="heroSubtitle" class="hero-subtitle">16 型经典角色 × 4 重进阶亚型 · 7 级精准量表</p>
+        <h1 id="heroTitle" class="hero-title">你的 64 型人格</h1>
+        <p id="heroSubtitle" class="hero-subtitle">从日常选择，看你在六个维度上的偏好</p>
       </div>
 
       <!-- Resume Banner (auto-shown if unfinished progress exists) -->
@@ -212,7 +228,7 @@
       <div class="landing-controls">
         <div class="control-block">
           <div class="control-label-row">
-            <span>选择角色形象与题库风格</span>
+            <span>选择题库</span>
             <span id="personaHint" class="persona-hint">Plan A 经典版</span>
           </div>
           <div class="seg-track" role="group" aria-label="选择形象与模式">
@@ -232,34 +248,40 @@
               <span class="mode-name">快速测试</span>
               <span class="mode-badge">60 题</span>
             </div>
-            <div class="mode-desc">约 3 分钟 · 题库随机抽选</div>
+            <div class="mode-desc">轻松体验</div>
           </button>
           <button type="button" class="mode-tile" data-mode="120" aria-pressed="true">
             <div class="mode-tile-top">
-              <span class="mode-name">精准测试</span>
+              <span class="mode-name">完整测试</span>
               <span class="mode-badge mode-badge-accent">120 题</span>
             </div>
-            <div class="mode-desc">约 7 分钟 · 2064+题库随机</div>
+            <div class="mode-desc">多看一些场景</div>
           </button>
         </div>
 
-        <button id="startQuizBtn" type="button" class="cta-primary-btn">
-          <span>开启我的人格测试</span>
+        <button id="startQuizBtn" disabled type="button" class="cta-primary-btn">
+          <span>开始测试</span>
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4.5 10h11M11 5.5 15.5 10 11 14.5"/>
           </svg>
         </button>
 
+        <div id="bootNotice" role="status">
+          <span id="bootText">正在准备题库…</span>
+          <button id="bootRetry" type="button" class="text-action-btn" hidden>刷新重试</button>
+        </div>
+
         <!-- Clean Secondary Row: Referral Code Entry + 18+ Note -->
+        <p class="local-note" lang="zh-CN">逐题答案仅存本机，完成后只提交分型计数。</p>
         <div class="landing-sub-row">
           <button id="openRefCodeLandingBtn" type="button" class="text-action-btn">
-            <span>💌 输入好友推荐码 · 测双人契合度</span>
+            <span>好友推荐码</span>
           </button>
           <button id="openHistoryBtn" type="button" class="text-action-btn">
-            <span>🕘 我的测试记录</span>
+            <span>测试记录</span>
           </button>
           <button id="openResearchBtn" type="button" class="text-action-btn">
-            <span>📊 研究数据</span>
+            <span>研究数据</span>
           </button>
         </div>
       </div>
@@ -295,24 +317,40 @@
 
       <div class="quiz-main">
         <article id="questionCard" class="question-card">
+          <svg class="quiz-symbol" aria-hidden="true" viewBox="0 0 280 142" fill="none">
+            <defs>
+              <linearGradient id="violet" x2="1" y2="1"><stop stop-color="#f1eaff"/><stop offset=".27" stop-color="#b39af0"/><stop offset=".78" stop-color="#785ab6"/><stop offset="1" stop-color="#c3b8f1"/></linearGradient>
+              <linearGradient id="jade" x2=".9" y2="1"><stop stop-color="#f4fffc"/><stop offset=".3" stop-color="#94e9d5"/><stop offset=".78" stop-color="#53a99d"/><stop offset="1" stop-color="#b8f6eb"/></linearGradient>
+            </defs>
+            <ellipse cx="140" cy="75" rx="128" ry="36" transform="rotate(-12 140 75)" stroke="currentColor" stroke-opacity=".6"/>
+            <g transform="translate(51 22) rotate(-10 58 35)">
+              <path d="M24 0H90Q112 0 112 22V52Q112 74 90 74H43L19 93L22 74Q0 72 0 51V22Q0 0 24 0Z" fill="url(#violet)" stroke="#d9ceff" stroke-width="1.5"/>
+              <g fill="#f1ebff"><circle cx="31" cy="37" r="6"/><circle cx="55" cy="37" r="6"/><circle cx="79" cy="37" r="6"/></g>
+            </g>
+            <g transform="translate(133 64) rotate(9 49 31)">
+              <path d="M18 0H77Q96 0 96 18V43Q96 61 79 61L82 76L61 62H18Q0 62 0 43V18Q0 0 18 0Z" fill="url(#jade)" stroke="#cefdf3" stroke-width="1.5"/>
+              <g fill="#edfffb"><circle cx="28" cy="31" r="5"/><circle cx="48" cy="31" r="5"/><circle cx="68" cy="31" r="5"/></g>
+            </g>
+            <path d="M202 13l2 8 6 2-6 2-2 8-2-8-6-2 6-2zM34 96l2 9 7 2-7 2-2 9-2-9-7-2 7-2z" fill="currentColor"/>
+          </svg>
           <div class="question-header">
             <span id="questionTag" class="question-tag" data-i18n-skip>职场协作</span>
             <span id="questionModeChip" class="question-mode-chip">25–34岁 · 精准版</span>
           </div>
 
           <div class="question-body">
-            <h2 id="questionText" class="question-text" data-i18n-skip></h2>
+            <h2 aria-live="polite" id="questionText" class="question-text" data-i18n-skip></h2>
           </div>
 
           <div class="likert-section">
             <div class="likert-feedback">
-              <span id="likertSelectedLabel" class="likert-selected-pill">请凭第一直觉点选圆点</span>
+              <span id="likertSelectedLabel" class="likert-selected-pill">选一个最像你的程度</span>
             </div>
-            <div id="likertScale" class="likert-scale" role="radiogroup" aria-label="七级赞同程度量表"></div>
+            <div aria-describedby="questionText" id="likertScale" class="likert-scale" role="radiogroup" aria-label="七级赞同程度量表"></div>
             <div class="likert-anchors" aria-hidden="true">
-              <span class="anchor-agree">完全是</span>
-              <span class="anchor-neutral">中立</span>
-              <span class="anchor-disagree">完全反对</span>
+              <span class="anchor-agree">很像我</span>
+              <span class="anchor-neutral">居中</span>
+              <span class="anchor-disagree">很不像我</span>
             </div>
           </div>
         </article>
@@ -335,7 +373,7 @@
           <span>← 返回修改</span>
         </button>
         <div class="quiz-stage-center">
-          <span class="quiz-stage-title">🎯 边缘维度精准定型</span>
+          <span class="quiz-stage-title">补充场景</span>
           <span id="tbCounter" class="quiz-counter">1 / 3</span>
         </div>
         <div class="lang-menu-wrap" data-i18n-skip>
@@ -363,7 +401,7 @@
       <div class="tb-main">
         <article id="tbCard" class="tb-card">
           <div class="question-header">
-            <span id="tbDimBadge" class="question-tag">E 外向 vs I 内向</span>
+            <span hidden id="tbDimBadge" class="question-tag">E 外向 vs I 内向</span>
             <span id="tbTagChip" class="question-mode-chip">二选一决胜</span>
           </div>
 
@@ -406,7 +444,7 @@
         </div>
       </div>
       <h2 class="analyzing-title">正在汇聚你的 64 型人格与红娘图谱</h2>
-      <p id="analyzingSub" class="analyzing-sub">正在结合年龄阶段、职业节奏与 6 维量表计算精准解析…</p>
+      <p id="analyzingSub" class="analyzing-sub">正在整理你在六个维度上的选择…</p>
     </section>
 
     <!-- ==================== VIEW 4: RESULT SCREEN (COMPLETE & FREE) ==================== -->
@@ -448,9 +486,6 @@
             <span id="resultEggBadge" class="result-egg-badge hidden">✨ Plan B 彩蛋</span>
           </div>
           <p id="resultNameLine" class="result-name-line" data-i18n-skip>竞选者 · 温柔甜心</p>
-          <p id="resultTagline" class="result-tagline" data-i18n-skip></p>
-          <div id="resultProfileChips" class="profile-meta-chips" data-i18n-skip></div>
-          <div id="resultKeywords" class="keyword-row" data-i18n-skip></div>
         </div>
       </div>
 
@@ -544,8 +579,9 @@
             <h2 id="dimsHeading" class="card-title">六维能量分布</h2>
             <span id="resultTestMeta" class="card-meta">120 题精准版</span>
           </div>
-          <div id="calibrationBanner" class="calibration-banner"></div>
+          <p id="localComparison" class="card-body-text" hidden></p>
           <div id="dimensionsList" class="dims-list"></div>
+          <div id="calibrationBanner" class="calibration-banner"></div>
           <p id="balancedNote" class="balanced-note hidden"></p>
         </section>
 
@@ -569,6 +605,9 @@
           <h2 id="portraitHeading" class="card-title">完整人格深度侧写</h2>
           <span id="resultVibeChip" class="card-meta"></span>
         </div>
+          <p id="resultTagline" class="result-tagline" data-i18n-skip></p>
+          <div id="resultProfileChips" class="profile-meta-chips" data-i18n-skip></div>
+          <div id="resultKeywords" class="keyword-row" data-i18n-skip></div>
         <p id="resultSummary" class="card-body-text"></p>
 
         <div id="normalInsightsBlock" class="insights-grid">
@@ -628,6 +667,10 @@
           <h2 id="refBoxTitle" class="card-title">💌 你的专属推荐码 · 测好友与你有多配</h2>
           <button id="enterFriendCodeFromResultBtn" type="button" class="mini-link-btn">输入好友推荐码</button>
         </div>
+        <div class="share-privacy" lang="zh-CN">
+          <button type="button" id="copyTypeOnly" class="secondary-action-btn">只复制分型和测试首页</button>
+          <p class="card-body-text">完整推荐码能读出题库模式、年龄段和职业。完整链接还会带上六维结果和已填昵称。海报可能展示双方信息，发送前请看预览。</p>
+        </div>
         <p class="card-body-text">把推荐码或邀请链接发给好友 / 暧昧对象，对方点开即默认绑定你为推荐人，测完立刻算出你们俩的契合度并生成双人海报！</p>
         <div class="ref-code-bar">
           <code id="myRefCodeDisplay" class="ref-code-value">ENFP-OH-G10</code>
@@ -650,6 +693,7 @@
             <p class="mm-stage-line" id="mmStageLine"></p>
 
             <h3 class="mm-subhead">Top 3 宿命天菜 64 型推荐</h3>
+            <p class="card-body-text share-privacy" lang="zh-CN">推荐顺序来自预设配对表，分数只供聊天参考，不代表关系成功率。</p>
             <div id="mmTopMatches" class="mm-top-grid"></div>
 
             <div class="mm-info-grid">
@@ -676,10 +720,10 @@
           <div id="mmLockVeil" class="mm-lock-veil">
             <div class="mm-lock-box">
               <span class="mm-lock-pill">🎁 免费进阶彩蛋</span>
-              <h3 class="mm-lock-title">分享给 1 位好友 · 立即解锁红娘报告</h3>
-              <p class="mm-lock-desc">综合你的人格、职业节奏、年龄段与 64 型心态，揭晓 Top 3 理想天菜、适配职业圈与感情避雷指南</p>
+              <h3 id="matchHeading" class="mm-lock-title">分享给 1 位好友 · 立即解锁红娘报告</h3>
+              <p id="matchIntro" class="mm-lock-desc">综合你的人格、职业节奏、年龄段与 64 型心态，揭晓 Top 3 理想天菜、适配职业圈与感情避雷指南</p>
               <button id="unlockMatchmakerBtn" type="button" class="cta-primary-btn mm-unlock-btn">
-                <span>🔗 一键复制邀请发给好友 · 立即解锁</span>
+                <span id="matchButtonLabel">🔗 一键复制邀请发给好友 · 立即解锁</span>
               </button>
             </div>
           </div>
@@ -722,7 +766,7 @@
       <!-- Sticky Floating Liquid Glass Bottom Action Bar -->
       <div class="result-floating-dock">
         <button id="generatePosterBtn" type="button" class="cta-primary-btn poster-cta-btn">
-          <span>✨ 生成我的杂志级高清长图海报</span>
+          <span>生成分享海报</span>
         </button>
       </div>
     </section>
@@ -1015,8 +1059,8 @@
     <div class="dialog-sheet">
       <div class="dialog-header">
         <div>
-          <h1 id="profileDialogTitle" class="dialog-title">定制你的 18+ 专属档案</h1>
-          <p class="dialog-sub">仅限 18 岁及以上成年人 · 系统将按年龄段自动匹配更精准的职场与生活题库</p>
+          <h1 id="profileDialogTitle" class="dialog-title">开始前，选一下适合你的场景</h1>
+          <p class="dialog-sub">仅限年满 18 岁的用户。按实际情况选择，选填项可跳过。</p>
         </div>
         <form method="dialog">
           <button type="submit" class="dialog-close-btn" aria-label="关闭档案设置">✕</button>
@@ -1025,16 +1069,17 @@
 
       <div class="profile-form-body">
         <div class="form-group">
-          <label class="form-label">1. 选择你的成年人年龄段 <span class="adult-pill">18+ 限定</span></label>
+          <label class="form-label">年龄段 <span class="adult-pill">18+ 限定</span></label>
           <div id="ageOptionsGrid" class="age-grid" role="radiogroup" aria-label="年龄段选择"></div>
         </div>
 
         <div class="form-group">
-          <label class="form-label">2. 你所在的职业 / 行业领域</label>
-          <button id="openOccPickerBtn" type="button" class="occ-picker-trigger">
-            <span id="selectedOccDisplay">💻 互联网 / 科技 / 研发</span>
+          <label class="form-label">职业或行业（选填）</label>
+          <button aria-describedby="occHelp" id="openOccPickerBtn" type="button" class="occ-picker-trigger">
+            <span id="selectedOccDisplay">✨ 其他行业 / 暂不透露</span>
             <span class="picker-arrow">切换 ▾</span>
           </button>
+          <p id="occHelp" class="form-hint" lang="zh-CN">保留“其他行业”可答通用题。选具体行业后，四成题目会换成工作或学习场景。</p>
         </div>
 
         <div class="form-group">
@@ -1042,30 +1087,34 @@
           <div id="adultToggleGrid" class="adult-toggle-grid" role="radiogroup" aria-label="本测试可能包含 18+ 成人话题"></div>
         </div>
 
+        <details id="extraProfile">
+          <summary>匹配偏好、关系与昵称（选填）</summary>
         <div class="form-group">
-          <label class="form-label">3. 红娘匹配 · 伴侣年龄偏好</label>
+          <label class="form-label">匹配时的年龄偏好</label>
           <div id="agePrefGrid" class="pref-grid" role="radiogroup" aria-label="伴侣年龄偏好"></div>
         </div>
 
         <div class="form-group hidden" id="roleGroup">
           <label class="form-label">你的角色（选填 · 只存本机，不上传）</label>
           <div id="roleGrid" class="role-grid" role="radiogroup" aria-label="角色选择"></div>
-          <p class="form-hint">不选也可以开始；选了会为你投喂角色视角的题目，并在结果页生成专属深度剖析。</p>
+          <p class="form-hint">可留空。关闭成人话题后不抽角色题。</p>
         </div>
 
         <div class="form-group hidden" id="relGroup">
           <label class="form-label">你的情感状态（选填 · 只存本机，不上传）</label>
           <div id="relGrid" class="rel-grid" role="radiogroup" aria-label="情感状态选择"></div>
-          <p class="form-hint">不选也可以开始；选了会为你投喂对应状态的题目，并在结果页生成专属深度剖析。</p>
+          <p class="form-hint">可留空。关闭成人话题后不抽关系题。</p>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="nicknameInput">4. 专属昵称（选填 · 用于推荐码与双人海报署名）</label>
+          <label class="form-label" for="nicknameInput">昵称（选填，分享前请确认）</label>
           <input id="nicknameInput" type="text" maxlength="8" placeholder="例如：林风（不填默认显示人格代码）" class="glass-input" />
         </div>
+        </details>
       </div>
 
       <div class="dialog-footer">
+        <p id="paperError" role="alert" hidden>题库没有加载完整，请刷新后重试。</p>
         <button id="confirmStartQuizBtn" type="button" class="cta-primary-btn">
           <span>确认已满 18 岁 · 立即开始答题 →</span>
         </button>
@@ -1247,5 +1296,21 @@
       </div>
     </div>
   </dialog>
+  <script>
+    // Runs before deferred scripts, even if app.js itself is missing or cannot parse.
+    (function () {
+      var retry = document.getElementById('bootRetry');
+      retry.onclick = function () { window.location.reload(); };
+      var timer = setTimeout(function () { window.quizBoot(false); }, 12000);
+      window.quizBoot = function (ok) {
+        clearTimeout(timer);
+        document.getElementById('bootNotice').hidden = ok;
+        if (!ok) {
+          retry.hidden = false;
+          document.getElementById('bootText').textContent = '加载较慢或文件缺失，请稍候或刷新重试。';
+        }
+      };
+    }());
+  </script>
 </body>
 </html>

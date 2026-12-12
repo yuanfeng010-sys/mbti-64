@@ -14,8 +14,9 @@ window.MBTI_POSTER = (function () {
     return new Promise((resolve, reject) => {
       const img = new Image();
       img.crossOrigin = 'anonymous';
-      img.onload = () => resolve(img);
-      img.onerror = (err) => reject(err);
+      const timer = setTimeout(() => reject(new Error('Image timeout')), 8000);
+      img.onload = () => { clearTimeout(timer); resolve(img); };
+      img.onerror = (err) => { clearTimeout(timer); reject(err); };
       img.src = src;
     });
   }
@@ -218,11 +219,11 @@ window.MBTI_POSTER = (function () {
     const nickPrefix = result.nickname ? `${result.nickname} · ` : '';
     ctx.fillStyle = isDark ? group.accent : group.accentLight;
     ctx.font = `700 35px ${FONT}`;
-    ctx.fillText(`${nickPrefix}${base.name} · ${suffixCopy.badge}`, W / 2, 838);
+    ctx.fillText(`${nickPrefix}${base.name} · ${suffixCopy.badge}`, W / 2, 838, W - 150);
 
     ctx.fillStyle = ink2;
     ctx.font = `500 27px ${FONT}`;
-    ctx.fillText(copy.tagline, W / 2, 892);
+    ctx.fillText(copy.tagline, W / 2, 892, W - 150);
 
     // Keyword Pills
     ctx.font = `600 22px ${FONT}`;

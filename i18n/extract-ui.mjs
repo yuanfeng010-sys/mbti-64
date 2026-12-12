@@ -6,7 +6,7 @@
 // comments) plus an HTML text/attribute parser, so the extracted keys are
 // the complete originals.
 //
-// Usage: node i18n/extract-ui.mjs
+// Usage: node i18n/extract-ui.mjs [output.json]
 // Writes: i18n/ui-keys.json  (post-transform runtime key lists)
 //   main:     keys the loader looks up on the main site
 //             (t() args + config.js values + static index.html text)
@@ -224,7 +224,7 @@ function main() {
   }
 
   // --- tree-hole: script (last <script> block) + HTML
-  const th = read('../treehole/index.html');
+  const th = read('treehole/index.html');
   const scripts = [...th.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((x) => x[1]);
   const mainScript = scripts[scripts.length - 1];
   for (const lit of extractJsKeys(mainScript, 'treehole/index.html')) {
@@ -248,7 +248,7 @@ function main() {
     treehole: [...treeholeKeys.keys()].sort(),
   };
   fs.writeFileSync(
-    path.join(ROOT, 'i18n', 'ui-keys.json'),
+    process.argv[2] || path.join(ROOT, 'i18n', 'ui-keys.json'),
     JSON.stringify(result, null, 2) + '\n',
     'utf8',
   );
@@ -256,7 +256,7 @@ function main() {
   // Sanity: the 4 full-template keys (previously truncated by the regex)
   // must be present whole.
   const full = [
-    '<span class="dim-balanced-pill">⚖️ 平衡双修</span>',
+    '未完成进度（${modeLabel} · ${answeredCount}/${total} 题）',
     '🎯 精准定型完成：已针对 ${res.tbDims.map((d) => d.split(\'\').join(\'/\')).join(\'、\')} 边缘维度完成 ${res.tbCount} 题二选一决胜校准',
     '⚖️ 说明：你在 ${detectedBal.map((s) => s.dim.split(\'\').join(\'/\')).join(\'、\')} 维度呈现罕见的「平衡双修」特质——代表你在不同工作与生活场景里可以灵活切换两面，并非测不准。',
     '已切换「${state.persona === \'male\' ? \'男\' : \'女\'}」· Plan A 经典版',

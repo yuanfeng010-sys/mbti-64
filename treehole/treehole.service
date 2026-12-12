@@ -11,9 +11,10 @@ ExecStart=/usr/bin/python3 /opt/treehole/app.py
 Environment=TREEHOLE_DB=/var/lib/treehole/messages.db
 Environment=TREEHOLE_HOST=127.0.0.1
 Environment=TREEHOLE_PORT=8899
-Environment=TREEHOLE_SALT=treehole-64mbti
-# 管理员删帖口令：部署时由部署者填入随机值，并把值告诉站长（不要写进公开文件）
-Environment=TREEHOLE_ADMIN_KEY=__ADMIN_KEY__
+Environment=TREEHOLE_TRUST_PROXY=1
+# root-owned, mode 0600. Set TREEHOLE_SALT and (optionally) TREEHOLE_ADMIN_KEY.
+EnvironmentFile=/etc/treehole.env
+UMask=0077
 Restart=always
 RestartSec=5
 NoNewPrivileges=true

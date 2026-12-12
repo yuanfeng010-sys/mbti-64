@@ -30,7 +30,17 @@
   const STATS_RESULTS_URL = '/shudong/api/stats/results';
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
-  const ASSET_V = '?v=2.8.5'; // 资源版本号：逼微信内置浏览器等拉新文件，避免旧缓存与新页面拼版
+  // The eight translation packs still use the original scenarios. Update with the packs.
+  const ZH_EDITION = 'zh-scenes-2';
+  function savedEdition(saved) {
+    // Only adult scenarios changed between the first and second Chinese drafts.
+    if (saved.edition === 'zh-scenes-1' && saved.adultOn === false) return ZH_EDITION;
+    return saved.edition || 'v285';
+  }
+  function questionEdition() {
+    return isSimplifiedChinese() ? ZH_EDITION : 'v285';
+  }
+  const ASSET_V = document.currentScript ? new URL(document.currentScript.src).search : '';
   const ARTICLES_URL = 'data/articles.js' + ASSET_V;
   const TYPEDEEP_URL = 'data/type-deep.js' + ASSET_V;
   const ROLEDEEP_URL = 'data/role-deep.js' + ASSET_V;
@@ -57,13 +67,13 @@
 
   // 非线性笃定权重（强化“完全是/完全反对”核心本能，大幅减少轻微摇摆互相抵消回 50%）
   const LIKERT_OPTIONS = [
-    { value: 5,    label: '完全是',     size: 38, color: '#10b981' },
-    { value: 2.5,  label: '大部分是',   size: 31, color: '#34d399' },
-    { value: 1,    label: '小部分是',   size: 24, color: '#6ee7b7' },
-    { value: 0,    label: '中立',       size: 20, color: '#94a3b8' },
-    { value: -1,   label: '小部分反对', size: 24, color: '#c4b5fd' },
-    { value: -2.5, label: '大部分反对', size: 31, color: '#a78bfa' },
-    { value: -5,   label: '完全反对',   size: 38, color: '#8b5cf6' },
+    { value: 5,    label: '很像我',     size: 38, color: '#10b981' },
+    { value: 2.5,  label: '比较像我',   size: 31, color: '#34d399' },
+    { value: 1,    label: '有点像我',   size: 24, color: '#6ee7b7' },
+    { value: 0,    label: '居中',       size: 20, color: '#94a3b8' },
+    { value: -1,   label: '有点不像我', size: 24, color: '#c4b5fd' },
+    { value: -2.5, label: '比较不像我', size: 31, color: '#a78bfa' },
+    { value: -5,   label: '很不像我',   size: 38, color: '#8b5cf6' },
   ];
 
   const HERO_ROSTER = {
@@ -100,24 +110,24 @@
     adultOn: true, // 18+ 成人话题开关，默认开启；关闭时成人配额为 0
     mode: '120',
     ageId: '25-34',
-    occId: 'tech',
+    occId: 'other', // 未主动选职业时使用通用场景，已保存的偏好优先。
     agePref: 'any',
     nickname: '',
     referrer: null, // decoded referral object { code, baseType, suffix, fullCode, persona, ageId, occId, nickname }
 
     view: 'landing',
     heroIdx: 0,
-    carouselPlaying: !reducedMotion.matches,
-    carouselHeld: false,
-    carouselTimer: null,
     heroTimer: null,
     toastTimer: null,
 
     questions: [],
     currentIndex: 0,
     answers: {},
+    edition: null,
     lastStageId: 1,
     isAdvancing: false,
+    navigationTimer: null,
+    tbFirstPositive: true,
 
     // Adaptive Tie-Breaker runtime
     tieBreakerQueue: [],
@@ -515,8 +525,11 @@
         const link = document.createElement('link');
         link.rel = 'stylesheet';
         link.href = 'css/result.css' + ASSET_V;
-        link.onload = resolve;
+        const timer = setTimeout(() => link.onerror(), 10000);
+        link.onload = () => { clearTimeout(timer); resolve(); };
         link.onerror = () => {
+          clearTimeout(timer);
+          link.remove();
           resultStyles = null;
           resolve();
         };
@@ -583,6 +596,10 @@
   }
 
   // ==================== LANDING & 3D CAROUSEL ====================
+  function isSimplifiedChinese() {
+    return currentLangCode() === 'zh-CN';
+  }
+
   function renderPersonaAndMode() {
     document.body.dataset.persona = state.persona;
     const segIdx = state.persona === 'male' ? 0 : state.persona === 'female' ? 1 : 2;
@@ -604,6 +621,11 @@
       els.heroSubtitle.textContent = t(CONFIG.copy.normalHeroSub);
       els.personaHint.textContent = t('Plan A 经典版');
     }
+    if (isSimplifiedChinese()) {
+      els.heroTitle.textContent = '你的 64 型人格';
+      els.heroSubtitle.textContent = '从日常选择，看你在六个维度上的偏好';
+      els.personaHint.textContent = state.persona === 'gay' ? 'Plan B' : 'Plan A';
+    }
   }
 
   function renderCarousel(animate = false) {
@@ -614,15 +636,11 @@
     state.heroIdx = ((state.heroIdx % len) + len) % len;
 
     const curr = list[state.heroIdx];
-    const prev = list[(state.heroIdx - 1 + len) % len];
-    const next = list[(state.heroIdx + 1) % len];
     const profile = PROFILES.types[curr.code];
 
     const apply = () => {
       els.heroAvatarImg.src = getAssetPath(plan, curr.code);
       els.heroAvatarImg.alt = `${curr.code} ${profile.name}`;
-      els.peekLeftImg.src = getAssetPath(plan, prev.code);
-      els.peekRightImg.src = getAssetPath(plan, next.code);
       els.heroCharCode.textContent = `${curr.code}-${curr.suffix}`;
       els.heroCharName.textContent = profile.name;
       els.heroCharTag.textContent = t(curr.tag);
@@ -651,7 +669,6 @@
         dot.addEventListener('click', () => {
           state.heroIdx = i;
           renderCarousel(true);
-          resetCarouselTimer();
         });
         els.carouselDots.appendChild(dot);
       }
@@ -660,61 +677,12 @@
     });
   }
 
-  function syncPlayback() {
-    document.body.classList.toggle('paused', !state.carouselPlaying);
-  }
-
-  // Move only the fixed light layer. Never cancel a gesture or write scrollTop.
-  function setupDepth() {
-    const layer = document.querySelector('.ambient-stage');
-    let pending = false;
-    const paint = () => {
-      pending = false;
-      const offset = Math.min(96, Math.max(0, window.scrollY) * 0.14);
-      layer.style.transform = reducedMotion.matches ? '' : `translate3d(0, ${-offset}px, 0)`;
-    };
-    const update = () => {
-      if (pending || reducedMotion.matches) return;
-      pending = true;
-      requestAnimationFrame(paint);
-    };
-    window.addEventListener('scroll', update, { passive: true });
-    reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) {
-        state.carouselPlaying = false;
-        resetCarouselTimer();
-        syncPlayback();
-      }
-      paint();
-    });
-    paint();
-  }
-
-  function resetCarouselTimer() {
-    clearInterval(state.carouselTimer);
-    if (!state.carouselPlaying || state.carouselHeld) return;
-    state.carouselTimer = setInterval(() => {
-      if (state.view === 'landing' && !document.hidden && !els.galleryDialog.open) {
-        state.heroIdx += 1;
-        renderCarousel(true);
-      }
-    }, 3800);
-  }
-
-  // Carousel control: auto-rotation keeps running; pointer drag (touch or
-  // mouse) switches slides, and holding / hovering pauses it. No button.
+  // Manual by default: no background movement or carousel downloads.
   function setupCarouselSwipe() {
     let startX = 0;
     let deltaX = 0;
     let dragHeld = false;
-    let hoverHeld = false;
     let suppressClick = false;
-
-    const applyHold = () => {
-      state.carouselHeld = hoverHeld || dragHeld;
-      if (state.carouselHeld) clearInterval(state.carouselTimer);
-      else resetCarouselTimer();
-    };
 
     els.carouselStage.addEventListener('pointerdown', (e) => {
       if (e.button !== undefined && e.button !== 0) return;
@@ -722,8 +690,9 @@
       startX = e.clientX;
       deltaX = 0;
       dragHeld = true;
-      applyHold();
-      try { els.carouselStage.setPointerCapture(e.pointerId); } catch (_) {}
+      if (!e.target.closest('button')) {
+        try { els.carouselStage.setPointerCapture(e.pointerId); } catch (_) {}
+      }
     });
     els.carouselStage.addEventListener('pointermove', (e) => {
       if (!dragHeld) return;
@@ -739,21 +708,10 @@
         suppressClick = true;
         setTimeout(() => { suppressClick = false; }, 350);
       }
-      applyHold();
     };
     els.carouselStage.addEventListener('pointerup', endDrag);
     els.carouselStage.addEventListener('pointercancel', () => {
       dragHeld = false;
-      applyHold();
-    });
-    // Desktop mouse: hovering the stage stops the rotation; leaving resumes it.
-    els.carouselStage.addEventListener('mouseenter', () => {
-      hoverHeld = true;
-      applyHold();
-    });
-    els.carouselStage.addEventListener('mouseleave', () => {
-      hoverHeld = false;
-      applyHold();
     });
     els.carouselStage.addEventListener('click', (e) => {
       if (suppressClick) {
@@ -766,6 +724,9 @@
 
   // ==================== 18+ PROFILE & OCCUPATION SHEETS ====================
   function renderProfileDialogUI() {
+    const previous = document.activeElement;
+    const group = previous && previous.closest('#profileDialog [role="radiogroup"]');
+    const focusIndex = group ? Array.from(group.children).indexOf(previous) : -1;
     els.ageOptionsGrid.innerHTML = '';
     CONFIG.ageGroups.forEach((ag) => {
       const btn = document.createElement('button');
@@ -855,7 +816,12 @@
       });
     }
 
-    els.nicknameInput.value = state.nickname || '';
+    if (group && group.children[focusIndex]) group.children[focusIndex].focus({ preventScroll: true });
+    if (!els.profileDialog.open) {
+      els.nicknameInput.value = state.nickname || '';
+      $('extraProfile').open = !isSimplifiedChinese() || !!(state.nickname || state.role || state.relStatus || state.agePref !== 'any');
+      els.profileDialog.querySelector('.dialog-sheet').scrollTop = 0;
+    }
   }
 
   function renderOccDialogGrid() {
@@ -921,11 +887,16 @@
     const masterPool = getMasterPool(persona, ageId, occId, role, relStatus);
 
     // 若从断点续答恢复，按上次随机抽好的题目 ID 序列精确还原
-    if (Array.isArray(savedQuestionIds) && savedQuestionIds.length > 0) {
+    if (savedQuestionIds !== null) {
       const byId = new Map(masterPool.map((q) => [q.id, q]));
       const restored = savedQuestionIds.map((id) => byId.get(id)).filter(Boolean);
       const expectedTotal = mode === '60' ? 60 : 120;
-      if (restored.length === expectedTotal) return restored;
+      if (savedQuestionIds.length !== expectedTotal || restored.length !== expectedTotal ||
+          new Set(savedQuestionIds).size !== expectedTotal ||
+          (!adultOn && restored.some((q) => q.adult))) {
+        throw new Error('Cannot restore original paper');
+      }
+      return restored;
     }
 
     const dimsOrder = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
@@ -937,48 +908,33 @@
     // 选了角色时，成人配额至少一半优先从角色题包抽（60 题 ≥4、120 题 ≥8）
     const pickedAdults = [];
     const adultBucketCounts = {};
-    const shuffledDims = shuffleArray(dimsOrder);
     const roleTarget = ((persona === 'gay' && role && ROLE_BANK[role]) || (persona !== 'gay' && relStatus && REL_BANK[relStatus])) ? Math.ceil(targetAdult / 2) : 0;
 
+    // 先按来源平分方向配额，再在六维中轮流取题。两个池独立抽取，
+    // 共用每桶上限，避免快速版两次都从正向开始。
     function pickAdults(candidates, count) {
-      const byDimDir = {};
-      candidates.forEach((q) => {
-        const key = `${q.dim}_${q.dir}`;
-        if (!byDimDir[key]) byDimDir[key] = [];
-        byDimDir[key].push(q);
-      });
-      Object.keys(byDimDir).forEach((k) => { byDimDir[k] = shuffleArray(byDimDir[k]); });
-      let picked = 0;
-      let round = 0;
-      while (picked < count && round < 6) {
-        const dirPref = round % 2 === 0 ? 1 : -1;
-        for (const dim of shuffleArray(shuffledDims)) {
-          if (picked >= count) break;
-          const primaryKey = `${dim}_${dirPref}`;
-          const fallbackKey = `${dim}_${-dirPref}`;
-          const bucket = (byDimDir[primaryKey] && byDimDir[primaryKey].length > 0)
-            ? primaryKey
-            : (byDimDir[fallbackKey] && byDimDir[fallbackKey].length > 0)
-            ? fallbackKey
-            : null;
-          if (bucket && (adultBucketCounts[bucket] || 0) < Math.min(2, targetPerPole)) {
-            pickedAdults.push(byDimDir[bucket].pop());
-            adultBucketCounts[bucket] = (adultBucketCounts[bucket] || 0) + 1;
-            picked++;
+      for (const dir of [1, -1]) {
+        const buckets = dimsOrder.map((dim) => ({
+          key: dim + '_' + dir,
+          items: shuffleArray(candidates.filter((q) => q.dir === dir && q.dim === dim)),
+        }));
+        let need = count / 2;
+        while (need > 0) {
+          const available = buckets.filter(({ key, items }) => items.length && (adultBucketCounts[key] || 0) < 2);
+          if (!available.length) throw new Error('Incomplete adult question pack');
+          for (const { key, items } of shuffleArray(available)) {
+            pickedAdults.push(items.pop());
+            adultBucketCounts[key] = (adultBucketCounts[key] || 0) + 1;
+            if (--need === 0) break;
           }
         }
-        round++;
       }
-      return picked;
     }
 
-    const adultPool = masterPool.filter((q) => q.adult && !q.isOccupation);
-    if (roleTarget > 0) pickAdults(adultPool.filter((q) => q.isRole), roleTarget);
-    pickAdults(adultPool.filter((q) => !q.isRole), targetAdult - pickedAdults.length);
-    // 防御：任一池不足时从剩余成人题补齐（角色池每桶 2 道，正常不会触发）
-    if (pickedAdults.length < targetAdult) {
-      const pickedIds = new Set(pickedAdults.map((q) => q.id));
-      pickAdults(adultPool.filter((q) => !pickedIds.has(q.id)), targetAdult - pickedAdults.length);
+    if (targetAdult) {
+      const adultPool = masterPool.filter((q) => q.adult && !q.isOccupation);
+      if (roleTarget) pickAdults(adultPool.filter((q) => q.isRole), roleTarget);
+      pickAdults(adultPool.filter((q) => !q.isRole), targetAdult - roleTarget);
     }
 
     // 2. 为 12 个 (dim, dir) 桶随机抽取其余非成人题，严格保证每维正反向 1:1 配平
@@ -991,7 +947,7 @@
 
         const nonAdultCandidates = masterPool.filter((q) => !q.adult && q.dim === dim && q.dir === dir);
         // 职业题定额：60 题每桶 2 道（共 24）、120 题每桶 4 道（共 48）；
-        // 职业题不足时定额自动缩减，缺口由通用题补齐（防御）。
+        // 未选行业时走通用题。已选行业若缺包，在返回前拒绝残卷。
         const occCandidates = shuffleArray(nonAdultCandidates.filter((q) => q.isOccupation));
         const occQuota = Math.min(occCandidates.length, isQuick ? 2 : 4, remainingNeed);
         const pickedOcc = occCandidates.slice(0, occQuota);
@@ -1037,6 +993,13 @@
       });
     }
 
+    const length = Number(mode);
+    const occCount = occId && occId !== 'other' ? length * 0.4 : 0;
+    if (assembled.length !== length || new Set(assembled.map((q) => q.id)).size !== length ||
+        assembled.filter((q) => q.isOccupation).length !== occCount ||
+        assembled.filter((q) => q.adult).length !== targetAdult) {
+      throw new Error('Incomplete question set');
+    }
     return assembled;
   }
 
@@ -1048,6 +1011,19 @@
     const pool = getMasterPool(state.persona, state.ageId, state.occId, state.role, state.relStatus, state.adultOn);
     const byId = new Map(pool.map((q) => [q.id, q]));
     state.questions = state.questions.map((q) => byId.get(q.id) || q);
+  }
+
+  // Only one transition owns the cursor, including the outgoing card animation.
+  function scheduleMove(fn, delay) {
+    clearTimeout(state.navigationTimer);
+    state.navigationTimer = setTimeout(fn, delay);
+  }
+
+  function cancelMove() {
+    clearTimeout(state.navigationTimer);
+    state.isAdvancing = state.isTbAdvancing = false;
+    els.questionCard.classList.remove('anim-out-left', 'anim-out-right');
+    els.tbCard.classList.remove('anim-out');
   }
 
   function saveProgress() {
@@ -1062,9 +1038,12 @@
         adultOn: state.adultOn,
         agePref: state.agePref,
         nickname: state.nickname,
+        edition: state.edition,
         questionIds: state.questions.map((q) => q.id),
         currentIndex: state.currentIndex,
         answers: state.answers,
+        tbAnswers: state.tbAnswers,
+        tbFirstPositive: state.tbFirstPositive,
         updatedAt: Date.now(),
       }));
     } catch (e) {}
@@ -1084,9 +1063,12 @@
       const saved = JSON.parse(raw);
       const answeredCount = Object.keys(saved.answers || {}).length;
       const total = saved.mode === '60' ? 60 : 120;
-      if (answeredCount > 0 && answeredCount < total) {
+      if (answeredCount > 0 && answeredCount <= total) {
         const modeLabel = saved.persona === 'gay' ? t('Gay 彩蛋版') : t('常规版');
         els.resumeText.textContent = t('未完成进度（${modeLabel} · ${answeredCount}/${total} 题）', { 'modeLabel': modeLabel, 'answeredCount': answeredCount, 'total': total });
+        if (isSimplifiedChinese() && savedEdition(saved) !== ZH_EDITION) {
+          els.resumeText.textContent += ' · 题目已更新，继续会沿用旧答案。建议重新开始。';
+        }
         els.resumeBanner.classList.remove('hidden');
       }
     } catch (e) {}
@@ -1103,7 +1085,12 @@
     state.ambiguousDims = [];
     try { sessionStorage.removeItem(RESULT_COUNTED_KEY); } catch (e) {}
 
+    cancelMove();
+    state.edition = resumeData ? savedEdition(resumeData) : questionEdition();
+    state.tbFirstPositive = resumeData && typeof resumeData.tbFirstPositive === 'boolean'
+      ? resumeData.tbFirstPositive : Math.random() < 0.5;
     if (resumeData) {
+      if (!Array.isArray(resumeData.questionIds)) throw new Error('Missing paper');
       state.persona = resumeData.persona || 'male';
       state.mode = resumeData.mode || '120';
       state.ageId = resumeData.ageId || state.ageId;
@@ -1112,10 +1099,15 @@
       state.relStatus = (resumeData.relStatus && REL_LABELS[resumeData.relStatus]) ? resumeData.relStatus : null;
       state.adultOn = typeof resumeData.adultOn === 'boolean' ? resumeData.adultOn : true;
       state.agePref = resumeData.agePref || state.agePref;
-      state.nickname = resumeData.nickname || state.nickname;
+      state.nickname = resumeData.nickname || '';
       state.questions = buildQuestionSet(state.persona, state.mode, state.ageId, resumeData.questionIds || null, state.occId, state.role, state.relStatus, state.adultOn);
-      state.answers = resumeData.answers || {};
-      state.currentIndex = Math.min(resumeData.currentIndex || 0, state.questions.length - 1);
+      state.answers = {};
+      for (const q of state.questions) {
+        const value = (resumeData.answers || {})[q.id];
+        if (LIKERT_OPTIONS.some((o) => o.value === value)) state.answers[q.id] = value;
+      }
+      const gap = state.questions.findIndex((q) => state.answers[q.id] === undefined);
+      state.currentIndex = gap < 0 ? state.questions.length - 1 : gap;
       renderPersonaAndMode();
     } else {
       state.questions = buildQuestionSet(state.persona, state.mode, state.ageId, null, state.occId, state.role, state.relStatus, state.adultOn);
@@ -1126,6 +1118,10 @@
 
     state.lastStageId = getStageInfo(state.currentIndex, state.questions.length).id;
     renderMilestones();
+    if (resumeData && state.questions.every((q) => state.answers[q.id] !== undefined)) {
+      finishQuiz(resumeData.tbAnswers);
+      return;
+    }
     switchView('quiz');
     renderQuestion();
   }
@@ -1147,7 +1143,7 @@
 
   function initLikertScale() {
     els.likertScale.innerHTML = '';
-    LIKERT_OPTIONS.forEach((opt) => {
+    LIKERT_OPTIONS.forEach((opt, index) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'likert-option';
@@ -1163,6 +1159,11 @@
       circle.style.color = opt.color;
 
       btn.appendChild(circle);
+      const tick = document.createElement('span');
+      tick.className = 'scale-tick';
+      tick.setAttribute('aria-hidden', 'true');
+      tick.textContent = String(index + 1);
+      btn.appendChild(tick);
       btn.addEventListener('click', () => handleSelectAnswer(opt));
       els.likertScale.appendChild(btn);
     });
@@ -1175,11 +1176,12 @@
     const ageLabel = t(MM.getAgeMeta(state.ageId, CONFIG).label);
 
     const updateDOM = () => {
-      els.quizStageTitle.textContent = t(stage.title);
+      els.quizStageTitle.textContent = isSimplifiedChinese() ? '第 ' + stage.id + ' / 5 组' : t(stage.title);
       els.quizCounter.textContent = `${state.currentIndex + 1} / ${total}`;
-      els.questionTag.textContent = state.persona === 'gay' ? `✨ ${q.tag}` : q.tag;
+      els.questionTag.textContent = state.questions[state.currentIndex].tag;
       els.questionModeChip.textContent = `${ageLabel} · ${state.mode === '60' ? t('快速版') : t('精准版')}`;
-      els.questionText.textContent = q.text;
+      if (isSimplifiedChinese()) els.questionModeChip.textContent = state.mode + ' 题';
+      els.questionText.textContent = state.questions[state.currentIndex].text;
 
       const pct = (state.currentIndex / total) * 100;
       els.quizProgressFill.style.transform = `scaleX(${Math.max(2, pct) / 100})`;
@@ -1191,7 +1193,8 @@
 
       const currentVal = state.answers[q.id];
       const hasAnswer = currentVal !== undefined;
-      els.likertScale.querySelectorAll('.likert-option').forEach((btn) => {
+      els.likertScale.querySelectorAll('.likert-option').forEach((btn, i) => {
+        btn.setAttribute('aria-label', t(LIKERT_OPTIONS[i].label));
         const isSel = hasAnswer && Number(btn.dataset.val) === currentVal;
         btn.setAttribute('aria-checked', String(isSel));
       });
@@ -1201,15 +1204,15 @@
         els.likertSelectedLabel.textContent = t('已选：${found.label}', { 'found.label': t(found.label) });
         els.likertSelectedLabel.classList.add('active');
       } else {
-        els.likertSelectedLabel.textContent = t('请凭第一直觉点选圆点');
+        els.likertSelectedLabel.textContent = t('选一个最像你的程度');
         els.likertSelectedLabel.classList.remove('active');
       }
 
       els.prevQuestionBtn.disabled = state.currentIndex === 0;
       els.nextQuestionBtn.disabled = !hasAnswer;
-      els.nextQuestionBtn.textContent = state.currentIndex === total - 1 ? t('完成主测 · 进入精准定型 ✨') : t('下一题 →');
+      els.nextQuestionBtn.textContent = state.currentIndex === total - 1 ? t('完成主测') : t('下一题 →');
 
-      if (stage.id > state.lastStageId) {
+      if (stage.id > state.lastStageId && !isSimplifiedChinese()) {
         state.lastStageId = stage.id;
         showToast(t('进入 ${stage.title}', { 'stage.title': t(stage.title) }), '#34d399');
       }
@@ -1217,8 +1220,10 @@
 
     if (direction && !reducedMotion.matches) {
       const cls = direction === 'next' ? 'anim-out-left' : 'anim-out-right';
+      state.isAdvancing = true;
       els.questionCard.classList.add(cls);
-      setTimeout(() => {
+      scheduleMove(() => {
+        state.isAdvancing = false;
         updateDOM();
         els.questionCard.classList.remove(cls);
       }, 150);
@@ -1228,8 +1233,9 @@
   }
 
   function handleSelectAnswer(opt) {
-    if (state.isAdvancing) return;
+    if (state.isAdvancing || state.view !== 'quiz') return;
     const q = state.questions[state.currentIndex];
+    if (state.edition !== questionEdition()) state.edition = 'mixed';
     state.answers[q.id] = opt.value;
     saveProgress();
 
@@ -1241,7 +1247,7 @@
     els.nextQuestionBtn.disabled = false;
 
     state.isAdvancing = true;
-    setTimeout(() => {
+    scheduleMove(() => {
       state.isAdvancing = false;
       if (state.currentIndex < state.questions.length - 1) {
         state.currentIndex += 1;
@@ -1273,7 +1279,7 @@
     dims.forEach((d) => { totals[d] = 0; maxPossible[d] = 0; });
 
     state.questions.forEach((q) => {
-      const ans = state.answers[q.id] ?? 0;
+      const ans = state.answers[q.id] === undefined ? 0 : state.answers[q.id];
       totals[q.dim] += ans * q.dir;
       maxPossible[q.dim] += 5; // 对应最大笃定权重 ±5
     });
@@ -1343,7 +1349,13 @@
     return res;
   }
 
-  function finishQuiz() {
+  function finishQuiz(savedPicks = {}) {
+    const gap = state.questions.findIndex((q) => state.answers[q.id] === undefined);
+    if (gap !== -1) {
+      state.currentIndex = gap;
+      renderQuestion();
+      return;
+    }
     // 扫描 6 个维度：落在 41%–59% 边缘模糊带的维度自动进入「强制二选一决胜追问」
     const { dims, prelimPct } = computeBaseDimStats();
     const ambiguous = dims.filter((d) => prelimPct[d] >= 41 && prelimPct[d] <= 59);
@@ -1358,14 +1370,25 @@
       if (queue.length > 0) {
         state.ambiguousDims = ambiguous;
         state.tieBreakerQueue = queue;
-        state.tbIndex = 0;
         state.tbAnswers = {};
+        for (const { id } of queue) {
+          const pick = (savedPicks || {})[id];
+          if (pick === 1 || pick === -1) state.tbAnswers[id] = pick;
+        }
+        state.tbIndex = queue.findIndex(({ id }) => !state.tbAnswers[id]);
+        if (state.tbIndex < 0) {
+          finalizeAndShowResult();
+          return;
+        }
+        saveProgress();
 
         const dimLabels = ambiguous.map((d) => d.split('').join('/')).join(MBTI_I18N.listSep());
-        els.tbIntroText.textContent = t('检测到 ${dimLabels} 共 ${ambiguous.length} 个维度接近 50% 边缘带！接下来只需完成 ${queue.length} 道「强制二选一」情境题，即可彻底消除模糊、精准锁定你的人格。', { 'dimLabels': dimLabels, 'ambiguous.length': ambiguous.length, 'queue.length': queue.length });
+        els.tbIntroText.textContent = isSimplifiedChinese()
+          ? `有 ${ambiguous.length} 个维度的选择比较接近。再看 ${queue.length} 个场景，选更像你的回应。`
+          : t('检测到 ${dimLabels} 共 ${ambiguous.length} 个维度接近 50% 边缘带！接下来只需完成 ${queue.length} 道「强制二选一」情境题，即可彻底消除模糊、精准锁定你的人格。', { 'dimLabels': dimLabels, 'ambiguous.length': ambiguous.length, 'queue.length': queue.length });
         switchView('tiebreaker');
         renderTieBreaker();
-        showToast(t('🎯 触发 ${queue.length} 题边缘维度定型校准', { 'queue.length': queue.length }), '#34d399');
+        if (!isSimplifiedChinese()) showToast(t('🎯 触发 ${queue.length} 题边缘维度定型校准', { 'queue.length': queue.length }), '#34d399');
         return;
       }
     }
@@ -1374,6 +1397,13 @@
     state.ambiguousDims = [];
     state.tieBreakerQueue = [];
     finalizeAndShowResult();
+  }
+
+  // Keep the original option/pole pairs. Alternate presentation within each
+  // three-item block, and preserve the starting side through reloads.
+  function displayedChoices(item) {
+    const swap = (state.tbIndex % 2 === 0) !== state.tbFirstPositive;
+    return swap ? [item.optionB, item.optionA] : [item.optionA, item.optionB];
   }
 
   function renderTieBreaker(animate = false) {
@@ -1388,20 +1418,23 @@
       els.tbTagChip.textContent = item.tag;
       els.tbPromptText.textContent = item.prompt;
 
-      els.tbOptATitle.textContent = item.optionA.title;
-      els.tbOptADesc.textContent = item.optionA.desc;
-      els.tbOptBTitle.textContent = item.optionB.title;
-      els.tbOptBDesc.textContent = item.optionB.desc;
+      const [first, second] = displayedChoices(item);
+      els.tbOptATitle.textContent = first.title;
+      els.tbOptADesc.textContent = first.desc;
+      els.tbOptBTitle.textContent = second.title;
+      els.tbOptBDesc.textContent = second.desc;
 
       const picked = state.tbAnswers[item.id];
-      els.tbOptABtn.setAttribute('aria-checked', String(picked === item.optionA.pole));
-      els.tbOptBBtn.setAttribute('aria-checked', String(picked === item.optionB.pole));
+      els.tbOptABtn.setAttribute('aria-checked', String(picked === first.pole));
+      els.tbOptBBtn.setAttribute('aria-checked', String(picked === second.pole));
       els.tbPrevBtn.disabled = state.tbIndex === 0;
     };
 
     if (animate && !reducedMotion.matches) {
+      state.isTbAdvancing = true;
       els.tbCard.classList.add('anim-out');
-      setTimeout(() => {
+      scheduleMove(() => {
+        state.isTbAdvancing = false;
         updateDOM();
         els.tbCard.classList.remove('anim-out');
       }, 150);
@@ -1411,15 +1444,18 @@
   }
 
   function handleTieBreakerPick(pole) {
-    if (state.isTbAdvancing) return;
+    if (state.isTbAdvancing || state.view !== 'tiebreaker') return;
     const item = state.tieBreakerQueue[state.tbIndex];
+    if (state.edition !== questionEdition()) state.edition = 'mixed';
     state.tbAnswers[item.id] = pole;
+    saveProgress();
+    const [first, second] = displayedChoices(item);
 
-    els.tbOptABtn.setAttribute('aria-checked', String(pole === item.optionA.pole));
-    els.tbOptBBtn.setAttribute('aria-checked', String(pole === item.optionB.pole));
+    els.tbOptABtn.setAttribute('aria-checked', String(pole === first.pole));
+    els.tbOptBBtn.setAttribute('aria-checked', String(pole === second.pole));
 
     state.isTbAdvancing = true;
-    setTimeout(() => {
+    scheduleMove(() => {
       state.isTbAdvancing = false;
       if (state.tbIndex < state.tieBreakerQueue.length - 1) {
         state.tbIndex += 1;
@@ -1460,7 +1496,7 @@
     setTimeout(() => {
       renderResultScreen();
       switchView('result');
-      showToast(t('已精准锁定你的 ${state.result.fullCode} 完整报告 ✨', { 'state.result.fullCode': state.result.fullCode }), PROFILES.groups[PROFILES.types[state.result.baseType].group].accent);
+      if (!isSimplifiedChinese()) showToast(t('已精准锁定你的 ${state.result.fullCode} 完整报告 ✨', { 'state.result.fullCode': state.result.fullCode }), PROFILES.groups[PROFILES.types[state.result.baseType].group].accent);
     }, 1450);
   }
 
@@ -1469,6 +1505,7 @@
     const res = state.result;
     if (!res) return;
 
+    renderLocalComparison(res);
     const base = PROFILES.types[res.baseType];
     const group = PROFILES.groups[base.group];
     const suffixObj = PROFILES.suffixes[res.suffix];
@@ -1491,10 +1528,11 @@
     els.switchSkinBtn.textContent = activePlan === 'planB' ? t('切回 Plan A') : t('试看 Plan B ✨');
 
     const nickPrefix = res.nickname ? `${res.nickname} · ` : '';
-    els.resultNameLine.textContent = `${nickPrefix}${base.name} · ${suffixCopy.badge}`;
+    els.resultNameLine.textContent = nickPrefix + base.name;
+    els.resultSuffixChip.title = suffixCopy.badge;
     els.resultTagline.textContent = copy.tagline;
     els.resultQuote.textContent = `“${copy.quote}”`;
-    els.resultTestMeta.textContent = res.mode === '60' ? t('快速 60 题版') : t('精准 120 题版');
+    els.resultTestMeta.textContent = res.mode === '60' ? t('快速 60 题版') : t('完整 120 题版');
 
     // Age + Occupation chips
     els.resultProfileChips.innerHTML = `
@@ -1518,6 +1556,14 @@
       els.calibrationBanner.textContent = t('✦ 高置信一次定型：你的 6 个人格维度倾向非常清晰明确');
     }
 
+    if (isSimplifiedChinese()) {
+      els.calibrationBanner.textContent = (res.tbCount ? '含 ' + res.tbCount + ' 道补充题。' : '') +
+        '百分比表示这次作答的倾向强度，不代表准确率或人群排名。';
+    }
+
+    if (res.illustrative && isSimplifiedChinese()) {
+      els.calibrationBanner.textContent = '链接没有完整分数。下面各维度是示意值，不能当作原始测试结果。';
+    }
     const barSpecs = [
       { dim: 'EI', left: t('E 外向'), right: t('内向 I'), leftPct: res.scores.E, color: '#38bdf8' },
       { dim: 'SN', left: t('N 直觉'), right: t('实感 S'), leftPct: res.scores.N, color: '#a78bfa' },
@@ -1531,22 +1577,16 @@
     barSpecs.forEach((spec) => {
       const rightPct = 100 - spec.leftPct;
       const leftDom = spec.leftPct >= 50;
-      const isBalanced = balancedSet.has(spec.dim) || Math.max(spec.leftPct, rightPct) <= 56;
-      const balPill = isBalanced ? t('<span class="dim-balanced-pill">⚖️ 平衡双修</span>') : '';
-      const fillWidth = Math.abs(spec.leftPct - 50);
-      const fillStyle = leftDom
-        ? `right: 50%; width: ${fillWidth}%; background: ${spec.color};`
-        : `left: 50%; width: ${fillWidth}%; background: ${spec.color};`;
-
+      // Width is the left pole's displayed percentage, not distance to 50.
       const row = document.createElement('div');
       row.className = 'dim-row';
       row.innerHTML = `
         <div class="dim-row-labels">
-          <span class="dim-side ${leftDom ? 'dominant' : ''}">${spec.left} <strong>${spec.leftPct}%</strong>${leftDom ? balPill : ''}</span>
-          <span class="dim-side ${!leftDom ? 'dominant' : ''}">${!leftDom ? balPill : ''}<strong>${rightPct}%</strong> ${spec.right}</span>
+          <span class="dim-side ${leftDom ? 'dominant' : ''}">${spec.left} <strong>${spec.leftPct}%</strong></span>
+          <span class="dim-side ${!leftDom ? 'dominant' : ''}"><strong>${rightPct}%</strong> ${spec.right}</span>
         </div>
         <div class="dim-bar-track">
-          <div class="dim-bar-fill${leftDom ? ' from-right' : ''}" style="${fillStyle}"></div>
+          <div class="dim-bar-fill" style="width: ${spec.leftPct}%"></div>
           <div class="dim-bar-midline"></div>
         </div>
       `;
@@ -1556,6 +1596,10 @@
     const detectedBal = barSpecs.filter((s) => balancedSet.has(s.dim) || Math.max(s.leftPct, 100 - s.leftPct) <= 56);
     if (detectedBal.length > 0) {
       els.balancedNote.textContent = t("⚖️ 说明：你在 ${detectedBal.map((s) => s.dim.split('').join('/')).join('、')} 维度呈现罕见的「平衡双修」特质——代表你在不同工作与生活场景里可以灵活切换两面，并非测不准。", { "detectedBal.map((s) => s.dim.split('').join('/')).join('、')": detectedBal.map((s) => s.dim.split('').join('/')).join(MBTI_I18N.listSep()) });
+      if (isSimplifiedChinese()) {
+        const near = detectedBal.map((spec) => spec.dim.split('').join('/')).join('、');
+        els.balancedNote.textContent = near + ' 两侧接近。换个场景或过段时间再测，字母可能变化。';
+      }
       els.balancedNote.classList.remove('hidden');
     } else {
       els.balancedNote.classList.add('hidden');
@@ -1599,7 +1643,7 @@
   function renderRefRelationPicker() {
     if (!els.refRelGrid || !MM.RELATION_MODES) return;
     els.refRelGrid.setAttribute('aria-label', t('选择双人关系模式'));
-    els.refRelGrid.replaceChildren();
+    els.refRelGrid.textContent = '';
     MM.RELATION_MODES.forEach((mode) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1645,7 +1689,7 @@
     // 4-Mode Apple Segmented Tabs with Live Score Comparison
     if (els.dualRelTabs && MM.RELATION_MODES) {
       els.dualRelTabs.setAttribute('aria-label', t('切换双人关系模式'));
-      els.dualRelTabs.replaceChildren();
+      els.dualRelTabs.textContent = '';
       MM.RELATION_MODES.forEach((mode) => {
         const isActive = mode.id === compat.relationMode;
         const isBest = mode.id === compat.bestModeId;
@@ -1715,7 +1759,7 @@
     els.dualTierTitle.textContent = compat.tierTitle;
 
     // 4 Sub-dimension Bars (Safe DOM rendering)
-    els.dualSubBars.replaceChildren();
+    els.dualSubBars.textContent = '';
     compat.subScores.forEach((s) => {
       const item = document.createElement('div');
       item.className = 'dual-sub-item';
@@ -1752,7 +1796,7 @@
         { k: rs.A >= 50 ? t('A 果断') : t('O 纠结'), v: Math.max(rs.A, rs.O), c: '#f472b6' },
         { k: rs.H >= 50 ? t('H 温暖') : t('C 高冷'), v: Math.max(rs.H, rs.C), c: '#60a5fa' },
       ];
-      els.dualOtherDimsGrid.replaceChildren();
+      els.dualOtherDimsGrid.textContent = '';
       items.forEach((it) => {
         const pill = document.createElement('div');
         pill.className = 'other-dim-pill';
@@ -1774,7 +1818,7 @@
 
     // Deep 4-Section Playbook (Strengths / Weaknesses / Activities / Future Roadmap)
     if (els.dualStrengthsList) {
-      els.dualStrengthsList.replaceChildren();
+      els.dualStrengthsList.textContent = '';
       (compat.strengths || []).forEach((line) => {
         const li = document.createElement('li');
         li.textContent = line;
@@ -1782,7 +1826,7 @@
       });
     }
     if (els.dualWeaknessesList) {
-      els.dualWeaknessesList.replaceChildren();
+      els.dualWeaknessesList.textContent = '';
       (compat.weaknesses || []).forEach((line) => {
         const li = document.createElement('li');
         li.textContent = line;
@@ -1790,7 +1834,7 @@
       });
     }
     if (els.dualActivitiesList) {
-      els.dualActivitiesList.replaceChildren();
+      els.dualActivitiesList.textContent = '';
       (compat.activities || []).forEach((line, idx) => {
         const li = document.createElement('li');
         li.className = 'dual-activity-item';
@@ -1805,7 +1849,7 @@
       });
     }
     if (els.dualFutureList) {
-      els.dualFutureList.replaceChildren();
+      els.dualFutureList.textContent = '';
       (compat.futurePlan || []).forEach((step) => {
         const li = document.createElement('li');
         li.className = 'dual-roadmap-step';
@@ -1830,6 +1874,15 @@
 
   function renderMatchmakerSection() {
     const res = state.result;
+    if (isSimplifiedChinese()) {
+      $('matchHeading').textContent = '看看你和哪些类型更合拍';
+      $('matchIntro').textContent = '按预设规则给出三个交流话题。无需先分享。';
+      $('matchButtonLabel').textContent = '查看匹配建议';
+    } else {
+      $('matchHeading').textContent = t('分享给 1 位好友 · 立即解锁红娘报告');
+      $('matchIntro').textContent = t('综合你的人格、职业节奏、年龄段与 64 型心态，揭晓 Top 3 理想天菜、适配职业圈与感情避雷指南');
+      $('matchButtonLabel').textContent = t('🔗 一键复制邀请发给好友 · 立即解锁');
+    }
     const report = MM.buildMatchmakerReport(res, CONFIG, PROFILES);
     const activePlan = getActivePlan();
 
@@ -1855,19 +1908,23 @@
 
     els.mmInnerContent.classList.toggle('locked', !state.mmUnlocked);
     els.mmLockVeil.classList.toggle('unlocked', state.mmUnlocked);
+    els.unlockMatchmakerBtn.disabled = state.mmUnlocked;
+    els.mmLockVeil.setAttribute('aria-hidden', String(state.mmUnlocked));
   }
 
   // ==================== SHARE LINKS & REFERRAL URLS ====================
   function getBaseUrl() {
-    return CONFIG.shareUrl || `${window.location.origin}${window.location.pathname}`;
+    if (CONFIG.shareUrl) return CONFIG.shareUrl;
+    if (location.protocol === 'file:') return 'https://64mbti.top/';
+    return window.location.origin + window.location.pathname;
   }
 
   function buildInviteUrl() {
     const res = state.result;
     const rs = [res.scores.E, res.scores.N, res.scores.T, res.scores.J, res.scores.A, res.scores.H].join('-');
-    const params = new URLSearchParams({ ref: res.myRefCode, rs });
+    const params = new URLSearchParams({ ref: res.myRefCode, rs, rel: state.relationMode });
     if (res.nickname) params.set('rn', res.nickname);
-    return `${getBaseUrl()}?${params.toString()}`;
+    return `${getBaseUrl()}#${params.toString()}`;
   }
 
   function buildShareResultUrl() {
@@ -1882,7 +1939,7 @@
       s,
     });
     if (res.nickname) params.set('n', res.nickname);
-    return `${getBaseUrl()}?${params.toString()}`;
+    return `${getBaseUrl()}#${params.toString()}`;
   }
 
   async function copyInviteBundle(unlockAfter = false) {
@@ -1896,7 +1953,7 @@
       await navigator.clipboard.writeText(msg);
       showToast(t('已复制专属邀请文案，发给好友即可测双人契合度！'), '#34d399');
     } catch (e) {
-      showToast(t('你的推荐码：${res.myRefCode}（已为你解锁）', { 'res.myRefCode': res.myRefCode }), '#a78bfa');
+      window.prompt(t('请长按复制'), msg);
     }
 
     if (unlockAfter && !state.mmUnlocked) {
@@ -1973,9 +2030,10 @@
       ? `MATCH-${state.result.fullCode}-x-${state.referrer.fullCode}`
       : state.result.fullCode;
     const filename = `MBTI64-${suffixName}-${state.posterTheme}.png`;
-    const file = dataUrlToFile(els.posterPreviewImg.src, filename);
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    if (navigator.canShare && navigator.share && typeof File === 'function') {
       try {
+        const file = dataUrlToFile(els.posterPreviewImg.src, filename);
+        if (!navigator.canShare({ files: [file] })) throw new Error('File sharing unavailable');
         await navigator.share({ files: [file], title: t('我的 MBTI 64 型海报'), text: buildShareText() });
         return;
       } catch (e) {
@@ -1986,8 +2044,14 @@
     showToast(t('当前浏览器不支持直接分享图片，已改为下载，保存后去抖音 / 微信发'), '#fbbf24');
   }
 
+  function readShareParams() {
+    // Fragments stay out of ordinary HTTP request URLs. Accept pre-2.8.6 links.
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    return hash.has('r') || hash.has('ref') ? hash : new URLSearchParams(window.location.search);
+  }
+
   function parseInitialUrl() {
-    const params = new URLSearchParams(window.location.search);
+    const params = readShareParams();
 
     // 1. Check incoming Referrer invite (?ref=ENTP-AC-G10&rs=78-82-64-32-74-30&rn=林风&rel=friend)
     const relParam = params.get('rel');
@@ -2023,8 +2087,8 @@
       const p = params.get('p');
       const persona = p === 'gay' || p === 'female' ? p : 'male';
       const mode = params.get('m') === '60' ? '60' : '120';
-      const ageId = params.get('a') || '25-34';
-      const occId = params.get('o') || 'tech';
+      const ageId = CONFIG.ageGroups.some((g) => g.id === params.get('a')) ? params.get('a') : '25-34';
+      const occId = CONFIG.occupations.some((o) => o.id === params.get('o')) ? params.get('o') : 'other';
       const nickname = (params.get('n') || '').slice(0, 8);
       const rawS = (params.get('s') || '').split('-').map((n) => parseInt(n, 10));
       const valid = rawS.length === 6 && rawS.every((n) => !Number.isNaN(n) && n >= 1 && n <= 99);
@@ -2038,12 +2102,10 @@
 
       state.persona = persona;
       state.mode = mode;
-      state.ageId = ageId;
-      state.occId = occId;
-      state.nickname = nickname;
+      // Keep the visitor’s saved profile separate from the sender’s result.
       state.isSharedView = true;
       state.result = {
-        baseType, suffix, fullCode: r, persona, mode, ageId, occId, agePref: 'any', nickname,
+        baseType, suffix, fullCode: r, persona, mode, ageId, occId, illustrative: !valid, agePref: 'any', nickname,
         scores: { E: e, I: 100 - e, N: n, S: 100 - n, T: t, F: 100 - t, J: j, P: 100 - j, A: a, O: 100 - a, H: h, C: 100 - h },
       };
       state.result.myRefCode = MM.encodeReferralCode(state.result, CONFIG);
@@ -2093,8 +2155,13 @@
       posterScript = new Promise((resolve, reject) => {
         const script = document.createElement('script');
         script.src = 'js/poster.js' + ASSET_V;
-        script.onload = () => window.MBTI_POSTER ? resolve() : reject();
-        script.onerror = reject;
+        const timer = setTimeout(() => script.onerror(), 12000);
+        script.onload = () => {
+          clearTimeout(timer);
+          if (window.MBTI_POSTER) resolve();
+          else reject(new Error('Poster renderer missing'));
+        };
+        script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error('Poster unavailable')); };
         document.head.appendChild(script);
       }).catch((err) => {
         posterScript = null; // Allow a retry after a transient load failure.
@@ -2112,7 +2179,7 @@
     document.querySelectorAll('.poster-theme-pill').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.posterTheme === state.posterTheme);
     });
-    els.posterDialog.showModal();
+    if (!els.posterDialog.open) els.posterDialog.showModal();
     await refreshPosterImage();
   }
 
@@ -2121,6 +2188,7 @@
     els.posterLoading.textContent = t('正在以 3× Retina 精度绘制高清海报…');
     els.posterLoading.classList.remove('hidden');
     els.downloadPosterBtn.disabled = els.sharePosterBtn.disabled = true;
+    els.posterPreviewImg.removeAttribute('src');
     els.posterPreviewImg.style.opacity = '0.2';
     try {
       await loadPoster();
@@ -2149,7 +2217,7 @@
       els.posterLoading.classList.add('hidden');
     } catch (err) {
       if (request !== posterRequest) return;
-      els.posterLoading.textContent = t('海报绘制失败，请通过线上链接打开以启用 3× Retina 高清导出。');
+      els.posterLoading.textContent = t('海报生成失败，请检查网络后重新打开。');
     }
   }
 
@@ -2228,8 +2296,14 @@
     const p = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = src;
-      script.onload = () => resolve();
-      script.onerror = () => { delete scriptLoadCache[src]; reject(new Error('script load failed: ' + src)); };
+      const timer = setTimeout(() => script.onerror(), 12000);
+      script.onload = () => { clearTimeout(timer); resolve(); };
+      script.onerror = () => {
+        clearTimeout(timer);
+        script.remove();
+        delete scriptLoadCache[src];
+        reject(new Error('script load failed: ' + src));
+      };
       document.head.appendChild(script);
     });
     scriptLoadCache[src] = p;
@@ -2302,13 +2376,15 @@
 
   // (Re)load the data files for the active language; used after a language switch.
   function reloadLocalizedData() {
-    return Promise.all([
-      loadArticlesData().catch(() => {}),
-      loadTypeDeepData().catch(() => {}),
-      loadServicesData().catch(() => {}),
-      loadRoleDeepData().catch(() => {}),
-      loadRelDeepData().catch(() => {}),
-    ]);
+    const work = [];
+    if (state.view === 'articles' || state.view === 'article') work.push(loadArticlesData());
+    if (state.view === 'practitioner' || state.view === 'team') work.push(loadServicesData());
+    if (state.view === 'result' || els.typeDetailDialog.open) work.push(loadTypeDeepData());
+    if (state.view === 'result' && !state.isSharedView) {
+      if (state.persona === 'gay' && state.role) work.push(loadRoleDeepData());
+      if (state.persona !== 'gay' && state.relStatus) work.push(loadRelDeepData());
+    }
+    return Promise.all(work.map((task) => task.catch(() => {})));
   }
 
   function goLanding() {
@@ -2317,7 +2393,6 @@
     renderPersonaAndMode();
     renderCarousel(false);
     renderReferrerBanner();
-    resetCarouselTimer();
   }
 
   // ---------- Articles ----------
@@ -3056,6 +3131,7 @@
       const list = loadHistory();
       list.unshift({
         ts: Date.now(),
+        edition: state.edition,
         fullCode: res.fullCode,
         baseType: res.baseType,
         suffix: res.suffix,
@@ -3081,6 +3157,28 @@
     };
   }
 
+  // Comparison stays in this browser. A different form may contribute to any change.
+  function renderLocalComparison(res) {
+    const note = $('localComparison');
+    note.hidden = true;
+    note.textContent = '';
+    if (!isSimplifiedChinese() || state.isSharedView || res.fromHistory) return;
+    const list = loadHistory();
+    if (!list.length || list[0].fullCode !== res.fullCode || list[0].edition !== ZH_EDITION) return;
+    const previous = list.slice(1).find((item) => item.edition === ZH_EDITION && item.scores &&
+      item.persona === res.persona && item.mode === res.mode && item.ageId === res.ageId && item.occId === res.occId);
+    if (!previous) return;
+    const changes = ['E', 'N', 'T', 'J', 'A', 'H'].map((pole) => ({
+      pole, delta: res.scores[pole] - previous.scores[pole],
+    })).sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+    const largest = changes[0];
+    if (!Number.isFinite(largest.delta)) return;
+    note.textContent = largest.delta === 0
+      ? '与本机上次同模式、题量、年龄段和职业的记录相比，六维分数相同。'
+      : `与本机上次同模式、题量、年龄段和职业的记录相比，${largest.pole} 一侧变化最大（${previous.scores[largest.pole]}% → ${res.scores[largest.pole]}%）。两次抽到的题可能不同。`;
+    note.hidden = false;
+  }
+
   function openHistory() {
     loadResultStyles();
     switchView('history');
@@ -3090,6 +3188,7 @@
   function renderHistory() {
     const list = loadHistory();
     els.historyEmpty.classList.toggle('hidden', list.length > 0);
+    els.clearHistoryBtn.classList.toggle('hidden', list.length === 0);
     els.historyList.innerHTML = '';
     const lang = (window.MBTI_I18N && window.MBTI_I18N.getLang) ? window.MBTI_I18N.getLang() : 'zh-CN';
     list.forEach((entry) => {
@@ -3112,7 +3211,7 @@
       name.textContent = prof ? prof.name : '';
       const mode = document.createElement('span');
       mode.className = 'history-item-mode';
-      mode.textContent = entry.mode === '60' ? t('快速 60 题版') : t('精准 120 题版');
+      mode.textContent = entry.mode === '60' ? t('快速 60 题版') : t('完整 120 题版');
       const chevron = document.createElement('span');
       chevron.className = 'history-item-chevron';
       chevron.setAttribute('aria-hidden', 'true');
@@ -3145,6 +3244,8 @@
       occId: state.occId,
       agePref: 'any',
       nickname: state.nickname,
+      fromHistory: true,
+      illustrative: !entry.scores,
       scores: entry.scores || fallbackScores(entry.baseType, entry.suffix),
     };
     state.result.myRefCode = MM.encodeReferralCode(state.result, CONFIG);
@@ -3220,7 +3321,7 @@
     if (!els.roleDeepCard) return;
     const isGayRole = !!(state.persona === 'gay' && state.role && ROLE_LABELS[state.role]);
     const isRel = !!(state.persona !== 'gay' && state.relStatus && REL_LABELS[state.relStatus]);
-    if (!res || (!isGayRole && !isRel)) { els.roleDeepCard.classList.add('hidden'); return; }
+    if (!res || state.isSharedView || res.fromHistory || (!isGayRole && !isRel)) { els.roleDeepCard.classList.add('hidden'); return; }
     const data = isGayRole ? getRoleDeepData() : getRelDeepData();
     if (!data) {
       (isGayRole ? loadRoleDeepData() : loadRelDeepData()).then(() => {
@@ -3324,6 +3425,69 @@
     dialog.addEventListener('close', reset);
   }
 
+  // Older embedded browsers may only expose an unknown <dialog> element.
+  // A stack preserves the profile sheet beneath the occupation picker.
+  function setupLegacyDialogs() {
+    const stack = [];
+    const top = () => stack[stack.length - 1];
+    const backdrop = document.createElement('div');
+    backdrop.className = 'legacy-backdrop';
+    const focusables = (node) => Array.from(node.querySelectorAll('button:not(:disabled),input:not(:disabled),[href]'))
+      .filter((el) => el.getClientRects().length > 0);
+    const all = Array.from(document.querySelectorAll('dialog'));
+    if (all.every((d) => typeof d.showModal === 'function' && typeof d.close === 'function')) return;
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener('click', () => { if (top()) top().close(); });
+    function sync() {
+      document.body.classList.toggle('legacy-modal', !!top());
+      backdrop.hidden = !top();
+      if (top()) {
+        backdrop.style.zIndex = 1000 + 2 * stack.length;
+        top().style.zIndex = 1001 + 2 * stack.length;
+      }
+    }
+    all.forEach((d) => {
+      let previous;
+      d.classList.add('legacy-dialog');
+      d.setAttribute('role', 'dialog');
+      d.setAttribute('aria-modal', 'true');
+      d.tabIndex = -1;
+      d.showModal = () => {
+        if (d.open) return;
+        previous = document.activeElement;
+        stack.push(d);
+        d.open = true;
+        d.setAttribute('open', '');
+        sync();
+        (focusables(d)[0] || d).focus();
+      };
+      d.close = () => {
+        if (!d.open || top() !== d) return;
+        stack.pop();
+        d.open = false;
+        d.removeAttribute('open');
+        sync();
+        if (previous && previous.isConnected && previous.getClientRects().length) previous.focus();
+        d.dispatchEvent(new Event('close'));
+      };
+      d.addEventListener('submit', (e) => {
+        if (e.target.getAttribute('method') === 'dialog') { e.preventDefault(); d.close(); }
+      });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!top()) return;
+      if (e.key === 'Escape') { e.preventDefault(); top().close(); return; }
+      if (e.key !== 'Tab') return;
+      const items = focusables(top());
+      const index = items.indexOf(document.activeElement);
+      if (index < 0 || (e.shiftKey ? index === 0 : index === items.length - 1)) {
+        e.preventDefault();
+        (items[e.shiftKey ? items.length - 1 : 0] || top()).focus();
+      }
+    });
+    sync();
+  }
+
   function setupDialogLightDismissFallback() {
     if ('closedBy' in HTMLDialogElement.prototype) return;
     const outside = (e, dialog) => {
@@ -3364,18 +3528,20 @@
 
     // Tie-Breaker Controls
     els.tbBackQuizBtn.addEventListener('click', () => {
+      cancelMove();
       switchView('quiz');
       renderQuestion();
     });
     els.tbOptABtn.addEventListener('click', () => {
       const item = state.tieBreakerQueue[state.tbIndex];
-      if (item) handleTieBreakerPick(item.optionA.pole);
+      if (item) handleTieBreakerPick(displayedChoices(item)[0].pole);
     });
     els.tbOptBBtn.addEventListener('click', () => {
       const item = state.tieBreakerQueue[state.tbIndex];
-      if (item) handleTieBreakerPick(item.optionB.pole);
+      if (item) handleTieBreakerPick(displayedChoices(item)[1].pole);
     });
     els.tbPrevBtn.addEventListener('click', () => {
+      if (state.isTbAdvancing || state.isAdvancing) return;
       if (state.tbIndex > 0) {
         state.tbIndex -= 1;
         renderTieBreaker(false);
@@ -3383,8 +3549,8 @@
     });
 
     // Carousel
-    els.peekLeftBtn.addEventListener('click', () => { state.heroIdx -= 1; renderCarousel(true); resetCarouselTimer(); });
-    els.peekRightBtn.addEventListener('click', () => { state.heroIdx += 1; renderCarousel(true); resetCarouselTimer(); });
+    els.peekLeftBtn.addEventListener('click', () => { state.heroIdx -= 1; renderCarousel(true); });
+    els.peekRightBtn.addEventListener('click', () => { state.heroIdx += 1; renderCarousel(true); });
 
     // Persona & Mode
     document.querySelectorAll('.seg-btn').forEach((btn) => {
@@ -3394,7 +3560,6 @@
         if (prevGay !== (state.persona === 'gay')) state.heroIdx = 0;
         renderPersonaAndMode();
         renderCarousel(true);
-        resetCarouselTimer();
         showToast(
           state.persona === 'gay' ? t('✨ 已解锁 Plan B 全男潮男图鉴与专属题库') : t("已切换「${state.persona === 'male' ? '男' : '女'}」· Plan A 经典版", { "state.persona === 'male' ? '男' : '女'": state.persona === 'male' ? t('男') : t('女') }),
           state.persona === 'gay' ? '#c084fc' : '#38bdf8'
@@ -3406,7 +3571,7 @@
       tile.addEventListener('click', () => {
         state.mode = tile.dataset.mode;
         renderPersonaAndMode();
-        showToast(state.mode === '60' ? t('已选快速测试 · 60 题') : t('已选精准测试 · 120 题'), '#a78bfa');
+        if (!isSimplifiedChinese()) showToast(state.mode === '60' ? t('已选快速测试 · 60 题') : t('已选完整测试 · 120 题'), '#a78bfa');
       });
     });
 
@@ -3425,9 +3590,11 @@
       state.nickname = els.nicknameInput.value.trim().slice(0, 8);
       saveProfilePrefs();
       try {
+        $('paperError').hidden = true;
         startQuiz(null);
         els.profileDialog.close();
       } catch (e) {
+        $('paperError').hidden = false;
         // 题库等文件没加载完时不要无声弹回首页：留在弹窗里提示重试
         switchView('landing');
         showToast(t('题库加载失败，请检查网络后重试'), '#f87171');
@@ -3440,7 +3607,7 @@
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (saved) startQuiz(saved);
       } catch (e) {
-        els.profileDialog.showModal();
+        showToast(t('原试卷暂时无法恢复，请刷新重试，或重置后重新答题。'), '#fbbf24');
       }
     });
     els.resumeDiscardBtn.addEventListener('click', () => {
@@ -3486,17 +3653,19 @@
 
     // Quiz Nav
     els.quizBackHomeBtn.addEventListener('click', () => {
+      cancelMove();
       switchView('landing');
       checkSavedProgress();
-      resetCarouselTimer();
     });
     els.prevQuestionBtn.addEventListener('click', () => {
+      if (state.isTbAdvancing || state.isAdvancing) return;
       if (state.currentIndex > 0) {
         state.currentIndex -= 1;
         renderQuestion('prev');
       }
     });
     els.nextQuestionBtn.addEventListener('click', () => {
+      if (state.isTbAdvancing || state.isAdvancing) return;
       const q = state.questions[state.currentIndex];
       if (state.answers[q.id] === undefined) return;
       if (state.currentIndex < state.questions.length - 1) {
@@ -3518,7 +3687,6 @@
       renderPersonaAndMode();
       renderCarousel(false);
       renderReferrerBanner();
-      resetCarouselTimer();
     });
 
     els.takeOwnTestBtn.addEventListener('click', () => {
@@ -3562,14 +3730,28 @@
     });
 
     els.copyInviteLinkBtn.addEventListener('click', () => copyInviteBundle(true));
-    els.unlockMatchmakerBtn.addEventListener('click', () => copyInviteBundle(true));
+    els.unlockMatchmakerBtn.addEventListener('click', () => {
+      if (!isSimplifiedChinese()) return copyInviteBundle(true);
+      state.mmUnlocked = true;
+      renderMatchmakerSection();
+      els.mmTopMatches.scrollIntoView({ block: 'nearest' });
+    });
+    $('copyTypeOnly').addEventListener('click', async () => {
+      const text = state.result.fullCode + ' · ' + getBaseUrl();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(t('已复制分型和测试首页'));
+      } catch (err) {
+        window.prompt(t('请长按复制'), text);
+      }
+    });
 
     els.copyShareLinkBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(buildShareResultUrl());
         showToast(t('结果分享链接已复制！好友点开也能直接测契合度'), '#34d399');
       } catch (e) {
-        showToast(t('请直接复制浏览器地址栏分享'), '#fbbf24');
+        window.prompt(t('请长按复制'), buildShareResultUrl());
       }
     });
 
@@ -3616,6 +3798,10 @@
       showToast(t('已触发下载，微信内请长按海报图片保存到相册'), '#34d399');
     });
 
+    els.posterDialog.addEventListener('close', () => {
+      posterRequest++;
+      els.posterPreviewImg.removeAttribute('src');
+    });
     els.sharePosterBtn.addEventListener('click', sharePosterFile);
 
     // 16 Character Gallery
@@ -3715,9 +3901,16 @@
       state.currentTypeDetailCode = null;
     });
 
+    window.addEventListener('hashchange', () => {
+      if (!/^#(?:ref|r)=/.test(location.hash)) return;
+      if (state.view === 'quiz' || state.view === 'tiebreaker') return;
+      // Same-tab fragment navigation does not reload the document by itself.
+      window.location.reload();
+    });
+
     // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
-      if (state.view !== 'quiz') return;
+      if (state.view !== 'quiz' || e.repeat || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
       if (e.key >= '1' && e.key <= '7') {
         handleSelectAnswer(LIKERT_OPTIONS[Number(e.key) - 1]);
       } else if (e.key === 'ArrowLeft' && !els.prevQuestionBtn.disabled) {
@@ -3730,7 +3923,10 @@
 
   function rerenderCurrentView() {
     if (els.refCodeDialog && els.refCodeDialog.open) renderRefRelationPicker();
-    if (state.view === 'quiz') { refreshQuestionTexts(); renderQuestion(); }
+    if (state.view === 'quiz') {
+      refreshQuestionTexts();
+      if (!state.isAdvancing) renderQuestion();
+    }
     else if (state.view === 'tiebreaker') { renderTieBreaker(); }
     else if (state.view === 'result' && state.result) { renderResultScreen(); }
     else if (state.view === 'articles') { renderArticlesList(); }
@@ -3748,24 +3944,32 @@
     // 'analyzing' is transient: nothing to re-render; the result renders when ready.
   }
 
+  const homeTitle = document.title;
+  function syncTitle() {
+    document.title = isSimplifiedChinese() ? homeTitle : CONFIG.brandName + ' · ' + t(CONFIG.copy.normalHeroTitle);
+  }
+
   async function init() {
-    const sharedStyles = new URLSearchParams(location.search).has('r') ? loadResultStyles() : null;
+    const required = ['CONFIG', 'QUESTIONS_GENERAL', 'QUESTIONS_GAY', 'EXTRA_GENERAL', 'EXTRA_GAY',
+      'QUESTIONS_OCC', 'QUESTIONS_ROLE', 'QUESTIONS_RELSTATUS', 'QUESTIONS_FEMALE', 'QUESTIONS_MALE',
+      'AGE_PACKS', 'TIEBREAKERS', 'PROFILES', 'I18N', 'MATCHMAKER'];
+    if (required.some((key) => !window['MBTI_' + key])) throw new Error('Missing static asset');
+    const sharedStyles = readShareParams().has('r') ? loadResultStyles() : null;
     if (window.MBTI_I18N && window.MBTI_I18N.init) {
       try { await window.MBTI_I18N.init(); } catch (e) {}
       window.MBTI_I18N.onChange(function () {
-        document.title = `${CONFIG.brandName} · ${t(CONFIG.copy.normalHeroTitle)}`;
-        syncPlayback();
+        syncTitle();
         rerenderCurrentView();
+        const requestedLang = currentLangCode();
         reloadLocalizedData().then(() => {
+          if (requestedLang !== currentLangCode()) return;
           rerenderCurrentView();
           refreshOpenTypeDetail();
         });
       });
     }
     els.brandTitleText.textContent = CONFIG.brandName;
-    document.title = `${CONFIG.brandName} · ${t(CONFIG.copy.normalHeroTitle)}`;
-    syncPlayback();
-    setupDepth();
+    syncTitle();
 
     // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 2064+ pool engine
     try {
@@ -3779,6 +3983,7 @@
     initLikertScale();
     setupCarouselSwipe();
     setupGallerySheet();
+    setupLegacyDialogs();
     setupDialogLightDismissFallback();
     bindEvents();
 
@@ -3790,9 +3995,14 @@
       renderCarousel(false);
       renderReferrerBanner();
       checkSavedProgress();
-      resetCarouselTimer();
     }
   }
 
-  init();
+  init().then(() => {
+    els.startQuizBtn.disabled = false;
+    window.quizBoot(true);
+  }).catch((err) => {
+    console.error('MBTI 64 startup failed', err);
+    window.quizBoot(false);
+  });
 })();

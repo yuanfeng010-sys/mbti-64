@@ -18,8 +18,11 @@ location = /index.html {
 原因：`index.html` 若无 `Cache-Control`，浏览器会启发式缓存旧首页，
 导致用户打开旧版界面与新版资源串版（例如题库数字、弹窗菜单缺失）。
 静态资源（JS/CSS/图片）靠版本号查询参数（`?v=x.y.z`）破缓存，
-每次发版需同步提升 `index.html`、`js/app.js`（`ASSET_V`）、`js/i18n.js`
-三处版本号。
+每次发版更新两个入口文件的版本号（主站 index.html 和独立部署的 treehole/index.html）。
+app.js 与 i18n.js 从各自 script 地址继承版本参数。先上传资源，最后原子切换入口。
+查询串能使新入口请求新地址，不能保护旧页面继续加载已被覆盖的同名资源。
+大版本建议将资源放在版本目录并保留前一版。验收 /、/index.html 与 /shudong/ 的响应头，
+检查 CDN 缓存键包含查询串，微信中分别测试历史链接、冷启动、断网重试。
 
 ## 发布流程
 
@@ -48,12 +51,9 @@ find /var/www/mbti64 -type f -exec chmod 644 {} +
   数据库文件不进仓库）。
 - `treehole/index.html`：树洞前端，服务器上放在 `/opt/treehole/index.html`，
   由后端直接提供；Nginx 在 443 块内把 `/shudong/` 反代到后端。
-- `treehole/treehole.service`：systemd unit 模板，部署到
-  `/etc/systemd/system/treehole.service`；其中 `TREEHOLE_ADMIN_KEY`
-  为占位符 `__ADMIN_KEY__`，真值只写在服务器的 unit 里，不进仓库。
-- `treehole/nginx-shudong.conf`：Nginx 反代片段参考。
+- `treehole/treehole.service` 的新模板启用本机反代模式，读取独立的 `/etc/treehole.env`。该文件由 root 持有、权限 0600，放在 Web 根目录外。用两个独立随机值设置 TREEHOLE_SALT 和 TREEHOLE_ADMIN_KEY，每个可用一次 `openssl rand -hex 32` 在服务器本地生成。缺少私有 salt 服务会拒绝启动，没有管理员口令则禁用删帖。
+- 先备份旧 unit、反代配置和数据库（SQLite 在线备份或停服后备份，考虑 WAL）。准备好环境文件，再部署后端并更新 unit。更换 salt 及网络标识计算方式后旧点赞去重与冷却标识不再匹配，旧帖和点赞数仍保留。
+- 在 Nginx 的 http 块引入 `treehole/nginx-limits.conf`，443 server 块用 `treehole/nginx-shudong.conf`。本机反代应覆盖 X-Real-IP，禁止后端公网直连。若另有 CDN，先在边缘和源站校验可信代理链，不能直接沿用这份单层配置。合并父级的安全响应头，执行 `nginx -t` 后再重载。确认不记录带旧分享查询串的访问日志。
+- `systemctl daemon-reload` 后重启服务，验证两位独立访客正常发帖和点赞。旧客户端共享出口时依然可能相互限流。统计冷却记录会在后续成功计数时清理，留言、回复和点赞的去重标识随记录保留。管理操作为隐藏，不清空数据库行。回滚时成套恢复原服务、配置并验证，数据库勿覆盖新留言。
 
-重建树洞：把 `app.py`、`index.html` 放到 `/opt/treehole/`（属主 www-data），
-建 `/var/lib/treehole/`（属主 www-data），装 unit 并填管理员口令后
-`systemctl enable --now treehole`，Nginx 加反代片段后 reload。
 部署静态站时不要动树洞后端、数据库与反代规则。
