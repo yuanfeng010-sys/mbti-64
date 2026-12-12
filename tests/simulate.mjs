@@ -20,10 +20,30 @@ for (const [, file] of read('index.html').matchAll(/<script defer src="([^"?]+)\
 const src = read('js/app.js');
 const bootstrap = src.lastIndexOf('\n  init()');
 assert(bootstrap > 0, 'Update bootstrap marker in test');
-vm.runInContext(src.slice(0, bootstrap) + '\n  window.test = {buildQuestionSet, computeResult, scoreToPct, state, LIKERT_OPTIONS}; })();', sb);
+vm.runInContext(src.slice(0, bootstrap) + '\n  window.test = {savedEdition, ZH_EDITION, buildQuestionSet, computeResult, scoreToPct, state, LIKERT_OPTIONS}; })();', sb);
 const { buildQuestionSet, computeResult, scoreToPct, state, LIKERT_OPTIONS } = sb.test;
 const cfg = sb.MBTI_CONFIG;
 const dims = ['EI', 'SN', 'TF', 'JP', 'AO', 'HC'];
+// All occupations except "other" have distinct regular and Gay banks.
+// A 120-question paper uses every item of its occupation, once per ID.
+const occupationIds = cfg.occupations.map(o => o.id).filter(id => id !== 'other');
+const occupations = sb.MBTI_QUESTIONS_OCC;
+for (const bank of [occupations.general, occupations.gay]) {
+  assert.deepEqual(Object.keys(bank).sort(), Array.from(occupationIds).sort());
+  for (const code of occupationIds) {
+    assert.equal(bank[code].length, 48, code);
+    for (const dim of dims) for (const dir of [1, -1]) {
+      assert.equal(bank[code].filter(q => q.dim === dim && q.dir === dir).length, 4, code + dim);
+    }
+    assert(bank[code].every(q => !q.adult && q.id.startsWith('occ-' + code + '-') &&
+      q.id.endsWith('-g') === (bank === occupations.gay)), code);
+  }
+}
+for (const { id: occId } of cfg.occupations) {
+  const prior = sb.test.savedEdition({ edition: 'zh-scenes-3', occId });
+  assert.equal(prior === sb.test.ZH_EDITION, occId === 'tech' || occId === 'other', occId);
+  assert.equal(sb.test.savedEdition({ edition: 'mixed', occId }), 'mixed');
+}
 const walk = obj => obj && typeof obj === 'object' ? (obj.id && obj.dim ? [obj] : Object.values(obj).flatMap(walk)) : [];
 const items = Object.keys(sb).filter(k => /^MBTI_(QUESTIONS_|EXTRA_)/.test(k)).flatMap(k => walk(sb[k]));
 assert.equal(items.length, 2064);
@@ -96,6 +116,8 @@ for (const persona of ['male', 'female', 'gay']) {
     assert.equal(qs.filter(q => q.adult).length, adult ? scale * 8 : 0, msg);
     assert.equal(qs.filter(q => q.isRole).length, pack && adult ? scale * 4 : 0, msg);
     assert.equal(qs.filter(q => q.isOccupation).length, occ === 'other' ? 0 : scale * 24, msg);
+    const allowed = new Set(((gay ? occupations.gay : occupations.general)[occ] || []).map(q => q.id));
+    assert(qs.every(q => !q.isOccupation || allowed.has(q.id)), msg + ' wrong occupation or persona');
     assert(!qs.some(q => (q.isFemale && persona !== 'female') || (q.isMale && persona !== 'male')), msg);
     assert.equal(qs.filter(q => q.adult && q.dir === 1).length, adult ? scale * 4 : 0, msg);
     assert.equal(qs.filter(q => q.isRole && q.dir === 1).length, pack && adult ? scale * 2 : 0, msg);
