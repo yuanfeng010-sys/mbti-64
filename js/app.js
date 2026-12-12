@@ -3925,6 +3925,11 @@
     // 'analyzing' is transient: nothing to re-render; the result renders when ready.
   }
 
+  const homeTitle = document.title;
+  function syncTitle() {
+    document.title = isSimplifiedChinese() ? homeTitle : CONFIG.brandName + ' · ' + t(CONFIG.copy.normalHeroTitle);
+  }
+
   async function init() {
     const required = ['CONFIG', 'QUESTIONS_GENERAL', 'QUESTIONS_GAY', 'EXTRA_GENERAL', 'EXTRA_GAY',
       'QUESTIONS_OCC', 'QUESTIONS_ROLE', 'QUESTIONS_RELSTATUS', 'QUESTIONS_FEMALE', 'QUESTIONS_MALE',
@@ -3934,7 +3939,7 @@
     if (window.MBTI_I18N && window.MBTI_I18N.init) {
       try { await window.MBTI_I18N.init(); } catch (e) {}
       window.MBTI_I18N.onChange(function () {
-        document.title = `${CONFIG.brandName} · ${t(CONFIG.copy.normalHeroTitle)}`;
+        syncTitle();
         rerenderCurrentView();
         const requestedLang = currentLangCode();
         reloadLocalizedData().then(() => {
@@ -3945,7 +3950,7 @@
       });
     }
     els.brandTitleText.textContent = CONFIG.brandName;
-    document.title = `${CONFIG.brandName} · ${t(CONFIG.copy.normalHeroTitle)}`;
+    syncTitle();
 
     // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 2064+ pool engine
     try {
