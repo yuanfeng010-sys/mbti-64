@@ -31,8 +31,12 @@
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
   // The eight translation packs still use the original scenarios. Update with the packs.
-  const ZH_EDITION = 'zh-scenes-3';
+  const ZH_EDITION = 'zh-scenes-4';
   function savedEdition(saved) {
+    // Only the twelve non-tech occupation packs changed since draft 3.
+    if (saved.edition === 'zh-scenes-3' && (saved.occId === 'other' || saved.occId === 'tech')) {
+      return ZH_EDITION;
+    }
     return saved.edition || 'v285';
   }
   function questionEdition() {
@@ -3215,8 +3219,8 @@
     note.textContent = '';
     if (!isSimplifiedChinese() || state.isSharedView || res.fromHistory) return;
     const list = loadHistory();
-    if (!list.length || list[0].fullCode !== res.fullCode || list[0].edition !== ZH_EDITION) return;
-    const previous = list.slice(1).find((item) => item.edition === ZH_EDITION && item.scores &&
+    if (!list.length || list[0].fullCode !== res.fullCode || savedEdition(list[0]) !== ZH_EDITION) return;
+    const previous = list.slice(1).find((item) => savedEdition(item) === ZH_EDITION && item.scores &&
       item.persona === res.persona && item.mode === res.mode && item.ageId === res.ageId && item.occId === res.occId);
     if (!previous) return;
     const changes = ['E', 'N', 'T', 'J', 'A', 'H'].map((pole) => ({
