@@ -1,4 +1,4 @@
-// MBTI 64 i18n — Português (pt). Source language: zh-CN. v2.8.6 sync.
+// MBTI 64 i18n — Português (pt). Source language: zh-CN. v2.8.7 sync.
 window.MBTI_I18N = window.MBTI_I18N || {};
 window.MBTI_I18N['pt'] = {
  "meta": {
@@ -824,7 +824,19 @@ window.MBTI_I18N['pt'] = {
   "选择题库": "Escolher o banco de perguntas",
   "逐题答案仅存本机，完成后只提交分型计数。": "As respostas de cada pergunta ficam só neste aparelho; ao concluir, só a contagem do tipo é enviada.",
   "链接没有完整分数。下面各维度是示意值，不能当作原始测试结果。": "O link não tem a pontuação completa. As dimensões abaixo são valores ilustrativos e não podem ser tomadas como o resultado original do teste.",
-  "题库没有加载完整，请刷新后重试。": "O banco de perguntas não carregou por completo. Atualize e tente de novo."
+  "题库没有加载完整，请刷新后重试。": "O banco de perguntas não carregou por completo. Atualize e tente de novo.",
+  " → 追问后 ": " → depois do desempate ",
+  " 题 · ": " · ",
+  "T/F 追问 ": "Desempate T/F ",
+  "下方是每题的分数。两边相抵后再换算成倾向百分比，分数不能直接当成百分比相加。明细只在本次结果页可见。": "Abaixo estão os pontos de cada pergunta. Os dois lados se compensam antes de virar a porcentagem de tendência; os pontos não podem ser somados diretamente como porcentagens. Os detalhes só aparecem nesta página de resultados.",
+  "两边持平": "Empate entre os dois lados",
+  "两边都不加分": "Nenhum dos lados ganha pontos",
+  "主测 ": "Teste principal ",
+  "你选了“": "Você escolheu “",
+  "先帮朋友找办法，也可以很关心他。这里看你做决定时更看重什么。H/C 的表达方式题不计入 T/F。": "Ajudar um amigo a encontrar uma solução primeiro também pode ser uma forma de se importar muito com ele. Aqui, o que importa é o que você valoriza mais ao decidir. As perguntas de estilo de expressão H/C não contam para o T/F.",
+  "哪些回答影响了我的 T/F？": "Quais respostas influenciaram meu T/F?",
+  "这句话有多像平时的你？": "O quanto esta frase combina com você no dia a dia?",
+  "（没有追问）": "(sem desempate)"
  },
  "questions": {
   "g001": {
@@ -836,16 +848,16 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao ver a foto de uma rua antiga, o que primeiro chama sua atenção são as histórias que podem ter acontecido naquele lugar."
   },
   "g003": {
-   "tag": "Reorganizando as tarefas",
-   "text": "Você e dois colegas de casa com quem mora há um ano combinaram um rodízio de limpeza. Se alguém quer trocar de turno, você primeiro vê como trocar para todo mundo ficar com o mesmo número de vezes."
+   "tag": "Troca de turno",
+   "text": "Dois colegas de quarto querem trocar os dias da escala de limpeza. Você acha justo desde que, depois da troca, cada um tenha feito o mesmo número de vezes."
   },
   "g004": {
    "tag": "Planejando o fim de semana",
    "text": "No domingo você vai sair com um antigo colega de escola e gosta de definir já no dia anterior quais lugares vão visitar."
   },
   "g005": {
-   "tag": "Escolhendo",
-   "text": "Dois casacos servem bem em você. Depois de escolher um deles, você consegue deixar o outro para lá."
+   "tag": "Provando roupas",
+   "text": "Os dois casacos servem bem. Depois que você escolhe um, o vendedor recomenda mais o outro. Você continua achando o que escolheu mais bonito."
   },
   "g006": {
    "tag": "Encontrando um conhecido",
@@ -860,8 +872,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Aprendendo a fazer wontons, você prefere primeiro ver alguém fazer o processo inteiro."
   },
   "g009": {
-   "tag": "Planos em família",
-   "text": "Cada pessoa da família tem uma ideia de como passar as férias. Ao escolher um plano, você primeiro pergunta o que é mais importante para cada um."
+   "tag": "Destino das férias",
+   "text": "A família vai viajar, e os dois lugares cabem no bolso. Sua mãe vive falando que quer voltar à terra natal para rever o lugar, e isso te deixa com mais vontade de escolher a terra natal."
   },
   "g010": {
    "tag": "Passeio livre",
@@ -872,8 +884,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois de comprar a passagem do fim de semana, mesmo sem nenhuma mudança no plano, você ainda quer comparar mais uma vez os horários próximos."
   },
   "g012": {
-   "tag": "Dizendo obrigado",
-   "text": "O vizinho que acabou de se mudar segura uma caixa sua que estava quase caindo. Você costuma agradecer com um sorriso e poucas palavras."
+   "tag": "Ajudando na mudança",
+   "text": "O novo vizinho te ajudou a carregar uma caixa de livros. Ao agradecer, você costuma expressar a gratidão com poucas palavras."
   },
   "g013": {
    "tag": "Fim do encontro",
@@ -884,16 +896,16 @@ window.MBTI_I18N['pt'] = {
    "text": "Ouvindo um velho amigo contar um encontro inesperado de viagem, você primeiro pensa em como isso se conecta com as experiências anteriores dele."
   },
   "g015": {
-   "tag": "Ouvindo um amigo",
-   "text": "Um amigo de três anos não passou numa entrevista e diz que quer desabafar e também ouvir conselhos. Sua primeira frase tende a ser: “Onde você acha que travou?”"
+   "tag": "Não passou na entrevista",
+   "text": "Um amigo próximo de três anos não passou numa entrevista e quer desabafar e também ouvir conselhos. Em vez de falar primeiro dos sentimentos dele, você prefere pensar junto com ele em como responder da próxima vez."
   },
   "g016": {
    "tag": "Fazendo as malas",
    "text": "Para passar duas noites fora no fim de semana, você gosta de listar primeiro o que vai levar e depois arrumar a mala."
   },
   "g017": {
-   "tag": "Reserva feita",
-   "text": "Depois de escolher o restaurante para o jantar em família, se nada de novo acontece, você espera tranquilo o dia de ir."
+   "tag": "Reservando o restaurante",
+   "text": "Sua família diz que o lugar do jantar é você quem decide. Depois de reservar o restaurante, você confia que todo mundo vai gostar da sua escolha."
   },
   "g018": {
    "tag": "Expressando gratidão",
@@ -908,20 +920,20 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao conhecer um quarto para alugar, você olha primeiro as fotos reais do lugar."
   },
   "g021": {
-   "tag": "Mediando um desentendimento",
-   "text": "Dois colegas com quem você mora há um ano brigaram por causa da divisão de tarefas e pedem sua ajuda. Você primeiro pergunta o que deixou cada um magoado."
+   "tag": "Dividindo as tarefas de casa",
+   "text": "Os dois que moram juntos topam fazer um pouco mais. Você acha mais importante cada um pegar as tarefas de que não desgosta do que dividir tudo em partes iguais."
   },
   "g022": {
    "tag": "Tarde livre",
    "text": "Numa tarde livre, você prefere escolher o que fazer conforme o humor do momento."
   },
   "g023": {
-   "tag": "Mensagem enviada",
-   "text": "Depois de mandar uma mensagem comum a um colega que conhece há seis meses, você fica repensando as palavras na cabeça."
+   "tag": "Respondendo ao colega",
+   "text": "Um colega de trabalho de seis meses pergunta se você pode trocar de turno com ele. Você diz que desta vez não dá, e depois continua pensando se não soou duro demais."
   },
   "g024": {
-   "tag": "Reagindo a uma conquista",
-   "text": "Um amigo de três anos passou numa prova difícil. Você o parabeniza com um calmo “Fico muito feliz por você”."
+   "tag": "Amigo aprovado",
+   "text": "Um amigo próximo de três anos passou no exame de direção. Por dentro você está muito feliz por ele, mas ao parabenizá-lo seu tom é bem calmo."
   },
   "g025": {
    "tag": "Tendo ideias",
@@ -932,16 +944,16 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao ver uma lata de biscoitos vazia, você primeiro pensa no que mais ela poderia virar."
   },
   "g027": {
-   "tag": "Escolhendo o lugar",
-   "text": "Quatro antigos colegas estão escolhendo onde se encontrar e há dois lugares de que todos gostam. Você primeiro compara quanto tempo cada um leva para ir e voltar."
+   "tag": "Lugar do encontro",
+   "text": "Quatro antigos colegas de turma vão se reunir, e todo mundo gosta dos dois restaurantes. Você calcula primeiro quanto tempo, somando todo mundo, vai ser gasto no caminho."
   },
   "g028": {
    "tag": "Marcando a hora",
    "text": "Você combinou de encontrar na semana que vem um vizinho que conhece há seis meses, e qualquer dia serve. Você quer definir agora o horário exato."
   },
   "g029": {
-   "tag": "Pequena decisão",
-   "text": "Dois trajetos de caminhada têm condições parecidas; depois de escolher um, você quer simplesmente sair."
+   "tag": "Escolhendo o caminho",
+   "text": "Caminhando com um velho amigo, o caminho que você escolheu levou dez minutos a mais que o previsto. Você continua achando que escolheu bem aquele caminho."
   },
   "g030": {
    "tag": "Compartilhando a alegria",
@@ -956,8 +968,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao lembrar do passeio de ontem no parque, você primeiro recorda as coisas concretas que viu."
   },
   "g033": {
-   "tag": "Ouvindo um amigo",
-   "text": "Um amigo de três anos não passou no exame de direção e quer desabafar e também ouvir conselhos. Sua primeira frase tende a ser: “Depois de se preparar tanto, deve ser bem frustrante, né?”"
+   "tag": "Não passou na prova",
+   "text": "Um amigo próximo de três anos não passou no exame de direção e quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro o quanto ele está frustrado, e depois conversar sobre como se preparar da próxima vez."
   },
   "g034": {
    "tag": "Cardápio do jantar",
@@ -968,8 +980,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois de escolher o lugar no cinema, mesmo já estando satisfeito, você ainda quer olhar os assentos ao lado."
   },
   "g036": {
-   "tag": "Cumprimentando",
-   "text": "Um antigo colega que você não via há muito tempo chega ao encontro. Você gosta de dar as boas-vindas com um aceno de cabeça e um sorriso."
+   "tag": "Reencontro depois de muito tempo",
+   "text": "Ao ver um antigo colega de turma que não via há um ano, por dentro você está muito feliz, mas o jeito de cumprimentá-lo é quase como sempre."
   },
   "g037": {
    "tag": "Descanso no fim de semana",
@@ -980,8 +992,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao olhar o mapa de uma cidade, você primeiro pensa por que aquela região foi planejada daquele jeito."
   },
   "g039": {
-   "tag": "Emprestando algo",
-   "text": "Dois vizinhos do mesmo prédio querem pegar sua câmera emprestada no fim de semana. Se nenhum dos dois tem pressa, você organiza pela ordem de quem pediu primeiro."
+   "tag": "Emprestando a câmera",
+   "text": "Dois vizinhos querem pegar sua câmera emprestada no fim de semana, e nenhum dos dois tem pressa. Você acha que deve emprestar primeiro para quem pediu primeiro."
   },
   "g040": {
    "tag": "Ritmo das férias",
@@ -989,11 +1001,11 @@ window.MBTI_I18N['pt'] = {
   },
   "g041": {
    "tag": "Escolhendo um nome",
-   "text": "Você deu um nome ao seu novo álbum de fotos e, se soa bem ao ler, já sente que pode usá-lo."
+   "text": "Você deu um nome ao gatinho, e um velho amigo acha meio estranho. Você continua gostando do nome que escolheu."
   },
   "g042": {
-   "tag": "Recebendo visitas",
-   "text": "Um velho amigo de dois anos vem à sua casa e, ao recebê-lo, você gosta de dizer logo “Até que enfim te vejo”."
+   "tag": "Visita de um amigo",
+   "text": "Um amigo de dois anos vem te visitar em casa. Ao cumprimentá-lo, você gosta de deixar ele ver o quanto você está feliz."
   },
   "g043": {
    "tag": "Depois de conversar",
@@ -1004,20 +1016,20 @@ window.MBTI_I18N['pt'] = {
    "text": "Ouvindo um velho amigo contar um pequeno acidente, você quer primeiro entender a ordem em que as coisas aconteceram."
   },
   "g045": {
-   "tag": "Organizando o encontro",
-   "text": "Há dois jeitos de sentar no encontro de antigos colegas. Você primeiro considera ao lado de quem cada pessoa ficaria mais à vontade."
+   "tag": "Organizando os lugares",
+   "text": "Num jantar de antigos colegas de turma, dá para sentar pela ordem de chegada ou junto de quem é mais próximo. Você prefere que todo mundo sente ao lado de quem conversa bem."
   },
   "g046": {
    "tag": "Ritmo de leitura",
    "text": "Com vários romances emprestados ao mesmo tempo, você prefere abrir a mochila e só então decidir qual ler hoje."
   },
   "g047": {
-   "tag": "Relembrando a conversa",
-   "text": "Ontem você teve uma conversa ótima com um novo vizinho. Ao lembrar disso hoje, você ainda quer ver que frase poderia ter dito de outro jeito."
+   "tag": "Vendo o vizinho",
+   "text": "Ontem você conversou muito bem com o novo vizinho. Ao chegar em casa, você volta a pensar na piada que fez, preocupado que ele tenha achado estranho."
   },
   "g048": {
-   "tag": "Expressando cuidado",
-   "text": "Seu colega de casa de um ano chega depois de um dia cheio. Seu jeito de demonstrar cuidado é mais como entregar em silêncio um copo de água."
+   "tag": "Colega de quarto voltando para casa",
+   "text": "O colega com quem você mora há um ano fez hora extra até bem tarde. Você costuma demonstrar cuidado mais com atitudes práticas, falando pouco."
   },
   "g049": {
    "tag": "Recém-conhecidos",
@@ -1028,16 +1040,16 @@ window.MBTI_I18N['pt'] = {
    "text": "Aprendendo a fazer pão, o que você mais quer entender primeiro é por que cada etapa afeta a textura final."
   },
   "g051": {
-   "tag": "Mais uma pessoa",
-   "text": "Três velhos amigos dividem um carro fretado e mais uma pessoa entra no meio do caminho. Ao discutir a divisão, você primeiro calcula a distância que cada um realmente percorreu."
+   "tag": "Dividindo o táxi",
+   "text": "Três amigos pegam um táxi juntos, e um deles entra no meio do caminho. Você aprova dividir a corrida pela distância que cada um andou."
   },
   "g052": {
    "tag": "Compras",
    "text": "Ao sair para comprar comida para vários dias, você prefere escolher seguindo a lista que escreveu antes de sair."
   },
   "g053": {
-   "tag": "Aceitando o convite",
-   "text": "Você já aceitou ir à festa do vizinho e, se nada muda no dia, espera tranquilo para participar."
+   "tag": "Primeiro encontro",
+   "text": "Depois de conversar com o novo vizinho, que falou pouco, você acha que a conversa foi bem natural da sua parte."
   },
   "g054": {
    "tag": "Reagindo a um elogio",
@@ -1052,20 +1064,20 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao ouvir uma peça de piano pela primeira vez, o que você nota primeiro são as mudanças no próprio som."
   },
   "g057": {
-   "tag": "Jeito de comemorar",
-   "text": "Um primo com quem você cresceu pede que você escolha como comemorar. Você primeiro pensa em qual jeito faria ele se sentir mais lembrado."
+   "tag": "Presente de aniversário",
+   "text": "Comprando um presente para um primo com quem você brinca desde criança, você escolhe o que traz uma lembrança em comum, mesmo que ele use menos no dia a dia."
   },
   "g058": {
    "tag": "Descoberta inesperada",
    "text": "Se sobra uma hora durante a viagem, você gosta de escolher uma ruazinha qualquer e passear por ela."
   },
   "g059": {
-   "tag": "Indeciso entre dois",
-   "text": "Você escolheu fones de ouvido para si, mas ainda não pagou. Mesmo sem nada ter mudado, você quer ouvir a opinião de um velho amigo."
+   "tag": "Comprando fones",
+   "text": "Você já testou os dois fones de ouvido. Depois de escolher, ainda quer ouvir a opinião de um velho amigo para ficar tranquilo."
   },
   "g060": {
-   "tag": "Elogiando alguém",
-   "text": "Um colega próximo fez algo que você admira. Você gosta de reconhecer isso com uma frase curta."
+   "tag": "Elogiando um colega",
+   "text": "Um colega conhecido organizou muito bem o jantar. Você o admira muito, mas ao elogiá-lo costuma ir só até certo ponto."
   },
   "g061": {
    "tag": "Boa notícia",
@@ -1073,11 +1085,11 @@ window.MBTI_I18N['pt'] = {
   },
   "g062": {
    "tag": "Ouvindo uma música",
-   "text": "Ao ouvir uma música antiga desconhecida, o que você nota primeiro são as imagens que ela faz você imaginar."
+   "text": "Ao ouvir uma música pela primeira vez, o que surge primeiro na sua cabeça é a história que pode ter acontecido nela."
   },
   "g063": {
-   "tag": "Dando um conselho",
-   "text": "Um vizinho que você conhece há um ano quer abrir uma lojinha e pede um conselho. Você primeiro pergunta como ele pretende avaliar se está funcionando."
+   "tag": "Mudando o ponto da loja",
+   "text": "Um vizinho antigo que tem uma casa de macarrão quer se mudar para uma esquina de aluguel mais caro. Você calcula primeiro quanto ele precisa vender a mais por dia para compensar o aluguel."
   },
   "g064": {
    "tag": "Organização em casa",
@@ -1085,7 +1097,7 @@ window.MBTI_I18N['pt'] = {
   },
   "g065": {
    "tag": "Escolhendo uma foto",
-   "text": "Você escolheu uma foto de viagem para imprimir e, depois de confirmar que está nítida, sente que a escolha está feita."
+   "text": "Você postou uma foto de viagem de que gosta bastante, e as curtidas foram menos que o normal. Você continua achando que a foto ficou boa."
   },
   "g066": {
    "tag": "Cumprimento de reencontro",
@@ -1100,8 +1112,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao escolher um travesseiro, o que você nota primeiro é a sensação ao tocar com a mão."
   },
   "g069": {
-   "tag": "Livro emprestado",
-   "text": "Um vizinho que você conhece há seis meses quer devolver um livro alguns dias depois. Ao decidir como lidar com isso, você primeiro ouve que dificuldades ele tem enfrentado ultimamente."
+   "tag": "Devolvendo o livro",
+   "text": "Um vizinho quer devolver seu livro alguns dias depois, e você também não vai precisar dele por agora. Você se importa mais em saber por que ele quer ficar mais uns dias com o livro; a data original dá para renegociar."
   },
   "g070": {
    "tag": "Hora das tarefas",
@@ -1112,8 +1124,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois de escolher as cores de um quarto, você costuma imaginar como ficaria com outro conjunto de cores."
   },
   "g072": {
-   "tag": "Jeito de cumprimentar",
-   "text": "Ao encontrar um vizinho que acabou de voltar de viagem, você costuma perguntar num tom calmo: “A viagem foi tranquila?”"
+   "tag": "Voltando de viagem",
+   "text": "Um vizinho conhecido voltou de viagem. Você fica feliz ao vê-lo, mas o tom do cumprimento é quase como sempre."
   },
   "g073": {
    "tag": "Entendendo as regras",
@@ -1124,20 +1136,20 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao ver várias lojas novas abrindo perto de casa, você primeiro pensa no que aquele bairro pode se tornar no futuro."
   },
   "g075": {
-   "tag": "Escolhendo o programa",
-   "text": "Ao escolher com a família o que assistir hoje à noite, ninguém tem uma preferência forte. Você tende a decidir pela ordem de rodízio combinada antes."
+   "tag": "Ingressos de cinema",
+   "text": "Amigos estão escolhendo um filme juntos, e os votos empataram. Você sugere deixar decidir quem não escolheu o filme da última vez."
   },
   "g076": {
    "tag": "Divisão numa viagem",
    "text": "Num passeio com dois amigos de muitos anos, você gosta de combinar antes de sair quem fica responsável por cada parte."
   },
   "g077": {
-   "tag": "Testando um hobby novo",
-   "text": "Depois de escolher uma entre duas aulas de hobby igualmente convenientes, você quer primeiro frequentar algumas vezes conforme sua escolha para ver como é."
+   "tag": "Hobby novo",
+   "text": "Aprendendo a nadar pela primeira vez, seu progresso é mais lento que o dos colegas de turma. Você continua acreditando que vai conseguir aprender."
   },
   "g078": {
-   "tag": "Desejos de aniversário",
-   "text": "Ao escrever um cartão de aniversário para um amigo de cinco anos, você prefere colocar no papel o carinho que sente por ele no dia a dia."
+   "tag": "Parabéns de aniversário",
+   "text": "No aniversário de um amigo próximo, você gosta de dizer direto o quanto essa amizade é importante para você."
   },
   "g079": {
    "tag": "Manhã de fim de semana",
@@ -1148,40 +1160,40 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao apresentar a feira que frequenta para alguém que acabou de conhecer, você gosta de começar por uma barraca específica."
   },
   "g081": {
-   "tag": "Escolhendo para onde ir",
-   "text": "Você vai passear com um amigo de muitos anos. Com dois lugares a distâncias parecidas, você prioriza o que tem mais significado para vocês dois."
+   "tag": "Escolhendo o restaurante",
+   "text": "Um velho amigo vai se mudar para outra cidade. No jantar de despedida, você prefere voltar ao restaurante onde se conheceram, mesmo que tenha fila."
   },
   "g082": {
    "tag": "Atividade livre",
    "text": "Numa feira ao ar livre com várias atividades, você gosta de escolher de qual participar só ao chegar lá."
   },
   "g083": {
-   "tag": "Fazendo um convite",
-   "text": "Um antigo colega aceitou seu convite para o fim de semana e você ainda quer confirmar se a atividade que acabou de escolher é a mais adequada."
+   "tag": "Compromisso no fim de semana",
+   "text": "Um antigo colega de turma topou ir com você à feira noturna no fim de semana. Você continua pensando se ele não preferiria ir a outro lugar."
   },
   "g084": {
-   "tag": "Recebendo um carinho",
-   "text": "Um amigo de dois anos trouxe especialmente para você doces da terra natal dele. Você prefere expressar sua gratidão com um obrigado dito baixinho."
+   "tag": "Especialidade da terra natal",
+   "text": "Um amigo de dois anos trouxe para você um doce de que você adora. Você fica tocado, mas ao agradecer só costuma dizer algumas palavras do dia a dia."
   },
   "g085": {
    "tag": "Contando o dia",
    "text": "Depois do jantar, você relaxa mais facilmente conversando com familiares próximos sobre o que viu e viveu hoje."
   },
   "g086": {
-   "tag": "Falando de um filme",
-   "text": "Depois de assistir a um suspense, o que você mais quer discutir com o velho amigo que assistiu junto é o que a história queria dizer por trás."
+   "tag": "Saindo do cinema",
+   "text": "Depois de assistir a um filme de suspense, conversando com um velho amigo, você prefere falar sobre por que o diretor montou o final daquele jeito."
   },
   "g087": {
-   "tag": "Reparando um desentendimento",
-   "text": "Seu parceiro de xadrez de dois anos lembrou errado de um combinado anterior. Você pretende conversar com ele e, para começar, conferir como foi dito na época."
+   "tag": "Jogando xadrez",
+   "text": "Numa partida de xadrez, um velho parceiro quer voltar um lance. Antes de decidir se vale, você lembra primeiro como todo mundo combinou no início da partida."
   },
   "g088": {
    "tag": "Preparando o jantar",
    "text": "Ao convidar a família para jantar no fim de semana, você costuma definir o cardápio antes de fazer as compras."
   },
   "g089": {
-   "tag": "Opinião diferente",
-   "text": "Seu colega de casa próximo prefere outra cor. Como é algo seu, você continua confiante na cor que acabou de escolher."
+   "tag": "Escolhendo a cor",
+   "text": "Você escolheu cortinas verde-claras para o quarto, e um amigo próximo acha cinza mais bonito. Você continua satisfeito com a sua escolha."
   },
   "g090": {
    "tag": "Dando um incentivo",
@@ -1196,8 +1208,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Aprendendo a usar um projetor, você prefere testar seguindo um exemplo pronto."
   },
   "g093": {
-   "tag": "Dando retorno",
-   "text": "Um vizinho próximo pede sua opinião sobre os doces que ele fez. Antes de falar, você pensa no que ele mais gostaria de ver reconhecido."
+   "tag": "Concurso de culinária",
+   "text": "Na votação dos doces feitos pelos vizinhos, os dois estão igualmente gostosos. Sabendo que um deles é o sabor da terra natal que ele aprendeu especialmente, você pende para esse."
   },
   "g094": {
    "tag": "Arrumando o quarto",
@@ -1208,20 +1220,20 @@ window.MBTI_I18N['pt'] = {
    "text": "Um cartão escrito à mão já está pronto e ainda falta bastante para enviar. Você volta a pensar em outro jeito de começar."
   },
   "g096": {
-   "tag": "Expressando saudade",
-   "text": "Você sente um pouco de saudade do antigo colega de casa e costuma expressar isso mandando uma foto de uma rua familiar para vocês dois."
+   "tag": "Saudade do colega de quarto",
+   "text": "Você sente saudade do antigo colega de quarto. Ao entrar em contato, você costuma conversar sobre as coisas engraçadas de antes, escondendo a saudade nas palavras."
   },
   "g097": {
    "tag": "Tempo livre",
    "text": "O ensaio do coral termina mais cedo e você quer passar a meia hora extra com alguns companheiros próximos."
   },
   "g098": {
-   "tag": "Jogo novo",
-   "text": "Ao conhecer um jogo de quebra-cabeça, você gosta de primeiro descobrir o padrão comum por trás das diferentes fases."
+   "tag": "Jogando um jogo",
+   "text": "Passando várias fases seguidas num jogo de combinar peças, você começa a pensar se existe um truque que funcione em todas as fases."
   },
   "g099": {
    "tag": "Escolhendo um presente",
-   "text": "Ao escolher um presente para um amigo de cinco anos, há duas coisas de que ele gosta. Você primeiro compara qual vai durar mais tempo de uso."
+   "text": "No aniversário de um amigo próximo, você gostou de um fone de ouvido e de uma caixinha de som, e ele gosta dos dois. Você escolhe o que ele usa mais no dia a dia."
   },
   "g100": {
    "tag": "Várias tarefinhas",
@@ -1245,19 +1257,19 @@ window.MBTI_I18N['pt'] = {
   },
   "g105": {
    "tag": "Trocando de parceiro",
-   "text": "Seu parceiro de dança de seis meses sugere trocar de dupla. Você quer primeiro ouvir como ele tem se sentido dançando com você ultimamente."
+   "text": "Dois parceiros jogam bola num nível parecido. Você prefere formar dupla com quem você se sente à vontade, mesmo que o horário do outro seja mais conveniente."
   },
   "g106": {
    "tag": "Escolhendo o programa",
    "text": "Você combinou de encontrar um amigo de muitos anos no fim de semana e prefere decidir o que fazer só depois de se encontrarem."
   },
   "g107": {
-   "tag": "Cardápio definido",
-   "text": "Você já definiu o cardápio do jantar em família e os ingredientes são suficientes. Mesmo assim, você repassa na cabeça outra combinação."
+   "tag": "Jantar em família",
+   "text": "Sua família diz que a comida que você fez está gostosa. Um prato sobrou bastante, e você fica pensando se não fez direito."
   },
   "g108": {
-   "tag": "Jeito de fazer companhia",
-   "text": "Um amigo próximo de três anos está para baixo e quer que você fique com ele um pouco. Você prefere sentar em silêncio ao lado dele."
+   "tag": "Preocupado com um amigo próximo",
+   "text": "Um amigo próximo de três anos foi trabalhar em outra cidade, e você está preocupado com ele. Você costuma colocar o cuidado nas conversas do dia a dia."
   },
   "g109": {
    "tag": "Vivendo junto",
@@ -1268,16 +1280,16 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao lembrar da casa da infância, você primeiro recorda o que aquela fase da vida significou para você."
   },
   "g111": {
-   "tag": "Mudando de casa",
-   "text": "Você e o colega com quem mora há dois anos topam se mudar. Ao escolher o novo lugar, você primeiro lista as condições com que os dois concordam para comparar."
+   "tag": "Casa compartilhada",
+   "text": "Seu colega de quarto quer morar mais perto, e vocês também querem economizar no aluguel. Você soma primeiro o aluguel e o custo do transporte para comparar."
   },
   "g112": {
    "tag": "Combinado de convivência",
    "text": "Você e seu colega de casa querem cozinhar juntos uma vez por semana de forma fixa e você tende a escolher antes qual dia da semana será."
   },
   "g113": {
-   "tag": "Escolhendo a hora",
-   "text": "Você já combinou o horário de encontro com um antigo colega e serve para os dois; você sente que pode deixar esse assunto de lado por enquanto."
+   "tag": "Respondendo à mensagem",
+   "text": "Você combinou o lugar de encontro com um antigo colega de turma, e ele só respondeu “beleza”. Você acha que o jeito que combinou foi adequado."
   },
   "g114": {
    "tag": "Recebendo um presente",
@@ -1292,8 +1304,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois de assistir a uma partida de futebol, o que você mais quer comentar são os detalhes de uma jogada brilhante específica."
   },
   "g117": {
-   "tag": "Lembrança",
-   "text": "Ao guardar um objeto da casa antiga, você prioriza aquele que mais faz você lembrar das pessoas daquela época."
+   "tag": "Escolhas na mudança",
+   "text": "Na mudança, só dá para levar um móvel antigo. Você prefere ficar com a cadeira de madeira que seu avô fez, mesmo que o outro seja mais novo."
   },
   "g118": {
    "tag": "Cozinhando",
@@ -1304,8 +1316,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Planejando ir ao jardim botânico, depois de escolher um trajeto adequado, você ainda quer rever os outros trajetos."
   },
   "g120": {
-   "tag": "Jeito de comemorar",
-   "text": "Um velho amigo alcançou um pequeno objetivo. Você quer deixar para ele um bilhetinho curto de parabéns."
+   "tag": "Boa notícia de um amigo próximo",
+   "text": "Um velho amigo correu cinco quilômetros pela primeira vez. Por dentro você está feliz por ele, mas ao expressar isso é mais discreto."
   },
   "q001": {
    "tag": "Meio dia livre",
@@ -1316,16 +1328,16 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao ver a foto de uma estação antiga, o que primeiro chama sua atenção são as histórias que podem ter acontecido naquele lugar."
   },
   "q003": {
-   "tag": "Reorganizando as tarefas",
-   "text": "Você e dois parceiros de esporte que conhece há um ano combinaram um rodízio de limpeza. Se alguém quer trocar de turno, você primeiro vê como trocar para todo mundo ficar com o mesmo número de vezes."
+   "tag": "Troca de turno",
+   "text": "Dois companheiros de time querem trocar os dias da escala de limpeza. Você acha justo desde que, depois da troca, cada um tenha feito o mesmo número de vezes."
   },
   "q004": {
    "tag": "Planejando o fim de semana",
    "text": "No domingo você vai sair com seu namorado de um ano e gosta de definir já no dia anterior quais lugares vão visitar."
   },
   "q005": {
-   "tag": "Escolhendo",
-   "text": "Duas camisas servem bem em você. Depois de escolher uma delas, você consegue deixar a outra para lá."
+   "tag": "Provando roupas",
+   "text": "Os dois casacos servem bem. Depois que você escolhe um, o vendedor recomenda mais o outro. Você continua confiando no seu próprio olhar."
   },
   "q006": {
    "tag": "Encontrando um conhecido",
@@ -1340,8 +1352,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Aprendendo a fazer bolo, você prefere primeiro ver alguém fazer o processo inteiro."
   },
   "q009": {
-   "tag": "Planos em família",
-   "text": "Vários amigos de muitos anos têm ideias diferentes de como passar as férias. Ao escolher um plano, você primeiro pergunta o que é mais importante para cada um."
+   "tag": "Destino das férias",
+   "text": "A família vai viajar, e os dois lugares cabem no bolso. Seu pai vive falando que quer voltar à terra natal para rever o lugar, e isso te deixa com mais vontade de escolher a terra natal."
   },
   "q010": {
    "tag": "Passeio livre",
@@ -1352,8 +1364,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois de comprar a passagem para ver um espetáculo, mesmo sem nenhuma mudança no plano, você ainda quer comparar mais uma vez os horários próximos."
   },
   "q012": {
-   "tag": "Dizendo obrigado",
-   "text": "O parceiro de esporte que você acabou de conhecer segura uma caixa sua que estava quase caindo. Você costuma agradecer com um sorriso e poucas palavras."
+   "tag": "Ajudando na mudança",
+   "text": "O novo vizinho segurou para você uma caixa de papelão que estava quase caindo. Ao agradecer, você costuma expressar a gratidão com poucas palavras."
   },
   "q013": {
    "tag": "Primeiro motel",
@@ -1364,16 +1376,16 @@ window.MBTI_I18N['pt'] = {
    "text": "Ouvindo um velho amigo contar a primeira vez que subiu ao palco, você primeiro pensa em como isso se conecta com as experiências anteriores dele."
   },
   "q015": {
-   "tag": "Ouvindo um amigo",
-   "text": "Seu namorado de três anos não passou num teste de elenco e diz que quer desabafar e também ouvir conselhos. Sua primeira frase tende a ser: “Onde você acha que travou?”"
+   "tag": "Não passou na entrevista",
+   "text": "Um amigo próximo de três anos não passou numa entrevista e quer desabafar e também ouvir conselhos. Em vez de falar primeiro dos sentimentos dele, você prefere treinar junto com ele a pergunta mais difícil de responder."
   },
   "q016": {
    "tag": "Mancha no lençol",
    "text": "Depois de transar com seu namorado, vocês percebem que sujaram um pedaço do lençol. Como nenhum dos dois tem pressa, você gosta de deixar a troca e a lavagem resolvidas ainda naquela noite."
   },
   "q017": {
-   "tag": "Reserva feita",
-   "text": "Depois de escolher o restaurante para o jantar com velhos amigos, se nada de novo acontece, você espera tranquilo o dia de ir."
+   "tag": "Reservando o restaurante",
+   "text": "Sua família diz que o lugar do jantar é você quem decide. Depois de reservar o restaurante, você tem confiança no lugar que escolheu."
   },
   "q018": {
    "tag": "Expressando gratidão",
@@ -1388,20 +1400,20 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao conhecer um local para onde vai no fim de semana, você olha primeiro as fotos reais do lugar."
   },
   "q021": {
-   "tag": "Mediando um desentendimento",
-   "text": "Dois parceiros de esporte próximos brigaram por causa da divisão de tarefas e pedem sua ajuda. Você primeiro pergunta o que deixou cada um magoado."
+   "tag": "Dividindo as tarefas de casa",
+   "text": "Os dois que moram juntos topam fazer um pouco mais. Você acha mais importante quem não gosta do cheiro de fritura cozinhar menos do que dividir tudo em partes iguais."
   },
   "q022": {
    "tag": "Tarde livre",
    "text": "Numa tarde livre, você prefere esperar passar o almoço para pensar para onde ir."
   },
   "q023": {
-   "tag": "Mensagem enviada",
-   "text": "Depois de mandar uma mensagem comum a um parceiro de esporte que conhece há seis meses, você fica repensando as palavras na cabeça."
+   "tag": "Respondendo ao colega",
+   "text": "Um colega de trabalho de seis meses pergunta se você pode trocar de turno com ele. Você diz que desta vez não dá, e depois continua pensando se dizer de outro jeito teria sido melhor."
   },
   "q024": {
-   "tag": "Reagindo a uma conquista",
-   "text": "Seu namorado de um ano passou numa prova difícil. Você o parabeniza com um calmo “Fico muito feliz por você”."
+   "tag": "Amigo aprovado",
+   "text": "Um amigo próximo de três anos passou na entrevista. Por dentro você está muito feliz por ele, mas ao parabenizá-lo seu tom é bem calmo."
   },
   "q025": {
    "tag": "Fim do encontro",
@@ -1412,16 +1424,16 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao ver um baú de madeira velho, você primeiro pensa no que mais ele poderia virar."
   },
   "q027": {
-   "tag": "Escolhendo o lugar",
-   "text": "Três parceiros fixos de esporte estão escolhendo onde se encontrar e há dois lugares de que todos gostam. Você primeiro compara quanto tempo cada um leva para ir e voltar."
+   "tag": "Lugar do encontro",
+   "text": "Quatro antigos colegas de turma vão se reunir, e todo mundo consegue ir aos dois lugares. Você calcula primeiro quanto tempo, somando todo mundo, vai ser gasto no caminho."
   },
   "q028": {
    "tag": "Fazendo as malas",
    "text": "Para ir a outra cidade ver um jogo, você gosta de listar primeiro o que vai levar e depois arrumar a mala."
   },
   "q029": {
-   "tag": "Pequena decisão",
-   "text": "Dois trajetos de bicicleta têm condições parecidas; depois de escolher um, você quer simplesmente sair."
+   "tag": "Escolhendo o caminho",
+   "text": "Caminhando com um velho amigo, o caminho que você escolheu levou dez minutos a mais que o previsto. Você continua achando que não escolheu o caminho errado."
   },
   "q030": {
    "tag": "Compartilhando a alegria",
@@ -1436,8 +1448,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao lembrar da visita de ontem a uma exposição, você primeiro recorda as coisas concretas que viu."
   },
   "q033": {
-   "tag": "Ouvindo um amigo",
-   "text": "Seu namorado de dois anos não foi escolhido como líder da equipe e quer desabafar e também ouvir conselhos. Sua primeira frase tende a ser: “Depois de se preparar tanto, deve ser bem frustrante, né?”"
+   "tag": "Não passou na prova",
+   "text": "Um amigo próximo de três anos não passou na prova por um ponto e quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro o quanto ele está frustrado, e depois conversar sobre como se preparar da próxima vez."
   },
   "q034": {
    "tag": "Cardápio do jantar",
@@ -1448,8 +1460,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois de escolher o lugar no concerto, mesmo já estando satisfeito, você ainda quer olhar os assentos ao lado."
   },
   "q036": {
-   "tag": "Cumprimentando",
-   "text": "Um parceiro de esporte que você não via há seis meses chega ao encontro. Você gosta de dar as boas-vindas com um aceno de cabeça e um sorriso."
+   "tag": "Reencontro depois de muito tempo",
+   "text": "Ao ver um antigo colega de turma que não via há dois anos, por dentro você está muito feliz, mas o jeito de cumprimentá-lo é quase como sempre."
   },
   "q037": {
    "tag": "Tendo ideias",
@@ -1460,8 +1472,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao abrir o mapa-guia de um parque, você primeiro pensa por que aquela região foi planejada daquele jeito."
   },
   "q039": {
-   "tag": "Emprestando algo",
-   "text": "Dois amigos que você conhece há seis meses querem pegar sua câmera emprestada no fim de semana. Se nenhum dos dois tem pressa, você organiza pela ordem de quem pediu primeiro."
+   "tag": "Emprestando a câmera",
+   "text": "Dois antigos colegas de turma querem pegar sua câmera emprestada no fim de semana, e nenhum dos dois tem pressa. Você acha que deve emprestar primeiro para quem pediu primeiro."
   },
   "q040": {
    "tag": "Marcando a hora",
@@ -1469,11 +1481,11 @@ window.MBTI_I18N['pt'] = {
   },
   "q041": {
    "tag": "Escolhendo um nome",
-   "text": "Você deu um nome à sua playlist e, se soa bem ao ler, já sente que pode usá-lo."
+   "text": "Você deu um nome ao cachorrinho, e um velho amigo acha meio estranho. Você continua gostando do nome que escolheu."
   },
   "q042": {
-   "tag": "Recebendo visitas",
-   "text": "Seu namorado, que você não via há seis meses, vem à sua casa e, ao recebê-lo, você gosta de dizer logo “Até que enfim te vejo”."
+   "tag": "Visita de um amigo",
+   "text": "Um amigo de dois anos vem comer na sua casa. Ao cumprimentá-lo, você gosta de deixar ele ver o quanto você está feliz."
   },
   "q043": {
    "tag": "Depois de conversar",
@@ -1484,20 +1496,20 @@ window.MBTI_I18N['pt'] = {
    "text": "Ouvindo um velho amigo contar um encontro especial, você quer primeiro entender a ordem em que as coisas aconteceram."
   },
   "q045": {
-   "tag": "Organizando o encontro",
-   "text": "Há dois jeitos de sentar no jantar de amigos que se conhecem há um ano. Você primeiro considera ao lado de quem cada pessoa ficaria mais à vontade."
+   "tag": "Organizando os lugares",
+   "text": "Num jantar de antigos colegas de turma, dá para sentar pela ordem de chegada ou cada um procurar sua companhia. Você prefere que todo mundo sente ao lado de quem conversa bem."
   },
   "q046": {
    "tag": "Ritmo de leitura",
    "text": "Com vários relatos de viagem emprestados ao mesmo tempo, você prefere abrir a mochila e só então decidir qual ler hoje."
   },
   "q047": {
-   "tag": "Relembrando a conversa",
-   "text": "Ontem você teve uma conversa ótima com um amigo que acabou de conhecer. Ao lembrar disso hoje, você ainda quer ver que frase poderia ter dito de outro jeito."
+   "tag": "Vendo o vizinho",
+   "text": "Ontem você conversou muito bem com o novo vizinho. Ao chegar em casa, você volta a pensar numa frase que disse na conversa, remoendo se não falou nada inadequado."
   },
   "q048": {
-   "tag": "Expressando cuidado",
-   "text": "Seu namorado de dois anos chega depois de um dia cheio. Seu jeito de demonstrar cuidado é mais como entregar em silêncio um copo de água."
+   "tag": "Colega de quarto voltando para casa",
+   "text": "O colega com quem você mora há um ano fez hora extra até bem tarde. Você costuma demonstrar cuidado dando uma mãozinha no que estiver à mão, falando pouco."
   },
   "q049": {
    "tag": "Descanso no fim de semana",
@@ -1508,16 +1520,16 @@ window.MBTI_I18N['pt'] = {
    "text": "Aprendendo a fazer sorvete, o que você mais quer entender primeiro é por que cada etapa afeta a textura final."
   },
   "q051": {
-   "tag": "Mais uma pessoa",
-   "text": "Alguns colegas que se conhecem há dois anos dividem um carro fretado e mais uma pessoa entra no meio do caminho. Ao discutir a divisão, você primeiro calcula a distância que cada um realmente percorreu."
+   "tag": "Dividindo o táxi",
+   "text": "Você pegou um táxi com antigos colegas de turma, e um deles desceu no meio do caminho. Você aprova dividir a corrida pela distância que cada um andou."
   },
   "q052": {
    "tag": "Ritmo das férias",
    "text": "Com três dias de férias para organizar como quiser, você gosta de escolher antes a atividade principal de cada dia."
   },
   "q053": {
-   "tag": "Aceitando o convite",
-   "text": "Você já aceitou ir ao aniversário de um velho amigo e, se nada muda no dia, espera tranquilo para participar."
+   "tag": "Primeiro encontro",
+   "text": "Depois de conversar com o novo vizinho, que falou pouco, você tem bastante confiança na impressão que causou."
   },
   "q054": {
    "tag": "Verdades na cama",
@@ -1532,8 +1544,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao ouvir uma música cantada ao vivo pela primeira vez, o que você nota primeiro são as mudanças no próprio som."
   },
   "q057": {
-   "tag": "Jeito de comemorar",
-   "text": "Seu namorado de um ano pede que você escolha como comemorar. Você primeiro pensa em qual jeito faria ele se sentir mais lembrado."
+   "tag": "Presente de aniversário",
+   "text": "Comprando um presente para um amigo próximo de muitos anos, você escolhe o que traz uma lembrança em comum, mesmo que ele use menos no dia a dia."
   },
   "q058": {
    "tag": "Descoberta inesperada",
@@ -1553,11 +1565,11 @@ window.MBTI_I18N['pt'] = {
   },
   "q062": {
    "tag": "Ouvindo uma música",
-   "text": "Ao ouvir uma música escrita por um amigo, o que você nota primeiro são as imagens que ela faz você imaginar."
+   "text": "Ao ouvir uma música pela primeira vez, o que surge primeiro na sua cabeça são as imagens que você imagina seguindo a melodia."
   },
   "q063": {
-   "tag": "Ajudando com o currículo",
-   "text": "Um amigo próximo de três anos está frustrado na busca por emprego e quer desabafar e também ouvir conselhos. Você primeiro pergunta qual requisito das vagas é o mais difícil de cumprir."
+   "tag": "Mudando o ponto da loja",
+   "text": "Um velho amigo que tem uma floricultura quer se mudar para uma esquina de aluguel mais caro. Você calcula primeiro quanto ele precisa vender a mais por dia para compensar o aluguel."
   },
   "q064": {
    "tag": "Compras",
@@ -1565,7 +1577,7 @@ window.MBTI_I18N['pt'] = {
   },
   "q065": {
    "tag": "Escolhendo uma foto",
-   "text": "Você escolheu uma foto de paisagem para imprimir e, depois de confirmar que está nítida, sente que a escolha está feita."
+   "text": "Você postou uma foto de viagem de que gosta bastante, e as curtidas foram menos que o normal. Você continua satisfeito com a sua escolha."
   },
   "q066": {
    "tag": "Reagindo a um elogio",
@@ -1580,8 +1592,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao escolher um casaco, o que você nota primeiro é a sensação ao tocar com a mão."
   },
   "q069": {
-   "tag": "Livro emprestado",
-   "text": "Um amigo de dois anos quer devolver um livro alguns dias depois. Ao decidir como lidar com isso, você primeiro ouve que dificuldades ele tem enfrentado ultimamente."
+   "tag": "Devolvendo o livro",
+   "text": "Um antigo colega de turma quer devolver seu livro alguns dias depois, e você também não vai precisar dele por agora. Você se importa mais em saber por que ele quer ficar mais uns dias com o livro; a data original dá para renegociar."
   },
   "q070": {
    "tag": "Hora das tarefas",
@@ -1592,8 +1604,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Você escolheu um relógio para si, mas ainda não pagou. Mesmo sem nada ter mudado, você quer ouvir a opinião de um velho amigo."
   },
   "q072": {
-   "tag": "Elogiando alguém",
-   "text": "Um amigo que você conhece há seis meses fez algo que você admira. Você gosta de reconhecer isso com uma frase curta."
+   "tag": "Voltando de viagem",
+   "text": "Um vizinho conhecido voltou de visitar a família. Você fica feliz ao vê-lo, mas o tom do cumprimento é quase como sempre."
   },
   "q073": {
    "tag": "Boa notícia",
@@ -1604,20 +1616,20 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao ver uma nova rua de pedestres perto de casa, você primeiro pensa no que aquele bairro pode se tornar no futuro."
   },
   "q075": {
-   "tag": "Escolhendo o programa",
-   "text": "Ao escolher com seu namorado de um ano o que assistir hoje à noite, nenhum dos dois tem uma preferência forte. Você tende a decidir pela ordem de rodízio combinada antes."
+   "tag": "Ingressos de cinema",
+   "text": "Amigos estão escolhendo juntos o que comer no jantar, e os votos empataram. Você sugere deixar decidir quem não escolheu o restaurante da última vez."
   },
   "q076": {
    "tag": "Organização em casa",
    "text": "Ao guardar os temperos que usa com frequência, você gosta de definir antes um lugar para cada coisa."
   },
   "q077": {
-   "tag": "Testando um hobby novo",
-   "text": "Depois de escolher uma entre duas aulas de esporte igualmente convenientes, você quer primeiro frequentar algumas vezes conforme sua escolha para ver como é."
+   "tag": "Hobby novo",
+   "text": "Aprendendo a patinar no gelo pela primeira vez, seu progresso é mais lento que o dos colegas de turma. Você continua acreditando que vai conseguir aprender."
   },
   "q078": {
-   "tag": "Cumprimento de reencontro",
-   "text": "Seu parceiro de esporte semanal voltou depois de um mês de licença. Ao cumprimentá-lo, você quer que ele saiba que todos sentiram saudade."
+   "tag": "Parabéns de aniversário",
+   "text": "No aniversário de um amigo próximo, você prefere dizer em voz alta a gratidão que sente por ele no dia a dia."
   },
   "q079": {
    "tag": "Mãos à obra",
@@ -1628,40 +1640,40 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao apresentar um beco conhecido para alguém que acabou de conhecer, você gosta de começar por uma loja específica."
   },
   "q081": {
-   "tag": "Escolhendo para onde ir",
-   "text": "Você vai passear com seu namorado de dois anos. Com dois lugares a distâncias parecidas, você prioriza o que tem mais significado para vocês dois."
+   "tag": "Escolhendo o restaurante",
+   "text": "Seu namorado de dois anos vai se mudar para outra cidade. No jantar de despedida, você prefere voltar ao restaurante onde se conheceram, mesmo que tenha fila."
   },
   "q082": {
    "tag": "Atividade livre",
    "text": "Num festival de música com várias atividades, você gosta de escolher de qual participar só ao chegar lá."
   },
   "q083": {
-   "tag": "Mudando o ângulo",
-   "text": "Depois de escolher as cores da varanda, você costuma imaginar como ficaria com outro conjunto de cores."
+   "tag": "Compromisso no fim de semana",
+   "text": "Um antigo colega de turma topou subir a montanha com você no fim de semana. Você continua pensando se ele não preferiria ir a outro lugar."
   },
   "q084": {
-   "tag": "Jeito de cumprimentar",
-   "text": "Ao encontrar um antigo colega que acabou de voltar de viagem, você costuma perguntar num tom calmo: “A viagem foi tranquila?”"
+   "tag": "Especialidade da terra natal",
+   "text": "Um amigo de dois anos trouxe para você uma fruta de que você adora. Você fica tocado, mas ao agradecer só costuma dizer algumas palavras do dia a dia."
   },
   "q085": {
    "tag": "Entendendo as regras",
    "text": "Aprendendo um jogo de cartas novo, você gosta de ir entendendo as regras discutindo com os velhos amigos que jogam junto."
   },
   "q086": {
-   "tag": "Falando de um filme",
-   "text": "Depois de assistir a um filme de ficção científica, o que você mais quer discutir com o velho amigo que assistiu junto é o que a história queria dizer por trás."
+   "tag": "Saindo do cinema",
+   "text": "Depois de assistir a um filme de suspense, conversando com um velho amigo, você prefere falar sobre como a história seria diferente se o final mudasse."
   },
   "q087": {
-   "tag": "Reparando um desentendimento",
-   "text": "Seu parceiro de dois anos lembrou errado de um combinado anterior. Você pretende conversar com ele e, para começar, conferir como foi dito na época."
+   "tag": "Jogando xadrez",
+   "text": "Numa partida de xadrez, um antigo colega de turma quer voltar um lance. Antes de decidir se vale, você lembra primeiro como todo mundo combinou no início da partida."
   },
   "q088": {
    "tag": "Divisão numa viagem",
    "text": "Num passeio com um antigo colega com quem já viajou, você gosta de combinar antes de sair quem fica responsável por cada parte."
   },
   "q089": {
-   "tag": "Opinião diferente",
-   "text": "Seu namorado de um ano prefere outra cor. Como é algo seu, você continua confiante na cor que acabou de escolher."
+   "tag": "Escolhendo a cor",
+   "text": "Você escolheu cortinas bege-amareladas para o quarto, e um amigo próximo acha cinza mais bonito. Você continua satisfeito com a sua escolha."
   },
   "q090": {
    "tag": "Desejos de aniversário",
@@ -1676,8 +1688,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Aprendendo a usar uma cafeteira, você prefere testar seguindo um exemplo pronto."
   },
   "q093": {
-   "tag": "Dando retorno",
-   "text": "Um antigo colega pede sua opinião sobre os doces que ele fez. Antes de falar, você pensa no que ele mais gostaria de ver reconhecido."
+   "tag": "Concurso de culinária",
+   "text": "Na votação da comida caseira feita pelos vizinhos, as duas estão igualmente gostosas. Sabendo que uma delas é o sabor da terra natal que ele aprendeu especialmente, você pende para essa."
   },
   "q094": {
    "tag": "Decidir ao amanhecer",
@@ -1688,20 +1700,20 @@ window.MBTI_I18N['pt'] = {
    "text": "Seu namorado de seis meses aceitou seu convite para o fim de semana e você ainda quer confirmar se a atividade que acabou de escolher é a mais adequada."
   },
   "q096": {
-   "tag": "Recebendo um carinho",
-   "text": "Seu namorado de seis meses trouxe especialmente para você doces da terra natal dele. Você prefere expressar sua gratidão com um obrigado dito baixinho."
+   "tag": "Saudade do colega de quarto",
+   "text": "Você sente saudade do antigo colega de quarto. Ao entrar em contato, você costuma perguntar como ele tem passado ultimamente, escondendo a saudade nas palavras."
   },
   "q097": {
    "tag": "Contando o dia",
    "text": "Depois do jantar, você relaxa mais facilmente conversando com seu namorado de seis meses sobre o que viu e viveu hoje."
   },
   "q098": {
-   "tag": "Jogo novo",
-   "text": "Ao conhecer um jogo de adivinhar palavras, você gosta de primeiro descobrir o padrão comum por trás das diferentes fases."
+   "tag": "Jogando um jogo",
+   "text": "Passando várias fases seguidas num jogo de combinar peças, você começa a pensar se essas fases têm um jeito em comum de serem vencidas."
   },
   "q099": {
    "tag": "Escolhendo um presente",
-   "text": "Ao escolher um presente para seu namorado de um ano, há duas coisas de que ele gosta. Você primeiro compara qual vai durar mais tempo de uso."
+   "text": "No aniversário de um amigo próximo, você gostou de um casaco e de um par de sapatos, e ele gosta dos dois. Você escolhe o que ele usa mais no dia a dia."
   },
   "q100": {
    "tag": "Preparando o jantar",
@@ -1725,19 +1737,19 @@ window.MBTI_I18N['pt'] = {
   },
   "q105": {
    "tag": "Trocando de parceiro",
-   "text": "Seu parceiro de esporte semanal sugere trocar de dupla. Você quer primeiro ouvir como ele tem se sentido jogando com você ultimamente."
+   "text": "Dois parceiros dançam num nível parecido. Você prefere formar dupla com quem você se sente à vontade, mesmo que o horário do outro seja mais conveniente."
   },
   "q106": {
    "tag": "Arrumando o quarto",
    "text": "Ao organizar a varanda, você gosta de colocar algumas coisas primeiro e depois decidir o resto conforme o que está vendo."
   },
   "q107": {
-   "tag": "Qual versão usar",
-   "text": "Um convite para uma festa já está escrito e ainda falta bastante para enviar. Você volta a pensar em outro jeito de começar."
+   "tag": "Jantar em família",
+   "text": "Sua família diz que a comida que você fez está gostosa. Um prato sobrou bastante, e você fica pensando se não temperou direito."
   },
   "q108": {
-   "tag": "Expressando saudade",
-   "text": "Você sente um pouco de saudade do namorado que mora longe e costuma expressar isso mandando uma foto de uma rua familiar para vocês dois."
+   "tag": "Preocupado com um amigo próximo",
+   "text": "Um amigo próximo de três anos acabou de se mudar para uma cidade nova, e você está preocupado com ele. Você costuma colocar o cuidado nas conversas do dia a dia."
   },
   "q109": {
    "tag": "Tempo livre",
@@ -1748,16 +1760,16 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao lembrar do primeiro quarto para onde se mudou, você primeiro recorda o que aquela fase da vida significou para você."
   },
   "q111": {
-   "tag": "Mudando de casa",
-   "text": "Você e seu namorado de dois anos topam se mudar. Ao escolher o novo lugar, você primeiro lista as condições com que os dois concordam para comparar."
+   "tag": "Casa compartilhada",
+   "text": "Seu namorado gosta de casa perto do parque, e vocês também querem economizar no aluguel. Você soma primeiro o aluguel e o custo do transporte para comparar."
   },
   "q112": {
    "tag": "Várias tarefinhas",
    "text": "Se precisa ir à livraria e à lavanderia no mesmo dia, você quer decidir antes de sair a qual vai primeiro."
   },
   "q113": {
-   "tag": "Pequeno deslize",
-   "text": "Você acabou de confundir uma data numa festa e, depois de esclarecer, consegue voltar rapidamente a atenção para a conversa."
+   "tag": "Respondendo à mensagem",
+   "text": "Você combinou o lugar de encontro com um antigo colega de turma, e ele só respondeu “beleza”. Você continua tranquilo com o lugar que escolheu."
   },
   "q114": {
    "tag": "Primeira colaboração",
@@ -1772,8 +1784,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois de assistir a uma partida de basquete, o que você mais quer comentar são os detalhes de uma jogada brilhante específica."
   },
   "q117": {
-   "tag": "Lembrança",
-   "text": "Ao guardar uma lembrança de uma viagem juntos, você prioriza aquela que mais faz você lembrar das pessoas daquela época."
+   "tag": "Escolhas na mudança",
+   "text": "Na mudança, só dá para levar um móvel antigo. Você prefere ficar com a mesa que um velho amigo te deu, mesmo que o outro móvel seja mais novo."
   },
   "q118": {
    "tag": "Escolhendo o programa",
@@ -1784,8 +1796,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Você já definiu o cardápio do jantar para seu namorado de dois anos e os ingredientes são suficientes. Mesmo assim, você repassa na cabeça outra combinação."
   },
   "q120": {
-   "tag": "Jeito de fazer companhia",
-   "text": "Seu namorado de um ano está para baixo e quer que você fique com ele um pouco. Você prefere sentar em silêncio ao lado dele."
+   "tag": "Boa notícia de um amigo próximo",
+   "text": "Um velho amigo aprendeu a nadar pela primeira vez. Por dentro você está feliz por ele, mas ao expressar isso é mais discreto."
   },
   "eg001": {
    "tag": "Escolhendo a atividade",
@@ -1816,8 +1828,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois de correr com alguns antigos companheiros de equipe, descansar conversando faz você se sentir mais leve."
   },
   "eg008": {
-   "tag": "Repassando o dia",
-   "text": "Ao repassar o passeio de hoje no parque, você prefere organizar seus sentimentos conversando por telefone com um velho amigo."
+   "tag": "Um dia de passeio",
+   "text": "Depois de passear no parque de diversões, você ainda quer conversar um pouco com os velhos amigos que foram junto; quanto mais conversa, mais animado fica."
   },
   "eg009": {
    "tag": "Domingo à noite",
@@ -1888,8 +1900,8 @@ window.MBTI_I18N['pt'] = {
    "text": "O restaurantezinho que você frequenta trocou a placa e você primeiro tenta adivinhar quais são os próximos planos do dono."
   },
   "eg026": {
-   "tag": "Leitura",
-   "text": "Ao ler um ensaio, você primeiro repara no que os objetos que se repetem podem simbolizar."
+   "tag": "Assistindo a um filme",
+   "text": "Um guarda-chuva vermelho aparece várias vezes no filme, e você fica imaginando qual a relação dele com o final."
   },
   "eg027": {
    "tag": "Entendendo algo",
@@ -1980,96 +1992,96 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao lembrar da primeira vez que foi para a cama com seu parceiro atual, o que surge primeiro na sua cabeça é a sensação da pele encostada na pele na época."
   },
   "eg049": {
-   "tag": "Passeio juntos",
-   "text": "Você e dois colegas de faculdade estão escolhendo o trajeto de um passeio e as opiniões divergem. Você tende a combinar primeiro um conjunto de critérios de seleção."
+   "tag": "Um trecho a mais",
+   "text": "Dois colegas de turma escolheram trilhas diferentes para subir a montanha, e as paisagens são boas nas duas. Você sugere escolher a que todo mundo leva menos tempo para percorrer inteira."
   },
   "eg050": {
-   "tag": "Avaliando obras",
-   "text": "Ao votar numa exposição de fotografia do bairro, você valoriza mais o quanto a obra combina com o tema da vez."
+   "tag": "Votação de fotografia",
+   "text": "O tema do concurso de fotografia é dia de chuva. Você gosta das duas fotos e vota naquela em que o tema aparece de cara."
   },
   "eg051": {
-   "tag": "Negociando custos",
-   "text": "Algo que você e seu colega de casa de seis meses usam juntos quebrou. Ao discutir o custo do conserto, você primeiro olha o combinado anterior de divisão."
+   "tag": "Custo do conserto",
+   "text": "A máquina de lavar da casa compartilhada quebrou, e ninguém foi o culpado. Você defende dividir o custo do conserto na mesma proporção em que cada um contribuiu quando a compraram."
   },
   "eg052": {
-   "tag": "Ajudando a escolher",
-   "text": "Você acompanha um amigo de cinco anos a escolher uma bicicleta e ele gosta de dois modelos. Você primeiro o leva a comparar o custo de uso de cada um."
+   "tag": "Comprando um veículo",
+   "text": "Um velho amigo está escolhendo uma moto elétrica e gosta das duas. Você sugere que ele inclua na conta também quanto vai gastar com consertos no futuro."
   },
   "eg053": {
-   "tag": "Opinião diferente",
-   "text": "Um vizinho próximo discorda da sua sugestão. Você primeiro pergunta em que fatos ele se baseou para chegar à conclusão."
+   "tag": "Na fila",
+   "text": "Só restou um horário livre na quadra do condomínio. Dois conhecidos querem usar, e você apoia que quem se inscreveu primeiro use primeiro."
   },
   "eg054": {
-   "tag": "Assistindo a uma competição",
-   "text": "Você foi convidado para dar notas num concurso de canto do bairro e primeiro distribui os pontos de cada critério."
+   "tag": "Dando notas aos participantes",
+   "text": "Dando notas num concurso de canto, alguém errou e depois se recuperou muito bem. Você continua querendo pontuar pelo critério de desconto definido antes da competição."
   },
   "eg055": {
-   "tag": "Organizando a ordem",
-   "text": "Ao distribuir vagas limitadas numa feira de troca de livros do bairro, você tende a organizar pela ordem de inscrição divulgada antes."
+   "tag": "Dividindo o jantar",
+   "text": "No jantar, duas pessoas não beberam. Você acha que essa parte deve ser calculada separada, dividida só entre quem bebeu."
   },
   "eg056": {
-   "tag": "Escolhendo onde ficar",
-   "text": "Ao recomendar um hotel para um primo que vem passear pela primeira vez, os dois têm avaliações parecidas. Você primeiro compara a distância até cada lugar."
+   "tag": "Escolhendo o hotel",
+   "text": "Você trouxe um primo para passear, e qualquer lugar serve para ficar. Você prioriza o hotel com menos trocas de transporte para os lugares que vão visitar nesses dias."
   },
   "eg057": {
-   "tag": "Falando de uma experiência",
-   "text": "Um amigo que você conhece há seis meses volta depois de se perder de bicicleta e quer conversar e também ouvir opiniões. Sua primeira frase tende a perguntar a partir de qual esquina ele começou a se desviar."
+   "tag": "Perdeu alguma coisa",
+   "text": "Um amigo próximo de cinco anos perdeu a carteira e quer desabafar e também ouvir ideias. Você prefere conversar primeiro sobre onde procurar, e depois falar do humor dele."
   },
   "eg058": {
-   "tag": "Escolhendo um ajudante",
-   "text": "Dois antigos vizinhos, igualmente livres, querem ajudar você a organizar um evento. Você tende a ver primeiro quem já fez algo mais parecido."
+   "tag": "Escolhendo a pessoa",
+   "text": "Dois conhecidos querem fotografar seu casamento. Você olha primeiro as fotos que os dois já tiraram antes, e só então escolhe um."
   },
   "eg059": {
-   "tag": "Discutindo um filme",
-   "text": "Ao discutir com seu colega de casa de um ano a decisão do protagonista de um filme, você primeiro avalia se o método dele resolveria o problema."
+   "tag": "Amigo decidindo",
+   "text": "Um amigo próximo está em dúvida se troca de emprego para um de salário um pouco menor, mas perto de casa. Você quer calcular junto com ele quanto ele ganharia a menos por mês."
   },
   "eg060": {
    "tag": "Onde a sintonia falha",
    "text": "Seu parceiro de seis meses diz que ultimamente a vida sexual de vocês não está muito sintonizada e quer conversar. Você quer primeiro descobrir, em comparação com antes, exatamente qual etapa mudou."
   },
   "eg061": {
-   "tag": "Distribuindo papéis",
-   "text": "Numa apresentação do bairro, duas pessoas servem para o mesmo papel. Você primeiro quer entender o que esse papel significa para cada uma."
+   "tag": "Quem vai se apresentar",
+   "text": "No encontro de colegas de turma, duas pessoas conseguem cantar bem a música de abertura. Você prefere dar a chance a quem sempre sonhou em subir ao palco."
   },
   "eg062": {
-   "tag": "Mudando o plano",
-   "text": "Você e um velho amigo têm dois planos de férias igualmente aceitáveis. Você primeiro pensa em qual combina mais com a expectativa de vocês para esse encontro."
+   "tag": "Destino da viagem",
+   "text": "Os dois roteiros custam o mesmo. Viajando com um velho amigo, você prefere ir ao lugar de que vocês falam há anos, mesmo que vejam um ponto turístico a menos."
   },
   "eg063": {
-   "tag": "Conselho para mudar de emprego",
-   "text": "Um amigo de três anos quer mudar de emprego e pergunta o que você acha. Você primeiro pergunta do que ele mais sentiria falta no emprego atual."
+   "tag": "Mudando de emprego",
+   "text": "Um amigo de três anos quer pedir demissão e pergunta se vale a pena. Você pergunta primeiro: “Se você for mesmo embora, do que vai sentir mais falta?”"
   },
   "eg064": {
-   "tag": "Escolhendo um emprego",
-   "text": "Um amigo próximo de três anos recebeu duas ofertas de emprego com condições equivalentes e pede sua opinião. Você primeiro pergunta em qual ele se sente mais valorizado."
+   "tag": "Escolha de trabalho",
+   "text": "Um amigo próximo tem dois empregos para escolher: um paga um pouco mais, no outro ele se dá melhor com os colegas. Você recomenda mais o segundo."
   },
   "eg065": {
-   "tag": "Companheiro derrotado",
-   "text": "Um companheiro de equipe de seis meses perdeu uma partida e quer conversar sobre os sentimentos e também revisar o jogo. Você primeiro pergunta qual momento foi o mais difícil para ele."
+   "tag": "Plano frustrado",
+   "text": "O show que um velho amigo esperava há muito tempo foi cancelado, e ele te procura para desabafar e também para combinar para onde ir no fim de semana. Você prefere ouvir primeiro ele falar dessa decepção, e depois pensar juntos em outro programa."
   },
   "eg066": {
-   "tag": "Trocando a data",
-   "text": "Dois antigos colegas querem mudar o encontro para outro dia. Com as duas datas viáveis, você valoriza mais para quem aquele dia tem um significado especial."
+   "tag": "Mudando o aniversário",
+   "text": "É aniversário de um velho amigo: no dia só dá para se ver por uma hora, no fim de semana há o dia todo. Você acha mais significativo comemorar juntos no dia mesmo."
   },
   "eg067": {
-   "tag": "Falando de uma briga",
-   "text": "Um velho amigo de dez anos discutiu com alguém e pede que você ajude a julgar quem tem razão. Você primeiro pensa no que cada lado sentiu na hora."
+   "tag": "Restaurante antigo mudando de lugar",
+   "text": "A casa de macarrão na porta de casa vai se mudar, e tanto o nome antigo quanto o novo são fáceis de lembrar. Você espera que mantenham o nome antigo, porque os vizinhos já estão acostumados a chamá-la assim."
   },
   "eg068": {
-   "tag": "Despesas compartilhadas",
-   "text": "Ao discutir com seu colega de casa de um ano como dividir as despesas, você primeiro ouve qual jeito cada um acha mais fácil de aceitar."
+   "tag": "Dividindo os quartos",
+   "text": "Na divisão dos quartos da casa compartilhada, um deles pega sol da manhã, e todo mundo paga o mesmo aluguel. Você prefere ouvir primeiro por que cada um gosta daquele quarto, e só depois decidir para quem fica."
   },
   "eg069": {
-   "tag": "Despedida",
-   "text": "Um colega de três anos vai se mudar para outra cidade. Ao discutir como se despedir, você primeiro considera como expressar o carinho de todos."
+   "tag": "Presente de despedida",
+   "text": "Um colega com quem você trabalhou por três anos vai embora. Você prefere dar um caderno de recados escritos à mão por toda a equipe, mesmo que um vale-presente seja mais prático."
   },
   "eg070": {
-   "tag": "Recomendando um curso",
-   "text": "Um velho amigo está indeciso entre dois cursos. Ao dar seu conselho, você primeiro pergunta qual curso está mais perto da pessoa que ele quer se tornar."
+   "tag": "Escolhendo um curso",
+   "text": "Um amigo próximo quer aprender a desenhar há anos, mas outro curso ajuda mais a arrumar emprego. Você o incentiva a aprender primeiro o que ele sempre gostou."
   },
   "eg071": {
-   "tag": "Falando de uma história",
-   "text": "Ao discutir com um colega próximo as escolhas de uma história, você primeiro pensa em como essa decisão afeta os sentimentos entre os personagens."
+   "tag": "Foto antiga",
+   "text": "Um antigo colega de turma está escolhendo a foto do grupo do encontro, e as duas estão nítidas. Você escolhe aquela em que todo mundo está rindo mais feliz, mesmo que as pessoas não estejam tão alinhadas."
   },
   "eg072": {
    "tag": "Desejo desencontrado",
@@ -2112,8 +2124,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Planejando começar a correr, você gosta de treinar toda semana em alguns horários definidos antes."
   },
   "eg082": {
-   "tag": "Plano de longo prazo",
-   "text": "Se preparando para terminar um álbum de fotos em três meses, você quer primeiro definir as datas de término de cada etapa."
+   "tag": "Fazendo um álbum",
+   "text": "Você pretende terminar um álbum de viagem até o fim do mês. Você gosta de definir antes em que dia escolhe as fotos e em que dia monta o layout."
   },
   "eg083": {
    "tag": "Saída pela manhã",
@@ -2176,44 +2188,44 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois de escolher uma garrafa e confirmar que atende às suas necessidades, você topa encerrar a comparação."
   },
   "eg098": {
-   "tag": "Conversa que acabou de terminar",
-   "text": "Depois de explicar suas ideias a um colega comum, você confia no que acabou de dizer."
+   "tag": "Dando uma sugestão",
+   "text": "Um colega comum pergunta onde almoçar. Depois de ouvir sua recomendação, ele escolhe outro lugar. Você continua achando que recomendou bem."
   },
   "eg099": {
-   "tag": "Dando um conselho",
-   "text": "Um velho amigo pergunta qual de dois planos de fim de semana é melhor. Depois de dar seu conselho, você continua tranquilo com seu julgamento."
+   "tag": "Guiando o caminho",
+   "text": "Saindo com dois velhos amigos, você fica responsável por guiar o caminho. Um deles diz que outro caminho também chega lá, e você continua confiando no seu julgamento."
   },
   "eg100": {
-   "tag": "Organizando coisinhas",
-   "text": "Duas caixas organizadoras comportam tudo. Depois de medir e escolher uma, você sente que pode usá-la diretamente."
+   "tag": "Corte novo",
+   "text": "Você acabou de cortar o cabelo e está bem satisfeito. Um colega conhecido diz que está mais acostumado com seu visual de antes, e você continua gostando do corte novo."
   },
   "eg101": {
-   "tag": "Tema definido",
-   "text": "Depois de escolher o tema da festa de aniversário, você prefere seguir preparando conforme essa ideia."
+   "tag": "Festa de aniversário",
+   "text": "Do bolo de aniversário que você encomendou para si, alguém acha doce demais. Você continua achando que escolheu bem."
   },
   "eg102": {
    "tag": "Escolha feita",
    "text": "Depois de escolher seu jantar, mesmo que o amigo à mesma mesa peça outra coisa, você fica satisfeito com a escolha que acabou de fazer."
   },
   "eg103": {
-   "tag": "Mensagem enviada",
-   "text": "Depois de mandar um convite do dia a dia ao colega de casa de seis meses, você consegue passar para outra coisa."
+   "tag": "Convidando o colega de quarto",
+   "text": "Você mandou mensagem convidando o colega com quem mora há seis meses para comer hot pot; ele visualizou e ainda não respondeu. Você continua achando que o jeito de perguntar foi natural."
   },
   "eg104": {
-   "tag": "Nova tentativa",
-   "text": "Duas turmas de natação têm condições parecidas e, depois de escolher conforme o ponto que você valoriza, você consegue se inscrever tranquilo."
+   "tag": "Aprendendo a nadar",
+   "text": "Você se inscreveu numa aula de natação de fim de semana, e um amigo próximo diz que nas noites de semana tem menos gente. Você continua achando que o fim de semana combina com você."
   },
   "eg105": {
    "tag": "Olhando para trás",
    "text": "Ao lembrar do presente de aniversário que escolheu ontem para a família, você continua confiando no seu julgamento da época."
   },
   "eg106": {
-   "tag": "Tomando uma decisão",
-   "text": "Você escolheu um abajur para o quarto e, sem nenhuma informação nova, tende a manter a escolha que acabou de fazer."
+   "tag": "Comprando uma luminária",
+   "text": "Você gostou de uma luminária de mesa, e o vendedor recomendou outro modelo do mesmo preço. Você continua confiando no seu julgamento."
   },
   "eg107": {
-   "tag": "Expressando uma preferência",
-   "text": "Você conta pela primeira vez sua fantasia sexual ao parceiro de seis meses e ele diz que ficou bem surpreso. Você continua achando que o que acabou de dizer foi muito adequado."
+   "tag": "Contando uma fantasia",
+   "text": "Pela primeira vez, você conta uma fantasia sexual ao parceiro com quem está há seis meses, e ele diz que não gosta desse tipo de brincadeira. Você continua achando adequado ter falado do que gosta."
   },
   "eg108": {
    "tag": "Fim de uma noite casual",
@@ -2224,20 +2236,20 @@ window.MBTI_I18N['pt'] = {
    "text": "Você escolheu uma foto de perfil e já a usa há meio dia. Você quer voltar à outra para comparar mais uma vez."
   },
   "eg110": {
-   "tag": "Ouvindo uma opinião",
-   "text": "Um vizinho de um ano comenta de passagem que outro modelo também é bom. Você reavalia a escolha que acabou de fazer."
+   "tag": "Comprando sapatos",
+   "text": "Você está bem satisfeito com os sapatos novos. Um velho amigo diz que o outro par é mais bonito, e você começa a duvidar se escolheu errado."
   },
   "eg111": {
    "tag": "Depois da reserva",
    "text": "Você marcou o horário do corte de cabelo e não tem nada naquele dia. Mesmo assim, você quer ver se outro horário seria melhor."
   },
   "eg112": {
-   "tag": "Fim da atividade",
-   "text": "O jantar em família correu muito bem e, depois que termina, você repensa se algumas decisões da época tinham outras opções."
+   "tag": "Depois do jantar",
+   "text": "O jantar que você organizou terminou, e os amigos dizem que se divertiram muito. Você continua pensando se não deixou alguém de lado agora há pouco."
   },
   "eg113": {
-   "tag": "Pequena decisão",
-   "text": "Dois tipos de chá têm o mesmo preço. Depois de escolher um, você quer relembrar o gosto do outro para ficar tranquilo."
+   "tag": "Servindo chá",
+   "text": "Um velho amigo tomou só um gole do chá que você preparou e já largou a xícara. Você fica pensando se não fez o chá forte demais."
   },
   "eg114": {
    "tag": "Depois de ver as instruções",
@@ -2248,20 +2260,20 @@ window.MBTI_I18N['pt'] = {
    "text": "Você compartilhou sua opinião num clube de leitura e todos entenderam. Ao chegar em casa, você repensa o que acabou de dizer."
   },
   "eg116": {
-   "tag": "Nome escolhido",
-   "text": "Depois de dar um nome à sua plantinha, você repete em voz alta alguns nomes alternativos."
+   "tag": "Conversando no grupo",
+   "text": "Você fez uma piada no grupo dos antigos colegas de turma e ninguém respondeu. Você volta a remoer se o que mandou foi adequado."
   },
   "eg117": {
-   "tag": "Depois de organizar",
-   "text": "O horário da visita de amanhã já está definido. Mesmo sem nenhuma novidade, você continua pensando se outro arranjo seria melhor."
+   "tag": "Hora de sair",
+   "text": "Você combinou com um amigo próximo de sair amanhã às oito da manhã, e o tempo é suficiente. Antes de dormir, você continua pensando se não seria melhor sair mais cedo."
   },
   "eg118": {
    "tag": "Repassando um conselho",
    "text": "Você recomendou um livro a um amigo próximo e, ao chegar em casa, pensa se outro volume combinaria mais com ele."
   },
   "eg119": {
-   "tag": "Pausa na cama",
-   "text": "Na cama com seu ficante fixo, ele de repente fica em silêncio por alguns segundos. Depois você ouve que ele só estava distraído, mas mesmo assim quer confirmar mais uma vez como ele se sentiu na hora."
+   "tag": "Relembrando depois",
+   "text": "Seu ficante fixo disse que uma posição da última vez foi desconfortável, e vocês já combinaram de trocar na próxima. Dias depois, você continua pensando no que não fez bem naquela hora."
   },
   "eg120": {
    "tag": "Virando e dormindo",
@@ -2272,8 +2284,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Seu colega de casa de dois anos foi para outra cidade por uma semana. Ao conversar, você diz diretamente que sente um pouco de saudade dele."
   },
   "eg122": {
-   "tag": "Comendo juntos",
-   "text": "Um vizinho próximo fez uma comida deliciosa para você e você gosta de dizer pessoalmente a felicidade de se sentir lembrado."
+   "tag": "Vizinho convidando para comer",
+   "text": "Um vizinho próximo fez especialmente um prato da sua terra natal de que você gosta. Ao agradecer, você diz direto o quanto ficou tocado."
   },
   "eg123": {
    "tag": "Expressando a dor da despedida",
@@ -2288,8 +2300,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao ver uma foto ótima tirada pelo vizinho que acabou de conhecer, você expressa sua admiração num tom empolgado."
   },
   "eg126": {
-   "tag": "Jeito de consolar",
-   "text": "Um amigo próximo de cinco anos só quer ouvir algumas palavras de consolo. Você prefere dizer diretamente: “Ouvir isso também me dói por você”."
+   "tag": "Reencontro com um amigo próximo",
+   "text": "Um amigo próximo de cinco anos voltou de outra cidade, e você estava com muita saudade. Ao se encontrarem, você diz direto o quanto sentiu falta dele nesse tempo."
   },
   "eg127": {
    "tag": "Respondendo a um cumprimento",
@@ -2316,40 +2328,40 @@ window.MBTI_I18N['pt'] = {
    "text": "O cara do seu primeiro encontro casual manda mensagem no dia seguinte dizendo que a noite passada teve mais sintonia do que ele imaginava. Você sente o mesmo e quer dizer abertamente: “Quero te ver de novo”."
   },
   "eg133": {
-   "tag": "Despedida",
-   "text": "Ao acompanhar um amigo de cinco anos até o carro, você gosta de expressar a dor da despedida com um baixinho “Boa viagem”."
+   "tag": "Amigo indo embora",
+   "text": "Levando um amigo próximo de cinco anos à estação, por dentro você não quer que ele vá, mas na despedida fala de um jeito bem simples."
   },
   "eg134": {
-   "tag": "Aceitando um elogio",
-   "text": "Um colega comum elogia seu novo corte de cabelo. Você costuma responder sorrindo: “Obrigado”."
+   "tag": "Recebendo um elogio",
+   "text": "Um colega comum elogia seu corte novo, dizendo que ficou bonito. Você fica feliz ao ouvir, mas responde num tom bem calmo."
   },
   "eg135": {
    "tag": "Expressando o sentimento",
    "text": "Ao dar um presente de aniversário de namoro/casamento para a família, você prefere escrever uma assinatura curta e deixar o presente transmitir o sentimento."
   },
   "eg136": {
-   "tag": "Torcendo por alguém",
-   "text": "Um companheiro de equipe próximo está prestes a competir e você prefere incentivá-lo com um gesto de aprovação."
+   "tag": "Força antes da competição",
+   "text": "Um companheiro de time próximo vai disputar a final. Ao dar força para ele, você prefere usar um tom de conversa normal."
   },
   "eg137": {
-   "tag": "Boas-vindas",
-   "text": "Um novo membro entrou no grupo de leitura que você frequenta. Você costuma dizer sorrindo: “Bem-vindo”."
+   "tag": "Recebendo um novato",
+   "text": "Chegou um membro novo ao clube de leitura. Você o recebe muito bem, mas ao cumprimentá-lo costuma ser breve."
   },
   "eg138": {
-   "tag": "Encontro combinado",
-   "text": "Um colega comum convida você para jantar e você fica bem feliz em ir. Ao responder, você gosta de dizer simplesmente: “Beleza, até lá”."
+   "tag": "Convite para comer",
+   "text": "Um colega conhecido te convida para jantar depois do trabalho, e você está bem animado. Ao responder, você costuma deixar essa animação mais discreta."
   },
   "eg139": {
-   "tag": "Fim da colaboração",
-   "text": "Você trabalhou muito bem com um colega com quem colaborou pela primeira vez. Na despedida, você diz calmamente: “Foi ótimo trabalhar com você”."
+   "tag": "Colaboração tranquila",
+   "text": "Montando o salão junto com um colega com quem você faz dupla pela primeira vez, a sintonia foi ótima. Por dentro você está muito feliz, mas na despedida fala de um jeito bem simples."
   },
   "eg140": {
    "tag": "Cumprimento comum",
    "text": "Um vizinho próximo voltou depois de alguns dias se recuperando. Você costuma expressar cuidado com um cumprimento curto."
   },
   "eg141": {
-   "tag": "Expressão depois da refeição",
-   "text": "Um velho amigo fez uma comida saborosa para você. Você prefere expressar o quanto gostou com um curto “Estava uma delícia”."
+   "tag": "Amigo cozinhando",
+   "text": "A carne de porco braseada que um velho amigo fez combina muito com seu gosto. Mesmo adorando, você costuma só elogiar com duas frases simples."
   },
   "eg142": {
    "tag": "Mensagem recebida",
@@ -2392,8 +2404,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Num trem de uma hora, ao seu lado está um amigo de dois anos. Conversar o caminho todo faz você descer com mais energia."
   },
   "eq008": {
-   "tag": "Depois do esporte",
-   "text": "Depois de subir uma montanha com amigos próximos, descansar conversando faz você se sentir mais leve."
+   "tag": "Um dia de passeio",
+   "text": "Depois de passear no zoológico, você ainda quer conversar um pouco com os velhos amigos que foram junto; quanto mais conversa, mais animado fica."
   },
   "eq009": {
    "tag": "Repassando o dia",
@@ -2464,8 +2476,8 @@ window.MBTI_I18N['pt'] = {
    "text": "O salão de cabeleireiro que você frequenta trocou a placa e você primeiro tenta adivinhar quais são os próximos planos do dono."
   },
   "eq026": {
-   "tag": "Leitura",
-   "text": "Ao ler um conto, você primeiro repara no que os objetos que se repetem podem simbolizar."
+   "tag": "Assistindo a um filme",
+   "text": "Uma chave velha aparece várias vezes no filme, e você fica imaginando qual a relação dela com o final."
   },
   "eq027": {
    "tag": "Entendendo algo",
@@ -2556,96 +2568,96 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao lembrar do primeiro encontro casual da semana passada com aquele cara do Blued, o que você recorda primeiro é o cheiro que sentiu ao chegar perto dele."
   },
   "eq049": {
-   "tag": "Passeio juntos",
-   "text": "Você e dois amigos que vê com frequência estão escolhendo o trajeto de um passeio e as opiniões divergem. Você tende a combinar primeiro um conjunto de critérios de seleção."
+   "tag": "Um trecho a mais",
+   "text": "Dois velhos amigos escolheram trilhas diferentes para subir a montanha, e as paisagens são boas nas duas. Você sugere escolher a que todo mundo leva menos tempo para percorrer inteira."
   },
   "eq050": {
-   "tag": "Avaliando obras",
-   "text": "Ao votar numa exposição de pintura de fim de semana, você valoriza mais o quanto a obra combina com o tema da vez."
+   "tag": "Votação de fotografia",
+   "text": "O tema do concurso de fotografia é feira noturna. Você gosta das duas fotos e vota naquela em que o tema aparece de cara."
   },
   "eq051": {
-   "tag": "Negociando custos",
-   "text": "Algo que você e um amigo de dois anos usam juntos quebrou. Ao discutir o custo do conserto, você primeiro olha o combinado anterior de divisão."
+   "tag": "Custo do conserto",
+   "text": "A geladeira que você divide com o colega de quarto quebrou, e ninguém foi o culpado. Você defende dividir o custo do conserto na mesma proporção em que cada um contribuiu quando a compraram."
   },
   "eq052": {
-   "tag": "Ajudando a escolher",
-   "text": "Você acompanha seu namorado de um ano a escolher fones de ouvido e ele gosta de dois modelos. Você primeiro o leva a comparar o custo de uso de cada um."
+   "tag": "Comprando um veículo",
+   "text": "Seu namorado está escolhendo uma bicicleta e gosta das duas. Você sugere que ele inclua na conta também quanto vai gastar com consertos no futuro."
   },
   "eq053": {
-   "tag": "Opinião diferente",
-   "text": "Um amigo com quem você corre sempre discorda da sua sugestão. Você primeiro pergunta em que fatos ele se baseou para chegar à conclusão."
+   "tag": "Na fila",
+   "text": "Só restou um horário livre na sala de atividades do condomínio. Dois conhecidos querem usar, e você apoia que quem se inscreveu primeiro use primeiro."
   },
   "eq054": {
-   "tag": "Assistindo a uma competição",
-   "text": "Você foi convidado para dar notas numa competição de culinária entre amigos e primeiro distribui os pontos de cada critério."
+   "tag": "Dando notas aos participantes",
+   "text": "Dando notas num concurso de dança, alguém errou e depois se recuperou muito bem. Você continua querendo pontuar pelo critério de desconto definido antes da competição."
   },
   "eq055": {
-   "tag": "Organizando a ordem",
-   "text": "Ao distribuir vagas limitadas num encontro de parceiros de esporte de fim de semana, você tende a organizar pela ordem de inscrição divulgada antes."
+   "tag": "Dividindo o jantar",
+   "text": "No jantar, duas pessoas não tomaram bebida nenhuma. Você acha que essa parte deve ser calculada separada, dividida só entre quem bebeu."
   },
   "eq056": {
-   "tag": "Escolhendo onde ficar",
-   "text": "Ao recomendar um hotel para um velho amigo que vem visitar, os dois têm avaliações parecidas. Você primeiro compara a distância até cada lugar."
+   "tag": "Escolhendo o hotel",
+   "text": "Você trouxe um antigo colega de turma para passear, e qualquer lugar serve para ficar. Você prioriza o hotel com menos trocas de transporte para os lugares que vão visitar nesses dias."
   },
   "eq057": {
-   "tag": "Falando de uma experiência",
-   "text": "Um cara com quem você se exercita há um ano volta depois de se perder de bicicleta e quer conversar e também ouvir opiniões. Sua primeira frase tende a perguntar a partir de qual esquina ele começou a se desviar."
+   "tag": "Perdeu alguma coisa",
+   "text": "Um amigo próximo de cinco anos perdeu a mala e quer desabafar e também ouvir ideias. Você prefere conversar primeiro sobre onde procurar, e depois falar do humor dele."
   },
   "eq058": {
-   "tag": "Escolhendo um ajudante",
-   "text": "Dois antigos colegas, igualmente livres, querem ajudar você a organizar um evento. Você tende a ver primeiro quem já fez algo mais parecido."
+   "tag": "Escolhendo a pessoa",
+   "text": "Dois conhecidos querem fotografar sua formatura. Você olha primeiro as fotos que os dois já tiraram antes, e só então escolhe um."
   },
   "eq059": {
-   "tag": "Discutindo um filme",
-   "text": "Ao discutir com seu namorado de seis meses a decisão do protagonista de um filme, você primeiro avalia se o método dele resolveria o problema."
+   "tag": "Amigo decidindo",
+   "text": "Um amigo próximo está em dúvida se troca de emprego para um de salário um pouco menor, mas com um dia a mais de folga. Você quer calcular junto com ele quanto ele ganharia a menos por mês."
   },
   "eq060": {
    "tag": "Entendimentos diferentes",
    "text": "Um ficante com quem você já ficou duas vezes diz que vocês entendem “mais devagar” de jeitos diferentes. Você quer primeiro conversar comparando com a situação concreta da última vez."
   },
   "eq061": {
-   "tag": "Distribuindo papéis",
-   "text": "Numa pecinha escrita por amigos, duas pessoas servem para o mesmo papel. Você primeiro quer entender o que esse papel significa para cada uma."
+   "tag": "Quem vai se apresentar",
+   "text": "Numa apresentação do bairro, duas pessoas conseguem cantar bem a música de abertura. Você prefere dar a chance a quem sempre sonhou em subir ao palco."
   },
   "eq062": {
-   "tag": "Mudando o plano",
-   "text": "Você e seu namorado de três anos têm dois planos de férias igualmente aceitáveis. Você primeiro pensa em qual combina mais com a expectativa de vocês para esse encontro."
+   "tag": "Destino da viagem",
+   "text": "Os dois roteiros custam o mesmo. Viajando com seu namorado, você prefere ir ao lugar de que vocês falam há anos, mesmo que vejam um ponto turístico a menos."
   },
   "eq063": {
-   "tag": "Ouvindo um conselho",
-   "text": "Um velho amigo com quem você viaja sempre não aprova muito sua proposta. Você primeiro pergunta o que nesse plano deixa ele desconfortável."
+   "tag": "Mudando de emprego",
+   "text": "Seu namorado de um ano quer pedir demissão e pergunta se vale a pena. Você pergunta primeiro: “Se você for mesmo embora, do que vai sentir mais falta?”"
   },
   "eq064": {
-   "tag": "Escolhendo um emprego",
-   "text": "Um cara que você conhece há dois anos recebeu duas ofertas de emprego com condições equivalentes e pede sua opinião. Você primeiro pergunta em qual ele se sente mais valorizado."
+   "tag": "Escolha de trabalho",
+   "text": "Um amigo próximo tem dois empregos para escolher: um paga um pouco mais, no outro ele se sente mais à vontade com os colegas. Você recomenda mais o segundo."
   },
   "eq065": {
-   "tag": "Companheiro derrotado",
-   "text": "Um amigo com quem você treina há um ano perdeu uma partida e quer conversar sobre os sentimentos e também revisar o jogo. Você primeiro pergunta qual momento foi o mais difícil para ele."
+   "tag": "Plano frustrado",
+   "text": "O jogo que um velho amigo esperava há muito tempo foi cancelado, e ele te procura para desabafar e também para combinar para onde ir no fim de semana. Você prefere ouvir primeiro ele falar dessa decepção, e depois pensar juntos em outro programa."
   },
   "eq066": {
-   "tag": "Trocando a data",
-   "text": "Dois vizinhos próximos querem mudar o encontro para outro dia. Com as duas datas viáveis, você valoriza mais para quem aquele dia tem um significado especial."
+   "tag": "Mudando o aniversário",
+   "text": "É aniversário do seu namorado: no dia só dá para se ver por uma hora, no fim de semana há o dia todo. Você acha mais significativo comemorar juntos no dia mesmo."
   },
   "eq067": {
-   "tag": "Falando de uma briga",
-   "text": "Seu namorado de um ano discutiu com alguém e pede que você ajude a julgar quem tem razão. Você primeiro pensa no que cada lado sentiu na hora."
+   "tag": "Restaurante antigo mudando de lugar",
+   "text": "A lojinha ao lado da sua antiga escola vai se mudar, e tanto o nome antigo quanto o novo são fáceis de lembrar. Você espera que mantenham o nome antigo, porque os vizinhos já estão acostumados a chamá-la assim."
   },
   "eq068": {
-   "tag": "Despesas compartilhadas",
-   "text": "Ao discutir como dividir as despesas com um velho amigo com quem já viajou muitas vezes, você primeiro ouve qual jeito cada um acha mais fácil de aceitar."
+   "tag": "Dividindo os quartos",
+   "text": "Na divisão dos quartos da casa compartilhada, um deles tem varanda, e todo mundo paga o mesmo aluguel. Você prefere ouvir primeiro por que cada um gosta daquele quarto, e só depois decidir para quem fica."
   },
   "eq069": {
-   "tag": "Despedida",
-   "text": "Um vizinho de muitos anos vai se mudar para outra cidade. Ao discutir como se despedir, você primeiro considera como expressar o carinho de todos."
+   "tag": "Presente de despedida",
+   "text": "Um colega com quem você trabalhou por três anos vai embora. Você prefere dar uma foto do grupo assinada por todo mundo, mesmo que um vale-presente seja mais prático."
   },
   "eq070": {
-   "tag": "Recomendando um curso",
-   "text": "Seu namorado de seis meses está indeciso entre dois cursos. Ao dar seu conselho, você primeiro pergunta qual curso está mais perto da pessoa que ele quer se tornar."
+   "tag": "Escolhendo um curso",
+   "text": "Um amigo próximo quer aprender violão há anos, mas outro curso ajuda mais a arrumar emprego. Você o incentiva a aprender primeiro o que ele sempre gostou."
   },
   "eq071": {
-   "tag": "Falando de uma história",
-   "text": "Ao discutir com um amigo de um ano as escolhas de uma história, você primeiro pensa em como essa decisão afeta os sentimentos entre os personagens."
+   "tag": "Foto antiga",
+   "text": "Um antigo colega de turma está escolhendo a foto do grupo do encontro, e as duas estão nítidas. Você escolhe aquela que mais tem o clima da época, mesmo que as pessoas não estejam tão alinhadas."
   },
   "eq072": {
    "tag": "Ele quer que você fique",
@@ -2688,8 +2700,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Amanhã à noite você tem um tempo livre inteiro e gosta de decidir já hoje que livro vai ler então."
   },
   "eq082": {
-   "tag": "Hábito fixo",
-   "text": "Planejando começar a treinar caligrafia, você gosta de praticar toda semana em alguns horários definidos antes."
+   "tag": "Fazendo um álbum",
+   "text": "Você pretende terminar um álbum de formatura até o fim do mês. Você gosta de definir antes em que dia escolhe as fotos e em que dia monta o layout."
   },
   "eq083": {
    "tag": "Plano de longo prazo",
@@ -2752,44 +2764,44 @@ window.MBTI_I18N['pt'] = {
    "text": "Você já combinou o horário de encontro com um amigo com quem viaja sempre e serve para os dois; você sente que pode deixar esse assunto de lado por enquanto."
   },
   "eq098": {
-   "tag": "Fazendo o pedido",
-   "text": "Depois de escolher uma mochila e confirmar que atende às suas necessidades, você topa encerrar a comparação."
+   "tag": "Dando uma sugestão",
+   "text": "Um colega comum pergunta onde almoçar. Depois de ouvir sua recomendação, ele escolhe outro lugar. Você continua achando a sugestão que acabou de dar bem adequada."
   },
   "eq099": {
-   "tag": "Conversa que acabou de terminar",
-   "text": "Depois de explicar suas ideias a um parceiro de esporte que acabou de conhecer, você confia no que acabou de dizer."
+   "tag": "Guiando o caminho",
+   "text": "Saindo com dois velhos amigos, você fica responsável por guiar o caminho. Um deles diz que outro caminho também chega lá, e você continua confiante no trajeto que escolheu."
   },
   "eq100": {
-   "tag": "Dando um conselho",
-   "text": "Um cara que você conhece há um ano pergunta qual de dois planos de fim de semana é melhor. Depois de dar seu conselho, você continua tranquilo com seu julgamento."
+   "tag": "Corte novo",
+   "text": "Você acabou de cortar o cabelo e está bem satisfeito. Um colega conhecido diz que está mais acostumado com seu visual de antes, e você continua achando que desta vez ficou bonito."
   },
   "eq101": {
-   "tag": "Organizando coisinhas",
-   "text": "Duas estantezinhas comportam tudo. Depois de medir e escolher uma, você sente que pode usá-la diretamente."
+   "tag": "Festa de aniversário",
+   "text": "Do bolo de aniversário que você encomendou para si, alguém acha que tem chantilly demais. Você continua achando que escolheu bem."
   },
   "eq102": {
    "tag": "Tema definido",
    "text": "Depois de escolher o tema do passeio de fim de semana, você prefere seguir preparando conforme essa ideia."
   },
   "eq103": {
-   "tag": "Escolha feita",
-   "text": "Depois de escolher sua sobremesa, mesmo que o amigo à mesma mesa peça outra, você fica satisfeito com a escolha que acabou de fazer."
+   "tag": "Convidando o colega de quarto",
+   "text": "Você mandou mensagem convidando o colega com quem mora há seis meses para ver um filme; ele visualizou e ainda não respondeu. Você continua achando que o jeito de perguntar foi natural."
   },
   "eq104": {
-   "tag": "Mensagem enviada",
-   "text": "Depois de mandar um convite do dia a dia a um amigo com quem se exercita há seis meses, você consegue passar para outra coisa."
+   "tag": "Aprendendo a nadar",
+   "text": "Você se inscreveu numa aula de natação de fim de semana, e um amigo próximo diz que nas noites de semana tem menos gente. Você continua confiante no horário que escolheu."
   },
   "eq105": {
    "tag": "Nova tentativa",
    "text": "Duas turmas de dança têm condições parecidas e, depois de escolher conforme o ponto que você valoriza, você consegue se inscrever tranquilo."
   },
   "eq106": {
-   "tag": "Olhando para trás",
-   "text": "Ao lembrar do presente de aniversário que escolheu ontem para seu namorado, você continua confiando no seu julgamento da época."
+   "tag": "Comprando uma luminária",
+   "text": "Você gostou de uma luminária de mesa, e o vendedor recomendou outro modelo do mesmo preço. Você continua achando o modelo original mais adequado para você."
   },
   "eq107": {
-   "tag": "Vendo o corpo real",
-   "text": "Na primeira vez que você vai para a cama com um cara com quem conversava há meio mês no Blued, ele diz que você pessoalmente é mais forte do que nas fotos. Você continua achando que as fotos que escolheu parecem muito com você."
+   "tag": "Avaliação depois do encontro",
+   "text": "Na primeira vez que você transa com um cara com quem conversou por meio mês no Blued, ele diz: “Pessoalmente você não é tão bonito quanto na foto.” Depois de ouvir isso, sua visão da própria aparência continua a mesma de antes."
   },
   "eq108": {
    "tag": "Uma vez só está bom",
@@ -2800,20 +2812,20 @@ window.MBTI_I18N['pt'] = {
    "text": "Planejando ir ao zoológico, depois de escolher um trajeto adequado, você ainda quer rever os outros trajetos."
   },
   "eq110": {
-   "tag": "Fechando",
-   "text": "Você escolheu uma foto de papel de parede e já a usa há meio dia. Você quer voltar à outra para comparar mais uma vez."
+   "tag": "Comprando sapatos",
+   "text": "Você está bem satisfeito com os sapatos novos. Um velho amigo diz que o outro par é mais bonito, e você volta a remoer se não deveria trocar."
   },
   "eq111": {
    "tag": "Ouvindo uma opinião",
    "text": "Um velho amigo que você vê com frequência comenta de passagem que outro modelo também é bom. Você reavalia a escolha que acabou de fazer."
   },
   "eq112": {
-   "tag": "Depois da reserva",
-   "text": "Você marcou o horário de uma aula experimental e não tem nada naquele dia. Mesmo assim, você quer ver se outro horário seria melhor."
+   "tag": "Depois do jantar",
+   "text": "O jantar que você organizou terminou, e os amigos dizem que se divertiram muito. Você continua pensando se alguém não aproveitou ao máximo."
   },
   "eq113": {
-   "tag": "Fim da atividade",
-   "text": "A festa entre amigos correu muito bem e, depois que termina, você repensa se algumas decisões da época tinham outras opções."
+   "tag": "Servindo chá",
+   "text": "Um velho amigo tomou só um gole do chá que você preparou e já largou a xícara. Você fica pensando se o chá que escolheu não combina com o gosto dele."
   },
   "eq114": {
    "tag": "Pequena decisão",
@@ -2824,12 +2836,12 @@ window.MBTI_I18N['pt'] = {
    "text": "A mala de viagem já foi escolhida e o tamanho confirmado. Mesmo assim, você quer rever os pontos fortes de cada modelo."
   },
   "eq116": {
-   "tag": "Expressando uma opinião",
-   "text": "Você compartilhou sua opinião numa aula de hobby e todos entenderam. Ao chegar em casa, você repensa o que acabou de dizer."
+   "tag": "Conversando no grupo",
+   "text": "Você mandou uma figurinha no grupo dos antigos colegas de turma e ninguém respondeu. Você volta a remoer se o que mandou foi adequado."
   },
   "eq117": {
-   "tag": "Nome escolhido",
-   "text": "Depois de dar um nome à sua peça de artesanato, você repete em voz alta alguns nomes alternativos."
+   "tag": "Hora de sair",
+   "text": "Você combinou com um amigo próximo de sair amanhã às nove da manhã, e o tempo é suficiente. Antes de dormir, você continua pensando se não seria melhor sair mais cedo."
   },
   "eq118": {
    "tag": "Depois de organizar",
@@ -2840,16 +2852,16 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois de transar, seu ficante fixo fica em silêncio de repente e diz que só está cansado. Por dentro, você continua pensando se houve algo agora há pouco que não o deixou totalmente satisfeito."
   },
   "eq120": {
-   "tag": "Só um emoji",
-   "text": "Depois do primeiro encontro casual, você diz “Até a próxima” e ele responde só com um emoji sorrindo. Você fica relendo a conversa de lá para cá, tentando entender se ele ainda quer ficar de novo."
+   "tag": "Próximo encontro",
+   "text": "Depois da primeira ficada, você pergunta ao cara se vão se ver de novo, e ele diz que quer. Ao chegar em casa, você continua remoendo se não perguntou cedo demais."
   },
   "eq121": {
    "tag": "Recebendo um presente",
    "text": "Um amigo de um ano te deu um presente que combina muito com você. Ao agradecer, você fala com entusiasmo o quanto gostou."
   },
   "eq122": {
-   "tag": "Expressando saudade",
-   "text": "Seu namorado de três anos foi para outra cidade por uma semana. Ao conversar, você diz diretamente que sente um pouco de saudade dele."
+   "tag": "Vizinho convidando para comer",
+   "text": "Um vizinho próximo fez especialmente um doce de que você gosta. Ao agradecer, você diz direto o quanto ficou tocado."
   },
   "eq123": {
    "tag": "Comendo juntos",
@@ -2864,8 +2876,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega de turma de seis meses agradece sua ajuda e você gosta de dizer a ele que também ficou feliz por poder ajudar."
   },
   "eq126": {
-   "tag": "Expressando admiração",
-   "text": "Ao ver uma foto ótima tirada por um amigo com quem você se exercita sempre, você expressa sua admiração num tom empolgado."
+   "tag": "Reencontro com um amigo próximo",
+   "text": "Um amigo próximo de cinco anos voltou de outra cidade, e você estava com muita saudade. Ao se encontrarem, você gosta de dizer a saudade abertamente, sem rodeios."
   },
   "eq127": {
    "tag": "Jeito de consolar",
@@ -2892,40 +2904,40 @@ window.MBTI_I18N['pt'] = {
    "text": "Você acorda na casa do seu ficante fixo e, ao lembrar de um detalhe de como ele cuidou de você ontem à noite, topa dizer pessoalmente a ele o quanto aquilo te tocou."
   },
   "eq133": {
-   "tag": "Jeito de comemorar",
-   "text": "Seu namorado de dois anos alcançou um pequeno objetivo. Você quer deixar para ele um bilhetinho curto de parabéns."
+   "tag": "Amigo indo embora",
+   "text": "Levando um amigo próximo de cinco anos ao aeroporto, por dentro você não quer que ele vá, mas na despedida fala de um jeito bem simples."
   },
   "eq134": {
-   "tag": "Despedida",
-   "text": "Ao acompanhar um antigo colega que não via há muito tempo até o carro, você gosta de expressar a dor da despedida com um baixinho “Boa viagem”."
+   "tag": "Recebendo um elogio",
+   "text": "Um colega comum elogia seus óculos novos, dizendo que ficaram bonitos. Você fica feliz ao ouvir, mas responde num tom bem calmo."
   },
   "eq135": {
    "tag": "Aceitando um elogio",
    "text": "Um parceiro de esporte que você conhece há seis meses elogia seu novo corte de cabelo. Você costuma responder sorrindo: “Obrigado”."
   },
   "eq136": {
-   "tag": "Expressando o sentimento",
-   "text": "Ao dar um presente de aniversário de namoro para seu namorado de um ano, você prefere escrever uma assinatura curta e deixar o presente transmitir o sentimento."
+   "tag": "Força antes da competição",
+   "text": "Um companheiro de time próximo vai disputar a primeira partida. Ao dar força para ele, você prefere usar um tom de conversa normal."
   },
   "eq137": {
-   "tag": "Torcendo por alguém",
-   "text": "Um colega de turma de seis meses está prestes a competir e você prefere incentivá-lo com um gesto de aprovação."
+   "tag": "Recebendo um novato",
+   "text": "Chegou um membro novo ao time de badminton. Você o recebe muito bem, mas ao cumprimentá-lo costuma ser breve."
   },
   "eq138": {
-   "tag": "Boas-vindas",
-   "text": "Um novo membro entrou no grupo de corrida que você frequenta. Você costuma dizer sorrindo: “Bem-vindo”."
+   "tag": "Convite para comer",
+   "text": "Um colega conhecido te convida para tomar um café depois do trabalho, e você está bem animado. Ao responder, você costuma deixar essa animação mais discreta."
   },
   "eq139": {
-   "tag": "Encontro combinado",
-   "text": "Um amigo com quem você acabou de ficar próximo convida você para jantar e você fica bem feliz em ir. Ao responder, você gosta de dizer simplesmente: “Beleza, até lá”."
+   "tag": "Colaboração tranquila",
+   "text": "Recebendo os convidados junto com um colega com quem você faz dupla pela primeira vez, a sintonia foi ótima. Por dentro você está muito feliz, mas na despedida fala de um jeito bem simples."
   },
   "eq140": {
    "tag": "Fim da colaboração",
    "text": "Você trabalhou muito bem com um colega que conhece há seis meses. Na despedida, você diz calmamente: “Foi ótimo trabalhar com você”."
   },
   "eq141": {
-   "tag": "Cumprimento comum",
-   "text": "Um amigo com quem você se exercita voltou depois de alguns dias se recuperando. Você costuma expressar cuidado com um cumprimento curto."
+   "tag": "Amigo cozinhando",
+   "text": "O macarrão que um velho amigo fez combina muito com seu gosto. Mesmo adorando, você costuma só elogiar com duas frases simples."
   },
   "eq142": {
    "tag": "Expressão depois da refeição",
@@ -3084,196 +3096,196 @@ window.MBTI_I18N['pt'] = {
    "text": "Seu namorado leva você pela primeira vez para conhecer o grupo de amigos próximos dele do meio. Você costuma apertar a mão dele debaixo da mesa para ele saber que você está muito feliz."
   },
   "occ-tech-ei-p1": {
-   "tag": "Fim da atividade",
-   "text": "Depois de organizar uma demonstração de um novo recurso com dois colegas próximos, você quer recarregar as energias conversando um pouco juntos."
+   "tag": "Antes de sair do trabalho",
+   "text": "Você e dois colegas conhecidos passaram meio dia procurando e finalmente descobriram por que a página não abria. Você quer conversar um pouco juntos para relaxar."
   },
   "occ-tech-ei-p2": {
-   "tag": "Buscando inspiração",
-   "text": "Ao gravar um vídeo de demonstração, você tem ideias mais facilmente conversando de lá para cá com dois colegas da mesma equipe."
+   "tag": "Pensando num nome",
+   "text": "É preciso dar um nome ao novo aplicativo de controle de gastos. Conversando com os colegas, um falando e outro completando, você tem boas ideias com mais facilidade."
   },
   "occ-tech-ei-p3": {
-   "tag": "Hora do descanso",
-   "text": "No intervalo de dez minutos do treinamento de novatos, você sente que conversar algumas frases com quem acabou de conhecer ao seu lado relaxa mais você."
+   "tag": "Pausa breve",
+   "text": "Você fez uma hora de reunião por vídeo e agora tem dez minutos de pausa. Você gosta de conversar com o colega conhecido ao lado sobre coisas fora do trabalho."
   },
   "occ-tech-ei-p4": {
-   "tag": "Trocando opiniões",
-   "text": "Depois de ver a apresentação de um recurso, você gosta de organizar suas opiniões conversando com alguns colegas com quem trabalha."
+   "tag": "Discutindo o uso",
+   "text": "Um colega pergunta quantos botões é adequado colocar na página inicial. Você gosta de pensar na resposta enquanto conversa com ele."
   },
   "occ-tech-ei-m1": {
-   "tag": "Intervalo da atividade",
-   "text": "Depois de conversar com pessoas a manhã toda num evento de experiência de produto, na pausa do almoço você prefere sair para caminhar sozinho."
+   "tag": "Pausa do almoço",
+   "text": "Você testou um celular novo com os colegas a manhã toda, numa conversa animada. Na pausa do almoço, você quer sair para caminhar sozinho."
   },
   "occ-tech-ei-m2": {
-   "tag": "Expressando uma sugestão",
-   "text": "Um colega da mesma equipe quer ouvir sua sugestão sobre o guia de operação e você prefere escrever suas ideias sozinho antes de conversar."
+   "tag": "Respondendo à mensagem",
+   "text": "Um parceiro da mesma equipe pergunta se o menu novo é fácil de usar. Você quer usar sozinho por alguns minutos primeiro, e depois conversar com ele."
   },
   "occ-tech-ei-m3": {
-   "tag": "Antes de pôr a mão na massa",
-   "text": "Você e dois colegas da mesma equipe vão organizar juntos as mensagens dos usuários. Você quer primeiro testar sozinho uma vez e depois trocar ideias com eles."
+   "tag": "Pensando juntos numa solução",
+   "text": "Dois colegas conhecidos te chamam para pensar juntos em como deixar o texto mais fácil de ler. Você gosta de pensar primeiro em algumas soluções sozinho."
   },
   "occ-tech-ei-m4": {
-   "tag": "Fechamento da atividade",
-   "text": "Um evento agradável de teste de celular terminou e ainda falta meia hora para ir para casa. Você prefere ficar em silêncio sozinho para recarregar as energias."
+   "tag": "Fim da atividade",
+   "text": "Você conversou com os colegas a tarde toda sobre recursos novos. Depois de desligar o vídeo, ficar um tempo em silêncio sozinho é o que mais te relaxa."
   },
   "occ-tech-sn-p1": {
-   "tag": "Lendo material",
-   "text": "Ao ver pela primeira vez o feedback de uso, sua atenção cai primeiro no padrão que pode haver por trás."
+   "tag": "Lendo os comentários",
+   "text": "Várias pessoas comentaram que não encontram onde sair. Você pensa que outras páginas também podem ter problemas parecidos."
   },
   "occ-tech-sn-p2": {
-   "tag": "Ouvindo uma apresentação",
-   "text": "Ouvindo um colega da mesma equipe apresentar a reunião de notas da versão anterior, você primeiro pensa em que ideia nova pode tirar dali."
+   "tag": "Vendo um recurso novo",
+   "text": "Ao descobrir que o celular transforma gravação de voz em texto, você pensa na hora em que outros lugares isso pode ser usado."
   },
   "occ-tech-sn-p3": {
-   "tag": "Compartilhando o que viu",
-   "text": "Ao apresentar o registro de problemas a um colega que acabou de entrar na equipe, você tende a falar primeiro do padrão que dá para ver ali."
+   "tag": "Observando a mudança",
+   "text": "Ultimamente todo mundo manda menos áudios e digita mais. Você fica curioso primeiro para saber o que fez todo mundo mudar de hábito."
   },
   "occ-tech-sn-p4": {
-   "tag": "Aprendendo um método",
-   "text": "Vendo um colega próximo demonstrar como testar um equipamento novo, você primeiro pensa em que outros problemas esse método poderia resolver."
+   "tag": "Nova descoberta",
+   "text": "Ao ver um colega usando o celular como câmera do computador, você pensa em como esses dois aparelhos ainda podem se combinar."
   },
   "occ-tech-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao receber um novo manual de produto, o que primeiro chama sua atenção são os detalhes concretos listados nele."
+   "tag": "Celular novo",
+   "text": "Ao pegar pela primeira vez um celular de tela dobrável, o que você nota primeiro é o quanto ele pesa na mão."
   },
   "occ-tech-sn-m2": {
-   "tag": "Lembrando depois da reunião",
-   "text": "Ao lembrar do último encontro de troca sobre desenvolvimento, o que você recorda primeiro é uma cena do local."
+   "tag": "Depois de usar",
+   "text": "Ao lembrar do teclado novo que testou ontem, o que você recorda primeiro é a sensação das teclas."
   },
   "occ-tech-sn-m3": {
-   "tag": "Aprendendo uma tarefa nova",
-   "text": "Na primeira vez que precisa atualizar a página de ajuda, você prefere primeiro ver uma demonstração prática."
+   "tag": "Aprendendo a operação",
+   "text": "Para aprender a espelhar a tela do celular na TV, você quer ver primeiro um colega fazer tudo do começo ao fim."
   },
   "occ-tech-sn-m4": {
-   "tag": "Vendo as mudanças",
-   "text": "Um colega da mesma equipe alterou o esboço da reformulação. Você primeiro olha exatamente quais pontos estão diferentes da vez anterior."
+   "tag": "O que mudou",
+   "text": "Um colega te mostra a página de login que acabou de alterar. Seu primeiro olhar procura quais botões mudaram de lugar."
   },
   "occ-tech-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de seis meses recebeu uma avaliação ruim depois de organizar um encontro de atendimento ao cliente e quer desabafar e também ouvir conselhos. Você primeiro descobre com ele em qual etapa deu errado."
+   "tag": "Ajudando um amigo próximo",
+   "text": "Um amigo próximo de cinco anos apagou fotos sem querer e quer desabafar e também ouvir conselhos. Você prefere ajudar primeiro a pensar em como recuperá-las, e depois conversar sobre o humor dele."
   },
   "occ-tech-tf-p2": {
-   "tag": "Escolhendo uma versão",
-   "text": "Você e os colegas da mesma equipe precisam escolher uma entre duas versões do relatório de teste. Quando as opiniões divergem, você primeiro compara com os requisitos combinados antes."
+   "tag": "Recomendando um método",
+   "text": "Ensinando um velho amigo a encontrar fotos: um método tem menos etapas, o outro ele já está acostumado a usar. Você tende a recomendar o de menos etapas."
   },
   "occ-tech-tf-p3": {
-   "tag": "Distribuindo tarefas",
-   "text": "Dois colegas próximos querem ficar responsáveis por desenhar o diagrama de operação e têm experiência equivalente. Você tende a decidir pela ordem de rodízio já existente."
+   "tag": "Equipamento compartilhado",
+   "text": "Dois colegas querem pegar emprestado o único tablet da equipe, e nenhum dos dois tem pressa. Você sugere emprestar pela ordem de inscrição."
   },
   "occ-tech-tf-p4": {
-   "tag": "Mudando a data",
-   "text": "Há duas datas possíveis para um compartilhamento interno e todos podem vir. Você sugere priorizar a que exige menos custo de preparação."
+   "tag": "O que corrigir primeiro",
+   "text": "A busca lenta e as imagens que carregam devagar são dois problemas que precisam de correção. Você tende a corrigir primeiro o que afeta mais gente."
   },
   "occ-tech-tf-m1": {
-   "tag": "Discutindo opiniões",
-   "text": "Um colega de um ano discorda do aviso de atualização que vocês organizaram. Você quer primeiro ouvir o que é mais importante para ele."
+   "tag": "Escolhendo a versão",
+   "text": "A versão nova tem menos botões; na antiga, todo mundo já está acostumado. Você coloca em primeiro lugar os hábitos que os usuários antigos não querem abandonar."
   },
   "occ-tech-tf-m2": {
-   "tag": "Ajudando a escolher",
-   "text": "Seu parceiro de um ano tem dois jeitos de projetar a página de boas-vindas, com o mesmo custo de tempo. Ao dar seu conselho, você primeiro pergunta qual faz ele se sentir mais realizado."
+   "tag": "Escolhendo o celular",
+   "text": "Um velho amigo gostou de dois celulares do mesmo preço: um tem bateria que dura mais, o outro ele usa com mais facilidade. Você tende a recomendar o que ele usa com mais facilidade."
   },
   "occ-tech-tf-m3": {
-   "tag": "Divisão da atividade",
-   "text": "A demonstração de um novo recurso precisa de uma nova divisão de tarefas e vários planos dão conta do prazo. Você primeiro considera como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Como dividir",
+   "text": "A equipe precisa dividir duas tarefas: testar o aparelho novo e escrever as instruções. Todo mundo sabe fazer as duas, e você sugere deixar cada um escolher primeiro a de que gosta."
   },
   "occ-tech-tf-m4": {
-   "tag": "Respondendo ao parceiro",
-   "text": "Um colega de seis meses diz que ficou responsável por dar nome a um recurso, mas não foi reconhecido, e quer desabafar e também ouvir conselhos. Você primeiro responde à decepção dele."
+   "tag": "Amigo procurando você",
+   "text": "Um velho amigo ficou sem internet no meio de uma entrevista por vídeo e quer desabafar e também ouvir ideias. Você prefere ouvir primeiro o quanto ele está ansioso, e depois conversar sobre como remediar."
   },
   "occ-tech-jp-p1": {
-   "tag": "Organização do tempo",
-   "text": "Na semana que vem você precisa gravar um vídeo de demonstração e o horário é você quem define. Você gosta de escolher já nesta semana exatamente em que dia fazer."
+   "tag": "Escolhendo o horário",
+   "text": "Na semana que vem, qualquer dia serve para ajudar um colega a trocar de computador. Você gosta de definir o horário já nesta semana."
   },
   "occ-tech-jp-p2": {
-   "tag": "Preparando a atividade",
-   "text": "Ainda faltam duas semanas para o treinamento de novatos e você gosta de organizar agora a ordem de cada preparação."
+   "tag": "Antes de começar",
+   "text": "Você vai mostrar a um colega novo como usar o software de reuniões. Você quer organizar antes o que falar primeiro e o que falar depois."
   },
   "occ-tech-jp-p3": {
-   "tag": "Organizando material",
-   "text": "Você vai organizar a apresentação de um recurso com um colega próximo e tende a dividir antes de começar quem fica responsável por cada parte."
+   "tag": "Trabalho em dupla",
+   "text": "Você e um colega vão revisar os erros de digitação do site juntos. Você gosta de dividir antes de começar quais páginas cada um vai olhar."
   },
   "occ-tech-jp-p4": {
-   "tag": "Plano depois do fim",
-   "text": "Depois do evento de experiência de produto, a equipe quer se reunir e você quer definir para onde ir antes da atividade."
+   "tag": "Antes de sair",
+   "text": "Na semana que vem você vai a uma feira de celulares novos. Você espera definir antes de sair quais estandes visitar primeiro."
   },
   "occ-tech-jp-m1": {
-   "tag": "Ritmo de trabalho",
-   "text": "Hoje você só precisa terminar uma coisa antes do fim da tarde: organizar as mensagens dos usuários. Você prefere decidir o próximo passo enquanto faz."
+   "tag": "Decidindo enquanto faz",
+   "text": "Hoje você tem tempo livre para organizar a área de trabalho do computador. Você gosta de arrumar uma parte primeiro e depois ver o que fazer em seguida."
   },
   "occ-tech-jp-m2": {
-   "tag": "Ordem das coisas",
-   "text": "Há vários pontos do guia de operação que precisam de ajuste, sem exigência de ordem. Você prefere terminar um e só então escolher o próximo."
+   "tag": "Fazer o que aparecer primeiro",
+   "text": "No site novo há algumas imagens para trocar, sem exigência de ordem. Você gosta de corrigir primeiro o lugar que você vir primeiro."
   },
   "occ-tech-jp-m3": {
-   "tag": "Tempo livre",
-   "text": "No meio do evento de teste de celular há uma hora livre. Você gosta de decidir como passar esse tempo só quando o descanso começar."
+   "tag": "Tempo que sobrou",
+   "text": "A atualização do computador ainda vai levar meia hora. Você gosta de pensar na hora no que fazer nesse tempo."
   },
   "occ-tech-jp-m4": {
-   "tag": "Organização livre",
-   "text": "Nesta semana você precisa testar um equipamento novo e qualquer dia serve. Você quer organizar de improviso conforme a situação de cada dia."
+   "tag": "Em que dia fazer",
+   "text": "Nesta semana você precisa achar um dia para testar um mouse novo, e qualquer dia serve. Você topa esperar até o dia em que estiver com vontade de testar."
   },
   "occ-tech-ao-p1": {
-   "tag": "Versão escolhida",
-   "text": "Dois feedbacks de uso atendem aos requisitos. Depois de escolher um, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o avatar",
+   "text": "Você escolheu o avatar para o grupo de trabalho, e o outro também é bom. Você acha que é para usar o escolhido mesmo; por dentro já está decidido."
   },
   "occ-tech-ao-p2": {
-   "tag": "Escolha feita",
-   "text": "Você escolheu o local da reunião de notas da versão. Sem nenhuma novidade, você tende a manter a escolha que acabou de fazer."
+   "tag": "Lugar da reunião",
+   "text": "As duas salas de reunião servem, e você escolheu a que fica perto da janela. Depois de reservar, você sente que o assunto está resolvido."
   },
   "occ-tech-ao-p3": {
-   "tag": "Método de teste",
-   "text": "Há dois métodos conhecidos para atualizar a página de ajuda, com efeito equivalente. Depois de escolher um, você quer pôr a mão na massa diretamente."
+   "tag": "Nome alterado",
+   "text": "Você deu um nome novo à pasta compartilhada. Ao vê-la de novo depois de um tempo, você continua achando que escolheu bem."
   },
   "occ-tech-ao-p4": {
-   "tag": "Ouvindo uma opinião diferente",
-   "text": "O registro de problemas que você escolheu já foi adotado. Ao ouvir que um colega que acabou de entrar na equipe prefere outra versão, você continua tendendo a manter a escolha original."
+   "tag": "Opinião do colega",
+   "text": "Você escolheu uma cor clara para o fundo da página, e um colega prefere outra. As duas são legíveis, e você continua achando a sua escolha adequada."
   },
   "occ-tech-ao-m1": {
-   "tag": "Revisão depois da reunião",
-   "text": "A sugestão que você deu no encontro de troca sobre desenvolvimento já foi adotada. Ao voltar, você repassa na cabeça a outra opção."
+   "tag": "Depois de mandar a mensagem",
+   "text": "Depois de mandar o aviso da reunião no grupo da equipe, com o conteúdo certinho, você continua repensando se o tom foi adequado."
   },
   "occ-tech-ao-m2": {
-   "tag": "Versão definida",
-   "text": "Você escolheu uma versão para o manual de produto e ainda falta bastante para entregar. Você quer olhar as duas versões lado a lado mais uma vez."
+   "tag": "Escolhendo o papel de parede",
+   "text": "Você escolheu uma foto de paisagem como papel de parede do computador. Depois de trocar, você ainda quer voltar à outra para comparar."
   },
   "occ-tech-ao-m3": {
-   "tag": "Escolha do método",
-   "text": "Depois de escolher como desenhar o diagrama de operação, mesmo sem nenhuma notícia nova, você quer ouvir outra opinião de um colega próximo."
+   "tag": "Depois de perguntar, quer perguntar mais",
+   "text": "O nome que você deu ao botão novo todo mundo entende. Você ainda quer perguntar a outro parceiro da equipe como ele chamaria."
   },
   "occ-tech-ao-m4": {
-   "tag": "Tema escolhido",
-   "text": "Você definiu o tema do encontro de atendimento ao cliente. No dia seguinte, você ainda quer trazer o outro tema para comparar."
+   "tag": "Escolha feita",
+   "text": "O teclado já está escolhido, mas ainda não foi pedido. Você não resiste a abrir de novo a descrição do outro modelo para olhar."
   },
   "occ-tech-hc-p1": {
-   "tag": "Expressando gratidão",
-   "text": "Um colega que acabou de entrar na equipe encontra o esboço da reformulação para você. Ao agradecer, você diz o quanto essa ajuda te deixou feliz."
+   "tag": "Arquivo recuperado",
+   "text": "Um colega conhecido te ajudou a recuperar um documento perdido. Você fica aliviado e, ao agradecer, faz ele ouvir o quanto você está feliz."
   },
   "occ-tech-hc-p2": {
-   "tag": "Expressando admiração",
-   "text": "Seu parceiro de um ano ficou responsável desta vez por projetar a página de boas-vindas e você admira muito o cuidado dele. Ao dar retorno, você prefere elogiá-lo pessoalmente com entusiasmo."
+   "tag": "Elogio pessoalmente",
+   "text": "Seu parceiro aumentou as letrinhas do celular. Você está muito satisfeito e, ao elogiá-lo, diz essa alegria direto."
   },
   "occ-tech-hc-p3": {
-   "tag": "Encontrando um conhecido",
-   "text": "Você encontra num compartilhamento interno um antigo colega que não via há seis meses e, ao cumprimentá-lo, diz diretamente que ficou muito feliz em vê-lo."
+   "tag": "Reencontro",
+   "text": "Você não via há seis meses um antigo colega com quem fez sites. Ao se encontrarem, você expressa direto a alegria do reencontro."
   },
   "occ-tech-hc-p4": {
-   "tag": "Recebendo uma boa notícia",
-   "text": "Um colega da mesma equipe de seis meses diz que o relatório de teste que ele fez foi elogiado. Ao parabenizá-lo, você deixa ele perceber que você também ficou empolgado junto."
+   "tag": "Boa notícia",
+   "text": "A ferramentinha que um parceiro da equipe fez recebeu o primeiro pagamento. Ao parabenizá-lo, você faz ele ouvir que você também está empolgado."
   },
   "occ-tech-hc-m1": {
-   "tag": "Expressando gratidão",
-   "text": "Um colega que você acabou de conhecer ajuda você a dar nome a um recurso. Você prefere expressar sua gratidão com um curto “Muito obrigado pela ajuda”."
+   "tag": "Dando uma mão",
+   "text": "Um colega que você acabou de conhecer te ajudou a conectar o projetor. Por dentro você está muito grato, mas ao agradecer costuma ser breve."
   },
   "occ-tech-hc-m2": {
-   "tag": "Jeito de elogiar",
-   "text": "Um colega de seis meses fez um aviso de atualização excelente. Você costuma dizer calmamente o ponto que você admira."
+   "tag": "Elogiando o parceiro",
+   "text": "Um colega com quem você trabalha há seis meses escreveu as etapas de operação com muita clareza. Você admira muito o trabalho dele, mas ao elogiá-lo seu tom é bem calmo."
   },
   "occ-tech-hc-m3": {
-   "tag": "Parceiro encerrando o dia",
-   "text": "Seu companheiro da mesma equipe de dois anos passou o dia ocupado ajudando você a organizar as perguntas frequentes. Ao demonstrar cuidado, você entrega em silêncio um copo de água para ele."
+   "tag": "Ajudando o dia todo",
+   "text": "Um parceiro da equipe passou meia tarde te ajudando a consertar o computador. Você costuma expressar a gratidão com atitudes, guardando o agradecimento por dentro."
   },
   "occ-tech-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: organizar as perguntas frequentes. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Concordando com a sugestão",
+   "text": "Um colega novo sugere aumentar os botões mais usados, e você acha a ideia ótima. Você costuma expressar a concordância num tom de conversa normal."
   },
   "occ-design-ei-p1": {
    "tag": "Fim da atividade",
@@ -3308,8 +3320,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Uma reunião agradável de apresentação ao cliente terminou e ainda falta meia hora para ir para casa. Você prefere ficar em silêncio sozinho para recarregar as energias."
   },
   "occ-design-sn-p1": {
-   "tag": "Lendo material",
-   "text": "Ao ver pela primeira vez a descrição de uma obra, sua atenção cai primeiro no padrão que pode haver por trás."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último encontro de compartilhamento de fotografia, o que você pensa primeiro é que história pode ter acontecido no local."
   },
   "occ-design-sn-p2": {
    "tag": "Ouvindo uma apresentação",
@@ -3317,15 +3329,15 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-design-sn-p3": {
    "tag": "Compartilhando o que viu",
-   "text": "Ao apresentar um catálogo de amostras a um colega que acabou de entrar na equipe, você tende a falar primeiro do padrão que dá para ver ali."
+   "text": "Ao apresentar a exposição de trabalhos dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro das mudanças ao longo desses anos, e depois dar exemplos."
   },
   "occ-design-sn-p4": {
    "tag": "Aprendendo um método",
    "text": "Vendo um colega próximo demonstrar como projetar a etiqueta de uma exposição, você primeiro pensa em que outros problemas esse método poderia resolver."
   },
   "occ-design-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao receber um novo esboço desenhado à mão, o que primeiro chama sua atenção são os detalhes concretos listados nele."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último lançamento de produto, o que você lembra primeiro é a cena que viu com os próprios olhos na época."
   },
   "occ-design-sn-m2": {
    "tag": "Lembrando depois da reunião",
@@ -3340,36 +3352,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da mesma equipe alterou a foto do produto. Você primeiro olha exatamente quais pontos estão diferentes da vez anterior."
   },
   "occ-design-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de seis meses recebeu uma avaliação ruim depois de organizar uma palestra de criação e quer desabafar e também ouvir conselhos. Você primeiro descobre com ele em qual etapa deu errado."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza uma palestra de criação foi criticado e quer desabafar e também ouvir conselhos. Você prefere conversar primeiro sobre o que mudar da próxima vez, e depois falar dos sentimentos."
   },
   "occ-design-tf-p2": {
-   "tag": "Escolhendo uma versão",
-   "text": "Você e os colegas da mesma equipe precisam escolher uma entre duas versões da capa de um catálogo. Quando as opiniões divergem, você primeiro compara com os requisitos combinados antes."
+   "tag": "Escolhendo uma",
+   "text": "As duas capas do álbum de arte servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher pelos requisitos originais."
   },
   "occ-design-tf-p3": {
-   "tag": "Distribuindo tarefas",
-   "text": "Dois colegas próximos querem ficar responsáveis por fazer as amostras e têm experiência equivalente. Você tende a decidir pela ordem de rodízio já existente."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por fazer as amostras, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza de quem é a vez agora, pela ordem."
   },
   "occ-design-tf-p4": {
-   "tag": "Mudando a data",
-   "text": "Há duas datas possíveis para uma reunião de seleção de temas e todos podem vir. Você sugere priorizar a que exige menos custo de preparação."
+   "tag": "Definindo a data",
+   "text": "A reunião de escolha de temas tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você valoriza mais quanto dá para economizar no aluguel do local."
   },
   "occ-design-tf-m1": {
-   "tag": "Discutindo opiniões",
-   "text": "Um colega de um ano discorda de do esquema de cores que vocês organizaram. Você quer primeiro ouvir o que é mais importante para ele."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza o esquema de cores sugere mudar o jeito de fazer. Você prefere ouvir primeiro o que mais importa para ele pessoalmente, e depois comparar o efeito dos dois métodos."
   },
   "occ-design-tf-m2": {
-   "tag": "Ajudando a escolher",
-   "text": "Seu parceiro de um ano tem dois jeitos de organizar os materiais, com o mesmo custo de tempo. Ao dar seu conselho, você primeiro pergunta qual faz ele se sentir mais realizado."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem organiza os materiais, mais do que quem faz mais rápido, você valoriza quem quer fazer."
   },
   "occ-design-tf-m3": {
-   "tag": "Divisão da atividade",
-   "text": "A exposição de obras precisa de uma nova divisão de tarefas e vários planos dão conta do prazo. Você primeiro considera como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da exposição de trabalhos, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você tende a deixar todo mundo escolher o que gosta de fazer."
   },
   "occ-design-tf-m4": {
-   "tag": "Respondendo ao parceiro",
-   "text": "Um colega de seis meses diz que ficou responsável por escolher o papel, mas não foi reconhecido, e quer desabafar e também ouvir conselhos. Você primeiro responde à decepção dele."
+   "tag": "Amigo desabafando",
+   "text": "O papel que um velho amigo escolheu para o álbum de arte foi devolvido pelo cliente. Ele quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro ele falar da frustração que sente, e depois pensar numa solução."
   },
   "occ-design-jp-p1": {
    "tag": "Organização do tempo",
@@ -3404,8 +3416,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana você precisa projetar a etiqueta da exposição e qualquer dia serve. Você quer organizar de improviso conforme a situação de cada dia."
   },
   "occ-design-ao-p1": {
-   "tag": "Versão escolhida",
-   "text": "Dois descrições de obra atendem aos requisitos. Depois de escolher um, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para a reunião de apresentação ao cliente já está definido, e seu parceiro prefere outro. Você continua confiando no seu julgamento."
   },
   "occ-design-ao-p2": {
    "tag": "Escolha feita",
@@ -3424,16 +3436,16 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu em na mostra de amostras já foi adotada. Ao voltar, você repassa na cabeça a outra opção."
   },
   "occ-design-ao-m2": {
-   "tag": "Versão definida",
-   "text": "Você escolheu uma versão para o esboço desenhado à mão e ainda falta bastante para entregar. Você quer olhar as duas versões lado a lado mais uma vez."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como escolher a música de fundo, e um velho parceiro menciona de passagem outro jeito. Você começa a duvidar da sua escolha."
   },
   "occ-design-ao-m3": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como fazer as amostras, mesmo sem nenhuma notícia nova, você quer ouvir outra opinião de um colega próximo."
   },
   "occ-design-ao-m4": {
-   "tag": "Tema escolhido",
-   "text": "Você definiu o tema de da palestra de criação. No dia seguinte, você ainda quer trazer o outro tema para comparar."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras na palestra de criação, e a reação do público foi boa. Ao chegar em casa, você continua pensando se alguma frase foi inadequada."
   },
   "occ-design-hc-p1": {
    "tag": "Expressando gratidão",
@@ -3441,7 +3453,7 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-design-hc-p2": {
    "tag": "Expressando admiração",
-   "text": "Seu parceiro de um ano ficou responsável desta vez por organizar os materiais e você admira muito o cuidado dele. Ao dar retorno, você prefere elogiá-lo pessoalmente com entusiasmo."
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por organizar os materiais. Você gosta muito do resultado que ele fez e, ao elogiá-lo, diz esse gosto direto."
   },
   "occ-design-hc-p3": {
    "tag": "Encontrando um conhecido",
@@ -3464,8 +3476,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Seu companheiro da mesma equipe de dois anos passou o dia ocupado ajudando você a projetar os convites. Ao demonstrar cuidado, você entrega em silêncio um copo de água para ele."
   },
   "occ-design-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: projetar os convites. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por desenhar os convites e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo seu tom é tão calmo quanto sempre."
   },
   "occ-finance-ei-p1": {
    "tag": "Fim da atividade",
@@ -3500,8 +3512,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Uma palestra agradável de educação financeira terminou e ainda falta meia hora para ir para casa. Você prefere ficar em silêncio sozinho para recarregar as energias."
   },
   "occ-finance-sn-p1": {
-   "tag": "Lendo material",
-   "text": "Ao ver pela primeira vez o modelo de contrato, sua atenção cai primeiro no padrão que pode haver por trás."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último encontro de troca de consultoria, o que você pensa primeiro é que história pode ter acontecido no local."
   },
   "occ-finance-sn-p2": {
    "tag": "Ouvindo uma apresentação",
@@ -3509,15 +3521,15 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-finance-sn-p3": {
    "tag": "Compartilhando o que viu",
-   "text": "Ao apresentar a lista de taxas a um colega que acabou de entrar na equipe, você tende a falar primeiro do padrão que dá para ver ali."
+   "text": "Ao apresentar as palestras para clientes dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro das mudanças ao longo desses anos, e depois dar exemplos."
   },
   "occ-finance-sn-p4": {
    "tag": "Aprendendo um método",
    "text": "Vendo um colega próximo demonstrar como escrever o guia de procedimentos, você primeiro pensa em que outros problemas esse método poderia resolver."
   },
   "occ-finance-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao receber um novo resumo de caso, o que primeiro chama sua atenção são os detalhes concretos listados nele."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro de boas-vindas aos novatos, o que você lembra primeiro é a cena que viu com os próprios olhos na época."
   },
   "occ-finance-sn-m2": {
    "tag": "Lembrando depois da reunião",
@@ -3532,36 +3544,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da mesma equipe alterou o registro da consulta. Você primeiro olha exatamente quais pontos estão diferentes da vez anterior."
   },
   "occ-finance-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de seis meses recebeu uma avaliação ruim depois de organizar uma apresentação dos serviços e quer desabafar e também ouvir conselhos. Você primeiro descobre com ele em qual etapa deu errado."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza uma apresentação de negócios foi criticado e quer desabafar e também ouvir conselhos. Você prefere conversar primeiro sobre o que mudar da próxima vez, e depois falar dos sentimentos."
   },
   "occ-finance-tf-p2": {
-   "tag": "Escolhendo uma versão",
-   "text": "Você e os colegas da mesma equipe precisam escolher uma entre duas versões de da planilha de orçamento. Quando as opiniões divergem, você primeiro compara com os requisitos combinados antes."
+   "tag": "Escolhendo uma",
+   "text": "As duas planilhas de orçamento servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher pelos requisitos originais."
   },
   "occ-finance-tf-p3": {
-   "tag": "Distribuindo tarefas",
-   "text": "Dois colegas próximos querem ficar responsáveis por fazer a página de apresentação e têm experiência equivalente. Você tende a decidir pela ordem de rodízio já existente."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por fazer a página de apresentação, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza de quem é a vez agora, pela ordem."
   },
   "occ-finance-tf-p4": {
-   "tag": "Mudando a data",
-   "text": "Há duas datas possíveis para um dia aberto de consultoria e todos podem vir. Você sugere priorizar a que exige menos custo de preparação."
+   "tag": "Definindo a data",
+   "text": "O dia de portas abertas da consultoria tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você valoriza mais quanto dá para economizar no aluguel do local."
   },
   "occ-finance-tf-m1": {
-   "tag": "Discutindo opiniões",
-   "text": "Um colega de um ano discorda de do resumo do projeto que vocês organizaram. Você quer primeiro ouvir o que é mais importante para ele."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza o resumo do projeto sugere mudar o jeito de fazer. Você prefere ouvir primeiro o que mais importa para ele pessoalmente, e depois comparar o efeito dos dois métodos."
   },
   "occ-finance-tf-m2": {
-   "tag": "Ajudando a escolher",
-   "text": "Seu parceiro de um ano tem dois jeitos de classificar os casos, com o mesmo custo de tempo. Ao dar seu conselho, você primeiro pergunta qual faz ele se sentir mais realizado."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem classifica os casos, mais do que quem faz mais rápido, você valoriza quem quer fazer."
   },
   "occ-finance-tf-m3": {
-   "tag": "Divisão da atividade",
-   "text": "A palestra para clientes precisa de uma nova divisão de tarefas e vários planos dão conta do prazo. Você primeiro considera como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da palestra para clientes, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você tende a deixar todo mundo escolher o que gosta de fazer."
   },
   "occ-finance-tf-m4": {
-   "tag": "Respondendo ao parceiro",
-   "text": "Um colega de seis meses diz que ficou responsável por organizar as anotações do treinamento, mas não foi reconhecido, e quer desabafar e também ouvir conselhos. Você primeiro responde à decepção dele."
+   "tag": "Amigo desabafando",
+   "text": "As anotações de treinamento que um velho amigo organizou para os novatos foram consideradas incompreensíveis. Ele quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro ele falar da frustração que sente, e depois pensar numa solução."
   },
   "occ-finance-jp-p1": {
    "tag": "Organização do tempo",
@@ -3596,8 +3608,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana você precisa escrever o guia de procedimentos e qualquer dia serve. Você quer organizar de improviso conforme a situação de cada dia."
   },
   "occ-finance-ao-p1": {
-   "tag": "Versão escolhida",
-   "text": "Dois modelos de contrato atendem aos requisitos. Depois de escolher um, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para a palestra de educação financeira já está definido, e seu parceiro prefere outro. Você continua confiando no seu julgamento."
   },
   "occ-finance-ao-p2": {
    "tag": "Escolha feita",
@@ -3616,16 +3628,16 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu em na reunião de compartilhamento de casos já foi adotada. Ao voltar, você repassa na cabeça a outra opção."
   },
   "occ-finance-ao-m2": {
-   "tag": "Versão definida",
-   "text": "Você escolheu uma versão para o resumo de caso e ainda falta bastante para entregar. Você quer olhar as duas versões lado a lado mais uma vez."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como preparar os materiais da palestra, e um velho parceiro menciona de passagem outro jeito. Você começa a duvidar da sua escolha."
   },
   "occ-finance-ao-m3": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como fazer a página de apresentação, mesmo sem nenhuma notícia nova, você quer ouvir outra opinião de um colega próximo."
   },
   "occ-finance-ao-m4": {
-   "tag": "Tema escolhido",
-   "text": "Você definiu o tema de da apresentação dos serviços. No dia seguinte, você ainda quer trazer o outro tema para comparar."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras na apresentação de negócios, e a reação do público foi boa. Ao chegar em casa, você continua pensando se alguma frase foi inadequada."
   },
   "occ-finance-hc-p1": {
    "tag": "Expressando gratidão",
@@ -3633,7 +3645,7 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-finance-hc-p2": {
    "tag": "Expressando admiração",
-   "text": "Seu parceiro de um ano ficou responsável desta vez por classificar os casos e você admira muito o cuidado dele. Ao dar retorno, você prefere elogiá-lo pessoalmente com entusiasmo."
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por classificar os casos. Você gosta muito do resultado que ele fez e, ao elogiá-lo, diz esse gosto direto."
   },
   "occ-finance-hc-p3": {
    "tag": "Encontrando um conhecido",
@@ -3656,8 +3668,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Seu companheiro da mesma equipe de dois anos passou o dia ocupado ajudando você a atualizar as instruções de agendamento. Ao demonstrar cuidado, você entrega em silêncio um copo de água para ele."
   },
   "occ-finance-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: atualizar as instruções de agendamento. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por atualizar as instruções de agendamento e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo seu tom é tão calmo quanto sempre."
   },
   "occ-medical-ei-p1": {
    "tag": "Fim da atividade",
@@ -3692,8 +3704,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um dia agradável de consultas de saúde terminou e ainda falta meia hora para ir para casa. Você prefere ficar em silêncio sozinho para recarregar as energias."
   },
   "occ-medical-sn-p1": {
-   "tag": "Lendo material",
-   "text": "Ao ver pela primeira vez as instruções de agendamento, sua atenção cai primeiro no padrão que pode haver por trás."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos da última ação de atendimento gratuito, o que você pensa primeiro é que história pode ter acontecido no local."
   },
   "occ-medical-sn-p2": {
    "tag": "Ouvindo uma apresentação",
@@ -3701,15 +3713,15 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-medical-sn-p3": {
    "tag": "Compartilhando o que viu",
-   "text": "Ao apresentar o pôster da sala de espera a um colega que acabou de entrar na equipe, você tende a falar primeiro do padrão que dá para ver ali."
+   "text": "Ao apresentar as palestras de saúde dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro das mudanças ao longo desses anos, e depois dar exemplos."
   },
   "occ-medical-sn-p4": {
    "tag": "Aprendendo um método",
    "text": "Vendo um colega próximo demonstrar como organizar as cartas dos leitores, você primeiro pensa em que outros problemas esse método poderia resolver."
   },
   "occ-medical-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao receber um novo registro de consulta, o que primeiro chama sua atenção são os detalhes concretos listados nele."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro de troca entre departamentos, o que você lembra primeiro é a cena que viu com os próprios olhos na época."
   },
   "occ-medical-sn-m2": {
    "tag": "Lembrando depois da reunião",
@@ -3724,36 +3736,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da mesma equipe alterou o resumo da atividade. Você primeiro olha exatamente quais pontos estão diferentes da vez anterior."
   },
   "occ-medical-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de seis meses recebeu uma avaliação ruim depois de organizar um clube de leitura e quer desabafar e também ouvir conselhos. Você primeiro descobre com ele em qual etapa deu errado."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza um clube de leitura foi criticado e quer desabafar e também ouvir conselhos. Você prefere conversar primeiro sobre o que mudar da próxima vez, e depois falar dos sentimentos."
   },
   "occ-medical-tf-p2": {
-   "tag": "Escolhendo uma versão",
-   "text": "Você e os colegas da mesma equipe precisam escolher uma entre duas versões de da apresentação do serviço. Quando as opiniões divergem, você primeiro compara com os requisitos combinados antes."
+   "tag": "Escolhendo uma",
+   "text": "As duas apresentações de serviços servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher pelos requisitos originais."
   },
   "occ-medical-tf-p3": {
-   "tag": "Distribuindo tarefas",
-   "text": "Dois colegas próximos querem ficar responsáveis por projetar a página de divulgação e têm experiência equivalente. Você tende a decidir pela ordem de rodízio já existente."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por desenhar a página de divulgação, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza de quem é a vez agora, pela ordem."
   },
   "occ-medical-tf-p4": {
-   "tag": "Mudando a data",
-   "text": "Há duas datas possíveis para uma feira de saúde e todos podem vir. Você sugere priorizar a que exige menos custo de preparação."
+   "tag": "Definindo a data",
+   "text": "A feira de saúde tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você valoriza mais quanto dá para economizar no aluguel do local."
   },
   "occ-medical-tf-m1": {
-   "tag": "Discutindo opiniões",
-   "text": "Um colega de um ano discorda de do infográfico de divulgação científica que vocês organizaram. Você quer primeiro ouvir o que é mais importante para ele."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza o infográfico de divulgação científica sugere mudar o jeito de fazer. Você prefere ouvir primeiro o que mais importa para ele pessoalmente, e depois comparar o efeito dos dois métodos."
   },
   "occ-medical-tf-m2": {
-   "tag": "Ajudando a escolher",
-   "text": "Seu parceiro de um ano tem dois jeitos de escrever as dicas de visita, com o mesmo custo de tempo. Ao dar seu conselho, você primeiro pergunta qual faz ele se sentir mais realizado."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem escreve as orientações de visita, mais do que quem faz mais rápido, você valoriza quem quer fazer."
   },
   "occ-medical-tf-m3": {
-   "tag": "Divisão da atividade",
-   "text": "A palestra de saúde precisa de uma nova divisão de tarefas e vários planos dão conta do prazo. Você primeiro considera como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da palestra de saúde, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você tende a deixar todo mundo escolher o que gosta de fazer."
   },
   "occ-medical-tf-m4": {
-   "tag": "Respondendo ao parceiro",
-   "text": "Um colega de seis meses diz que ficou responsável por preparar as ilustrações da palestra, mas não foi reconhecido, e quer desabafar e também ouvir conselhos. Você primeiro responde à decepção dele."
+   "tag": "Amigo desabafando",
+   "text": "A ilustração que um velho amigo desenhou para a palestra não foi escolhida. Ele quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro ele falar da frustração que sente, e depois pensar numa solução."
   },
   "occ-medical-jp-p1": {
    "tag": "Organização do tempo",
@@ -3788,8 +3800,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana você precisa organizar as cartas dos leitores e qualquer dia serve. Você quer organizar de improviso conforme a situação de cada dia."
   },
   "occ-medical-ao-p1": {
-   "tag": "Versão escolhida",
-   "text": "Dois conjuntos de instruções de agendamento atendem aos requisitos. Depois de escolher um, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o dia de consulta de saúde já está definido, e seu parceiro prefere outro. Você continua confiando no seu julgamento."
   },
   "occ-medical-ao-p2": {
    "tag": "Escolha feita",
@@ -3808,16 +3820,16 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu em no dia aberto da comunidade já foi adotada. Ao voltar, você repassa na cabeça a outra opção."
   },
   "occ-medical-ao-m2": {
-   "tag": "Versão definida",
-   "text": "Você escolheu uma versão para o registro de consulta e ainda falta bastante para entregar. Você quer olhar as duas versões lado a lado mais uma vez."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como montar o balcão de consultas, e um velho parceiro menciona de passagem outro jeito. Você começa a duvidar da sua escolha."
   },
   "occ-medical-ao-m3": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como projetar a página de divulgação, mesmo sem nenhuma notícia nova, você quer ouvir outra opinião de um colega próximo."
   },
   "occ-medical-ao-m4": {
-   "tag": "Tema escolhido",
-   "text": "Você definiu o tema de do clube de leitura. No dia seguinte, você ainda quer trazer o outro tema para comparar."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras no clube de leitura, e a reação do público foi boa. Ao chegar em casa, você continua pensando se alguma frase foi inadequada."
   },
   "occ-medical-hc-p1": {
    "tag": "Expressando gratidão",
@@ -3825,7 +3837,7 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-medical-hc-p2": {
    "tag": "Expressando admiração",
-   "text": "Seu parceiro de um ano ficou responsável desta vez por escrever as dicas de visita e você admira muito o cuidado dele. Ao dar retorno, você prefere elogiá-lo pessoalmente com entusiasmo."
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por escrever as orientações de visita. Você gosta muito do resultado que ele fez e, ao elogiá-lo, diz esse gosto direto."
   },
   "occ-medical-hc-p3": {
    "tag": "Encontrando um conhecido",
@@ -3848,8 +3860,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Seu companheiro da mesma equipe de dois anos passou o dia ocupado ajudando você a organizar as fotos do atendimento gratuito. Ao demonstrar cuidado, você entrega em silêncio um copo de água para ele."
   },
   "occ-medical-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: organizar as fotos do atendimento gratuito. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por organizar as fotos do atendimento gratuito e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo seu tom é tão calmo quanto sempre."
   },
   "occ-edu-ei-p1": {
    "tag": "Fim da atividade",
@@ -3884,8 +3896,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um clube de leitura agradável terminou e ainda falta meia hora para ir para casa. Você prefere ficar em silêncio sozinho para recarregar as energias."
   },
   "occ-edu-sn-p1": {
-   "tag": "Lendo material",
-   "text": "Ao ver pela primeira vez as anotações de aula, sua atenção cai primeiro no padrão que pode haver por trás."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos da última palestra acadêmica, o que você pensa primeiro é que história pode ter acontecido no local."
   },
   "occ-edu-sn-p2": {
    "tag": "Ouvindo uma apresentação",
@@ -3893,15 +3905,15 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-edu-sn-p3": {
    "tag": "Compartilhando o que viu",
-   "text": "Ao apresentar o feedback de aprendizagem a um colega que acabou de entrar na equipe, você tende a falar primeiro do padrão que dá para ver ali."
+   "text": "Ao apresentar as aulas abertas dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro das mudanças ao longo desses anos, e depois dar exemplos."
   },
   "occ-edu-sn-p4": {
    "tag": "Aprendendo um método",
    "text": "Vendo um colega próximo demonstrar como organizar a bibliografia, você primeiro pensa em que outros problemas esse método poderia resolver."
   },
   "occ-edu-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao receber um novo material de aula, o que primeiro chama sua atenção são os detalhes concretos listados nele."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro de compartilhamento de ensino, o que você lembra primeiro é a cena que viu com os próprios olhos na época."
   },
   "occ-edu-sn-m2": {
    "tag": "Lembrando depois da reunião",
@@ -3916,36 +3928,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da mesma equipe alterou o relatório de leitura. Você primeiro olha exatamente quais pontos estão diferentes da vez anterior."
   },
   "occ-edu-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de seis meses recebeu uma avaliação ruim depois de organizar um encontro de troca sobre o projeto de pesquisa e quer desabafar e também ouvir conselhos. Você primeiro descobre com ele em qual etapa deu errado."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza um encontro de troca sobre temas de pesquisa foi criticado e quer desabafar e também ouvir conselhos. Você prefere conversar primeiro sobre o que mudar da próxima vez, e depois falar dos sentimentos."
   },
   "occ-edu-tf-p2": {
-   "tag": "Escolhendo uma versão",
-   "text": "Você e os colegas da mesma equipe precisam escolher uma entre duas versões de da grade de horários das aulas. Quando as opiniões divergem, você primeiro compara com os requisitos combinados antes."
+   "tag": "Escolhendo uma",
+   "text": "As duas grades de horários de aulas servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher pelos requisitos originais."
   },
   "occ-edu-tf-p3": {
-   "tag": "Distribuindo tarefas",
-   "text": "Dois colegas próximos querem ficar responsáveis por fazer os cartões de revisão e têm experiência equivalente. Você tende a decidir pela ordem de rodízio já existente."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por fazer os cartões de revisão, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza de quem é a vez agora, pela ordem."
   },
   "occ-edu-tf-p4": {
-   "tag": "Mudando a data",
-   "text": "Há duas datas possíveis para uma mostra de resultados e todos podem vir. Você sugere priorizar a que exige menos custo de preparação."
+   "tag": "Definindo a data",
+   "text": "A mostra de resultados tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você valoriza mais quanto dá para economizar no aluguel do local."
   },
   "occ-edu-tf-m1": {
-   "tag": "Discutindo opiniões",
-   "text": "Um colega de um ano discorda de do registro do experimento que vocês organizaram. Você quer primeiro ouvir o que é mais importante para ele."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza os registros de experimentos sugere mudar o jeito de fazer. Você prefere ouvir primeiro o que mais importa para ele pessoalmente, e depois comparar o efeito dos dois métodos."
   },
   "occ-edu-tf-m2": {
-   "tag": "Ajudando a escolher",
-   "text": "Seu parceiro de um ano tem dois jeitos de classificar as perguntas anônimas, com o mesmo custo de tempo. Ao dar seu conselho, você primeiro pergunta qual faz ele se sentir mais realizado."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem classifica as perguntas anônimas, mais do que quem faz mais rápido, você valoriza quem quer fazer."
   },
   "occ-edu-tf-m3": {
-   "tag": "Divisão da atividade",
-   "text": "A aula aberta precisa de uma nova divisão de tarefas e vários planos dão conta do prazo. Você primeiro considera como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da aula aberta, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você tende a deixar todo mundo escolher o que gosta de fazer."
   },
   "occ-edu-tf-m4": {
-   "tag": "Respondendo ao parceiro",
-   "text": "Um colega de seis meses diz que ficou responsável por escolher as ilustrações, mas não foi reconhecido, e quer desabafar e também ouvir conselhos. Você primeiro responde à decepção dele."
+   "tag": "Amigo desabafando",
+   "text": "A ilustração que um velho amigo escolheu para o livro didático foi devolvida. Ele quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro ele falar da frustração que sente, e depois pensar numa solução."
   },
   "occ-edu-jp-p1": {
    "tag": "Organização do tempo",
@@ -3980,8 +3992,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana você precisa organizar a bibliografia e qualquer dia serve. Você quer organizar de improviso conforme a situação de cada dia."
   },
   "occ-edu-ao-p1": {
-   "tag": "Versão escolhida",
-   "text": "Dois conjuntos de anotações de aula atendem aos requisitos. Depois de escolher um, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o clube de leitura já está definido, e seu parceiro prefere outro. Você continua confiando no seu julgamento."
   },
   "occ-edu-ao-p2": {
    "tag": "Escolha feita",
@@ -4000,16 +4012,16 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu em no encontro de início de semestre já foi adotada. Ao voltar, você repassa na cabeça a outra opção."
   },
   "occ-edu-ao-m2": {
-   "tag": "Versão definida",
-   "text": "Você escolheu uma versão para o material de aula e ainda falta bastante para entregar. Você quer olhar as duas versões lado a lado mais uma vez."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como planejar o jogo de sala de aula, e um velho parceiro menciona de passagem outro jeito. Você começa a duvidar da sua escolha."
   },
   "occ-edu-ao-m3": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como fazer os cartões de revisão, mesmo sem nenhuma notícia nova, você quer ouvir outra opinião de um colega próximo."
   },
   "occ-edu-ao-m4": {
-   "tag": "Tema escolhido",
-   "text": "Você definiu o tema de do encontro de troca sobre o projeto de pesquisa. No dia seguinte, você ainda quer trazer o outro tema para comparar."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras no encontro de troca sobre temas de pesquisa, e a reação do público foi boa. Ao chegar em casa, você continua pensando se alguma frase foi inadequada."
   },
   "occ-edu-hc-p1": {
    "tag": "Expressando gratidão",
@@ -4017,7 +4029,7 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-edu-hc-p2": {
    "tag": "Expressando admiração",
-   "text": "Seu parceiro de um ano ficou responsável desta vez por classificar as perguntas anônimas e você admira muito o cuidado dele. Ao dar retorno, você prefere elogiá-lo pessoalmente com entusiasmo."
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por classificar as perguntas anônimas. Você gosta muito do resultado que ele fez e, ao elogiá-lo, diz esse gosto direto."
   },
   "occ-edu-hc-p3": {
    "tag": "Encontrando um conhecido",
@@ -4040,8 +4052,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Seu companheiro da mesma equipe de dois anos passou o dia ocupado ajudando você a montar o canto de leitura. Ao demonstrar cuidado, você entrega em silêncio um copo de água para ele."
   },
   "occ-edu-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: montar o canto de leitura. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por montar o cantinho de leitura e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo seu tom é tão calmo quanto sempre."
   },
   "occ-public-ei-p1": {
    "tag": "Fim da atividade",
@@ -4076,8 +4088,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um dia agradável de consultas de atendimento terminou e ainda falta meia hora para ir para casa. Você prefere ficar em silêncio sozinho para recarregar as energias."
   },
   "occ-public-sn-p1": {
-   "tag": "Lendo material",
-   "text": "Ao ver pela primeira vez a ata da reunião, sua atenção cai primeiro no padrão que pode haver por trás."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último encontro de voluntários, o que você pensa primeiro é que história pode ter acontecido no local."
   },
   "occ-public-sn-p2": {
    "tag": "Ouvindo uma apresentação",
@@ -4085,15 +4097,15 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-public-sn-p3": {
    "tag": "Compartilhando o que viu",
-   "text": "Ao apresentar o formulário de opiniões do público a um colega que acabou de entrar na equipe, você tende a falar primeiro do padrão que dá para ver ali."
+   "text": "Ao apresentar as reuniões comunitárias dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro das mudanças ao longo desses anos, e depois dar exemplos."
   },
   "occ-public-sn-p4": {
    "tag": "Aprendendo um método",
    "text": "Vendo um colega próximo demonstrar como fazer as placas de sinalização, você primeiro pensa em que outros problemas esse método poderia resolver."
   },
   "occ-public-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao receber um novo aviso de serviço, o que primeiro chama sua atenção são os detalhes concretos listados nele."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último treinamento de trabalho, o que você lembra primeiro é a cena que viu com os próprios olhos na época."
   },
   "occ-public-sn-m2": {
    "tag": "Lembrando depois da reunião",
@@ -4108,36 +4120,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da mesma equipe alterou o modelo de formulário de solicitação. Você primeiro olha exatamente quais pontos estão diferentes da vez anterior."
   },
   "occ-public-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de seis meses recebeu uma avaliação ruim depois de organizar um encontro de troca entre departamentos e quer desabafar e também ouvir conselhos. Você primeiro descobre com ele em qual etapa deu errado."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza um encontro de troca entre departamentos foi criticado e quer desabafar e também ouvir conselhos. Você prefere conversar primeiro sobre o que mudar da próxima vez, e depois falar dos sentimentos."
   },
   "occ-public-tf-p2": {
-   "tag": "Escolhendo uma versão",
-   "text": "Você e os colegas da mesma equipe precisam escolher uma entre duas versões de do resumo de trabalho. Quando as opiniões divergem, você primeiro compara com os requisitos combinados antes."
+   "tag": "Escolhendo uma",
+   "text": "Os dois relatórios de trabalho servem: um atende melhor aos requisitos definidos antes, o outro é mais popular entre os colegas. Você tende a escolher pelos requisitos originais."
   },
   "occ-public-tf-p3": {
-   "tag": "Distribuindo tarefas",
-   "text": "Dois colegas próximos querem ficar responsáveis por escolher as imagens de divulgação e têm experiência equivalente. Você tende a decidir pela ordem de rodízio já existente."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por escolher as imagens de divulgação, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza de quem é a vez agora, pela ordem."
   },
   "occ-public-tf-p4": {
-   "tag": "Mudando a data",
-   "text": "Há duas datas possíveis para uma exposição cultural e todos podem vir. Você sugere priorizar a que exige menos custo de preparação."
+   "tag": "Definindo a data",
+   "text": "A exposição cultural tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você valoriza mais quanto dá para economizar no aluguel do local."
   },
   "occ-public-tf-m1": {
-   "tag": "Discutindo opiniões",
-   "text": "Um colega de um ano discorda de do rascunho do comunicado que vocês organizaram. Você quer primeiro ouvir o que é mais importante para ele."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza o rascunho do comunicado sugere mudar o jeito de fazer. Você prefere ouvir primeiro o que mais importa para ele pessoalmente, e depois comparar o efeito dos dois métodos."
   },
   "occ-public-tf-m2": {
-   "tag": "Ajudando a escolher",
-   "text": "Seu parceiro de um ano tem dois jeitos de organizar os materiais públicos, com o mesmo custo de tempo. Ao dar seu conselho, você primeiro pergunta qual faz ele se sentir mais realizado."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem organiza os materiais públicos, mais do que quem faz mais rápido, você valoriza quem quer fazer."
   },
   "occ-public-tf-m3": {
-   "tag": "Divisão da atividade",
-   "text": "A reunião comunitária precisa de uma nova divisão de tarefas e vários planos dão conta do prazo. Você primeiro considera como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da reunião comunitária, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você tende a deixar todo mundo escolher o que gosta de fazer."
   },
   "occ-public-tf-m4": {
-   "tag": "Respondendo ao parceiro",
-   "text": "Um colega de seis meses diz que ficou responsável por projetar o folheto da atividade, mas não foi reconhecido, e quer desabafar e também ouvir conselhos. Você primeiro responde à decepção dele."
+   "tag": "Amigo desabafando",
+   "text": "O panfleto do evento que um velho amigo desenhou não foi escolhido. Ele quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro ele falar da frustração que sente, e depois pensar numa solução."
   },
   "occ-public-jp-p1": {
    "tag": "Organização do tempo",
@@ -4172,8 +4184,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana você precisa fazer as placas de sinalização e qualquer dia serve. Você quer organizar de improviso conforme a situação de cada dia."
   },
   "occ-public-ao-p1": {
-   "tag": "Versão escolhida",
-   "text": "Dois atas de reunião atendem aos requisitos. Depois de escolher um, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o dia de atendimento e consultas já está definido, e seu parceiro prefere outro. Você continua confiando no seu julgamento."
   },
   "occ-public-ao-p2": {
    "tag": "Escolha feita",
@@ -4192,16 +4204,16 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu em na reunião de apresentação de políticas já foi adotada. Ao voltar, você repassa na cabeça a outra opção."
   },
   "occ-public-ao-m2": {
-   "tag": "Versão definida",
-   "text": "Você escolheu uma versão para o aviso de serviço e ainda falta bastante para entregar. Você quer olhar as duas versões lado a lado mais uma vez."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como montar a área de atendimento e consultas, e um velho parceiro menciona de passagem outro jeito. Você começa a duvidar da sua escolha."
   },
   "occ-public-ao-m3": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como escolher as imagens de divulgação, mesmo sem nenhuma notícia nova, você quer ouvir outra opinião de um colega próximo."
   },
   "occ-public-ao-m4": {
-   "tag": "Tema escolhido",
-   "text": "Você definiu o tema de do encontro de troca entre departamentos. No dia seguinte, você ainda quer trazer o outro tema para comparar."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras no encontro de troca entre departamentos, e a reação do público foi boa. Ao chegar em casa, você continua pensando se alguma frase foi inadequada."
   },
   "occ-public-hc-p1": {
    "tag": "Expressando gratidão",
@@ -4209,7 +4221,7 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-public-hc-p2": {
    "tag": "Expressando admiração",
-   "text": "Seu parceiro de um ano ficou responsável desta vez por organizar os materiais públicos e você admira muito o cuidado dele. Ao dar retorno, você prefere elogiá-lo pessoalmente com entusiasmo."
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por organizar os materiais públicos. Você gosta muito do resultado que ele fez e, ao elogiá-lo, diz esse gosto direto."
   },
   "occ-public-hc-p3": {
    "tag": "Encontrando um conhecido",
@@ -4232,8 +4244,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Seu companheiro da mesma equipe de dois anos passou o dia ocupado ajudando você a atualizar o quadro de avisos. Ao demonstrar cuidado, você entrega em silêncio um copo de água para ele."
   },
   "occ-public-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: atualizar o quadro de avisos. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por atualizar o mural de avisos e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo seu tom é tão calmo quanto sempre."
   },
   "occ-biz-ei-p1": {
    "tag": "Fim da atividade",
@@ -4268,8 +4280,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Uma feirinha agradável terminou e ainda falta meia hora para ir para casa. Você prefere ficar em silêncio sozinho para recarregar as energias."
   },
   "occ-biz-sn-p1": {
-   "tag": "Lendo material",
-   "text": "Ao ver pela primeira vez as mensagens dos clientes, sua atenção cai primeiro no padrão que pode haver por trás."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último evento de teste de produtos novos, o que você pensa primeiro é que história pode ter acontecido no local."
   },
   "occ-biz-sn-p2": {
    "tag": "Ouvindo uma apresentação",
@@ -4277,15 +4289,15 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-biz-sn-p3": {
    "tag": "Compartilhando o que viu",
-   "text": "Ao apresentar o registro de vendas a um colega que acabou de entrar na equipe, você tende a falar primeiro do padrão que dá para ver ali."
+   "text": "Ao apresentar os dias de portas abertas da loja dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro das mudanças ao longo desses anos, e depois dar exemplos."
   },
   "occ-biz-sn-p4": {
    "tag": "Aprendendo um método",
    "text": "Vendo um colega próximo demonstrar como organizar as sugestões dos clientes, você primeiro pensa em que outros problemas esse método poderia resolver."
   },
   "occ-biz-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao receber uma nova apresentação de produto, o que primeiro chama sua atenção são os detalhes concretos listados nele."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro com clientes, o que você lembra primeiro é a cena que viu com os próprios olhos na época."
   },
   "occ-biz-sn-m2": {
    "tag": "Lembrando depois da reunião",
@@ -4300,36 +4312,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da mesma equipe alterou a proposta de parceria. Você primeiro olha exatamente quais pontos estão diferentes da vez anterior."
   },
   "occ-biz-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de seis meses recebeu uma avaliação ruim depois de organizar um encontro de compartilhamento sobre empreendedorismo e quer desabafar e também ouvir conselhos. Você primeiro descobre com ele em qual etapa deu errado."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza um encontro de compartilhamento sobre empreendedorismo foi criticado e quer desabafar e também ouvir conselhos. Você prefere conversar primeiro sobre o que mudar da próxima vez, e depois falar dos sentimentos."
   },
   "occ-biz-tf-p2": {
-   "tag": "Escolhendo uma versão",
-   "text": "Você e os colegas da mesma equipe precisam escolher uma entre duas versões de do folheto promocional. Quando as opiniões divergem, você primeiro compara com os requisitos combinados antes."
+   "tag": "Escolhendo uma",
+   "text": "Os dois panfletos servem: um atende melhor aos requisitos definidos antes, o outro é mais popular entre os colegas. Você tende a escolher pelos requisitos originais."
   },
   "occ-biz-tf-p3": {
-   "tag": "Distribuindo tarefas",
-   "text": "Dois colegas próximos querem ficar responsáveis por preparar as amostras de teste e têm experiência equivalente. Você tende a decidir pela ordem de rodízio já existente."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por preparar as amostras para teste, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza de quem é a vez agora, pela ordem."
   },
   "occ-biz-tf-p4": {
-   "tag": "Mudando a data",
-   "text": "Há duas datas possíveis para uma feira de vendas e todos podem vir. Você sugere priorizar a que exige menos custo de preparação."
+   "tag": "Definindo a data",
+   "text": "A feira de exposição e vendas tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você valoriza mais quanto dá para economizar no aluguel do local."
   },
   "occ-biz-tf-m1": {
-   "tag": "Discutindo opiniões",
-   "text": "Um colega de um ano discorda de da lista de custos que vocês organizaram. Você quer primeiro ouvir o que é mais importante para ele."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza a lista de custos sugere mudar o jeito de fazer. Você prefere ouvir primeiro o que mais importa para ele pessoalmente, e depois comparar o efeito dos dois métodos."
   },
   "occ-biz-tf-m2": {
-   "tag": "Ajudando a escolher",
-   "text": "Seu parceiro de um ano tem dois jeitos de projetar a embalagem, com o mesmo custo de tempo. Ao dar seu conselho, você primeiro pergunta qual faz ele se sentir mais realizado."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem desenha a embalagem, mais do que quem faz mais rápido, você valoriza quem quer fazer."
   },
   "occ-biz-tf-m3": {
-   "tag": "Divisão da atividade",
-   "text": "O dia de portas abertas da loja precisa de uma nova divisão de tarefas e vários planos dão conta do prazo. Você primeiro considera como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação do dia de portas abertas da loja, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você tende a deixar todo mundo escolher o que gosta de fazer."
   },
   "occ-biz-tf-m4": {
-   "tag": "Respondendo ao parceiro",
-   "text": "Um colega de seis meses diz que ficou responsável por escolher o expositor, mas não foi reconhecido, e quer desabafar e também ouvir conselhos. Você primeiro responde à decepção dele."
+   "tag": "Amigo desabafando",
+   "text": "A prateleira de exposição que um velho amigo escolheu, quando foi entregue, não coube no lugar. Ele quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro ele falar da frustração que sente, e depois pensar numa solução."
   },
   "occ-biz-jp-p1": {
    "tag": "Organização do tempo",
@@ -4364,8 +4376,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana você precisa organizar as sugestões dos clientes e qualquer dia serve. Você quer organizar de improviso conforme a situação de cada dia."
   },
   "occ-biz-ao-p1": {
-   "tag": "Versão escolhida",
-   "text": "Dois conjuntos de mensagens de clientes atendem aos requisitos. Depois de escolher um, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para a pequena feira já está definido, e seu parceiro prefere outro. Você continua confiando no seu julgamento."
   },
   "occ-biz-ao-p2": {
    "tag": "Escolha feita",
@@ -4384,16 +4396,16 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu em na reunião com clientes antigos já foi adotada. Ao voltar, você repassa na cabeça a outra opção."
   },
   "occ-biz-ao-m2": {
-   "tag": "Versão definida",
-   "text": "Você escolheu uma versão para a apresentação do produto e ainda falta bastante para entregar. Você quer olhar as duas versões lado a lado mais uma vez."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como expor as amostras, e um velho parceiro menciona de passagem outro jeito. Você começa a duvidar da sua escolha."
   },
   "occ-biz-ao-m3": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como preparar as amostras de teste, mesmo sem nenhuma notícia nova, você quer ouvir outra opinião de um colega próximo."
   },
   "occ-biz-ao-m4": {
-   "tag": "Tema escolhido",
-   "text": "Você definiu o tema de do encontro de compartilhamento sobre empreendedorismo. No dia seguinte, você ainda quer trazer o outro tema para comparar."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras no encontro de compartilhamento sobre empreendedorismo, e a reação do público foi boa. Ao chegar em casa, você continua pensando se alguma frase foi inadequada."
   },
   "occ-biz-hc-p1": {
    "tag": "Expressando gratidão",
@@ -4401,7 +4413,7 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-biz-hc-p2": {
    "tag": "Expressando admiração",
-   "text": "Seu parceiro de um ano ficou responsável desta vez por projetar a embalagem e você admira muito o cuidado dele. Ao dar retorno, você prefere elogiá-lo pessoalmente com entusiasmo."
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por desenhar a embalagem. Você gosta muito do resultado que ele fez e, ao elogiá-lo, diz esse gosto direto."
   },
   "occ-biz-hc-p3": {
    "tag": "Encontrando um conhecido",
@@ -4424,8 +4436,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Seu companheiro da mesma equipe de dois anos passou o dia ocupado ajudando você a montar a vitrine. Ao demonstrar cuidado, você entrega em silêncio um copo de água para ele."
   },
   "occ-biz-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: montar a vitrine. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por montar a vitrine e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo seu tom é tão calmo quanto sempre."
   },
   "occ-media-ei-p1": {
    "tag": "Fim da atividade",
@@ -4460,8 +4472,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um desfile de moda agradável terminou e ainda falta meia hora para ir para casa. Você prefere ficar em silêncio sozinho para recarregar as energias."
   },
   "occ-media-sn-p1": {
-   "tag": "Lendo material",
-   "text": "Ao ver pela primeira vez o registro da entrevista, sua atenção cai primeiro no padrão que pode haver por trás."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último encontro com leitores, o que você pensa primeiro é que história pode ter acontecido no local."
   },
   "occ-media-sn-p2": {
    "tag": "Ouvindo uma apresentação",
@@ -4469,15 +4481,15 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-media-sn-p3": {
    "tag": "Compartilhando o que viu",
-   "text": "Ao apresentar as cartas dos leitores a um colega que acabou de entrar na equipe, você tende a falar primeiro do padrão que dá para ver ali."
+   "text": "Ao apresentar as exposições de fotografia dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro das mudanças ao longo desses anos, e depois dar exemplos."
   },
   "occ-media-sn-p4": {
    "tag": "Aprendendo um método",
    "text": "Vendo um colega próximo demonstrar como projetar a capa, você primeiro pensa em que outros problemas esse método poderia resolver."
   },
   "occ-media-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao receber uma nova sinopse de programa, o que primeiro chama sua atenção são os detalhes concretos listados nele."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar a última exibição de trabalhos, o que você lembra primeiro é a cena que viu com os próprios olhos na época."
   },
   "occ-media-sn-m2": {
    "tag": "Lembrando depois da reunião",
@@ -4492,36 +4504,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da mesma equipe alterou o esboço do pôster. Você primeiro olha exatamente quais pontos estão diferentes da vez anterior."
   },
   "occ-media-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de seis meses recebeu uma avaliação ruim depois de organizar um lançamento de livro novo e quer desabafar e também ouvir conselhos. Você primeiro descobre com ele em qual etapa deu errado."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza um lançamento de livro novo foi criticado e quer desabafar e também ouvir conselhos. Você prefere conversar primeiro sobre o que mudar da próxima vez, e depois falar dos sentimentos."
   },
   "occ-media-tf-p2": {
-   "tag": "Escolhendo uma versão",
-   "text": "Você e os colegas da mesma equipe precisam escolher uma entre duas versões de do plano da coluna. Quando as opiniões divergem, você primeiro compara com os requisitos combinados antes."
+   "tag": "Escolhendo uma",
+   "text": "Os dois planos de coluna servem: um atende melhor aos requisitos definidos antes, o outro é mais popular entre os colegas. Você tende a escolher pelos requisitos originais."
   },
   "occ-media-tf-p3": {
-   "tag": "Distribuindo tarefas",
-   "text": "Dois colegas próximos querem ficar responsáveis por fazer o trailer e têm experiência equivalente. Você tende a decidir pela ordem de rodízio já existente."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por fazer o trailer, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza de quem é a vez agora, pela ordem."
   },
   "occ-media-tf-p4": {
-   "tag": "Mudando a data",
-   "text": "Há duas datas possíveis para um encontro de troca de mídia e todos podem vir. Você sugere priorizar a que exige menos custo de preparação."
+   "tag": "Definindo a data",
+   "text": "O encontro de troca de mídia tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você valoriza mais quanto dá para economizar no aluguel do local."
   },
   "occ-media-tf-m1": {
-   "tag": "Discutindo opiniões",
-   "text": "Um colega de um ano discorda de das fotos de amostra que vocês organizaram. Você quer primeiro ouvir o que é mais importante para ele."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza as fotos de amostra sugere mudar o jeito de fazer. Você prefere ouvir primeiro o que mais importa para ele pessoalmente, e depois comparar o efeito dos dois métodos."
   },
   "occ-media-tf-m2": {
-   "tag": "Ajudando a escolher",
-   "text": "Seu parceiro de um ano tem dois jeitos de filmar os bastidores, com o mesmo custo de tempo. Ao dar seu conselho, você primeiro pergunta qual faz ele se sentir mais realizado."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem filma os bastidores, mais do que quem faz mais rápido, você valoriza quem quer fazer."
   },
   "occ-media-tf-m3": {
-   "tag": "Divisão da atividade",
-   "text": "A exposição de fotografia precisa de uma nova divisão de tarefas e vários planos dão conta do prazo. Você primeiro considera como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da exposição de fotografia, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você tende a deixar todo mundo escolher o que gosta de fazer."
   },
   "occ-media-tf-m4": {
-   "tag": "Respondendo ao parceiro",
-   "text": "Um colega de seis meses diz que ficou responsável por escolher as imagens finais, mas não foi reconhecido, e quer desabafar e também ouvir conselhos. Você primeiro responde à decepção dele."
+   "tag": "Amigo desabafando",
+   "text": "Os créditos finais que um velho amigo editou com tanto cuidado foram cortados. Ele quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro ele falar da frustração que sente, e depois pensar numa solução."
   },
   "occ-media-jp-p1": {
    "tag": "Organização do tempo",
@@ -4556,8 +4568,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana você precisa projetar a capa e qualquer dia serve. Você quer organizar de improviso conforme a situação de cada dia."
   },
   "occ-media-ao-p1": {
-   "tag": "Versão escolhida",
-   "text": "Dois registros de entrevista atendem aos requisitos. Depois de escolher um, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o desfile de moda já está definido, e seu parceiro prefere outro. Você continua confiando no seu julgamento."
   },
   "occ-media-ao-p2": {
    "tag": "Escolha feita",
@@ -4576,16 +4588,16 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu em na sessão de avaliação do programa já foi adotada. Ao voltar, você repassa na cabeça a outra opção."
   },
   "occ-media-ao-m2": {
-   "tag": "Versão definida",
-   "text": "Você escolheu uma versão para a sinopse do programa e ainda falta bastante para entregar. Você quer olhar as duas versões lado a lado mais uma vez."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como escolher a música de abertura, e um velho parceiro menciona de passagem outro jeito. Você começa a duvidar da sua escolha."
   },
   "occ-media-ao-m3": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como fazer o trailer, mesmo sem nenhuma notícia nova, você quer ouvir outra opinião de um colega próximo."
   },
   "occ-media-ao-m4": {
-   "tag": "Tema escolhido",
-   "text": "Você definiu o tema de do lançamento do livro novo. No dia seguinte, você ainda quer trazer o outro tema para comparar."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras no lançamento do livro novo, e a reação do público foi boa. Ao chegar em casa, você continua pensando se alguma frase foi inadequada."
   },
   "occ-media-hc-p1": {
    "tag": "Expressando gratidão",
@@ -4593,7 +4605,7 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-media-hc-p2": {
    "tag": "Expressando admiração",
-   "text": "Seu parceiro de um ano ficou responsável desta vez por filmar os bastidores e você admira muito o cuidado dele. Ao dar retorno, você prefere elogiá-lo pessoalmente com entusiasmo."
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por filmar os bastidores. Você gosta muito do resultado que ele fez e, ao elogiá-lo, diz esse gosto direto."
   },
   "occ-media-hc-p3": {
    "tag": "Encontrando um conhecido",
@@ -4616,8 +4628,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Seu companheiro da mesma equipe de dois anos passou o dia ocupado ajudando você a escrever a apresentação do programa. Ao demonstrar cuidado, você entrega em silêncio um copo de água para ele."
   },
   "occ-media-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: escrever a apresentação do programa. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por escrever a apresentação do programa e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo seu tom é tão calmo quanto sempre."
   },
   "occ-ops-ei-p1": {
    "tag": "Fim da atividade",
@@ -4652,8 +4664,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um encontro agradável de membros terminou e ainda falta meia hora para ir para casa. Você prefere ficar em silêncio sozinho para recarregar as energias."
   },
   "occ-ops-sn-p1": {
-   "tag": "Lendo material",
-   "text": "Ao ver pela primeira vez o feedback dos clientes, sua atenção cai primeiro no padrão que pode haver por trás."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último evento de experiência de produtos novos, o que você pensa primeiro é que história pode ter acontecido no local."
   },
   "occ-ops-sn-p2": {
    "tag": "Ouvindo uma apresentação",
@@ -4661,15 +4673,15 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-ops-sn-p3": {
    "tag": "Compartilhando o que viu",
-   "text": "Ao apresentar o formulário de inscrição a um colega que acabou de entrar na equipe, você tende a falar primeiro do padrão que dá para ver ali."
+   "text": "Ao apresentar as ações promocionais presenciais dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro das mudanças ao longo desses anos, e depois dar exemplos."
   },
   "occ-ops-sn-p4": {
    "tag": "Aprendendo um método",
    "text": "Vendo um colega próximo demonstrar como escrever o convite, você primeiro pensa em que outros problemas esse método poderia resolver."
   },
   "occ-ops-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao receber um novo relatório semanal de vendas, o que primeiro chama sua atenção são os detalhes concretos listados nele."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro com clientes, o que você lembra primeiro é a cena que viu com os próprios olhos na época."
   },
   "occ-ops-sn-m2": {
    "tag": "Lembrando depois da reunião",
@@ -4684,36 +4696,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da mesma equipe alterou o catálogo de produtos. Você primeiro olha exatamente quais pontos estão diferentes da vez anterior."
   },
   "occ-ops-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de seis meses recebeu uma avaliação ruim depois de organizar um evento de agradecimento aos clientes e quer desabafar e também ouvir conselhos. Você primeiro descobre com ele em qual etapa deu errado."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza um evento de agradecimento aos clientes foi criticado e quer desabafar e também ouvir conselhos. Você prefere conversar primeiro sobre o que mudar da próxima vez, e depois falar dos sentimentos."
   },
   "occ-ops-tf-p2": {
-   "tag": "Escolhendo uma versão",
-   "text": "Você e os colegas da mesma equipe precisam escolher uma entre duas versões de da lista de prêmios. Quando as opiniões divergem, você primeiro compara com os requisitos combinados antes."
+   "tag": "Escolhendo uma",
+   "text": "As duas listas de prêmios servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher pelos requisitos originais."
   },
   "occ-ops-tf-p3": {
-   "tag": "Distribuindo tarefas",
-   "text": "Dois colegas próximos querem ficar responsáveis por organizar as sugestões dos usuários e têm experiência equivalente. Você tende a decidir pela ordem de rodízio já existente."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por organizar as sugestões dos usuários, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza de quem é a vez agora, pela ordem."
   },
   "occ-ops-tf-p4": {
-   "tag": "Mudando a data",
-   "text": "Há duas datas possíveis para um encontro de compartilhamento de marketing e todos podem vir. Você sugere priorizar a que exige menos custo de preparação."
+   "tag": "Definindo a data",
+   "text": "O encontro de compartilhamento de marketing tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você valoriza mais quanto dá para economizar no aluguel do local."
   },
   "occ-ops-tf-m1": {
-   "tag": "Discutindo opiniões",
-   "text": "Um colega de um ano discorda de do texto promocional que vocês organizaram. Você quer primeiro ouvir o que é mais importante para ele."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza os textos de divulgação sugere mudar o jeito de fazer. Você prefere ouvir primeiro o que mais importa para ele pessoalmente, e depois comparar o efeito dos dois métodos."
   },
   "occ-ops-tf-m2": {
-   "tag": "Ajudando a escolher",
-   "text": "Seu parceiro de um ano tem dois jeitos de projetar o ingresso, com o mesmo custo de tempo. Ao dar seu conselho, você primeiro pergunta qual faz ele se sentir mais realizado."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem desenha os ingressos, mais do que quem faz mais rápido, você valoriza quem quer fazer."
   },
   "occ-ops-tf-m3": {
-   "tag": "Divisão da atividade",
-   "text": "A ação promocional presencial precisa de uma nova divisão de tarefas e vários planos dão conta do prazo. Você primeiro considera como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da ação promocional presencial, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você tende a deixar todo mundo escolher o que gosta de fazer."
   },
   "occ-ops-tf-m4": {
-   "tag": "Respondendo ao parceiro",
-   "text": "Um colega de seis meses diz que ficou responsável por montar a mesa de credenciamento, mas não foi reconhecido, e quer desabafar e também ouvir conselhos. Você primeiro responde à decepção dele."
+   "tag": "Amigo desabafando",
+   "text": "Um velho amigo montou a mesa de credenciamento conforme o plano original e, de última hora, pediram para mudar de lugar. Ele quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro ele falar da frustração que sente, e depois pensar numa solução."
   },
   "occ-ops-jp-p1": {
    "tag": "Organização do tempo",
@@ -4748,8 +4760,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana você precisa escrever o convite e qualquer dia serve. Você quer organizar de improviso conforme a situação de cada dia."
   },
   "occ-ops-ao-p1": {
-   "tag": "Versão escolhida",
-   "text": "Dois conjuntos de feedback de clientes atendem aos requisitos. Depois de escolher um, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o encontro de membros já está definido, e seu parceiro prefere outro. Você continua confiando no seu julgamento."
   },
   "occ-ops-ao-p2": {
    "tag": "Escolha feita",
@@ -4768,16 +4780,16 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu em no dia de portas abertas da loja já foi adotada. Ao voltar, você repassa na cabeça a outra opção."
   },
   "occ-ops-ao-m2": {
-   "tag": "Versão definida",
-   "text": "Você escolheu uma versão para o relatório semanal de vendas e ainda falta bastante para entregar. Você quer olhar as duas versões lado a lado mais uma vez."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como fotografar as fotos de divulgação, e um velho parceiro menciona de passagem outro jeito. Você começa a duvidar da sua escolha."
   },
   "occ-ops-ao-m3": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como organizar as sugestões dos usuários, mesmo sem nenhuma notícia nova, você quer ouvir outra opinião de um colega próximo."
   },
   "occ-ops-ao-m4": {
-   "tag": "Tema escolhido",
-   "text": "Você definiu o tema de do evento de agradecimento aos clientes. No dia seguinte, você ainda quer trazer o outro tema para comparar."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras no evento de agradecimento aos clientes, e a reação do público foi boa. Ao chegar em casa, você continua pensando se alguma frase foi inadequada."
   },
   "occ-ops-hc-p1": {
    "tag": "Expressando gratidão",
@@ -4785,7 +4797,7 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-ops-hc-p2": {
    "tag": "Expressando admiração",
-   "text": "Seu parceiro de um ano ficou responsável desta vez por projetar o ingresso e você admira muito o cuidado dele. Ao dar retorno, você prefere elogiá-lo pessoalmente com entusiasmo."
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por desenhar os ingressos. Você gosta muito do resultado que ele fez e, ao elogiá-lo, diz esse gosto direto."
   },
   "occ-ops-hc-p3": {
    "tag": "Encontrando um conhecido",
@@ -4808,8 +4820,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Seu companheiro da mesma equipe de dois anos passou o dia ocupado ajudando você a projetar as lembrancinhas. Ao demonstrar cuidado, você entrega em silêncio um copo de água para ele."
   },
   "occ-ops-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: projetar as lembrancinhas. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por desenhar as lembrancinhas e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo seu tom é tão calmo quanto sempre."
   },
   "occ-eng-ei-p1": {
    "tag": "Fim da atividade",
@@ -4844,8 +4856,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um encontro agradável de compartilhamento de experiência de obra terminou e ainda falta meia hora para ir para casa. Você prefere ficar em silêncio sozinho para recarregar as energias."
   },
   "occ-eng-sn-p1": {
-   "tag": "Lendo material",
-   "text": "Ao ver pela primeira vez o manual do produto, sua atenção cai primeiro no padrão que pode haver por trás."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último encontro de troca de design, o que você pensa primeiro é que história pode ter acontecido no local."
   },
   "occ-eng-sn-p2": {
    "tag": "Ouvindo uma apresentação",
@@ -4853,15 +4865,15 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-eng-sn-p3": {
    "tag": "Compartilhando o que viu",
-   "text": "Ao apresentar a planta do local a um colega que acabou de entrar na equipe, você tende a falar primeiro do padrão que dá para ver ali."
+   "text": "Ao apresentar as mostras de amostras dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro das mudanças ao longo desses anos, e depois dar exemplos."
   },
   "occ-eng-sn-p4": {
    "tag": "Aprendendo um método",
    "text": "Vendo um colega próximo demonstrar como organizar o trajeto da visita, você primeiro pensa em que outros problemas esse método poderia resolver."
   },
   "occ-eng-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao receber uma nova lista de materiais, o que primeiro chama sua atenção são os detalhes concretos listados nele."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último dia de portas abertas da fábrica, o que você lembra primeiro é a cena que viu com os próprios olhos na época."
   },
   "occ-eng-sn-m2": {
    "tag": "Lembrando depois da reunião",
@@ -4876,36 +4888,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da mesma equipe alterou a foto da amostra. Você primeiro olha exatamente quais pontos estão diferentes da vez anterior."
   },
   "occ-eng-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de seis meses recebeu uma avaliação ruim depois de organizar uma apresentação do projeto e quer desabafar e também ouvir conselhos. Você primeiro descobre com ele em qual etapa deu errado."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza uma apresentação do projeto foi criticado e quer desabafar e também ouvir conselhos. Você prefere conversar primeiro sobre o que mudar da próxima vez, e depois falar dos sentimentos."
   },
   "occ-eng-tf-p2": {
-   "tag": "Escolhendo uma versão",
-   "text": "Você e os colegas da mesma equipe precisam escolher uma entre duas versões de do cronograma do projeto. Quando as opiniões divergem, você primeiro compara com os requisitos combinados antes."
+   "tag": "Escolhendo uma",
+   "text": "As duas tabelas de cronograma do projeto servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher pelos requisitos originais."
   },
   "occ-eng-tf-p3": {
-   "tag": "Distribuindo tarefas",
-   "text": "Dois colegas próximos querem ficar responsáveis por escolher as peças em exposição e têm experiência equivalente. Você tende a decidir pela ordem de rodízio já existente."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por escolher as peças da exposição, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza de quem é a vez agora, pela ordem."
   },
   "occ-eng-tf-p4": {
-   "tag": "Mudando a data",
-   "text": "Há duas datas possíveis para uma demonstração de equipamentos e todos podem vir. Você sugere priorizar a que exige menos custo de preparação."
+   "tag": "Definindo a data",
+   "text": "A demonstração de equipamentos tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você valoriza mais quanto dá para economizar no aluguel do local."
   },
   "occ-eng-tf-m1": {
-   "tag": "Discutindo opiniões",
-   "text": "Um colega de um ano discorda de da apresentação do equipamento que vocês organizaram. Você quer primeiro ouvir o que é mais importante para ele."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza a apresentação dos equipamentos sugere mudar o jeito de fazer. Você prefere ouvir primeiro o que mais importa para ele pessoalmente, e depois comparar o efeito dos dois métodos."
   },
   "occ-eng-tf-m2": {
-   "tag": "Ajudando a escolher",
-   "text": "Seu parceiro de um ano tem dois jeitos de fazer o diagrama, com o mesmo custo de tempo. Ao dar seu conselho, você primeiro pergunta qual faz ele se sentir mais realizado."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem faz os diagramas, mais do que quem faz mais rápido, você valoriza quem quer fazer."
   },
   "occ-eng-tf-m3": {
-   "tag": "Divisão da atividade",
-   "text": "A mostra de amostras precisa de uma nova divisão de tarefas e vários planos dão conta do prazo. Você primeiro considera como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da mostra de amostras, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você tende a deixar todo mundo escolher o que gosta de fazer."
   },
   "occ-eng-tf-m4": {
-   "tag": "Respondendo ao parceiro",
-   "text": "Um colega de seis meses diz que ficou responsável por organizar as fotos do projeto, mas não foi reconhecido, e quer desabafar e também ouvir conselhos. Você primeiro responde à decepção dele."
+   "tag": "Amigo desabafando",
+   "text": "As fotos do projeto que um velho amigo tinha organizado sumiram. Ele quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro ele falar da frustração que sente, e depois pensar numa solução."
   },
   "occ-eng-jp-p1": {
    "tag": "Organização do tempo",
@@ -4940,8 +4952,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana você precisa organizar o trajeto da visita e qualquer dia serve. Você quer organizar de improviso conforme a situação de cada dia."
   },
   "occ-eng-ao-p1": {
-   "tag": "Versão escolhida",
-   "text": "Dois manuais de produto atendem aos requisitos. Depois de escolher um, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o encontro de compartilhamento de experiência de obra já está definido, e seu parceiro prefere outro. Você continua confiando no seu julgamento."
   },
   "occ-eng-ao-p2": {
    "tag": "Escolha feita",
@@ -4960,16 +4972,16 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu em no treinamento de novatos já foi adotada. Ao voltar, você repassa na cabeça a outra opção."
   },
   "occ-eng-ao-m2": {
-   "tag": "Versão definida",
-   "text": "Você escolheu uma versão para a lista de materiais e ainda falta bastante para entregar. Você quer olhar as duas versões lado a lado mais uma vez."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como montar a área de amostras, e um velho parceiro menciona de passagem outro jeito. Você começa a duvidar da sua escolha."
   },
   "occ-eng-ao-m3": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como escolher as peças em exposição, mesmo sem nenhuma notícia nova, você quer ouvir outra opinião de um colega próximo."
   },
   "occ-eng-ao-m4": {
-   "tag": "Tema escolhido",
-   "text": "Você definiu o tema de da apresentação do projeto. No dia seguinte, você ainda quer trazer o outro tema para comparar."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras na apresentação do projeto, e a reação do público foi boa. Ao chegar em casa, você continua pensando se alguma frase foi inadequada."
   },
   "occ-eng-hc-p1": {
    "tag": "Expressando gratidão",
@@ -4977,7 +4989,7 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-eng-hc-p2": {
    "tag": "Expressando admiração",
-   "text": "Seu parceiro de um ano ficou responsável desta vez por fazer o diagrama e você admira muito o cuidado dele. Ao dar retorno, você prefere elogiá-lo pessoalmente com entusiasmo."
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por fazer os diagramas. Você gosta muito do resultado que ele fez e, ao elogiá-lo, diz esse gosto direto."
   },
   "occ-eng-hc-p3": {
    "tag": "Encontrando um conhecido",
@@ -5000,8 +5012,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Seu companheiro da mesma equipe de dois anos passou o dia ocupado ajudando você a projetar o estande. Ao demonstrar cuidado, você entrega em silêncio um copo de água para ele."
   },
   "occ-eng-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: projetar o estande. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por desenhar o estande e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo seu tom é tão calmo quanto sempre."
   },
   "occ-service-ei-p1": {
    "tag": "Fim da atividade",
@@ -5036,8 +5048,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um dia agradável de portas abertas do hotel terminou e ainda falta meia hora para ir para casa. Você prefere ficar em silêncio sozinho para recarregar as energias."
   },
   "occ-service-sn-p1": {
-   "tag": "Lendo material",
-   "text": "Ao ver pela primeira vez as mensagens dos hóspedes, sua atenção cai primeiro no padrão que pode haver por trás."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos da última reunião com viajantes, o que você pensa primeiro é que história pode ter acontecido no local."
   },
   "occ-service-sn-p2": {
    "tag": "Ouvindo uma apresentação",
@@ -5045,15 +5057,15 @@ window.MBTI_I18N['pt'] = {
   },
   "occ-service-sn-p3": {
    "tag": "Compartilhando o que viu",
-   "text": "Ao apresentar as instruções de reserva a um colega que acabou de entrar na equipe, você tende a falar primeiro do padrão que dá para ver ali."
+   "text": "Ao apresentar os treinamentos de atendimento dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro das mudanças ao longo desses anos, e depois dar exemplos."
   },
   "occ-service-sn-p4": {
    "tag": "Aprendendo um método",
    "text": "Vendo um colega próximo demonstrar como atualizar o cartão de boas-vindas, você primeiro pensa em que outros problemas esse método poderia resolver."
   },
   "occ-service-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao receber um novo registro de recepção, o que primeiro chama sua atenção são os detalhes concretos listados nele."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro de troca dos novatos, o que você lembra primeiro é a cena que viu com os próprios olhos na época."
   },
   "occ-service-sn-m2": {
    "tag": "Lembrando depois da reunião",
@@ -5068,36 +5080,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da mesma equipe alterou o diagrama do local. Você primeiro olha exatamente quais pontos estão diferentes da vez anterior."
   },
   "occ-service-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de seis meses recebeu uma avaliação ruim depois de organizar uma apresentação de turismo e quer desabafar e também ouvir conselhos. Você primeiro descobre com ele em qual etapa deu errado."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza uma apresentação de promoção turística foi criticado e quer desabafar e também ouvir conselhos. Você prefere conversar primeiro sobre o que mudar da próxima vez, e depois falar dos sentimentos."
   },
   "occ-service-tf-p2": {
-   "tag": "Escolhendo uma versão",
-   "text": "Você e os colegas da mesma equipe precisam escolher uma entre duas versões de da apresentação das instalações. Quando as opiniões divergem, você primeiro compara com os requisitos combinados antes."
+   "tag": "Escolhendo uma",
+   "text": "As duas apresentações das instalações servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher pelos requisitos originais."
   },
   "occ-service-tf-p3": {
-   "tag": "Distribuindo tarefas",
-   "text": "Dois colegas próximos querem ficar responsáveis por preparar as lembrancinhas e têm experiência equivalente. Você tende a decidir pela ordem de rodízio já existente."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por preparar as lembrancinhas, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza de quem é a vez agora, pela ordem."
   },
   "occ-service-tf-p4": {
-   "tag": "Mudando a data",
-   "text": "Há duas datas possíveis para um dia de experiência de atendimento e todos podem vir. Você sugere priorizar a que exige menos custo de preparação."
+   "tag": "Definindo a data",
+   "text": "O dia de experiência do serviço tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você valoriza mais quanto dá para economizar no aluguel do local."
   },
   "occ-service-tf-m1": {
-   "tag": "Discutindo opiniões",
-   "text": "Um colega de um ano discorda de da programação das atividades que vocês organizaram. Você quer primeiro ouvir o que é mais importante para ele."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza a programação do evento sugere mudar o jeito de fazer. Você prefere ouvir primeiro o que mais importa para ele pessoalmente, e depois comparar o efeito dos dois métodos."
   },
   "occ-service-tf-m2": {
-   "tag": "Ajudando a escolher",
-   "text": "Seu parceiro de um ano tem dois jeitos de projetar as placas de sinalização, com o mesmo custo de tempo. Ao dar seu conselho, você primeiro pergunta qual faz ele se sentir mais realizado."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem desenha as placas de sinalização, mais do que quem faz mais rápido, você valoriza quem quer fazer."
   },
   "occ-service-tf-m3": {
-   "tag": "Divisão da atividade",
-   "text": "O treinamento de atendimento precisa de uma nova divisão de tarefas e vários planos dão conta do prazo. Você primeiro considera como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação do treinamento de atendimento, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você tende a deixar todo mundo escolher o que gosta de fazer."
   },
   "occ-service-tf-m4": {
-   "tag": "Respondendo ao parceiro",
-   "text": "Um colega de seis meses diz que ficou responsável por fazer o guia de passeio, mas não foi reconhecido, e quer desabafar e também ouvir conselhos. Você primeiro responde à decepção dele."
+   "tag": "Amigo desabafando",
+   "text": "O manual de passeios que um velho amigo fez foi devolvido. Ele quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro ele falar da frustração que sente, e depois pensar numa solução."
   },
   "occ-service-jp-p1": {
    "tag": "Organização do tempo",
@@ -5132,8 +5144,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana você precisa atualizar o cartão de boas-vindas e qualquer dia serve. Você quer organizar de improviso conforme a situação de cada dia."
   },
   "occ-service-ao-p1": {
-   "tag": "Versão escolhida",
-   "text": "Dois conjuntos de mensagens de hóspedes atendem aos requisitos. Depois de escolher um, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o dia de portas abertas do hotel já está definido, e seu parceiro prefere outro. Você continua confiando no seu julgamento."
   },
   "occ-service-ao-p2": {
    "tag": "Escolha feita",
@@ -5152,24 +5164,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu no encontro de compartilhamento sobre o trabalho foi adotada. Ao voltar, você repassa mentalmente a outra opção."
   },
   "occ-service-ao-m2": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão do registro de recepção, e ainda falta bastante para a entrega. Você quer colocar as duas versões lado a lado e olhar de novo."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como montar o balcão de recepção, e um velho parceiro menciona de passagem outro jeito. Você começa a duvidar da sua escolha."
   },
   "occ-service-ao-m3": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como preparar as lembrancinhas, mesmo sem nenhuma novidade, você quer procurar um colega conhecido para ouvir outro ponto de vista."
   },
   "occ-service-ao-m4": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema da apresentação de destinos turísticos. No dia seguinte, você ainda quer comparar com o outro tema."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras na apresentação de promoção turística, e a reação do público foi boa. Ao chegar em casa, você continua pensando se alguma frase foi inadequada."
   },
   "occ-service-hc-p1": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar o mapa do local. Ao agradecer, você diz o quanto essa ajuda deixou você feliz."
   },
   "occ-service-hc-p2": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por criar as placas de sinalização desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere elogiá-lo pessoalmente, com entusiasmo."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por desenhar as placas de sinalização. Você gosta muito do resultado que ele fez e, ao elogiá-lo, diz esse gosto direto."
   },
   "occ-service-hc-p3": {
    "tag": "Reencontrar um conhecido",
@@ -5192,8 +5204,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a organizar as fotos do hotel. Para cuidar dele, você entrega um copo de água a ele, sem dizer nada."
   },
   "occ-service-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: organizar as fotos do hotel. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por organizar as fotos do hotel e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo seu tom é tão calmo quanto sempre."
   },
   "occ-fitness-ei-p1": {
    "tag": "Fim do evento",
@@ -5228,24 +5240,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois da palestra sobre exercícios físicos, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere ficar um pouco em silêncio consigo mesmo para recuperar as energias."
   },
   "occ-fitness-sn-p1": {
-   "tag": "Lendo o material",
-   "text": "Ao ver o feedback dos membros pela primeira vez, sua atenção vai primeiro para o padrão por trás disso."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos da última apresentação de aulas novas, o que você pensa primeiro é que história pode ter acontecido no local."
   },
   "occ-fitness-sn-p2": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega da sua equipe contar como foi a atividade ao ar livre da última vez, você pensa primeiro em que ideia nova dá para tirar dali."
   },
   "occ-fitness-sn-p3": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar a grade de aulas a um colega que acabou de entrar na equipe, você tende a falar primeiro do padrão que dá para perceber ali."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar os dias de experiência para membros dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro das mudanças ao longo desses anos, e depois dar exemplos."
   },
   "occ-fitness-sn-p4": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega conhecido demonstrar como organizar as sugestões dos membros, você pensa primeiro em que outros problemas esse jeito de fazer pode resolver."
   },
   "occ-fitness-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar o mapa do local pela primeira vez, o que chama sua atenção primeiro são os detalhes concretos listados ali."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro de compartilhamento de treino, o que você lembra primeiro é a cena que viu com os próprios olhos na época."
   },
   "occ-fitness-sn-m2": {
    "tag": "Lembrando do encontro",
@@ -5260,36 +5272,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da sua equipe alterou o guia de inscrição. Você olha primeiro exatamente quais partes ficaram diferentes da vez passada."
   },
   "occ-fitness-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou os jogos esportivos e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro tenta descobrir com ele em que etapa algo deu errado."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza uma competição esportiva foi criticado e quer desabafar e também ouvir conselhos. Você prefere conversar primeiro sobre o que mudar da próxima vez, e depois falar dos sentimentos."
   },
   "occ-fitness-tf-p2": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões do registro do evento. Quando discordam, você primeiro confere os requisitos combinados antes."
+   "tag": "Escolhendo uma",
+   "text": "Os dois registros de atividades servem: um atende melhor aos requisitos definidos antes, o outro é mais popular entre os colegas. Você tende a escolher pelos requisitos originais."
   },
   "occ-fitness-tf-p3": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por escolher a música do aquecimento, e estão em pé de igualdade nisso. Você tende a decidir pela ordem de rodízio que já existia."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por escolher a música de aquecimento, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza de quem é a vez agora, pela ordem."
   },
   "occ-fitness-tf-p4": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para o dia aberto do espaço, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade à que exigir menos gasto de preparação."
+   "tag": "Definindo a data",
+   "text": "O dia de portas abertas do espaço tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você valoriza mais quanto dá para economizar no aluguel do local."
   },
   "occ-fitness-tf-m1": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda do registro de treinos que vocês organizaram. Você quer ouvir primeiro o que mais importa para ele."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza o diário de treino sugere mudar o jeito de fazer. Você prefere ouvir primeiro o que mais importa para ele pessoalmente, e depois comparar o efeito dos dois métodos."
   },
   "occ-fitness-tf-m2": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de fazer o mapa do espaço, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles daria a ele uma sensação maior de realização."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem faz o mapa do espaço, mais do que quem faz mais rápido, você valoriza quem quer fazer."
   },
   "occ-fitness-tf-m3": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas do dia de experiência para membros, e vários planos dão conta do prazo. Você considera primeiro como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação do dia de experiência para membros, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você tende a deixar todo mundo escolher o que gosta de fazer."
   },
   "occ-fitness-tf-m4": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por preparar as lembrancinhas, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro acolhe a frustração dele."
+   "tag": "Amigo desabafando",
+   "text": "As lembrancinhas que um velho amigo encomendou para a competição chegaram atrasadas. Ele quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro ele falar da frustração que sente, e depois pensar numa solução."
   },
   "occ-fitness-jp-p1": {
    "tag": "Organização do tempo",
@@ -5324,8 +5336,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa organizar as sugestões dos membros, em qualquer dia. Você prefere organizar conforme a situação de cada dia, na hora."
   },
   "occ-fitness-ao-p1": {
-   "tag": "Versão definida",
-   "text": "As duas versões do feedback dos membros atendem aos requisitos. Depois de escolher uma, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para a palestra de fitness já está definido, e seu parceiro prefere outro. Você continua confiando no seu julgamento."
   },
   "occ-fitness-ao-p2": {
    "tag": "Depois de escolher",
@@ -5344,24 +5356,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu no encontro de membros foi adotada. Ao voltar, você repassa mentalmente a outra opção."
   },
   "occ-fitness-ao-m2": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão do mapa do local, e ainda falta bastante para a entrega. Você quer colocar as duas versões lado a lado e olhar de novo."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como filmar o vídeo de apresentação das aulas, e um velho parceiro menciona de passagem outro jeito. Você começa a duvidar da sua escolha."
   },
   "occ-fitness-ao-m3": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como escolher a música do aquecimento, mesmo sem nenhuma novidade, você quer procurar um colega conhecido para ouvir outro ponto de vista."
   },
   "occ-fitness-ao-m4": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema dos jogos esportivos. No dia seguinte, você ainda quer comparar com o outro tema."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras na competição esportiva, e a reação do público foi boa. Ao chegar em casa, você continua pensando se alguma frase foi inadequada."
   },
   "occ-fitness-hc-p1": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar o guia de inscrição. Ao agradecer, você diz o quanto essa ajuda deixou você feliz."
   },
   "occ-fitness-hc-p2": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por fazer o mapa do espaço desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere elogiá-lo pessoalmente, com entusiasmo."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por fazer o mapa do espaço. Você gosta muito do resultado que ele fez e, ao elogiá-lo, diz esse gosto direto."
   },
   "occ-fitness-hc-p3": {
    "tag": "Reencontrar um conhecido",
@@ -5384,8 +5396,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a criar o convite do evento. Para cuidar dele, você entrega um copo de água a ele, sem dizer nada."
   },
   "occ-fitness-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: criar o convite do evento. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por desenhar o convite do evento e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo seu tom é tão calmo quanto sempre."
   },
   "occ-student-ei-p1": {
    "tag": "Fim do evento",
@@ -5420,24 +5432,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois do encontro do clube de leitura, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere ficar um pouco em silêncio consigo mesmo para recuperar as energias."
   },
   "occ-student-sn-p1": {
-   "tag": "Lendo o material",
-   "text": "Ao ver o relatório de estágio pela primeira vez, sua atenção vai primeiro para o padrão por trás disso."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos da última apresentação de cursos, o que você pensa primeiro é que história pode ter acontecido no local."
   },
   "occ-student-sn-p2": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega de turma da sua equipe contar como foi o dia aberto da faculdade da última vez, você pensa primeiro em que ideia nova dá para tirar dali."
   },
   "occ-student-sn-p3": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar o roteiro da apresentação em aula a um colega de turma que acabou de entrar no grupo, você tende a falar primeiro do padrão que dá para perceber ali."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar o recrutamento dos clubes dos anos anteriores a um colega de turma recém-chegado, você gosta de falar primeiro das mudanças ao longo desses anos, e depois dar exemplos."
   },
   "occ-student-sn-p4": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega de turma conhecido demonstrar como organizar o material de revisão, você pensa primeiro em que outros problemas esse jeito de fazer pode resolver."
   },
   "occ-student-sn-m1": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar as anotações de leitura pela primeira vez, o que chama sua atenção primeiro são os detalhes concretos listados ali."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro de compartilhamento da turma, o que você lembra primeiro é a cena que viu com os próprios olhos na época."
   },
   "occ-student-sn-m2": {
    "tag": "Lembrando do encontro",
@@ -5452,36 +5464,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega de turma da sua equipe alterou o plano do evento. Você olha primeiro exatamente quais partes ficaram diferentes da vez passada."
   },
   "occ-student-tf-p1": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou a recepção aos calouros e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro tenta descobrir com ele em que etapa algo deu errado."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza uma atividade de boas-vindas aos calouros foi criticado e quer desabafar e também ouvir conselhos. Você prefere conversar primeiro sobre o que mudar da próxima vez, e depois falar dos sentimentos."
   },
   "occ-student-tf-p2": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega de turma da sua equipe precisam escolher entre duas versões do guia de escolha de disciplinas. Quando discordam, você primeiro confere os requisitos combinados antes."
+   "tag": "Escolhendo uma",
+   "text": "Os dois guias de escolha de disciplinas servem: um atende melhor aos requisitos definidos antes, o outro é mais popular entre os colegas de turma. Você tende a escolher pelos requisitos originais."
   },
   "occ-student-tf-p3": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas de turma conhecidos querem ficar responsáveis por escrever o texto de recrutamento de novos membros, e estão em pé de igualdade nisso. Você tende a decidir pela ordem de rodízio que já existia."
+   "tag": "Vez de quem",
+   "text": "Dois colegas de turma querem ficar responsáveis por escrever a apresentação de recrutamento, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza de quem é a vez agora, pela ordem."
   },
   "occ-student-tf-p4": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para a exposição de trabalhos de formatura, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade à que exigir menos gasto de preparação."
+   "tag": "Definindo a data",
+   "text": "A exposição de trabalhos de formatura tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você valoriza mais quanto dá para economizar no aluguel do local."
   },
   "occ-student-tf-m1": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega de turma, seu parceiro há um ano, discorda do registro da pesquisa que vocês organizaram. Você quer ouvir primeiro o que mais importa para ele."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza os registros da pesquisa sugere mudar o jeito de fazer. Você prefere ouvir primeiro o que mais importa para ele pessoalmente, e depois comparar o efeito dos dois métodos."
   },
   "occ-student-tf-m2": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de fazer o mapa do campus, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles daria a ele uma sensação maior de realização."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem faz o mapa do campus, mais do que quem faz mais rápido, você valoriza quem quer fazer."
   },
   "occ-student-tf-m3": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas da seleção de novos membros do clube, e vários planos dão conta do prazo. Você considera primeiro como cada pessoa da equipe se sente com a nova divisão."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação do recrutamento dos clubes, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você tende a deixar todo mundo escolher o que gosta de fazer."
   },
   "occ-student-tf-m4": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega de turma, seu parceiro há seis meses, diz que ficou responsável por preparar os adereços da apresentação, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro acolhe a frustração dele."
+   "tag": "Amigo desabafando",
+   "text": "Os acessórios que um velho amigo fez para a apresentação não foram usados. Ele quer desabafar e também ouvir conselhos. Você prefere ouvir primeiro ele falar da frustração que sente, e depois pensar numa solução."
   },
   "occ-student-jp-p1": {
    "tag": "Organização do tempo",
@@ -5516,8 +5528,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa organizar o material de revisão, em qualquer dia. Você prefere organizar conforme a situação de cada dia, na hora."
   },
   "occ-student-ao-p1": {
-   "tag": "Versão definida",
-   "text": "As duas versões do relatório de estágio atendem aos requisitos. Depois de escolher uma, você deixa esse assunto de lado por enquanto."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o encontro de troca de leitura já está definido, e seu parceiro prefere outro. Você continua confiando no seu julgamento."
   },
   "occ-student-ao-p2": {
    "tag": "Depois de escolher",
@@ -5536,24 +5548,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu na feira do campus foi adotada. Ao voltar, você repassa mentalmente a outra opção."
   },
   "occ-student-ao-m2": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão das anotações de leitura, e ainda falta bastante para a entrega. Você quer colocar as duas versões lado a lado e olhar de novo."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como filmar o vídeo de apresentação do clube, e um velho parceiro menciona de passagem outro jeito. Você começa a duvidar da sua escolha."
   },
   "occ-student-ao-m3": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como escrever o texto de recrutamento de novos membros, mesmo sem nenhuma novidade, você quer procurar um colega de turma conhecido para ouvir outro ponto de vista."
   },
   "occ-student-ao-m4": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema da recepção aos calouros. No dia seguinte, você ainda quer comparar com o outro tema."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras na atividade de boas-vindas aos calouros, e a reação do público foi boa. Ao chegar em casa, você continua pensando se alguma frase foi inadequada."
   },
   "occ-student-hc-p1": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega de turma que acabou de entrar no grupo ajudou você a encontrar o plano do evento. Ao agradecer, você diz o quanto essa ajuda deixou você feliz."
   },
   "occ-student-hc-p2": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por fazer o mapa do campus desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere elogiá-lo pessoalmente, com entusiasmo."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por fazer o mapa do campus. Você gosta muito do resultado que ele fez e, ao elogiá-lo, diz esse gosto direto."
   },
   "occ-student-hc-p3": {
    "tag": "Reencontrar um conhecido",
@@ -5576,200 +5588,200 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a organizar as fotos do evento. Para cuidar dele, você entrega um copo de água a ele, sem dizer nada."
   },
   "occ-student-hc-m4": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega de turma que acabou de entrar no grupo concluiu uma tarefa sozinho pela primeira vez: organizar as fotos do evento. Você tende a acenar com a cabeça e sorrir em sinal de reconhecimento."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega de turma novo ficou responsável desta vez por organizar as fotos do evento e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo seu tom é tão calmo quanto sempre."
   },
   "occ-tech-ei-p1-g": {
-   "tag": "Fim do evento",
-   "text": "Depois de organizar a demonstração do novo recurso com dois colegas da sua equipe há seis meses, você quer recuperar as energias conversando um pouco com eles."
+   "tag": "Antes de sair do trabalho",
+   "text": "Você e dois colegas conhecidos passaram meio dia procurando e finalmente descobriram por que o celular não recebia mensagens. Você quer conversar um pouco juntos para relaxar."
   },
   "occ-tech-ei-p2-g": {
-   "tag": "Buscando ideias",
-   "text": "Quando você fica responsável por gravar o vídeo de demonstração, as ideias vêm mais fácil na troca de conversa com um colega que é seu parceiro há seis meses."
+   "tag": "Pensando num nome",
+   "text": "É preciso dar um nome ao joguinho que a equipe fez. Conversando com os colegas, um falando e outro completando, você tem boas ideias com mais facilidade."
   },
   "occ-tech-ei-p3-g": {
-   "tag": "Hora do intervalo",
-   "text": "No intervalo de dez minutos do treinamento dos novatos, você acha que entrar na conversa de algumas pessoas que acabou de conhecer ao seu lado ajuda você a relaxar mais."
+   "tag": "Pausa breve",
+   "text": "Você fez uma hora de reunião da manhã e agora tem dez minutos de pausa. Você gosta de conversar com o colega conhecido ao lado sobre coisas fora do trabalho."
   },
   "occ-tech-ei-p4-g": {
-   "tag": "Trocar impressões",
-   "text": "Depois de ver a apresentação do recurso, você gosta de conversar com dois colegas conhecidos da sua equipe para organizar suas ideias enquanto fala."
+   "tag": "Discutindo o uso",
+   "text": "Um colega pergunta onde a caixa de busca deveria ficar. Você gosta de pensar na resposta enquanto conversa com ele."
   },
   "occ-tech-ei-m1-g": {
-   "tag": "Pausa do evento",
-   "text": "Depois de conversar com gente a manhã toda no evento de experiência do produto, no almoço você prefere sentar um pouco sozinho, em silêncio."
+   "tag": "Pausa do almoço",
+   "text": "Você olhou um site novo com os colegas a manhã toda, numa conversa animada. Na pausa do almoço, você quer sair para caminhar sozinho."
   },
   "occ-tech-ei-m2-g": {
-   "tag": "Dar sugestões",
-   "text": "Um colega da sua equipe quer ouvir sua opinião sobre o manual de uso; você prefere organizar os pontos principais sozinho antes de se encontrarem."
+   "tag": "Respondendo à mensagem",
+   "text": "Um parceiro da mesma equipe pergunta se o ícone novo é fácil de reconhecer. Você quer usar sozinho por alguns minutos primeiro, e depois conversar com ele."
   },
   "occ-tech-ei-m3-g": {
-   "tag": "Antes de começar",
-   "text": "Você e dois colegas da sua equipe vão organizar as mensagens dos usuários juntos. Você quer explorar um pouco por conta própria antes de trocar ideias com eles."
+   "tag": "Pensando juntos numa solução",
+   "text": "Dois colegas conhecidos te chamam para pensar juntos em como deixar a busca de fotos mais prática. Você gosta de pensar primeiro em algumas soluções sozinho."
   },
   "occ-tech-ei-m4-g": {
-   "tag": "Encerrando o evento",
-   "text": "Depois do evento de teste de celulares, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
+   "tag": "Fim da atividade",
+   "text": "Você conversou com os colegas a tarde toda sobre a nova versão do mapa. Depois de desligar o vídeo, ficar um tempo em silêncio sozinho é o que mais te relaxa."
   },
   "occ-tech-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver o feedback de uso pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Lendo os comentários",
+   "text": "Várias pessoas comentaram que não sabem onde as fotos ficam salvas. Você pensa que outras páginas também podem ter problemas parecidos."
   },
   "occ-tech-sn-p2-g": {
-   "tag": "Ouvindo a apresentação",
-   "text": "Ao ouvir um colega da sua equipe contar como foi a apresentação da nova versão da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
+   "tag": "Vendo um recurso novo",
+   "text": "Ao descobrir que o celular lê em voz alta o texto das fotos, você pensa na hora em que outros lugares isso pode ser usado."
   },
   "occ-tech-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar o registro de problemas a um colega que acabou de entrar na equipe, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Observando a mudança",
+   "text": "Ultimamente todo mundo usa menos o computador e mais o celular. Você fica curioso primeiro para saber o que fez todo mundo mudar de hábito."
   },
   "occ-tech-sn-p4-g": {
-   "tag": "Aprendendo o método",
-   "text": "Ao ver um colega conhecido demonstrar como testar o equipamento novo, você pensa primeiro onde mais esse método pode ser usado."
+   "tag": "Nova descoberta",
+   "text": "Ao ver um colega usando o relógio para apertar o obturador da câmera do celular, você pensa em como esses dois aparelhos ainda podem se combinar."
   },
   "occ-tech-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar a descrição do produto pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Celular novo",
+   "text": "Ao pegar pela primeira vez um tablet pequeno, o que você nota primeiro é o quanto ele pesa na mão."
   },
   "occ-tech-sn-m2-g": {
-   "tag": "Lembrando do encontro",
-   "text": "Ao lembrar do encontro de desenvolvedores da última vez, a primeira coisa que vem à sua cabeça é algo que você ouviu lá."
+   "tag": "Depois de usar",
+   "text": "Ao lembrar dos fones novos que testou ontem, o que você recorda primeiro é a sensação deles nos ouvidos."
   },
   "occ-tech-sn-m3-g": {
-   "tag": "Nova tarefa",
-   "text": "Na primeira vez em que precisa atualizar a página de ajuda, você prefere ter um exemplo pronto como referência."
+   "tag": "Aprendendo a operação",
+   "text": "Para aprender a colocar legendas num vídeo, você quer ver primeiro um colega fazer tudo do começo ao fim."
   },
   "occ-tech-sn-m4-g": {
-   "tag": "Vendo as alterações",
-   "text": "Um colega da sua equipe alterou o esboço da nova versão. Você olha primeiro como ficou um dos detalhes depois da alteração."
+   "tag": "O que mudou",
+   "text": "Um colega te mostra a página do carrinho de compras que acabou de alterar. Seu primeiro olhar procura quais botões mudaram de lugar."
   },
   "occ-tech-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou a roda de conversa do atendimento ao cliente e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Ajudando um amigo próximo",
+   "text": "Um amigo próximo de cinco anos apagou o currículo sem querer e quer desabafar e também ouvir conselhos. Você prefere ajudar primeiro a pensar em como recuperá-lo, e depois conversar sobre o humor dele."
   },
   "occ-tech-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões do relatório de teste. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Recomendando um método",
+   "text": "Ensinando um velho amigo a enviar arquivos: um método tem menos etapas, o outro ele já está acostumado a usar. Você tende a recomendar o de menos etapas."
   },
   "occ-tech-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por desenhar o diagrama de uso, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Equipamento compartilhado",
+   "text": "Dois colegas querem pegar emprestado o único celular novo da equipe, e nenhum dos dois tem pressa. Você sugere emprestar pela ordem de inscrição."
   },
   "occ-tech-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para o encontro interno de compartilhamento, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "O que corrigir primeiro",
+   "text": "O download lento e o vídeo que carrega devagar são dois problemas que precisam de correção. Você tende a corrigir primeiro o que afeta mais gente."
   },
   "occ-tech-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda do comunicado de atualização que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Escolhendo a versão",
+   "text": "Na versão nova a letra é maior; na antiga, todo mundo já está acostumado. Você coloca em primeiro lugar os hábitos que os usuários antigos não querem abandonar."
   },
   "occ-tech-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de criar a página de boas-vindas, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Escolhendo o celular",
+   "text": "Um velho amigo gostou de dois celulares do mesmo preço: um tira fotos mais nítidas, o outro ele usa com mais facilidade. Você tende a recomendar o que ele usa com mais facilidade."
   },
   "occ-tech-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas da demonstração do novo recurso, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Como dividir",
+   "text": "A equipe precisa dividir duas tarefas: filmar o vídeo de demonstração e editar o vídeo. Todo mundo sabe fazer as duas, e você sugere deixar cada um escolher primeiro a de que gosta."
   },
   "occ-tech-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por dar nome a um recurso, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo procurando você",
+   "text": "O computador de um velho amigo travou no meio de uma prova online, e ele quer desabafar e também ouvir ideias. Você prefere ouvir primeiro o quanto ele está ansioso, e depois conversar sobre como remediar."
   },
   "occ-tech-jp-p1-g": {
-   "tag": "Organização do tempo",
-   "text": "Na semana que vem, você precisa gravar o vídeo de demonstração, e é você quem define o horário. Você gosta de marcar um horário na agenda desde já."
+   "tag": "Escolhendo o horário",
+   "text": "Na semana que vem, qualquer dia serve para gravar um tutorial de uso do celular. Você gosta de definir o horário já nesta semana."
   },
   "occ-tech-jp-p2-g": {
-   "tag": "Preparando o evento",
-   "text": "Ainda faltam duas semanas para o treinamento dos novatos, e você gosta de já escrever com antecedência o que precisa ser feito em cada etapa."
+   "tag": "Antes de começar",
+   "text": "Você vai mostrar a um colega novo como usar a impressora da empresa. Você quer organizar antes o que falar primeiro e o que falar depois."
   },
   "occ-tech-jp-p3-g": {
-   "tag": "Organizando o material",
-   "text": "Você vai organizar a apresentação do recurso com um colega conhecido e tende a definir, antes de começar, quem faz cada parte."
+   "tag": "Trabalho em dupla",
+   "text": "Você e um colega vão revisar juntos o menu novo do celular. Você gosta de dividir antes de começar quais páginas cada um vai olhar."
   },
   "occ-tech-jp-p4-g": {
-   "tag": "Depois do evento",
-   "text": "Depois do evento de experiência do produto, o grupo quer se reunir, e você prefere já escolher o lugar do encontro antes de sair."
+   "tag": "Antes de sair",
+   "text": "Na semana que vem você vai a uma feira de computadores. Você espera definir antes de sair quais estandes visitar primeiro."
   },
   "occ-tech-jp-m1-g": {
-   "tag": "Ritmo de trabalho",
-   "text": "Hoje você só precisa concluir uma coisa até o fim da tarde: organizar as mensagens dos usuários. Você prefere mudar a ordem a qualquer momento, conforme o andamento."
+   "tag": "Decidindo enquanto faz",
+   "text": "Hoje você tem tempo livre para organizar o álbum de fotos do celular. Você gosta de arrumar uma parte primeiro e depois ver o que fazer em seguida."
   },
   "occ-tech-jp-m2-g": {
-   "tag": "Ordem das tarefas",
-   "text": "Há alguns pontos para ajustar no manual de uso, sem ordem obrigatória. Você prefere definir a ordem durante o processo."
+   "tag": "Fazer o que aparecer primeiro",
+   "text": "No site novo há alguns trechos de texto para corrigir, sem exigência de ordem. Você gosta de corrigir primeiro o lugar que você vir primeiro."
   },
   "occ-tech-jp-m3-g": {
-   "tag": "Tempo livre",
-   "text": "No meio do evento de teste de celulares, há uma hora livre. Você gosta de decidir na hora, conforme seu humor."
+   "tag": "Tempo que sobrou",
+   "text": "A atualização do computador ainda vai levar meia hora. Você gosta de decidir conforme o humor do momento como passar esse tempo."
   },
   "occ-tech-jp-m4-g": {
-   "tag": "Horário flexível",
-   "text": "Nesta semana, você precisa testar o equipamento novo, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
+   "tag": "Em que dia fazer",
+   "text": "Nesta semana você precisa achar um dia para testar fones novos, e qualquer dia serve. Você topa esperar até o dia em que estiver com vontade de testar."
   },
   "occ-tech-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões do feedback de uso atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o avatar",
+   "text": "Você escolheu o avatar para a sua própria conta, e o outro também é bom. Você acha que é para usar o escolhido mesmo; por dentro já está decidido."
   },
   "occ-tech-ao-p2-g": {
-   "tag": "Depois de escolher",
-   "text": "Você escolheu o local da apresentação da nova versão. Se nada mudar, você tende a continuar se preparando para o local escolhido."
+   "tag": "Lugar da reunião",
+   "text": "As duas salas de reunião servem, e você escolheu a que fica perto da sua mesa. Depois de reservar, você sente que o assunto está resolvido."
   },
   "occ-tech-ao-p3-g": {
-   "tag": "Testando um método",
-   "text": "Há dois jeitos conhecidos de atualizar a página de ajuda, com resultado parecido. Depois de escolher um, você começa seguindo seu próprio critério."
+   "tag": "Nome alterado",
+   "text": "Você deu um nome novo ao grupo de conversa da equipe. Ao vê-lo de novo depois de um tempo, você continua achando que escolheu bem."
   },
   "occ-tech-ao-p4-g": {
-   "tag": "Ouvindo outra opinião",
-   "text": "A versão do registro de problemas que você escolheu já foi adotada. Ao ouvir um colega que acabou de entrar na equipe dizer que prefere a outra, você continua confiante no seu critério."
+   "tag": "Opinião do colega",
+   "text": "Você escolheu uma cor escura para o fundo da página, e um colega prefere outra. As duas são legíveis, e você continua achando a sua escolha adequada."
   },
   "occ-tech-ao-m1-g": {
-   "tag": "Depois do encontro",
-   "text": "A sugestão que você deu no encontro de desenvolvedores foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
+   "tag": "Depois de mandar a mensagem",
+   "text": "Depois de mandar o aviso das folgas no grupo da equipe, com o conteúdo certinho, você continua repensando se o tom foi adequado."
   },
   "occ-tech-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão da descrição do produto, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Escolhendo o papel de parede",
+   "text": "Você escolheu uma foto noturna como papel de parede do computador. Depois de trocar, você ainda quer voltar à outra para comparar."
   },
   "occ-tech-ao-m3-g": {
-   "tag": "Escolha do método",
-   "text": "Depois de escolher como desenhar o diagrama de uso, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
+   "tag": "Depois de perguntar, quer perguntar mais",
+   "text": "O nome que você deu ao botão novo todo mundo entende. Você ainda quer perguntar a um colega conhecido como ele chamaria."
   },
   "occ-tech-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema da roda de conversa do atendimento ao cliente. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Escolha feita",
+   "text": "Os fones já estão escolhidos, mas ainda não foram pedidos. Você não resiste a abrir de novo a descrição do outro modelo para olhar."
   },
   "occ-tech-hc-p1-g": {
-   "tag": "Demonstrar gratidão",
-   "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar o esboço da nova versão. Ao agradecer, você conta direto que tirou um peso das suas costas."
+   "tag": "Arquivo recuperado",
+   "text": "Um colega conhecido te ajudou a recuperar fotos apagadas sem querer. Você fica aliviado e, ao agradecer, faz ele ouvir o quanto você está feliz."
   },
   "occ-tech-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por criar a página de boas-vindas desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Elogio pessoalmente",
+   "text": "Seu parceiro transformou numa etapa só uma operação que antes exigia vários toques. Você está muito satisfeito e, ao elogiá-lo, diz essa alegria direto."
   },
   "occ-tech-hc-p3-g": {
-   "tag": "Reencontrar um conhecido",
-   "text": "No encontro interno de compartilhamento, você encontra um antigo colega que não via há seis meses e, ao cumprimentá-lo, você expressa a alegria do reencontro."
+   "tag": "Reencontro",
+   "text": "Você não via há seis meses um antigo colega com quem fazia reuniões por vídeo todo dia. Ao se encontrarem, você expressa direto a alegria do reencontro."
   },
   "occ-tech-hc-p4-g": {
    "tag": "Boa notícia",
-   "text": "Um colega da sua equipe há seis meses conta que o relatório de teste que ele fez recebeu elogios. Ao parabenizá-lo, você diz direto o quanto ficou feliz por ele."
+   "text": "O joguinho que um parceiro da equipe fez recebeu o primeiro pagamento. Ao parabenizá-lo, você faz ele ouvir que você também está empolgado."
   },
   "occ-tech-hc-m1-g": {
-   "tag": "Agradecer",
-   "text": "Um colega que você acabou de conhecer ajudou você a dar nome a um recurso. Você prefere agradecer em tom tranquilo, com um simples agradecimento."
+   "tag": "Dando uma mão",
+   "text": "Um colega que você acabou de conhecer ajustou o microfone para você. Por dentro você está muito grato, mas ao agradecer costuma ser breve."
   },
   "occ-tech-hc-m2-g": {
-   "tag": "Forma de elogiar",
-   "text": "Um colega, seu parceiro há seis meses, caprichou muito no comunicado de atualização. Você costuma expressar sua admiração com uma frase curta de reconhecimento."
+   "tag": "Elogiando o parceiro",
+   "text": "Um colega com quem você trabalha há seis meses editou o vídeo de demonstração com muita fluidez. Você admira muito o trabalho dele, mas ao elogiá-lo seu tom é bem calmo."
   },
   "occ-tech-hc-m3-g": {
-   "tag": "Parceiro encerrando o dia",
-   "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a organizar as perguntas frequentes. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
+   "tag": "Ajudando o dia todo",
+   "text": "Um parceiro da equipe passou meia tarde te ajudando a trocar o monitor. Você costuma expressar a gratidão com atitudes, guardando o agradecimento por dentro."
   },
   "occ-tech-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: organizar as perguntas frequentes. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Concordando com a sugestão",
+   "text": "Um colega novo sugere colocar a data nos arquivos, e você acha a ideia ótima. Você costuma expressar a concordância num tom de conversa normal."
   },
   "occ-design-ei-p1-g": {
    "tag": "Fim do evento",
@@ -5804,24 +5816,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois da reunião de apresentação ao cliente, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
   },
   "occ-design-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver a descrição do trabalho pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último encontro de compartilhamento de fotografia, o que você pensa primeiro é o que aconteceria se você também estivesse lá."
   },
   "occ-design-sn-p2-g": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega da sua equipe contar como foi o encontro de design da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
   },
   "occ-design-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar o catálogo de amostras a um colega que acabou de entrar na equipe, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar a exposição de trabalhos dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro do que cada edição tem em comum, e depois dar exemplos."
   },
   "occ-design-sn-p4-g": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega conhecido demonstrar como criar as etiquetas da exposição, você pensa primeiro onde mais esse método pode ser usado."
   },
   "occ-design-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar o esboço desenhado à mão pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último lançamento de produto, o que você lembra primeiro é alguma frase que ouviu no local."
   },
   "occ-design-sn-m2-g": {
    "tag": "Lembrando do encontro",
@@ -5836,36 +5848,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da sua equipe alterou as fotos do produto. Você olha primeiro como ficou um dos detalhes depois da alteração."
   },
   "occ-design-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou a palestra sobre criação e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza uma palestra de criação foi criticado e quer desabafar e também ouvir conselhos. Você prefere pensar junto com ele primeiro em como lidar com isso, e depois falar dos sentimentos."
   },
   "occ-design-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões da capa do catálogo ilustrado. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Escolhendo uma",
+   "text": "As duas capas do álbum de arte servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher a que atende melhor aos requisitos."
   },
   "occ-design-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por produzir as amostras, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por fazer as amostras, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza a ordem de rodízio combinada antes."
   },
   "occ-design-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para a reunião de escolha de temas, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "Definindo a data",
+   "text": "A reunião de escolha de temas tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você tende a escolher o dia de aluguel mais baixo."
   },
   "occ-design-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda da paleta de cores que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza o esquema de cores sugere mudar o jeito de fazer. Você prefere ouvir primeiro quais preocupações ele tem com o jeito original, e depois comparar o efeito dos dois métodos."
   },
   "occ-design-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de organizar o material, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem organiza os materiais, mais do que quem faz mais rápido, você valoriza para quem essa tarefa combina mais com o gosto."
   },
   "occ-design-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas da exposição de trabalhos, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da exposição de trabalhos, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você valoriza mais que cada um possa fazer o que quer fazer."
   },
   "occ-design-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por escolher o papel, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo desabafando",
+   "text": "O papel que um velho amigo escolheu para o álbum de arte foi devolvido pelo cliente. Ele quer desabafar e também ouvir conselhos. Você prefere conversar com ele primeiro sobre a parte que mais dói, e depois pensar numa solução."
   },
   "occ-design-jp-p1-g": {
    "tag": "Organização do tempo",
@@ -5900,8 +5912,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa criar as etiquetas da exposição, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
   },
   "occ-design-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões da descrição do trabalho atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para a reunião de apresentação ao cliente já está definido, e seu parceiro prefere outro. Você continua achando que escolheu bem."
   },
   "occ-design-ao-p2-g": {
    "tag": "Depois de escolher",
@@ -5920,24 +5932,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu na mostra de amostras foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
   },
   "occ-design-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão do esboço desenhado à mão, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como escolher a música de fundo, e um velho parceiro menciona de passagem outro jeito. Você volta a remoer se escolheu certo."
   },
   "occ-design-ao-m3-g": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como produzir as amostras, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
   },
   "occ-design-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema da palestra sobre criação. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras na palestra de criação, e a reação do público foi boa. Ao chegar em casa, você continua pensando se dizer de outro jeito teria sido melhor."
   },
   "occ-design-hc-p1-g": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar as fotos do produto. Ao agradecer, você conta direto que tirou um peso das suas costas."
   },
   "occ-design-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por organizar o material desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por organizar os materiais. Você gosta muito do resultado que ele fez e, ao elogiá-lo, faz ele ouvir o quanto você admira o capricho dele."
   },
   "occ-design-hc-p3-g": {
    "tag": "Reencontrar um conhecido",
@@ -5960,8 +5972,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a criar o convite. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
   },
   "occ-design-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: criar o convite. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por desenhar os convites e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo você costuma ser mais discreto."
   },
   "occ-finance-ei-p1-g": {
    "tag": "Fim do evento",
@@ -5996,24 +6008,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois da palestra sobre finanças pessoais, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
   },
   "occ-finance-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver o modelo de contrato pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último encontro de troca de consultoria, o que você pensa primeiro é o que aconteceria se você também estivesse lá."
   },
   "occ-finance-sn-p2-g": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega da sua equipe contar como foi o encontro do setor da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
   },
   "occ-finance-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar a lista de custos a um colega que acabou de entrar na equipe, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar as palestras para clientes dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro do que cada edição tem em comum, e depois dar exemplos."
   },
   "occ-finance-sn-p4-g": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega conhecido demonstrar como escrever o guia de procedimentos, você pensa primeiro onde mais esse método pode ser usado."
   },
   "occ-finance-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar o resumo do caso pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro de boas-vindas aos novatos, o que você lembra primeiro é alguma frase que ouviu no local."
   },
   "occ-finance-sn-m2-g": {
    "tag": "Lembrando do encontro",
@@ -6028,36 +6040,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da sua equipe alterou o registro de atendimentos. Você olha primeiro como ficou um dos detalhes depois da alteração."
   },
   "occ-finance-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou a apresentação dos serviços e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza uma apresentação de negócios foi criticado e quer desabafar e também ouvir conselhos. Você prefere pensar junto com ele primeiro em como lidar com isso, e depois falar dos sentimentos."
   },
   "occ-finance-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões da planilha de orçamento. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Escolhendo uma",
+   "text": "As duas planilhas de orçamento servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher a que atende melhor aos requisitos."
   },
   "occ-finance-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por criar a página de apresentação, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por fazer a página de apresentação, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza a ordem de rodízio combinada antes."
   },
   "occ-finance-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para o dia aberto de consultoria, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "Definindo a data",
+   "text": "O dia de portas abertas da consultoria tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você tende a escolher o dia de aluguel mais baixo."
   },
   "occ-finance-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda do resumo do projeto que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza o resumo do projeto sugere mudar o jeito de fazer. Você prefere ouvir primeiro quais preocupações ele tem com o jeito original, e depois comparar o efeito dos dois métodos."
   },
   "occ-finance-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de classificar os casos, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem classifica os casos, mais do que quem faz mais rápido, você valoriza para quem essa tarefa combina mais com o gosto."
   },
   "occ-finance-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas da palestra para clientes, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da palestra para clientes, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você valoriza mais que cada um possa fazer o que quer fazer."
   },
   "occ-finance-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por organizar as anotações do treinamento, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo desabafando",
+   "text": "As anotações de treinamento que um velho amigo organizou para os novatos foram consideradas incompreensíveis. Ele quer desabafar e também ouvir conselhos. Você prefere conversar com ele primeiro sobre a parte que mais dói, e depois pensar numa solução."
   },
   "occ-finance-jp-p1-g": {
    "tag": "Organização do tempo",
@@ -6092,8 +6104,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa escrever o guia de procedimentos, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
   },
   "occ-finance-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões do modelo de contrato atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para a palestra de educação financeira já está definido, e seu parceiro prefere outro. Você continua achando que escolheu bem."
   },
   "occ-finance-ao-p2-g": {
    "tag": "Depois de escolher",
@@ -6112,24 +6124,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu no encontro de compartilhamento de casos foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
   },
   "occ-finance-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão do resumo do caso, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como preparar os materiais da palestra, e um velho parceiro menciona de passagem outro jeito. Você volta a remoer se escolheu certo."
   },
   "occ-finance-ao-m3-g": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como criar a página de apresentação, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
   },
   "occ-finance-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema da apresentação dos serviços. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras na apresentação de negócios, e a reação do público foi boa. Ao chegar em casa, você continua pensando se dizer de outro jeito teria sido melhor."
   },
   "occ-finance-hc-p1-g": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar o registro de atendimentos. Ao agradecer, você conta direto que tirou um peso das suas costas."
   },
   "occ-finance-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por classificar os casos desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por classificar os casos. Você gosta muito do resultado que ele fez e, ao elogiá-lo, faz ele ouvir o quanto você admira o capricho dele."
   },
   "occ-finance-hc-p3-g": {
    "tag": "Reencontrar um conhecido",
@@ -6152,8 +6164,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a atualizar as instruções de agendamento. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
   },
   "occ-finance-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: atualizar as instruções de agendamento. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por atualizar as instruções de agendamento e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo você costuma ser mais discreto."
   },
   "occ-medical-ei-p1-g": {
    "tag": "Fim do evento",
@@ -6188,24 +6200,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois do dia de orientação em saúde, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
   },
   "occ-medical-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver as instruções de agendamento pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos da última ação de atendimento gratuito, o que você pensa primeiro é o que aconteceria se você também estivesse lá."
   },
   "occ-medical-sn-p2-g": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega da sua equipe contar como foi o treinamento de voluntários da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
   },
   "occ-medical-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar o cartaz da sala de espera a um colega que acabou de entrar na equipe, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar as palestras de saúde dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro do que cada edição tem em comum, e depois dar exemplos."
   },
   "occ-medical-sn-p4-g": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega conhecido demonstrar como organizar as cartas dos leitores, você pensa primeiro onde mais esse método pode ser usado."
   },
   "occ-medical-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar o registro de atendimentos pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro de troca entre departamentos, o que você lembra primeiro é alguma frase que ouviu no local."
   },
   "occ-medical-sn-m2-g": {
    "tag": "Lembrando do encontro",
@@ -6220,36 +6232,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da sua equipe alterou o boletim do evento. Você olha primeiro como ficou um dos detalhes depois da alteração."
   },
   "occ-medical-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou o clube de leitura e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza um clube de leitura foi criticado e quer desabafar e também ouvir conselhos. Você prefere pensar junto com ele primeiro em como lidar com isso, e depois falar dos sentimentos."
   },
   "occ-medical-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões da apresentação dos serviços. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Escolhendo uma",
+   "text": "As duas apresentações de serviços servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher a que atende melhor aos requisitos."
   },
   "occ-medical-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por criar a página de divulgação, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por desenhar a página de divulgação, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza a ordem de rodízio combinada antes."
   },
   "occ-medical-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para a feira de saúde, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "Definindo a data",
+   "text": "A feira de saúde tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você tende a escolher o dia de aluguel mais baixo."
   },
   "occ-medical-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda do infográfico de divulgação científica que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza o infográfico de divulgação científica sugere mudar o jeito de fazer. Você prefere ouvir primeiro quais preocupações ele tem com o jeito original, e depois comparar o efeito dos dois métodos."
   },
   "occ-medical-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de escrever as orientações para a visita, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem escreve as orientações de visita, mais do que quem faz mais rápido, você valoriza para quem essa tarefa combina mais com o gosto."
   },
   "occ-medical-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas da palestra sobre saúde, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da palestra de saúde, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você valoriza mais que cada um possa fazer o que quer fazer."
   },
   "occ-medical-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por preparar as ilustrações da palestra, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo desabafando",
+   "text": "A ilustração que um velho amigo desenhou para a palestra não foi escolhida. Ele quer desabafar e também ouvir conselhos. Você prefere conversar com ele primeiro sobre a parte que mais dói, e depois pensar numa solução."
   },
   "occ-medical-jp-p1-g": {
    "tag": "Organização do tempo",
@@ -6284,8 +6296,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa organizar as cartas dos leitores, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
   },
   "occ-medical-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões das instruções de agendamento atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o dia de consulta de saúde já está definido, e seu parceiro prefere outro. Você continua achando que escolheu bem."
   },
   "occ-medical-ao-p2-g": {
    "tag": "Depois de escolher",
@@ -6304,24 +6316,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu no dia aberto da comunidade foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
   },
   "occ-medical-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão do registro de atendimentos, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como montar o balcão de consultas, e um velho parceiro menciona de passagem outro jeito. Você volta a remoer se escolheu certo."
   },
   "occ-medical-ao-m3-g": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como criar a página de divulgação, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
   },
   "occ-medical-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema do clube de leitura. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras no clube de leitura, e a reação do público foi boa. Ao chegar em casa, você continua pensando se dizer de outro jeito teria sido melhor."
   },
   "occ-medical-hc-p1-g": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar o boletim do evento. Ao agradecer, você conta direto que tirou um peso das suas costas."
   },
   "occ-medical-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por escrever as orientações para a visita desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por escrever as orientações de visita. Você gosta muito do resultado que ele fez e, ao elogiá-lo, faz ele ouvir o quanto você admira o capricho dele."
   },
   "occ-medical-hc-p3-g": {
    "tag": "Reencontrar um conhecido",
@@ -6344,8 +6356,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a organizar as fotos da ação de atendimento gratuito. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
   },
   "occ-medical-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: organizar as fotos da ação de atendimento gratuito. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por organizar as fotos do atendimento gratuito e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo você costuma ser mais discreto."
   },
   "occ-edu-ei-p1-g": {
    "tag": "Fim do evento",
@@ -6380,24 +6392,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois do clube de leitura, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
   },
   "occ-edu-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver as anotações de aula pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos da última palestra acadêmica, o que você pensa primeiro é o que aconteceria se você também estivesse lá."
   },
   "occ-edu-sn-p2-g": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega da sua equipe contar como foi o dia aberto da escola da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
   },
   "occ-edu-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar o feedback de aprendizagem a um colega que acabou de entrar na equipe, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar as aulas abertas dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro do que cada edição tem em comum, e depois dar exemplos."
   },
   "occ-edu-sn-p4-g": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega conhecido demonstrar como organizar as referências bibliográficas, você pensa primeiro onde mais esse método pode ser usado."
   },
   "occ-edu-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar o material da aula pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro de compartilhamento de ensino, o que você lembra primeiro é alguma frase que ouviu no local."
   },
   "occ-edu-sn-m2-g": {
    "tag": "Lembrando do encontro",
@@ -6412,36 +6424,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da sua equipe alterou o relatório de leitura. Você olha primeiro como ficou um dos detalhes depois da alteração."
   },
   "occ-edu-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou o encontro sobre os temas de pesquisa e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza um encontro de troca sobre temas de pesquisa foi criticado e quer desabafar e também ouvir conselhos. Você prefere pensar junto com ele primeiro em como lidar com isso, e depois falar dos sentimentos."
   },
   "occ-edu-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões da grade de aulas. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Escolhendo uma",
+   "text": "As duas grades de horários de aulas servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher a que atende melhor aos requisitos."
   },
   "occ-edu-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por fazer cartões de revisão, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por fazer os cartões de revisão, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza a ordem de rodízio combinada antes."
   },
   "occ-edu-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para a mostra de resultados, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "Definindo a data",
+   "text": "A mostra de resultados tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você tende a escolher o dia de aluguel mais baixo."
   },
   "occ-edu-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda do registro do experimento que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza os registros de experimentos sugere mudar o jeito de fazer. Você prefere ouvir primeiro quais preocupações ele tem com o jeito original, e depois comparar o efeito dos dois métodos."
   },
   "occ-edu-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de organizar as perguntas anônimas por tema, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem classifica as perguntas anônimas, mais do que quem faz mais rápido, você valoriza para quem essa tarefa combina mais com o gosto."
   },
   "occ-edu-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas da aula aberta, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da aula aberta, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você valoriza mais que cada um possa fazer o que quer fazer."
   },
   "occ-edu-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por escolher as ilustrações, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo desabafando",
+   "text": "A ilustração que um velho amigo escolheu para o livro didático foi devolvida. Ele quer desabafar e também ouvir conselhos. Você prefere conversar com ele primeiro sobre a parte que mais dói, e depois pensar numa solução."
   },
   "occ-edu-jp-p1-g": {
    "tag": "Organização do tempo",
@@ -6476,8 +6488,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa organizar as referências bibliográficas, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
   },
   "occ-edu-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões das anotações de aula atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o clube de leitura já está definido, e seu parceiro prefere outro. Você continua achando que escolheu bem."
   },
   "occ-edu-ao-p2-g": {
    "tag": "Depois de escolher",
@@ -6496,24 +6508,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu no encontro de início do semestre foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
   },
   "occ-edu-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão do material da aula, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como planejar o jogo de sala de aula, e um velho parceiro menciona de passagem outro jeito. Você volta a remoer se escolheu certo."
   },
   "occ-edu-ao-m3-g": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como fazer cartões de revisão, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
   },
   "occ-edu-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema do encontro sobre os temas de pesquisa. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras no encontro de troca sobre temas de pesquisa, e a reação do público foi boa. Ao chegar em casa, você continua pensando se dizer de outro jeito teria sido melhor."
   },
   "occ-edu-hc-p1-g": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar o relatório de leitura. Ao agradecer, você conta direto que tirou um peso das suas costas."
   },
   "occ-edu-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por organizar as perguntas anônimas por tema desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por classificar as perguntas anônimas. Você gosta muito do resultado que ele fez e, ao elogiá-lo, faz ele ouvir o quanto você admira o capricho dele."
   },
   "occ-edu-hc-p3-g": {
    "tag": "Reencontrar um conhecido",
@@ -6536,8 +6548,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a montar o cantinho de leitura. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
   },
   "occ-edu-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: montar o cantinho de leitura. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por montar o cantinho de leitura e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo você costuma ser mais discreto."
   },
   "occ-public-ei-p1-g": {
    "tag": "Fim do evento",
@@ -6572,24 +6584,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois do dia de atendimento ao público, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
   },
   "occ-public-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver a ata da reunião pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último encontro de voluntários, o que você pensa primeiro é o que aconteceria se você também estivesse lá."
   },
   "occ-public-sn-p2-g": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega da sua equipe contar como foi a ação de serviços à comunidade da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
   },
   "occ-public-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar o formulário de opinião do público a um colega que acabou de entrar na equipe, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar as reuniões comunitárias dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro do que cada edição tem em comum, e depois dar exemplos."
   },
   "occ-public-sn-p4-g": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega conhecido demonstrar como fazer as placas de sinalização, você pensa primeiro onde mais esse método pode ser usado."
   },
   "occ-public-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar a divulgação pública dos serviços pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último treinamento de trabalho, o que você lembra primeiro é alguma frase que ouviu no local."
   },
   "occ-public-sn-m2-g": {
    "tag": "Lembrando do encontro",
@@ -6604,36 +6616,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da sua equipe alterou o modelo de formulário de inscrição. Você olha primeiro como ficou um dos detalhes depois da alteração."
   },
   "occ-public-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou o encontro entre departamentos e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza um encontro de troca entre departamentos foi criticado e quer desabafar e também ouvir conselhos. Você prefere pensar junto com ele primeiro em como lidar com isso, e depois falar dos sentimentos."
   },
   "occ-public-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões do boletim de trabalho. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Escolhendo uma",
+   "text": "Os dois relatórios de trabalho servem: um atende melhor aos requisitos definidos antes, o outro é mais popular entre os colegas. Você tende a escolher a que atende melhor aos requisitos."
   },
   "occ-public-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por escolher as imagens de divulgação, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por escolher as imagens de divulgação, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza a ordem de rodízio combinada antes."
   },
   "occ-public-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para a exposição cultural, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "Definindo a data",
+   "text": "A exposição cultural tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você tende a escolher o dia de aluguel mais baixo."
   },
   "occ-public-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda do rascunho do comunicado que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza o rascunho do comunicado sugere mudar o jeito de fazer. Você prefere ouvir primeiro quais preocupações ele tem com o jeito original, e depois comparar o efeito dos dois métodos."
   },
   "occ-public-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de organizar o material público, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem organiza os materiais públicos, mais do que quem faz mais rápido, você valoriza para quem essa tarefa combina mais com o gosto."
   },
   "occ-public-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas da roda de conversa com a comunidade, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da reunião comunitária, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você valoriza mais que cada um possa fazer o que quer fazer."
   },
   "occ-public-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por criar o folheto do evento, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo desabafando",
+   "text": "O panfleto do evento que um velho amigo desenhou não foi escolhido. Ele quer desabafar e também ouvir conselhos. Você prefere conversar com ele primeiro sobre a parte que mais dói, e depois pensar numa solução."
   },
   "occ-public-jp-p1-g": {
    "tag": "Organização do tempo",
@@ -6668,8 +6680,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa fazer as placas de sinalização, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
   },
   "occ-public-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões da ata da reunião atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o dia de atendimento e consultas já está definido, e seu parceiro prefere outro. Você continua achando que escolheu bem."
   },
   "occ-public-ao-p2-g": {
    "tag": "Depois de escolher",
@@ -6688,24 +6700,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu na reunião de explicação das políticas foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
   },
   "occ-public-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão da divulgação pública dos serviços, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como montar a área de atendimento e consultas, e um velho parceiro menciona de passagem outro jeito. Você volta a remoer se escolheu certo."
   },
   "occ-public-ao-m3-g": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como escolher as imagens de divulgação, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
   },
   "occ-public-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema do encontro entre departamentos. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras no encontro de troca entre departamentos, e a reação do público foi boa. Ao chegar em casa, você continua pensando se dizer de outro jeito teria sido melhor."
   },
   "occ-public-hc-p1-g": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar o modelo de formulário de inscrição. Ao agradecer, você conta direto que tirou um peso das suas costas."
   },
   "occ-public-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por organizar o material público desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por organizar os materiais públicos. Você gosta muito do resultado que ele fez e, ao elogiá-lo, faz ele ouvir o quanto você admira o capricho dele."
   },
   "occ-public-hc-p3-g": {
    "tag": "Reencontrar um conhecido",
@@ -6728,8 +6740,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a atualizar o mural de avisos. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
   },
   "occ-public-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: atualizar o mural de avisos. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por atualizar o mural de avisos e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo você costuma ser mais discreto."
   },
   "occ-biz-ei-p1-g": {
    "tag": "Fim do evento",
@@ -6764,24 +6776,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois da feirinha, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
   },
   "occ-biz-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver as mensagens dos clientes pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último evento de teste de produtos novos, o que você pensa primeiro é o que aconteceria se você também estivesse lá."
   },
   "occ-biz-sn-p2-g": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega da sua equipe contar como foi o encontro de colaboração da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
   },
   "occ-biz-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar o registro de vendas a um colega que acabou de entrar na equipe, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar os dias de portas abertas da loja dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro do que cada edição tem em comum, e depois dar exemplos."
   },
   "occ-biz-sn-p4-g": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega conhecido demonstrar como organizar as sugestões dos clientes, você pensa primeiro onde mais esse método pode ser usado."
   },
   "occ-biz-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar a apresentação do produto pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro com clientes, o que você lembra primeiro é alguma frase que ouviu no local."
   },
   "occ-biz-sn-m2-g": {
    "tag": "Lembrando do encontro",
@@ -6796,36 +6808,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da sua equipe alterou a proposta de parceria. Você olha primeiro como ficou um dos detalhes depois da alteração."
   },
   "occ-biz-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou o encontro de compartilhamento sobre empreendedorismo e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza um encontro de compartilhamento sobre empreendedorismo foi criticado e quer desabafar e também ouvir conselhos. Você prefere pensar junto com ele primeiro em como lidar com isso, e depois falar dos sentimentos."
   },
   "occ-biz-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões do folheto de divulgação. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Escolhendo uma",
+   "text": "Os dois panfletos servem: um atende melhor aos requisitos definidos antes, o outro é mais popular entre os colegas. Você tende a escolher a que atende melhor aos requisitos."
   },
   "occ-biz-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por preparar as amostras, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por preparar as amostras para teste, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza a ordem de rodízio combinada antes."
   },
   "occ-biz-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para a feira de exposição e vendas, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "Definindo a data",
+   "text": "A feira de exposição e vendas tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você tende a escolher o dia de aluguel mais baixo."
   },
   "occ-biz-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda da lista de custos que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza a lista de custos sugere mudar o jeito de fazer. Você prefere ouvir primeiro quais preocupações ele tem com o jeito original, e depois comparar o efeito dos dois métodos."
   },
   "occ-biz-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de criar a embalagem, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem desenha a embalagem, mais do que quem faz mais rápido, você valoriza para quem essa tarefa combina mais com o gosto."
   },
   "occ-biz-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas do dia aberto da loja, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação do dia de portas abertas da loja, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você valoriza mais que cada um possa fazer o que quer fazer."
   },
   "occ-biz-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por escolher os expositores, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo desabafando",
+   "text": "A prateleira de exposição que um velho amigo escolheu, quando foi entregue, não coube no lugar. Ele quer desabafar e também ouvir conselhos. Você prefere conversar com ele primeiro sobre a parte que mais dói, e depois pensar numa solução."
   },
   "occ-biz-jp-p1-g": {
    "tag": "Organização do tempo",
@@ -6860,8 +6872,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa organizar as sugestões dos clientes, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
   },
   "occ-biz-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões das mensagens dos clientes atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para a pequena feira já está definido, e seu parceiro prefere outro. Você continua achando que escolheu bem."
   },
   "occ-biz-ao-p2-g": {
    "tag": "Depois de escolher",
@@ -6880,24 +6892,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu na roda de conversa com clientes antigos foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
   },
   "occ-biz-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão da apresentação do produto, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como expor as amostras, e um velho parceiro menciona de passagem outro jeito. Você volta a remoer se escolheu certo."
   },
   "occ-biz-ao-m3-g": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como preparar as amostras, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
   },
   "occ-biz-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema do encontro de compartilhamento sobre empreendedorismo. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras no encontro de compartilhamento sobre empreendedorismo, e a reação do público foi boa. Ao chegar em casa, você continua pensando se dizer de outro jeito teria sido melhor."
   },
   "occ-biz-hc-p1-g": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar a proposta de parceria. Ao agradecer, você conta direto que tirou um peso das suas costas."
   },
   "occ-biz-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por criar a embalagem desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por desenhar a embalagem. Você gosta muito do resultado que ele fez e, ao elogiá-lo, faz ele ouvir o quanto você admira o capricho dele."
   },
   "occ-biz-hc-p3-g": {
    "tag": "Reencontrar um conhecido",
@@ -6920,8 +6932,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a montar a vitrine. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
   },
   "occ-biz-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: montar a vitrine. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por montar a vitrine e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo você costuma ser mais discreto."
   },
   "occ-media-ei-p1-g": {
    "tag": "Fim do evento",
@@ -6956,24 +6968,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois da exposição de moda, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
   },
   "occ-media-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver o registro da entrevista pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último encontro com leitores, o que você pensa primeiro é o que aconteceria se você também estivesse lá."
   },
   "occ-media-sn-p2-g": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega da sua equipe contar como foi o encontro de compartilhamento criativo da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
   },
   "occ-media-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar as cartas dos leitores a um colega que acabou de entrar na equipe, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar as exposições de fotografia dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro do que cada edição tem em comum, e depois dar exemplos."
   },
   "occ-media-sn-p4-g": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega conhecido demonstrar como criar a capa, você pensa primeiro onde mais esse método pode ser usado."
   },
   "occ-media-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar a sinopse do programa pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar a última exibição de trabalhos, o que você lembra primeiro é alguma frase que ouviu no local."
   },
   "occ-media-sn-m2-g": {
    "tag": "Lembrando do encontro",
@@ -6988,36 +7000,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da sua equipe alterou o esboço do cartaz. Você olha primeiro como ficou um dos detalhes depois da alteração."
   },
   "occ-media-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou o lançamento do livro novo e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza um lançamento de livro novo foi criticado e quer desabafar e também ouvir conselhos. Você prefere pensar junto com ele primeiro em como lidar com isso, e depois falar dos sentimentos."
   },
   "occ-media-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões do planejamento da coluna. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Escolhendo uma",
+   "text": "Os dois planos de coluna servem: um atende melhor aos requisitos definidos antes, o outro é mais popular entre os colegas. Você tende a escolher a que atende melhor aos requisitos."
   },
   "occ-media-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por editar o trailer, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por fazer o trailer, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza a ordem de rodízio combinada antes."
   },
   "occ-media-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para o encontro com a mídia, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "Definindo a data",
+   "text": "O encontro de troca de mídia tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você tende a escolher o dia de aluguel mais baixo."
   },
   "occ-media-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda das fotos de amostra que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza as fotos de amostra sugere mudar o jeito de fazer. Você prefere ouvir primeiro quais preocupações ele tem com o jeito original, e depois comparar o efeito dos dois métodos."
   },
   "occ-media-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de gravar os bastidores, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem filma os bastidores, mais do que quem faz mais rápido, você valoriza para quem essa tarefa combina mais com o gosto."
   },
   "occ-media-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas da exposição de fotografia, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da exposição de fotografia, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você valoriza mais que cada um possa fazer o que quer fazer."
   },
   "occ-media-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por escolher a cena final, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo desabafando",
+   "text": "Os créditos finais que um velho amigo editou com tanto cuidado foram cortados. Ele quer desabafar e também ouvir conselhos. Você prefere conversar com ele primeiro sobre a parte que mais dói, e depois pensar numa solução."
   },
   "occ-media-jp-p1-g": {
    "tag": "Organização do tempo",
@@ -7052,8 +7064,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa criar a capa, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
   },
   "occ-media-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões do registro da entrevista atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o desfile de moda já está definido, e seu parceiro prefere outro. Você continua achando que escolheu bem."
   },
   "occ-media-ao-p2-g": {
    "tag": "Depois de escolher",
@@ -7072,24 +7084,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu na sessão de exibição do programa foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
   },
   "occ-media-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão da sinopse do programa, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como escolher a música de abertura, e um velho parceiro menciona de passagem outro jeito. Você volta a remoer se escolheu certo."
   },
   "occ-media-ao-m3-g": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como editar o trailer, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
   },
   "occ-media-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema do lançamento do livro novo. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras no lançamento do livro novo, e a reação do público foi boa. Ao chegar em casa, você continua pensando se dizer de outro jeito teria sido melhor."
   },
   "occ-media-hc-p1-g": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar o esboço do cartaz. Ao agradecer, você conta direto que tirou um peso das suas costas."
   },
   "occ-media-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por gravar os bastidores desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por filmar os bastidores. Você gosta muito do resultado que ele fez e, ao elogiá-lo, faz ele ouvir o quanto você admira o capricho dele."
   },
   "occ-media-hc-p3-g": {
    "tag": "Reencontrar um conhecido",
@@ -7112,8 +7124,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a escrever a apresentação do programa. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
   },
   "occ-media-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: escrever a apresentação do programa. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por escrever a apresentação do programa e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo você costuma ser mais discreto."
   },
   "occ-ops-ei-p1-g": {
    "tag": "Fim do evento",
@@ -7148,24 +7160,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois do encontro de membros, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
   },
   "occ-ops-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver o feedback dos clientes pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último evento de experiência de produtos novos, o que você pensa primeiro é o que aconteceria se você também estivesse lá."
   },
   "occ-ops-sn-p2-g": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega da sua equipe contar como foi a apresentação do produto da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
   },
   "occ-ops-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar a ficha de inscrição a um colega que acabou de entrar na equipe, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar as ações promocionais presenciais dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro do que cada edição tem em comum, e depois dar exemplos."
   },
   "occ-ops-sn-p4-g": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega conhecido demonstrar como escrever o convite, você pensa primeiro onde mais esse método pode ser usado."
   },
   "occ-ops-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar o relatório semanal de vendas pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro com clientes, o que você lembra primeiro é alguma frase que ouviu no local."
   },
   "occ-ops-sn-m2-g": {
    "tag": "Lembrando do encontro",
@@ -7180,36 +7192,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da sua equipe alterou o catálogo de produtos. Você olha primeiro como ficou um dos detalhes depois da alteração."
   },
   "occ-ops-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou o evento de agradecimento aos clientes e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza um evento de agradecimento aos clientes foi criticado e quer desabafar e também ouvir conselhos. Você prefere pensar junto com ele primeiro em como lidar com isso, e depois falar dos sentimentos."
   },
   "occ-ops-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões da lista de prêmios. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Escolhendo uma",
+   "text": "As duas listas de prêmios servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher a que atende melhor aos requisitos."
   },
   "occ-ops-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por organizar as sugestões dos usuários, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por organizar as sugestões dos usuários, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza a ordem de rodízio combinada antes."
   },
   "occ-ops-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para o encontro de compartilhamento sobre marketing, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "Definindo a data",
+   "text": "O encontro de compartilhamento de marketing tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você tende a escolher o dia de aluguel mais baixo."
   },
   "occ-ops-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda do texto de divulgação que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza os textos de divulgação sugere mudar o jeito de fazer. Você prefere ouvir primeiro quais preocupações ele tem com o jeito original, e depois comparar o efeito dos dois métodos."
   },
   "occ-ops-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de criar os ingressos, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem desenha os ingressos, mais do que quem faz mais rápido, você valoriza para quem essa tarefa combina mais com o gosto."
   },
   "occ-ops-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas da ação promocional presencial, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da ação promocional presencial, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você valoriza mais que cada um possa fazer o que quer fazer."
   },
   "occ-ops-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por montar a mesa de credenciamento, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo desabafando",
+   "text": "Um velho amigo montou a mesa de credenciamento conforme o plano original e, de última hora, pediram para mudar de lugar. Ele quer desabafar e também ouvir conselhos. Você prefere conversar com ele primeiro sobre a parte que mais dói, e depois pensar numa solução."
   },
   "occ-ops-jp-p1-g": {
    "tag": "Organização do tempo",
@@ -7244,8 +7256,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa escrever o convite, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
   },
   "occ-ops-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões do feedback dos clientes atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o encontro de membros já está definido, e seu parceiro prefere outro. Você continua achando que escolheu bem."
   },
   "occ-ops-ao-p2-g": {
    "tag": "Depois de escolher",
@@ -7264,24 +7276,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu no dia aberto da loja foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
   },
   "occ-ops-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão do relatório semanal de vendas, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como fotografar as fotos de divulgação, e um velho parceiro menciona de passagem outro jeito. Você volta a remoer se escolheu certo."
   },
   "occ-ops-ao-m3-g": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como organizar as sugestões dos usuários, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
   },
   "occ-ops-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema do evento de agradecimento aos clientes. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras no evento de agradecimento aos clientes, e a reação do público foi boa. Ao chegar em casa, você continua pensando se dizer de outro jeito teria sido melhor."
   },
   "occ-ops-hc-p1-g": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar o catálogo de produtos. Ao agradecer, você conta direto que tirou um peso das suas costas."
   },
   "occ-ops-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por criar os ingressos desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por desenhar os ingressos. Você gosta muito do resultado que ele fez e, ao elogiá-lo, faz ele ouvir o quanto você admira o capricho dele."
   },
   "occ-ops-hc-p3-g": {
    "tag": "Reencontrar um conhecido",
@@ -7304,8 +7316,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a criar as lembrancinhas. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
   },
   "occ-ops-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: criar as lembrancinhas. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por desenhar as lembrancinhas e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo você costuma ser mais discreto."
   },
   "occ-eng-ei-p1-g": {
    "tag": "Fim do evento",
@@ -7340,24 +7352,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois do encontro de compartilhamento sobre obras, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
   },
   "occ-eng-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver a descrição do produto pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos do último encontro de troca de design, o que você pensa primeiro é o que aconteceria se você também estivesse lá."
   },
   "occ-eng-sn-p2-g": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega da sua equipe contar como foi a palestra sobre artesanato da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
   },
   "occ-eng-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar a planta do espaço a um colega que acabou de entrar na equipe, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar as mostras de amostras dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro do que cada edição tem em comum, e depois dar exemplos."
   },
   "occ-eng-sn-p4-g": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega conhecido demonstrar como organizar o roteiro da visita, você pensa primeiro onde mais esse método pode ser usado."
   },
   "occ-eng-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar a lista de materiais pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último dia de portas abertas da fábrica, o que você lembra primeiro é alguma frase que ouviu no local."
   },
   "occ-eng-sn-m2-g": {
    "tag": "Lembrando do encontro",
@@ -7372,36 +7384,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da sua equipe alterou as fotos das amostras. Você olha primeiro como ficou um dos detalhes depois da alteração."
   },
   "occ-eng-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou a apresentação do projeto e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza uma apresentação do projeto foi criticado e quer desabafar e também ouvir conselhos. Você prefere pensar junto com ele primeiro em como lidar com isso, e depois falar dos sentimentos."
   },
   "occ-eng-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões do cronograma do projeto. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Escolhendo uma",
+   "text": "As duas tabelas de cronograma do projeto servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher a que atende melhor aos requisitos."
   },
   "occ-eng-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por escolher as peças da exposição, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por escolher as peças da exposição, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza a ordem de rodízio combinada antes."
   },
   "occ-eng-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para a demonstração do equipamento, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "Definindo a data",
+   "text": "A demonstração de equipamentos tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você tende a escolher o dia de aluguel mais baixo."
   },
   "occ-eng-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda da apresentação do equipamento que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza a apresentação dos equipamentos sugere mudar o jeito de fazer. Você prefere ouvir primeiro quais preocupações ele tem com o jeito original, e depois comparar o efeito dos dois métodos."
   },
   "occ-eng-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de fazer o diagrama, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem faz os diagramas, mais do que quem faz mais rápido, você valoriza para quem essa tarefa combina mais com o gosto."
   },
   "occ-eng-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas da mostra de amostras, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação da mostra de amostras, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você valoriza mais que cada um possa fazer o que quer fazer."
   },
   "occ-eng-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por organizar as fotos do projeto, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo desabafando",
+   "text": "As fotos do projeto que um velho amigo tinha organizado sumiram. Ele quer desabafar e também ouvir conselhos. Você prefere conversar com ele primeiro sobre a parte que mais dói, e depois pensar numa solução."
   },
   "occ-eng-jp-p1-g": {
    "tag": "Organização do tempo",
@@ -7436,8 +7448,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa organizar o roteiro da visita, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
   },
   "occ-eng-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões da descrição do produto atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o encontro de compartilhamento de experiência de obra já está definido, e seu parceiro prefere outro. Você continua achando que escolheu bem."
   },
   "occ-eng-ao-p2-g": {
    "tag": "Depois de escolher",
@@ -7456,24 +7468,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu no treinamento dos novatos foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
   },
   "occ-eng-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão da lista de materiais, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como montar a área de amostras, e um velho parceiro menciona de passagem outro jeito. Você volta a remoer se escolheu certo."
   },
   "occ-eng-ao-m3-g": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como escolher as peças da exposição, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
   },
   "occ-eng-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema da apresentação do projeto. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras na apresentação do projeto, e a reação do público foi boa. Ao chegar em casa, você continua pensando se dizer de outro jeito teria sido melhor."
   },
   "occ-eng-hc-p1-g": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar as fotos das amostras. Ao agradecer, você conta direto que tirou um peso das suas costas."
   },
   "occ-eng-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por fazer o diagrama desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por fazer os diagramas. Você gosta muito do resultado que ele fez e, ao elogiá-lo, faz ele ouvir o quanto você admira o capricho dele."
   },
   "occ-eng-hc-p3-g": {
    "tag": "Reencontrar um conhecido",
@@ -7496,8 +7508,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a projetar o estande. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
   },
   "occ-eng-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: projetar o estande. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por desenhar o estande e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo você costuma ser mais discreto."
   },
   "occ-service-ei-p1-g": {
    "tag": "Fim do evento",
@@ -7532,24 +7544,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois do dia aberto do hotel, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
   },
   "occ-service-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver as mensagens dos hóspedes pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos da última reunião com viajantes, o que você pensa primeiro é o que aconteceria se você também estivesse lá."
   },
   "occ-service-sn-p2-g": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega da sua equipe contar como foi o evento de agradecimento aos hóspedes da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
   },
   "occ-service-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar as instruções de agendamento a um colega que acabou de entrar na equipe, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar os treinamentos de atendimento dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro do que cada edição tem em comum, e depois dar exemplos."
   },
   "occ-service-sn-p4-g": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega conhecido demonstrar como atualizar o cartão de boas-vindas, você pensa primeiro onde mais esse método pode ser usado."
   },
   "occ-service-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar o registro de recepção pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro de troca dos novatos, o que você lembra primeiro é alguma frase que ouviu no local."
   },
   "occ-service-sn-m2-g": {
    "tag": "Lembrando do encontro",
@@ -7564,36 +7576,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da sua equipe alterou o mapa do local. Você olha primeiro como ficou um dos detalhes depois da alteração."
   },
   "occ-service-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou a apresentação de destinos turísticos e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza uma apresentação de promoção turística foi criticado e quer desabafar e também ouvir conselhos. Você prefere pensar junto com ele primeiro em como lidar com isso, e depois falar dos sentimentos."
   },
   "occ-service-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões da apresentação das instalações. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Escolhendo uma",
+   "text": "As duas apresentações das instalações servem: uma atende melhor aos requisitos definidos antes, a outra é mais popular entre os colegas. Você tende a escolher a que atende melhor aos requisitos."
   },
   "occ-service-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por preparar as lembrancinhas, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por preparar as lembrancinhas, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza a ordem de rodízio combinada antes."
   },
   "occ-service-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para o dia de experiência do serviço, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "Definindo a data",
+   "text": "O dia de experiência do serviço tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você tende a escolher o dia de aluguel mais baixo."
   },
   "occ-service-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda da programação do evento que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza a programação do evento sugere mudar o jeito de fazer. Você prefere ouvir primeiro quais preocupações ele tem com o jeito original, e depois comparar o efeito dos dois métodos."
   },
   "occ-service-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de criar as placas de sinalização, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem desenha as placas de sinalização, mais do que quem faz mais rápido, você valoriza para quem essa tarefa combina mais com o gosto."
   },
   "occ-service-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas do treinamento de atendimento, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação do treinamento de atendimento, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você valoriza mais que cada um possa fazer o que quer fazer."
   },
   "occ-service-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por fazer o guia de visita, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo desabafando",
+   "text": "O manual de passeios que um velho amigo fez foi devolvido. Ele quer desabafar e também ouvir conselhos. Você prefere conversar com ele primeiro sobre a parte que mais dói, e depois pensar numa solução."
   },
   "occ-service-jp-p1-g": {
    "tag": "Organização do tempo",
@@ -7628,8 +7640,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa atualizar o cartão de boas-vindas, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
   },
   "occ-service-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões das mensagens dos hóspedes atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o dia de portas abertas do hotel já está definido, e seu parceiro prefere outro. Você continua achando que escolheu bem."
   },
   "occ-service-ao-p2-g": {
    "tag": "Depois de escolher",
@@ -7648,24 +7660,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu no encontro de compartilhamento sobre o trabalho foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
   },
   "occ-service-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão do registro de recepção, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como montar o balcão de recepção, e um velho parceiro menciona de passagem outro jeito. Você volta a remoer se escolheu certo."
   },
   "occ-service-ao-m3-g": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como preparar as lembrancinhas, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
   },
   "occ-service-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema da apresentação de destinos turísticos. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras na apresentação de promoção turística, e a reação do público foi boa. Ao chegar em casa, você continua pensando se dizer de outro jeito teria sido melhor."
   },
   "occ-service-hc-p1-g": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar o mapa do local. Ao agradecer, você conta direto que tirou um peso das suas costas."
   },
   "occ-service-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por criar as placas de sinalização desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por desenhar as placas de sinalização. Você gosta muito do resultado que ele fez e, ao elogiá-lo, faz ele ouvir o quanto você admira o capricho dele."
   },
   "occ-service-hc-p3-g": {
    "tag": "Reencontrar um conhecido",
@@ -7688,8 +7700,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a organizar as fotos do hotel. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
   },
   "occ-service-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: organizar as fotos do hotel. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por organizar as fotos do hotel e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo você costuma ser mais discreto."
   },
   "occ-fitness-ei-p1-g": {
    "tag": "Fim do evento",
@@ -7724,24 +7736,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois da palestra sobre exercícios físicos, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
   },
   "occ-fitness-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver o feedback dos membros pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos da última apresentação de aulas novas, o que você pensa primeiro é o que aconteceria se você também estivesse lá."
   },
   "occ-fitness-sn-p2-g": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega da sua equipe contar como foi a atividade ao ar livre da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
   },
   "occ-fitness-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar a grade de aulas a um colega que acabou de entrar na equipe, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar os dias de experiência para membros dos anos anteriores a um colega recém-chegado, você gosta de falar primeiro do que cada edição tem em comum, e depois dar exemplos."
   },
   "occ-fitness-sn-p4-g": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega conhecido demonstrar como organizar as sugestões dos membros, você pensa primeiro onde mais esse método pode ser usado."
   },
   "occ-fitness-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar o mapa do local pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro de compartilhamento de treino, o que você lembra primeiro é alguma frase que ouviu no local."
   },
   "occ-fitness-sn-m2-g": {
    "tag": "Lembrando do encontro",
@@ -7756,36 +7768,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega da sua equipe alterou o guia de inscrição. Você olha primeiro como ficou um dos detalhes depois da alteração."
   },
   "occ-fitness-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou os jogos esportivos e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza uma competição esportiva foi criticado e quer desabafar e também ouvir conselhos. Você prefere pensar junto com ele primeiro em como lidar com isso, e depois falar dos sentimentos."
   },
   "occ-fitness-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega da sua equipe precisam escolher entre duas versões do registro do evento. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Escolhendo uma",
+   "text": "Os dois registros de atividades servem: um atende melhor aos requisitos definidos antes, o outro é mais popular entre os colegas. Você tende a escolher a que atende melhor aos requisitos."
   },
   "occ-fitness-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas conhecidos querem ficar responsáveis por escolher a música do aquecimento, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Vez de quem",
+   "text": "Dois colegas querem ficar responsáveis por escolher a música de aquecimento, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza a ordem de rodízio combinada antes."
   },
   "occ-fitness-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para o dia aberto do espaço, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "Definindo a data",
+   "text": "O dia de portas abertas do espaço tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você tende a escolher o dia de aluguel mais baixo."
   },
   "occ-fitness-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega, seu parceiro há um ano, discorda do registro de treinos que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza o diário de treino sugere mudar o jeito de fazer. Você prefere ouvir primeiro quais preocupações ele tem com o jeito original, e depois comparar o efeito dos dois métodos."
   },
   "occ-fitness-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de fazer o mapa do espaço, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem faz o mapa do espaço, mais do que quem faz mais rápido, você valoriza para quem essa tarefa combina mais com o gosto."
   },
   "occ-fitness-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas do dia de experiência para membros, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação do dia de experiência para membros, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você valoriza mais que cada um possa fazer o que quer fazer."
   },
   "occ-fitness-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega, seu parceiro há seis meses, diz que ficou responsável por preparar as lembrancinhas, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo desabafando",
+   "text": "As lembrancinhas que um velho amigo encomendou para a competição chegaram atrasadas. Ele quer desabafar e também ouvir conselhos. Você prefere conversar com ele primeiro sobre a parte que mais dói, e depois pensar numa solução."
   },
   "occ-fitness-jp-p1-g": {
    "tag": "Organização do tempo",
@@ -7820,8 +7832,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa organizar as sugestões dos membros, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
   },
   "occ-fitness-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões do feedback dos membros atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para a palestra de fitness já está definido, e seu parceiro prefere outro. Você continua achando que escolheu bem."
   },
   "occ-fitness-ao-p2-g": {
    "tag": "Depois de escolher",
@@ -7840,24 +7852,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu no encontro de membros foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
   },
   "occ-fitness-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão do mapa do local, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como filmar o vídeo de apresentação das aulas, e um velho parceiro menciona de passagem outro jeito. Você volta a remoer se escolheu certo."
   },
   "occ-fitness-ao-m3-g": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como escolher a música do aquecimento, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
   },
   "occ-fitness-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema dos jogos esportivos. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras na competição esportiva, e a reação do público foi boa. Ao chegar em casa, você continua pensando se dizer de outro jeito teria sido melhor."
   },
   "occ-fitness-hc-p1-g": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega que acabou de entrar na equipe ajudou você a encontrar o guia de inscrição. Ao agradecer, você conta direto que tirou um peso das suas costas."
   },
   "occ-fitness-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por fazer o mapa do espaço desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por fazer o mapa do espaço. Você gosta muito do resultado que ele fez e, ao elogiá-lo, faz ele ouvir o quanto você admira o capricho dele."
   },
   "occ-fitness-hc-p3-g": {
    "tag": "Reencontrar um conhecido",
@@ -7880,8 +7892,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a criar o convite do evento. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
   },
   "occ-fitness-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega que acabou de entrar na equipe concluiu uma tarefa sozinho pela primeira vez: criar o convite do evento. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega novo ficou responsável desta vez por desenhar o convite do evento e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo você costuma ser mais discreto."
   },
   "occ-student-ei-p1-g": {
    "tag": "Fim do evento",
@@ -7916,24 +7928,24 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois do encontro do clube de leitura, que foi bem agradável, ainda falta meia hora para voltar para casa. Você prefere caminhar devagar sozinho para recuperar as energias."
   },
   "occ-student-sn-p1-g": {
-   "tag": "Lendo o material",
-   "text": "Ao ver o relatório de estágio pela primeira vez, sua atenção vai primeiro para as ligações entre essas informações."
+   "tag": "Fotos do evento",
+   "text": "Ao ver um conjunto de fotos da última apresentação de cursos, o que você pensa primeiro é o que aconteceria se você também estivesse lá."
   },
   "occ-student-sn-p2-g": {
    "tag": "Ouvindo a apresentação",
    "text": "Ao ouvir um colega de turma da sua equipe contar como foi o dia aberto da faculdade da última vez, você pensa primeiro onde mais esse formato poderia ser usado."
   },
   "occ-student-sn-p3-g": {
-   "tag": "Compartilhar o que viu",
-   "text": "Ao apresentar o roteiro da apresentação em aula a um colega de turma que acabou de entrar no grupo, você tende a falar primeiro do tema em torno do qual tudo isso gira."
+   "tag": "Compartilhando o que viu",
+   "text": "Ao apresentar o recrutamento dos clubes dos anos anteriores a um colega de turma recém-chegado, você gosta de falar primeiro do que cada edição tem em comum, e depois dar exemplos."
   },
   "occ-student-sn-p4-g": {
    "tag": "Aprendendo o método",
    "text": "Ao ver um colega de turma conhecido demonstrar como organizar o material de revisão, você pensa primeiro onde mais esse método pode ser usado."
   },
   "occ-student-sn-m1-g": {
-   "tag": "Ordem de leitura",
-   "text": "Ao pegar as anotações de leitura pela primeira vez, o que chama sua atenção primeiro são as informações escritas item por item."
+   "tag": "Lembrando do local",
+   "text": "Ao recordar o último encontro de compartilhamento da turma, o que você lembra primeiro é alguma frase que ouviu no local."
   },
   "occ-student-sn-m2-g": {
    "tag": "Lembrando do encontro",
@@ -7948,36 +7960,36 @@ window.MBTI_I18N['pt'] = {
    "text": "Um colega de turma da sua equipe alterou o plano do evento. Você olha primeiro como ficou um dos detalhes depois da alteração."
   },
   "occ-student-tf-p1-g": {
-   "tag": "Recebendo feedback",
-   "text": "Seu parceiro de equipe há seis meses organizou a recepção aos calouros e recebeu avaliações negativas; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta a ele a que parte exatamente o feedback se refere."
+   "tag": "Amigo pedindo ajuda",
+   "text": "Um velho amigo com quem você organiza uma atividade de boas-vindas aos calouros foi criticado e quer desabafar e também ouvir conselhos. Você prefere pensar junto com ele primeiro em como lidar com isso, e depois falar dos sentimentos."
   },
   "occ-student-tf-p2-g": {
-   "tag": "Escolher a versão",
-   "text": "Você e um colega de turma da sua equipe precisam escolher entre duas versões do guia de escolha de disciplinas. Quando discordam, você primeiro vê qual versão atende melhor aos critérios combinados."
+   "tag": "Escolhendo uma",
+   "text": "Os dois guias de escolha de disciplinas servem: um atende melhor aos requisitos definidos antes, o outro é mais popular entre os colegas de turma. Você tende a escolher a que atende melhor aos requisitos."
   },
   "occ-student-tf-p3-g": {
-   "tag": "Dividir tarefas",
-   "text": "Dois colegas de turma conhecidos querem ficar responsáveis por escrever o texto de recrutamento de novos membros, e estão em pé de igualdade nisso. Você tende a decidir pela regra de distribuição combinada antes."
+   "tag": "Vez de quem",
+   "text": "Dois colegas de turma querem ficar responsáveis por escrever a apresentação de recrutamento, com capacidade parecida. Mais do que quem quer mais tentar, você valoriza a ordem de rodízio combinada antes."
   },
   "occ-student-tf-p4-g": {
-   "tag": "Mudar a data",
-   "text": "Há duas datas possíveis para a exposição de trabalhos de formatura, e todo mundo pode ir em qualquer uma. Você sugere dar prioridade ao dia em que o local sair mais barato."
+   "tag": "Definindo a data",
+   "text": "A exposição de trabalhos de formatura tem duas datas possíveis, e todo mundo consegue vir nas duas. Num dia o local é mais barato; no outro, todo mundo gosta mais. Você tende a escolher o dia de aluguel mais baixo."
   },
   "occ-student-tf-m1-g": {
-   "tag": "Discutir opiniões",
-   "text": "Um colega de turma, seu parceiro há um ano, discorda do registro da pesquisa que vocês organizaram. Você quer ouvir primeiro quais são as preocupações dele com essa colaboração."
+   "tag": "Opinião diferente",
+   "text": "Um velho parceiro com quem você organiza os registros da pesquisa sugere mudar o jeito de fazer. Você prefere ouvir primeiro quais preocupações ele tem com o jeito original, e depois comparar o efeito dos dois métodos."
   },
   "occ-student-tf-m2-g": {
-   "tag": "Ajudar a escolher",
-   "text": "Seu parceiro há um ano tem dois jeitos de fazer o mapa do campus, e o tempo gasto é o mesmo. Ao dar sua opinião, você pergunta primeiro qual deles ele sente que combina mais com ele."
+   "tag": "Divisão de tarefas",
+   "text": "As duas pessoas da equipe conseguem terminar a tarefa no prazo. Ao decidir quem faz o mapa do campus, mais do que quem faz mais rápido, você valoriza para quem essa tarefa combina mais com o gosto."
   },
   "occ-student-tf-m3-g": {
-   "tag": "Divisão de tarefas do evento",
-   "text": "É preciso redistribuir as tarefas da seleção de novos membros do clube, e vários planos dão conta do prazo. Você considera primeiro que parte cada parceiro da equipe mais quer assumir."
+   "tag": "Divisão de tarefas",
+   "text": "Na preparação do recrutamento dos clubes, dividir as tarefas pelo gosto de cada um levaria meio dia a mais, e há tempo de sobra. Você valoriza mais que cada um possa fazer o que quer fazer."
   },
   "occ-student-tf-m4-g": {
-   "tag": "Responder ao parceiro",
-   "text": "Um colega de turma, seu parceiro há seis meses, diz que ficou responsável por preparar os adereços da apresentação, mas não teve reconhecimento; ele quer desabafar e também ouvir conselhos. Você primeiro pergunta qual foi a parte que mais o deixou frustrado."
+   "tag": "Amigo desabafando",
+   "text": "Os acessórios que um velho amigo fez para a apresentação não foram usados. Ele quer desabafar e também ouvir conselhos. Você prefere conversar com ele primeiro sobre a parte que mais dói, e depois pensar numa solução."
   },
   "occ-student-jp-p1-g": {
    "tag": "Organização do tempo",
@@ -8012,8 +8024,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Nesta semana, você precisa organizar o material de revisão, em qualquer dia. Você prefere deixar o horário exato para decidir no próprio dia."
   },
   "occ-student-ao-p1-g": {
-   "tag": "Versão definida",
-   "text": "As duas versões do relatório de estágio atendem aos requisitos. Depois de escolher uma, você segue para outra coisa sem se preocupar."
+   "tag": "Escolhendo o local",
+   "text": "O local que você escolheu para o encontro de troca de leitura já está definido, e seu parceiro prefere outro. Você continua achando que escolheu bem."
   },
   "occ-student-ao-p2-g": {
    "tag": "Depois de escolher",
@@ -8032,24 +8044,24 @@ window.MBTI_I18N['pt'] = {
    "text": "A sugestão que você deu na feira do campus foi adotada. Ao voltar, você volta a pensar se não haveria uma opção mais adequada."
   },
   "occ-student-ao-m2-g": {
-   "tag": "Versão escolhida",
-   "text": "Você escolheu uma versão das anotações de leitura, e ainda falta bastante para a entrega. Você quer comparar tudo de novo desde o começo para ficar em paz com a escolha."
+   "tag": "Ouvindo opiniões",
+   "text": "Você acabou de decidir como filmar o vídeo de apresentação do clube, e um velho parceiro menciona de passagem outro jeito. Você volta a remoer se escolheu certo."
   },
   "occ-student-ao-m3-g": {
    "tag": "Escolha do método",
    "text": "Depois de escolher como escrever o texto de recrutamento de novos membros, mesmo sem nenhuma novidade, você quer ouvir a opinião do seu parceiro mais uma vez para ficar em paz."
   },
   "occ-student-ao-m4-g": {
-   "tag": "Tema definido",
-   "text": "Você definiu o tema da recepção aos calouros. No dia seguinte, você ainda quer pesar de novo os prós e contras das duas opções."
+   "tag": "Depois do evento",
+   "text": "Você falou algumas palavras na atividade de boas-vindas aos calouros, e a reação do público foi boa. Ao chegar em casa, você continua pensando se dizer de outro jeito teria sido melhor."
   },
   "occ-student-hc-p1-g": {
    "tag": "Demonstrar gratidão",
    "text": "Um colega de turma que acabou de entrar no grupo ajudou você a encontrar o plano do evento. Ao agradecer, você conta direto que tirou um peso das suas costas."
   },
   "occ-student-hc-p2-g": {
-   "tag": "Demonstrar admiração",
-   "text": "Seu parceiro há um ano ficou responsável por fazer o mapa do campus desta vez, e você admira o cuidado dele. Ao dar feedback, você prefere dizer direto: “Eu adorei o jeito que você fez isso desta vez”."
+   "tag": "Expressando admiração",
+   "text": "Um parceiro com quem você trabalha há um ano ficou responsável desta vez por fazer o mapa do campus. Você gosta muito do resultado que ele fez e, ao elogiá-lo, faz ele ouvir o quanto você admira o capricho dele."
   },
   "occ-student-hc-p3-g": {
    "tag": "Reencontrar um conhecido",
@@ -8072,8 +8084,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parceiro da sua equipe há dois anos passou o dia ajudando você a organizar as fotos do evento. Para cuidar dele, você deixa uma xícara de chá quente ao alcance dele."
   },
   "occ-student-hc-m4-g": {
-   "tag": "Tarefa concluída",
-   "text": "Um colega de turma que acabou de entrar no grupo concluiu uma tarefa sozinho pela primeira vez: organizar as fotos do evento. Você tende a reconhecê-lo com um breve “ficou muito bom”."
+   "tag": "Expressando reconhecimento",
+   "text": "Um colega de turma novo ficou responsável desta vez por organizar as fotos do evento e fez um trabalho excelente. Por dentro você o admira muito, mas ao elogiá-lo você costuma ser mais discreto."
   },
   "role-top-ei-p1": {
    "tag": "Começo no Blued",
@@ -8148,8 +8160,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um cara com quem você já transou duas vezes pelo Blued quer gravar um vídeo na cama; você diz que não, e ele aceita. Você sente que o assunto ficou esclarecido."
   },
   "role-top-ao-m1": {
-   "tag": "Aquela pausa",
-   "text": "Antes de transarem pela primeira vez, ele ouve você falar do seu tamanho e demora alguns segundos para responder. Ao voltar para casa, você ainda fica imaginando o que ele pensou na hora."
+   "tag": "Expectativa antes do encontro",
+   "text": "Na primeira vez que transa com você, um cara com quem você conversou por duas semanas no Blued diz que seu tamanho é menor do que ele imaginava. Dias depois, você continua voltando a pensar nessa avaliação."
   },
   "role-top-ao-m2": {
    "tag": "Foi rápido ou não",
@@ -8352,8 +8364,8 @@ window.MBTI_I18N['pt'] = {
    "text": "O cara chamado para ser versátil usava uma foto de anos atrás. Você decide encerrar o encontro e, ao voltar, continua concordando com sua decisão na hora."
   },
   "role-ver-ao-m3": {
-   "tag": "Comparação de tamanho",
-   "text": "Depois de serem versáteis pela primeira vez, ele diz: “Nosso tamanho é bem diferente, né?”. Você fica repassando se ele falou por falar ou se ficou um pouco decepcionado com você."
+   "tag": "Tamanho comparado",
+   "text": "Depois da primeira vez sendo versáteis um com o outro, ele diz na lata que seu tamanho não atingiu a expectativa dele. Ao voltar para casa, você fica remoendo se antes não exagerou ao falar do seu tamanho."
   },
   "role-ver-hc-p3": {
    "tag": "Constrangimento no preparo",
@@ -8432,12 +8444,12 @@ window.MBTI_I18N['pt'] = {
    "text": "Transando com seu namorado, acontece o constrangimento de você não ter se preparado direito e não estar limpo, mas já se resolveu. Ao ouvir ele dizer “não tem problema”, você sente que o assunto passou."
   },
   "role-bot-ao-p2": {
-   "tag": "Hoje não",
-   "text": "Um ativo chamado pelo Blued quer de repente que você troque de papel; você diz que hoje só quer ser passivo, e ele aceita. Você fica satisfeito com sua resposta na hora."
+   "tag": "Troca de papel de última hora",
+   "text": "Um ativo que você chamou pelo Blued quer de repente que você troque de papel; você diz que hoje só quer ser passivo, e ele aceita. Você fica bem satisfeito com a resposta que deu na hora."
   },
   "role-bot-ao-m1": {
-   "tag": "O “foi ok” dele",
-   "text": "Depois do primeiro encontro casual, ele diz: “Foi ok”. No caminho de casa, você fica imaginando repetidamente se ele ficou insatisfeito com seu desempenho."
+   "tag": "Avaliação depois",
+   "text": "Depois da primeira ficada, o cara diz na lata que desta vez não rolou a química que ele imaginava. Ao voltar para casa, você fica repassando a noite toda, remoendo onde não foi bem."
   },
   "role-bot-ao-m2": {
    "tag": "Sempre online",
@@ -8496,8 +8508,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um ativo com quem você conversa há três dias no Blued diz que, sem fotos íntimas, não se encontra com você. Você recusa, ele bloqueia você, e você continua achando que falou do jeito certo."
   },
   "role-bot-ao-m3": {
-   "tag": "Um “mais frouxo”",
-   "text": "Um ativo com quem você já transou duas vezes diz que desta vez você está “mais frouxo que da outra”. Ele diz que não quis dizer nada com isso, mas, ao voltar para casa, você ainda fica pensando se ele ficou insatisfeito."
+   "tag": "Comparação depois",
+   "text": "Um ativo com quem você já ficou duas vezes diz que desta vez está mais frouxo que da outra, e que ele preferiu a sensação da vez passada. Dias depois, você continua voltando a pensar nessa comparação."
   },
   "role-bot-hc-p3": {
    "tag": "Sumiu depois do encontro",
@@ -8884,8 +8896,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Depois do divórcio, você combina de encontrar seu parceiro fixo de sexo casual em outra cidade, e os dois estão livres nos dois dias da volta. Você gosta de decidir quantas noites ficar só depois de se verem."
   },
   "rel-divorced-ao-m2": {
-   "tag": "A pausa depois do histórico conjugal",
-   "text": "No primeiro encontro, você conta que já se divorciou, e a pessoa faz uma pausa antes de responder. Ao voltar para casa, você ainda fica pensando no que aqueles segundos significaram."
+   "tag": "Falando do divórcio",
+   "text": "No primeiro encontro, você toma a iniciativa de contar que já se divorciou, e ele diz que não se importa. Ao voltar para casa, você continua pensando se não teria sido mais adequado contar quando estivessem mais próximos."
   },
   "rel-divorced-hc-m2": {
    "tag": "Sem declarações",
@@ -8964,8 +8976,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Você ganha mais que seu namorado, e vocês combinam que desta vez você paga uma parte maior do quarto de hotel. Depois de pagar, você sente que dividir do jeito que acabaram de conversar é o mais justo."
   },
   "fem-ao-m1": {
-   "tag": "O momento de apagar a luz",
-   "text": "Antes de transar com seu namorado pela primeira vez, você sugere apagar a luz, e ele faz uma pausa. Depois, você ainda fica pensando se ele se incomoda com seu corpo."
+   "tag": "Proposta de apagar a luz",
+   "text": "Antes de transar com seu namorado pela primeira vez, você propõe apagar a luz, e ele diz que prefere com a luz acesa. Vocês combinam de deixar só um abajurzinho aceso. Depois, você continua pensando se a proposta que fez na hora foi adequada."
   },
   "fem-ao-m2": {
    "tag": "Sem resposta depois do encontro",
@@ -9094,8 +9106,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao ouvir que um teatro comunitário aqui perto está recrutando novatos, você imagina primeiro que coisas novas encontraria se participasse."
   },
   "general.young.g003": {
-   "tag": "Divergência na colaboração",
-   "text": "Dois colegas de quarto que se conhecem há seis meses querem trocar o horário da limpeza. Você olha primeiro como ajustar para o número de turnos continuar igual."
+   "tag": "Troca de turno",
+   "text": "Dois colegas de quarto querem trocar os dias da escala de limpeza. Você olha primeiro quantos dias de turno cada um vai ter depois da troca."
   },
   "general.young.g004": {
    "tag": "Organizando o tempo",
@@ -9118,8 +9130,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Para conhecer um curso novo, você prefere ver primeiro uma demonstração prática."
   },
   "general.young.g009": {
-   "tag": "Divisão na casa compartilhada",
-   "text": "Você e dois colegas de quarto que se conhecem há um ano redistribuem as tarefas de casa, e vários jeitos funcionam. Você ouve primeiro o que mais importa para cada um."
+   "tag": "Casa compartilhada",
+   "text": "Nem você nem seu colega de quarto gostam de lavar louça. Você quer ouvir primeiro qual outra tarefa ele toparia fazer mais em troca."
   },
   "general.young.g010": {
    "tag": "Destino do fim de semana",
@@ -9142,8 +9154,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Aprendendo a editar um vídeo de viagem, você quer saber primeiro por que cada etapa é organizada daquele jeito."
   },
   "general.young.g039": {
-   "tag": "Desabafo e conselho",
-   "text": "Um colega que você conhece há dois anos perdeu uma eleição e diz que quer desabafar e também ouvir opiniões. Sua primeira frase é perguntar qual etapa ele achou mais difícil."
+   "tag": "Custo da viagem",
+   "text": "Você alugou um carro com alguns colegas de turma, e um deles só vai andar um dia. Você defende dividir o custo do carro pelo número de dias que cada um andou."
   },
   "general.young.g040": {
    "tag": "Arrumando a mudança",
@@ -9166,8 +9178,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um amigo apresenta um quarto numa casa compartilhada, e você quer saber primeiro exatamente o que há no quarto."
   },
   "general.young.g045": {
-   "tag": "Pedindo opinião",
-   "text": "Um colega de quarto que você conhece há dois anos tem duas oportunidades de estudo e pede sua opinião. Você pergunta primeiro de qual ambiente ele gosta mais."
+   "tag": "Troca de dormitório",
+   "text": "O dormitório novo fica perto das salas de aula, mas no antigo estão os colegas com quem você se dá bem. Você prefere continuar no antigo."
   },
   "general.young.g046": {
    "tag": "Pausa para descansar",
@@ -9190,8 +9202,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um parque novo foi construído na porta da sua casa, e você pensa primeiro em como a vida aqui perto pode mudar daqui para frente."
   },
   "general.mature.g003": {
-   "tag": "Negociando custos",
-   "text": "Três vizinhos antigos querem alugar juntos um espaço para atividades. Ao discutir os custos, você calcula primeiro a parte de cada um pelo tempo de uso."
+   "tag": "Alugando a quadra",
+   "text": "Alguns vizinhos antigos alugaram juntos uma quadra. Você defende que quem joga por mais tempo pague um pouco mais."
   },
   "general.mature.g004": {
    "tag": "Organizando as férias",
@@ -9214,8 +9226,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao conhecer uma máquina de lavar nova, você quer ver primeiro como outras pessoas usam na prática."
   },
   "general.mature.g009": {
-   "tag": "Jeito de se reunir",
-   "text": "Conversando com amigos que você conhece há dez anos sobre como fazer uma reunião, você prefere ouvir primeiro o que cada um espera desse encontro."
+   "tag": "Encontro de velhos amigos",
+   "text": "Num jantar com velhos amigos, você quer voltar ao restaurante de sempre, mesmo que o novo fique mais perto para todo mundo."
   },
   "general.mature.g010": {
    "tag": "Descanso em casa",
@@ -9238,8 +9250,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao encontrar uma foto antiga da sua terra natal, você pensa primeiro em como aquela experiência influenciou quem você é hoje."
   },
   "general.mature.g039": {
-   "tag": "Conversando sobre mudanças",
-   "text": "Um amigo que você conhece há dez anos trocou de trabalho e quer falar das preocupações e também ouvir conselhos. Você pergunta primeiro qual coisa concreta está mais difícil para ele."
+   "tag": "Ajudando a escolher o ponto",
+   "text": "Um velho amigo quer mudar a loja de lugar. Você ajuda primeiro a calcular quanto a loja nova precisa vender a mais por dia para cobrir o aluguel."
   },
   "general.mature.g040": {
    "tag": "Organizando em casa",
@@ -9262,8 +9274,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao lembrar de uma viagem longa de dez anos atrás, você recorda primeiro os detalhes de uma cena da época."
   },
   "general.mature.g045": {
-   "tag": "Escolha de vida",
-   "text": "Um amigo que você conhece há dez anos quer se mudar para outra cidade e pede sua opinião. Você pergunta primeiro o que prende ele ao lugar atual."
+   "tag": "Mudança",
+   "text": "Um velho amigo está em dúvida se se muda para outra cidade. Você quer perguntar primeiro: “Se você for mesmo embora, do que daqui vai sentir mais falta?”"
   },
   "general.mature.g046": {
    "tag": "Mudar os planos",
@@ -9286,8 +9298,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao ouvir que uma feira de fim de semana aqui perto está recrutando novatos, você imagina primeiro que coisas novas encontraria se participasse."
   },
   "gay.young.q003": {
-   "tag": "Divergência na colaboração",
-   "text": "Dois companheiros de time que treinam juntos há seis meses querem trocar o horário da limpeza. Você olha primeiro como ajustar para o número de turnos continuar igual."
+   "tag": "Troca de turno",
+   "text": "Dois colegas de turma querem trocar os dias da escala de limpeza. Você olha primeiro quantos dias de turno cada um vai ter depois da troca."
   },
   "gay.young.q004": {
    "tag": "Organizando o tempo",
@@ -9310,8 +9322,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Para conhecer um esporte novo, você prefere ver primeiro uma demonstração prática."
   },
   "gay.young.q009": {
-   "tag": "Divisão na casa compartilhada",
-   "text": "Você e amigos com quem mora há seis meses redistribuem as tarefas de casa, e vários jeitos funcionam. Você ouve primeiro o que mais importa para cada um."
+   "tag": "Casa compartilhada",
+   "text": "Nem você nem o amigo com quem você mora gostam de lavar louça. Você quer ouvir primeiro qual outra tarefa ele toparia fazer mais em troca."
   },
   "gay.young.q010": {
    "tag": "Destino do fim de semana",
@@ -9334,8 +9346,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Aprendendo a fazer um prato novo, você quer saber primeiro por que cada etapa é organizada daquele jeito."
   },
   "gay.young.q039": {
-   "tag": "Desabafo e conselho",
-   "text": "Um amigo próximo que você conhece há dois anos não passou num teste de elenco e diz que quer desabafar e também ouvir opiniões. Sua primeira frase é perguntar qual etapa ele achou mais difícil."
+   "tag": "Custo da viagem",
+   "text": "Você alugou um carro com alguns parceiros de esporte, e um deles só vai andar um dia. Você defende dividir o custo do carro pelo número de dias que cada um andou."
   },
   "gay.young.q040": {
    "tag": "Arrumando a mudança",
@@ -9358,8 +9370,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um amigo apresenta um albergue da juventude, e você quer saber primeiro exatamente o que há no quarto."
   },
   "gay.young.q045": {
-   "tag": "Pedindo opinião",
-   "text": "Seu namorado de seis meses tem duas oportunidades de estudo e pede sua opinião. Você pergunta primeiro de qual ambiente ele gosta mais."
+   "tag": "Troca de dormitório",
+   "text": "O dormitório novo fica perto das salas de aula, mas no antigo mora o seu melhor amigo. Você prefere continuar no antigo."
   },
   "gay.young.q046": {
    "tag": "Pausa para descansar",
@@ -9382,8 +9394,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Um centro de atividades novo abriu na porta da sua casa, e você pensa primeiro em como a vida aqui perto pode mudar daqui para frente."
   },
   "gay.mature.q003": {
-   "tag": "Negociando custos",
-   "text": "Alguns amigos que se conhecem há muitos anos querem alugar juntos um espaço para atividades. Ao discutir os custos, você calcula primeiro a parte de cada um pelo tempo de uso."
+   "tag": "Alugando a quadra",
+   "text": "Alguns antigos colegas de turma alugaram juntos uma quadra. Você defende que quem joga por mais tempo pague um pouco mais."
   },
   "gay.mature.q004": {
    "tag": "Organizando as férias",
@@ -9406,8 +9418,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao conhecer uma cafeteira nova, você quer ver primeiro como outras pessoas usam na prática."
   },
   "gay.mature.q009": {
-   "tag": "Jeito de se reunir",
-   "text": "Conversando com antigos colegas que você conhece há muitos anos sobre como fazer uma reunião, você prefere ouvir primeiro o que cada um espera desse encontro."
+   "tag": "Encontro de velhos amigos",
+   "text": "Num jantar com antigos colegas de turma, você quer voltar ao restaurante de sempre, mesmo que o novo fique mais perto para todo mundo."
   },
   "gay.mature.q010": {
    "tag": "Descanso em casa",
@@ -9430,8 +9442,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao encontrar uma foto de grupo dos tempos de estudante, você pensa primeiro em como aquela experiência influenciou quem você é hoje."
   },
   "gay.mature.q039": {
-   "tag": "Conversando sobre mudanças",
-   "text": "Um antigo colega que você conhece há dez anos se mudou e quer falar das preocupações e também ouvir conselhos. Você pergunta primeiro qual coisa concreta está mais difícil para ele."
+   "tag": "Ajudando a escolher o ponto",
+   "text": "Um antigo colega de turma quer mudar a loja de lugar. Você ajuda primeiro a calcular quanto a loja nova precisa vender a mais por dia para cobrir o aluguel."
   },
   "gay.mature.q040": {
    "tag": "Organizando em casa",
@@ -9454,8 +9466,8 @@ window.MBTI_I18N['pt'] = {
    "text": "Ao lembrar de uma reunião de dez anos atrás, você recorda primeiro os detalhes de uma cena da época."
   },
   "gay.mature.q045": {
-   "tag": "Escolha de vida",
-   "text": "Seu namorado de muitos anos quer se mudar para outra cidade e pede sua opinião. Você pergunta primeiro o que prende ele ao lugar atual."
+   "tag": "Mudança",
+   "text": "Seu namorado está em dúvida se se muda para outra cidade. Você quer perguntar primeiro: “Se você for mesmo embora, do que daqui vai sentir mais falta?”"
   },
   "gay.mature.q046": {
    "tag": "Mudar os planos",
@@ -9473,434 +9485,434 @@ window.MBTI_I18N['pt'] = {
  "tiebreakers": {
   "tb_g_ei_1": {
    "tag": "Depois do encontro",
-   "prompt": "Você passou meio dia agradável com três velhos amigos e ainda tem uma hora no fim da tarde. Que descanso deixa você mais cheio de energia?",
+   "prompt": "Você passou meio dia agradável com três velhos amigos e todo mundo ainda tem uma hora livre. Que descanso recarrega mais as suas energias?",
    "optionA": {
-    "title": "Continuar sentado",
-    "desc": "Tomar chá e conversar com eles."
+    "title": "Continuar juntos",
+    "desc": "Ficar mais um pouco com todo mundo."
    },
    "optionB": {
-    "title": "Caminhar sozinho",
-    "desc": "Andar sozinho por uma ruazinha perto."
+    "title": "Descansar sozinho",
+    "desc": "Reservar um tempo só para você."
    }
   },
   "tb_g_ei_2": {
    "tag": "Buscando uma ideia",
-   "prompt": "Dois antigos colegas pedem que você pense junto num tema para um encontro. Que processo facilita você ter ideias?",
+   "prompt": "Dois antigos colegas de turma te chamam para pensar juntos num tema para um encontro. Como você tem ideias com mais facilidade?",
    "optionA": {
-    "title": "Discutir juntos",
-    "desc": "Conversar e continuar pensando a partir das ideias um do outro."
+    "title": "Pensar conversando",
+    "desc": "Começar a conversar e ir pensando a partir das ideias dos outros."
    },
    "optionB": {
     "title": "Pensar antes de conversar",
-    "desc": "Refletir sozinho por alguns minutos e depois trocar ideias."
+    "desc": "Pensar sozinho primeiro e depois discutir com todo mundo."
    }
   },
   "tb_g_ei_3": {
    "tag": "Intervalo da atividade",
-   "prompt": "Você participou de uma aula de artesanato a manhã toda e tem dez minutos livres no intervalo. Como você relaxa?",
+   "prompt": "Você fez meia manhã de aula de artesanato, e colegas conhecidos também estão lá. No intervalo, como você relaxa mais?",
    "optionA": {
-    "title": "Conversar com o vizinho",
-    "desc": "Conversar com o vizinho que acabou de conhecer sobre a obra que acabaram de fazer."
+    "title": "Conversar com alguém",
+    "desc": "Bater um papo qualquer com os colegas."
    },
    "optionB": {
     "title": "Descansar sozinho um pouco",
-    "desc": "Olhar em silêncio perto da janela o que você fez."
+    "desc": "Ficar um tempo em silêncio, sozinho."
    }
   },
   "tb_g_sn_1": {
    "tag": "Ouvindo uma experiência",
-   "prompt": "Um velho amigo conta a primeira vez que se mudou de casa. O que você mais quer ouvir um pouco mais primeiro?",
+   "prompt": "Um velho amigo conta a primeira vez que se mudou de casa. O que te deixa mais curioso?",
    "optionA": {
-    "title": "O significado da experiência",
-    "desc": "Que mudanças essa mudança trouxe depois para a vida dele."
+    "title": "As mudanças que vieram depois",
+    "desc": "O que a mudança trouxe de diferente para a vida dele."
    },
    "optionB": {
     "title": "A cena da época",
-    "desc": "O que ele viu ao abrir a porta da casa nova pela primeira vez."
+    "desc": "O que exatamente aconteceu no dia da mudança."
    }
   },
   "tb_g_sn_2": {
    "tag": "Método de aprendizado",
-   "prompt": "Alguém ensina você a fazer um doce que nunca fez. Por onde você prefere começar?",
+   "prompt": "Um velho amigo te ensina a fazer um pão bem macio. O que você quer entender primeiro?",
    "optionA": {
-    "title": "Entender o princípio",
-    "desc": "Ouvir primeiro por que a massa pode ficar tão macia."
+    "title": "Ouvir o princípio primeiro",
+    "desc": "Por que o pão fica macio."
    },
    "optionB": {
-    "title": "Observar o método",
-    "desc": "Ver primeiro o processo de amassar até sair do forno."
+    "title": "Ver o passo a passo primeiro",
+    "desc": "Como fazer cada etapa, de sovar a massa até assar."
    }
   },
   "tb_g_sn_3": {
    "tag": "Uma foto",
-   "prompt": "Ao ver a foto de um bairro antigo, o que primeiro prende sua atenção?",
+   "prompt": "Ao ver a foto de uma rua antiga, o que chama mais a sua atenção?",
    "optionA": {
-    "title": "As histórias possíveis",
-    "desc": "Como pode ser a vida das pessoas que moram ali."
+    "title": "A vida imaginada",
+    "desc": "Você imagina como viviam as pessoas que moravam ali na época."
    },
    "optionB": {
-    "title": "Os detalhes visíveis",
-    "desc": "A placa na frente da loja antiga e a cor da parede."
+    "title": "Os detalhes diante dos olhos",
+    "desc": "As ruas e lojas que dá para ver na foto."
    }
   },
   "tb_g_tf_1": {
-   "tag": "Não passou na entrevista",
-   "prompt": "Um amigo próximo de três anos acabou de não passar numa entrevista e diz: “Quero desabafar e também ouvir conselhos”. Você vai ouvi-lo até o fim; qual das duas frases você prefere dizer primeiro?",
+   "tag": "Tropeços na busca de emprego",
+   "prompt": "Um amigo próximo de três anos vem tropeçando na busca de emprego e quer desabafar e também ouvir conselhos. Você topa fazer as duas coisas com ele; qual faz primeiro?",
    "optionA": {
-    "title": "Achar onde travou primeiro",
-    "desc": "“Eu te ajudo a repassar: qual parte foi a menos tranquila?”"
+    "title": "Pensar em soluções primeiro",
+    "desc": "Pensar junto com ele no que ajustar na próxima tentativa."
    },
    "optionB": {
-    "title": "Acolher o sentimento primeiro",
-    "desc": "“Depois de se preparar tanto, ouvir o resultado deve ser bem frustrante, né?”"
+    "title": "Conversar sobre os sentimentos primeiro",
+    "desc": "Ouvir o que mais tem pesado para ele nesses dias."
    }
   },
   "tb_g_tf_2": {
-   "tag": "Distribuindo o tempo",
-   "prompt": "Dois colegas de casa de um ano querem usar a sala no fim de semana para receber amigos. Os dois podem ajustar o horário. O que você sugere discutir primeiro?",
+   "tag": "Pedido para mudar a data",
+   "prompt": "Quatro antigos colegas de turma combinam de se encontrar todo mês, e desta vez é você quem marca o horário. Um deles vai ter que fazer hora extra de última hora; mudando a data, os quatro conseguem vir, mas os outros dois precisam se rearranjar. O que você valoriza mais?",
    "optionA": {
-    "title": "Critério de distribuição",
-    "desc": "Ver primeiro de quem é a vez pela ordem de rodízio da última vez."
+    "title": "Manter o combinado original",
+    "desc": "Todo mundo já se organizou pelo horário original; fazer o mínimo de gente mudar os planos."
    },
    "optionB": {
-    "title": "A necessidade de cada um",
-    "desc": "Ouvir primeiro o que esse horário significa para cada um dos dois."
+    "title": "Juntar todo mundo",
+    "desc": "É raro se reunirem; fazer o possível para o amigo da hora extra também poder participar."
    }
   },
   "tb_g_tf_3": {
-   "tag": "Escolhendo para onde ir",
-   "prompt": "Você e um amigo de cinco anos estão escolhendo um destino de viagem; vocês gostam dos dois lugares e o custo é igual. Qual motivo te toca mais?",
+   "tag": "Presente de despedida",
+   "prompt": "Um colega com quem você trabalhou por três anos vai embora. Os dois presentes custam o mesmo e ele gosta dos dois. Ao escolher, o que você valoriza mais?",
    "optionA": {
-    "title": "Horário adequado",
-    "desc": "O tempo de viagem é menor e dá para passear meio dia a mais."
+    "title": "Utilidade",
+    "desc": "Algo que ele vai usar com frequência daqui para frente."
    },
    "optionB": {
-    "title": "Significado especial",
-    "desc": "É um lugar onde vocês sempre quiseram criar memórias juntos."
+    "title": "Valor de lembrança",
+    "desc": "Algo que faça ele lembrar dos dias trabalhando juntos."
    }
   },
   "tb_g_jp_1": {
    "tag": "Encontro combinado",
-   "prompt": "Você combinou de sair no sábado com um amigo próximo de três anos e os dois estão livres. Como você prefere organizar?",
+   "prompt": "Você combinou de sair no sábado com um amigo próximo de três anos, e nenhum destino precisa de reserva. Quando você gosta de decidir para onde ir?",
    "optionA": {
-    "title": "Escolher antes",
-    "desc": "Combinar já na sexta para onde ir primeiro."
+    "title": "Definir antes",
+    "desc": "Combinar antes de sair de casa."
    },
    "optionB": {
-    "title": "Combinar na hora",
-    "desc": "Encontrar-se no sábado e só então ver para onde querem ir."
+    "title": "Definir ao se encontrar",
+    "desc": "Depois de se encontrarem, ver a vontade dos dois."
    }
   },
   "tb_g_jp_2": {
    "tag": "Arrumando o quarto",
-   "prompt": "Numa tarde livre você vai organizar o quarto e há tempo de sobra. Como você prefere começar?",
+   "prompt": "Você tem uma tarde para organizar o quarto, com tempo de sobra. Como você prefere montar a ordem?",
    "optionA": {
-    "title": "Dividir as etapas primeiro",
-    "desc": "Organizar a ordem antes de pôr a mão na massa."
+    "title": "Pensar na ordem antes",
+    "desc": "Antes de começar, pensar onde arrumar primeiro e onde depois."
    },
    "optionB": {
-    "title": "Ver enquanto faz",
-    "desc": "Organizar um lugar primeiro e depois ver o que fazer em seguida conforme a mão."
+    "title": "Decidir enquanto faz",
+    "desc": "Fazer um canto primeiro e depois ver o que vem bem na sequência."
    }
   },
   "tb_g_jp_3": {
    "tag": "Tempo livre",
-   "prompt": "Amanhã você tem meio dia sozinho e gosta de vários passatempos. Como você prefere passar esse tempo?",
+   "prompt": "Amanhã você tem meio dia só seu, e nada do que quer fazer precisa de preparo antecipado. Como você prefere organizar?",
    "optionA": {
     "title": "Organizar antes",
-    "desc": "Definir hoje à noite o que vai fazer principalmente amanhã."
+    "desc": "Já pensar hoje no que vai fazer principalmente amanhã."
    },
    "optionB": {
-    "title": "Manter as opções",
-    "desc": "Esperar acordar amanhã para escolher algo que te interesse."
+    "title": "Deixar para amanhã",
+    "desc": "Decidir amanhã, conforme o humor."
    }
   },
   "tb_g_ao_1": {
    "tag": "Presente escolhido",
-   "prompt": "Depois de escolher um presente para um velho amigo, ainda há tempo antes de pagar. Os dois servem; de que sentimento você está mais perto?",
+   "prompt": "Comprando um presente para um velho amigo, as duas opções servem. Você já escolheu uma; antes de pagar, de que sentimento você está mais perto?",
    "optionA": {
-    "title": "Escolhido está bom",
-    "desc": "Já estou bem tranquilo com o que acabei de escolher."
+    "title": "Já tranquilo",
+    "desc": "Você confia que escolheu bem."
    },
    "optionB": {
-    "title": "Olhar mais uma vez",
-    "desc": "Comparar os dois mais uma vez me deixaria mais tranquilo."
+    "title": "Ainda quer comparar",
+    "desc": "Comparar as duas mais uma vez te deixaria mais tranquilo."
    }
   },
   "tb_g_ao_2": {
    "tag": "A conversa que acabou de acontecer",
-   "prompt": "Você acabou de explicar a um colega comum o motivo da troca de turno e ele disse que entendeu. Em seguida, qual estado combina mais com você?",
+   "prompt": "Você explicou a um colega comum o motivo da troca de turno, e ele disse que entendeu. Depois, como você se sente em relação ao que acabou de dizer?",
    "optionA": {
-    "title": "Resolvido, deixar para lá",
-    "desc": "Achar que se expressou bem agora há pouco e passar a cabeça para a próxima coisa."
+    "title": "Acha que foi adequado",
+    "desc": "Você sente que se fez entender e fica tranquilo."
    },
    "optionB": {
-    "title": "Relembrar um pouco",
-    "desc": "Repassar na cabeça as palavras que acabou de usar."
+    "title": "Ainda meio incerto",
+    "desc": "Você continua pensando se dizer de outro jeito teria sido mais adequado."
    }
   },
   "tb_g_ao_3": {
    "tag": "Plano escolhido",
-   "prompt": "Você escolheu seu trajeto de viagem e não surgiu nenhuma notícia nova. Que jeito deixa você mais tranquilo?",
+   "prompt": "Os dois caminhos chegam na hora. Você acabou de escolher um, e o velho amigo que vai junto diz que o outro também é bom. Como você vê a sua escolha?",
    "optionA": {
-    "title": "Manter o julgamento anterior",
-    "desc": "Seguir o trajeto escolhido."
+    "title": "Ainda confiante",
+    "desc": "Você continua achando que escolheu bem."
    },
    "optionB": {
-    "title": "Conferir mais uma vez",
-    "desc": "Trazer o outro trajeto para olhar também antes de sair."
+    "title": "Um pouco abalado",
+    "desc": "Você começa a achar que o outro talvez seja mais adequado."
    }
   },
   "tb_g_hc_1": {
    "tag": "Expressando gratidão",
-   "prompt": "O vizinho que acabou de se mudar segura uma caixa sua que estava quase caindo. Que agradecimento combina mais com você?",
+   "prompt": "O vizinho que acabou de se mudar segurou uma caixa sua que estava quase caindo. Você ficou muito grato; no dia a dia, como agradecer é mais natural para você?",
    "optionA": {
-    "title": "Dizer o sentimento",
-    "desc": "“Muito obrigado, você me tirou um peso enorme!”"
+    "title": "Expressar com entusiasmo",
+    "desc": "Fazer a outra pessoa sentir claramente a sua gratidão."
    },
    "optionB": {
-    "title": "Agradecer brevemente",
-    "desc": "Dizer sorrindo: “Obrigado pela ajuda”."
+    "title": "Expressar com discrição",
+    "desc": "Agradecer num tom parecido com o de sempre."
    }
   },
   "tb_g_hc_2": {
    "tag": "Recebendo um velho amigo",
-   "prompt": "Um amigo próximo que você não via há um ano saiu da estação. Como você transmite a alegria de vê-lo?",
+   "prompt": "Um amigo próximo que você não via há um ano veio te visitar, e você está muito feliz. Ao se encontrarem, o quanto essa alegria aparece?",
    "optionA": {
-    "title": "Cumprimentar com entusiasmo",
-    "desc": "Dizer sorrindo: “Até que enfim te vejo, senti muita saudade!”"
+    "title": "Dá para ver de cara",
+    "desc": "Assim que se encontram, a empolgação transparece."
    },
    "optionB": {
-    "title": "Receber com discrição",
-    "desc": "Pegar a bagagem sorrindo e dizer: “Vamos, para casa”."
+    "title": "Mais discreto",
+    "desc": "Por dentro você está feliz, mas por fora parece quase como sempre."
    }
   },
   "tb_g_hc_3": {
    "tag": "Parabenizando o progresso",
-   "prompt": "Um colega da mesma equipe de seis meses resolveu sozinho um problema difícil pela primeira vez e você ficou muito feliz por ele. Como você parabeniza?",
+   "prompt": "Um colega da mesma equipe há seis meses finalmente resolveu um problema difícil, e você ficou muito feliz por ele. Como você costuma parabenizá-lo?",
    "optionA": {
-    "title": "Dizer a alegria",
-    "desc": "“Incrível! Só de ouvir já fico feliz por você!”"
+    "title": "Parabenizar com entusiasmo",
+    "desc": "Fazer ele ouvir que você também está empolgado."
    },
    "optionB": {
-    "title": "Reconhecer de forma simples",
-    "desc": "“Desta vez você fez muito bem.” E sorrir para ele depois de dizer."
+    "title": "Parabenizar com calma",
+    "desc": "Expressar o reconhecimento num tom de conversa normal."
    }
   },
   "tb_q_ei_1": {
    "tag": "Fim do encontro",
-   "prompt": "Você passou um dia agradável com seu namorado de seis meses. Antes de voltar, ainda há meia hora; que descanso recarrega mais as energias?",
+   "prompt": "Você se divertiu o dia todo com alguns velhos amigos. À noite ninguém tem compromisso; como você recarrega mais as energias?",
    "optionA": {
-    "title": "Continuar conversando",
-    "desc": "Sentar mais um pouco e conversar com ele sobre as coisas divertidas de hoje."
+    "title": "Continuar juntos",
+    "desc": "Ficar mais um tempo com os amigos."
    },
    "optionB": {
-    "title": "Relaxar sozinho",
-    "desc": "Caminhar em silêncio sozinho por um trecho do caminho de casa."
+    "title": "Ficar sozinho um pouco",
+    "desc": "Descansar um tempo em silêncio, sozinho."
    }
   },
   "tb_q_ei_2": {
-   "tag": "Ideias de viagem",
-   "prompt": "Você e dois amigos de três anos estão pensando no que fazer numa viagem curta. Como você tem inspiração mais facilmente?",
+   "tag": "Ideias de passeio",
+   "prompt": "Você está combinando com dois amigos de três anos para onde ir no fim de semana. Como você tem boas ideias com mais facilidade?",
    "optionA": {
-    "title": "Completar um ao outro",
-    "desc": "Ouvir as ideias um do outro e continuar conversando."
+    "title": "Pensar conversando",
+    "desc": "Conversando com eles, as ideias vão surgindo."
    },
    "optionB": {
-    "title": "Pensar sozinho primeiro",
-    "desc": "Cada um pensar um pouco e depois compartilhar."
+    "title": "Pensar antes de conversar",
+    "desc": "Refletir sozinho primeiro e depois trocar ideias com eles."
    }
   },
   "tb_q_ei_3": {
    "tag": "Atividade de fim de semana",
-   "prompt": "Você participou de um encontro de parceiros de esporte a manhã toda; como passar a pausa do almoço relaxa mais você?",
+   "prompt": "Você jogou bola a manhã toda com parceiros de esporte conhecidos. Na pausa do almoço, como você relaxa mais?",
    "optionA": {
-    "title": "Comer com os companheiros",
-    "desc": "Comer e conversar com alguns companheiros de equipe próximos."
+    "title": "Descansar junto",
+    "desc": "Ficar com os companheiros de time, batendo um papo qualquer."
    },
    "optionB": {
-    "title": "Comer sozinho",
-    "desc": "Achar um lugar tranquilo e comer devagar."
+    "title": "Descansar sozinho",
+    "desc": "Reservar um tempo de solidão para você."
    }
   },
   "tb_q_sn_1": {
    "tag": "Lembrando do primeiro encontro",
-   "prompt": "Conversando com seu namorado de um ano sobre quando se conheceram, o que você recorda primeiro?",
+   "prompt": "Conversando com um amigo próximo de cinco anos sobre a primeira vez que se viram, para onde seus pensamentos vão com mais facilidade?",
    "optionA": {
-    "title": "O significado desse encontro",
-    "desc": "Como ele mudou sua vida depois."
+    "title": "O contato que veio depois",
+    "desc": "Pensar em como aquele encontro influenciou a vida depois."
    },
    "optionB": {
-    "title": "A cena do encontro",
-    "desc": "A roupa que ele usava na época e a paisagem ao redor."
+    "title": "Os detalhes daquele dia",
+    "desc": "Lembrar dos detalhes concretos que você viu ou ouviu na época."
    }
   },
   "tb_q_sn_2": {
-   "tag": "Primeira visita",
-   "prompt": "Visitando uma exposição de fotografia recém-inaugurada, o que você mais quer entender primeiro?",
+   "tag": "Primeira olhada",
+   "prompt": "Vendo pela primeira vez um conjunto de fotos de viagem, o que te deixa mais curioso?",
    "optionA": {
-    "title": "A ideia por trás das fotos",
-    "desc": "Que história o conjunto todo de fotos quer contar."
+    "title": "A história como um todo",
+    "desc": "O que quem fotografou quer contar com esse conjunto de fotos."
    },
    "optionB": {
-    "title": "Os detalhes das fotos",
-    "desc": "Onde uma das fotos foi tirada."
+    "title": "A cena fotografada",
+    "desc": "Como esses lugares eram na época."
    }
   },
   "tb_q_sn_3": {
    "tag": "Aprendendo algo novo",
-   "prompt": "Um velho amigo convida você a aprender a fazer uma bebida nova; que apresentação atrai mais você?",
+   "prompt": "Um velho amigo te ensina a preparar uma bebida nova. O que você quer ouvir primeiro?",
    "optionA": {
-    "title": "A lógica da combinação",
-    "desc": "Por que vários sabores combinam juntos."
+    "title": "O princípio da combinação",
+    "desc": "Por que esses sabores combinam entre si."
    },
    "optionB": {
-    "title": "As etapas práticas",
-    "desc": "Exatamente quais ingredientes usar e em que ordem adicionar."
+    "title": "O passo a passo concreto",
+    "desc": "Quais ingredientes usar e em que ordem adicionar."
    }
   },
   "tb_q_tf_1": {
-   "tag": "Depois do teste de elenco",
-   "prompt": "Um amigo próximo de três anos não passou num teste de elenco e quer desabafar com você e também ouvir conselhos de melhoria. Você vai ouvir com atenção; qual das duas frases você diz primeiro?",
+   "tag": "Perdeu o último ônibus",
+   "prompt": "Um amigo próximo de cinco anos perdeu o último ônibus, já se sentou na sala de espera da estação e não está com pressa. Ele quer desabafar e também ouvir conselhos. O que você faz primeiro?",
    "optionA": {
-    "title": "Organizar o problema primeiro",
-    "desc": "“Eu te ajudo a pensar: qual parte foi a mais difícil de desempenhar?”"
+    "title": "Buscar uma solução primeiro",
+    "desc": "Ajudar ele a ver que outras maneiras ainda tem de voltar para casa."
    },
    "optionB": {
-    "title": "Dizer o sentimento primeiro",
-    "desc": "“Depois de treinar tanto, esse resultado deve ser bem desanimador, né?”"
+    "title": "Conversar sobre o humor primeiro",
+    "desc": "Ouvir a frustração de ter corrido o caminho todo e mesmo assim não ter conseguido."
    }
   },
   "tb_q_tf_2": {
-   "tag": "Local do encontro",
-   "prompt": "Você e seu namorado de um ano estão escolhendo onde se encontrar no fim de semana. Vocês gostam dos dois lugares e o orçamento é parecido; o que você valoriza mais?",
+   "tag": "Dois restaurantes",
+   "prompt": "Você e seu namorado de um ano vão comemorar o aniversário de namoro. Os dois lugares têm preço e sabor parecidos, mas o do primeiro encontro fica meia hora mais longe. O que você valoriza mais?",
    "optionA": {
-    "title": "Trajeto adequado",
-    "desc": "O tempo de ida e volta dos dois é mais parecido."
+    "title": "Facilidade de ir e voltar",
+    "desc": "Passar menos tempo no caminho e poder ficar mais tempo juntos."
    },
    "optionB": {
     "title": "Memória compartilhada",
-    "desc": "Aquele lugar tem um significado comemorativo especial para vocês."
+    "desc": "Voltar ao lugar do primeiro encontro e tornar a comemoração mais significativa."
    }
   },
   "tb_q_tf_3": {
-   "tag": "Ajustando a divisão",
-   "prompt": "Você e seu colega de casa de seis meses querem trocar as tarefas domésticas; o que você prefere perguntar primeiro?",
+   "tag": "Dividindo as tarefas de casa",
+   "prompt": "Você e o colega de casa com quem mora há um ano sabem cozinhar e lavar louça. Dividindo pelo gosto de cada um, uma pessoa fica dez minutos a mais ocupada por dia. O que você valoriza mais?",
    "optionA": {
-    "title": "Como é a carga de trabalho",
-    "desc": "“Quanto tempo cada um de nós gastou?”"
+    "title": "Tempo equivalente",
+    "desc": "Fazer o possível para os dois gastarem o mesmo tempo."
    },
    "optionB": {
-    "title": "O sentimento de todos",
-    "desc": "“Qual tarefa é a mais desconfortável para você fazer?”"
+    "title": "Conforme o gosto",
+    "desc": "Fazer o possível para os dois fazerem as tarefas de que gostam."
    }
   },
   "tb_q_jp_1": {
    "tag": "Plano de feriado",
-   "prompt": "Você e seu namorado de um ano têm um dia inteiro de folga; quando você prefere decidir para onde ir?",
+   "prompt": "Você e seu namorado de um ano estão de folga, e nenhum destino precisa de reserva. Quando decidir para onde ir combina mais com você?",
    "optionA": {
-    "title": "Decidir no dia anterior",
-    "desc": "Definir juntos na noite anterior para onde querem ir."
+    "title": "Decidir antes",
+    "desc": "Escolher juntos antes do feriado."
    },
    "optionB": {
-    "title": "Decidir no dia",
-    "desc": "Encontrar-se no dia seguinte e ver a vontade do momento."
+    "title": "Decidir na hora",
+    "desc": "No dia do feriado, ver o humor do momento."
    }
   },
   "tb_q_jp_2": {
    "tag": "Preparando um jantar",
-   "prompt": "Três velhos amigos vêm jantar na sua casa no fim de semana e os ingredientes estão todos prontos. Como você gosta de cozinhar?",
+   "prompt": "Três velhos amigos vêm comer na sua casa, os ingredientes estão todos prontos e há tempo de sobra. Como você gosta de organizar a ordem dos pratos?",
    "optionA": {
-    "title": "Organizar a ordem primeiro",
-    "desc": "Organizar a ordem de cada prato antes de acender o fogo."
+    "title": "Ter tudo claro na cabeça antes",
+    "desc": "Antes de acender o fogo, pensar na ordem de cada prato."
    },
    "optionB": {
-    "title": "Organizar conforme a mão",
-    "desc": "Terminar um prato e depois ver qual fazer em seguida."
+    "title": "Ver enquanto cozinha",
+    "desc": "Terminar um prato e só então decidir o próximo."
    }
   },
   "tb_q_jp_3": {
    "tag": "Passeando numa feira",
-   "prompt": "Você combinou de passear numa feira com um amigo que conhece há um mês e dá para visitar todas as áreas. Como você prefere passear?",
+   "prompt": "Você está passeando numa feira com um amigo que conhece há um mês, e há tempo para ver todas as áreas. Como você gosta de andar?",
    "optionA": {
-    "title": "Olhar o mapa primeiro",
-    "desc": "Definir o trajeto da visita ao entrar."
+    "title": "Escolher o trajeto antes",
+    "desc": "Ao entrar, já pensar na ordem geral."
    },
    "optionB": {
-    "title": "Escolher enquanto anda",
-    "desc": "Escolher a direção a cada esquina."
+    "title": "Escolher enquanto passeia",
+    "desc": "Ir primeiro para onde parecer interessante."
    }
   },
   "tb_q_ao_1": {
-   "tag": "Convite feito",
-   "prompt": "Você convidou um cara que conhece há seis meses para ver uma exposição e ele já aceitou. Em seguida, que sentimento combina mais com você?",
+   "tag": "Fazendo o convite",
+   "prompt": "Você mandou mensagem convidando um cara que conhece há seis meses para ver uma exposição, e ele aceitou. O que você ainda pensa sobre aquele convite?",
    "optionA": {
-    "title": "Escolha adequada",
-    "desc": "Achar que o jeito do convite foi adequado e voltar a cabeça para o que estava fazendo."
+    "title": "Falei bem",
+    "desc": "Você acha que o jeito de falar foi natural e fica tranquilo."
    },
    "optionB": {
-    "title": "Relembrar as palavras",
-    "desc": "Pensar se dizer de outro jeito agora há pouco teria soado mais natural."
+    "title": "Pensar mais um pouco",
+    "desc": "Você continua remoendo se dizer de outro jeito teria soado mais natural."
    }
   },
   "tb_q_ao_2": {
    "tag": "Duas fotos",
-   "prompt": "Você escolheu uma entre duas fotos de vocês dois de que gosta para imprimir. Que sentimento combina mais com você?",
+   "prompt": "Você gosta das duas fotos de vocês juntos e já escolheu uma para imprimir. Antes de fechar o pedido, de que sentimento você está mais perto?",
    "optionA": {
-    "title": "É esta mesmo",
-    "desc": "Confiar na própria escolha e ir imprimir diretamente."
+    "title": "Já tranquilo",
+    "desc": "Você confia no próprio olhar e acha que escolheu bem."
    },
    "optionB": {
-    "title": "Olhar mais uma vez",
-    "desc": "Antes de imprimir, ainda querer olhar as duas juntas mais uma vez."
+    "title": "Ainda quer comparar",
+    "desc": "Olhar as duas fotos mais uma vez te daria mais segurança."
    }
   },
   "tb_q_ao_3": {
-   "tag": "Hospedagem reservada",
-   "prompt": "Você e seu namorado de dois anos definiram a hospedagem da viagem e os dois estão satisfeitos. O que você prefere fazer?",
+   "tag": "Hospedagem escolhida",
+   "prompt": "Você e seu namorado de dois anos escolheram o hotel e os dois ficaram satisfeitos. Um amigo diz que outro também é muito bom. Como você vê a escolha que acabaram de fazer?",
    "optionA": {
-    "title": "Preparar conforme a escolha",
-    "desc": "Confiar nessa escolha e passar a preparar outras coisas."
+    "title": "Ainda satisfeito",
+    "desc": "Você continua achando a escolha original muito adequada."
    },
    "optionB": {
-    "title": "Voltar para comparar",
-    "desc": "Olhar de novo o que no outro lugar te atraiu na época."
+    "title": "Um pouco abalado",
+    "desc": "Você começa a remoer se o outro não seria melhor."
    }
   },
   "tb_q_hc_1": {
    "tag": "Cumprimento de reencontro",
-   "prompt": "Você não via um velho amigo há seis meses e vocês se encontram na estação; qual é seu cumprimento mais natural?",
+   "prompt": "Você se encontra na estação com um velho amigo que não via há seis meses e está muito feliz. Ao cumprimentá-lo, o quanto essa alegria aparece?",
    "optionA": {
-    "title": "Expressar diretamente",
-    "desc": "“Fico muito feliz em te ver, senti muita saudade!”"
+    "title": "Transparece direto",
+    "desc": "Ele percebe na hora o quanto você está feliz."
    },
    "optionB": {
-    "title": "Expressar com discrição",
-    "desc": "Dar um tapinha nele sorrindo e dizer: “Quanto tempo”."
+    "title": "Mais discreto",
+    "desc": "Por dentro você está feliz, mas o cumprimento é quase como sempre."
    }
   },
   "tb_q_hc_2": {
    "tag": "Recebendo cuidado",
-   "prompt": "Seu namorado de um ano deixou para você um jantar de que você gosta. Que agradecimento combina mais com você?",
+   "prompt": "Seu namorado de um ano deixou para você um jantar de que você adora, e você ficou muito tocado. Ao agradecer, de que jeito você está mais perto?",
    "optionA": {
-    "title": "Dizer o quanto te tocou",
-    "desc": "“Fiquei muito feliz, você ainda lembra que eu adoro isso!”"
+    "title": "Expressar direto",
+    "desc": "Dizer com todas as letras o quanto isso te tocou."
    },
    "optionB": {
-    "title": "Agradecer baixinho",
-    "desc": "Dizer sorrindo: “Obrigado, deu trabalho, né”."
+    "title": "Expressar com discrição",
+    "desc": "Ao agradecer, esconder essa emoção nas palavras do dia a dia."
    }
   },
   "tb_q_hc_3": {
    "tag": "Feliz por ele",
-   "prompt": "Um parceiro de esporte de dois anos finalmente venceu a primeira partida e você ficou muito feliz por ele. Que expressão combina mais com você?",
+   "prompt": "Um parceiro de esporte de dois anos finalmente venceu a primeira partida, e você ficou muito feliz por ele. Como parabenizá-lo é mais natural?",
    "optionA": {
     "title": "Parabenizar com entusiasmo",
-    "desc": "Dizer empolgado: “Incrível! Eu fiquei feliz junto!”"
+    "desc": "Mostrar a mesma empolgação que ele."
    },
    "optionB": {
-    "title": "Parabenizar brevemente",
-    "desc": "Bater na mão dele sorrindo e dizer: “Jogou bem”."
+    "title": "Parabenizar com calma",
+    "desc": "Expressar os parabéns num tom de conversa normal."
    }
   }
  },

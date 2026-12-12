@@ -1,4 +1,4 @@
-// MBTI 64 i18n — English (en). Source language: zh-CN. v2.8.6 sync.
+// MBTI 64 i18n — English (en). Source language: zh-CN. v2.8.7 sync.
 window.MBTI_I18N = window.MBTI_I18N || {};
 window.MBTI_I18N['en'] = {
  "meta": {
@@ -824,7 +824,19 @@ window.MBTI_I18N['en'] = {
   "选择题库": "Choose a question bank",
   "逐题答案仅存本机，完成后只提交分型计数。": "Individual answers are stored only on this device; only your type count is submitted when you finish.",
   "链接没有完整分数。下面各维度是示意值，不能当作原始测试结果。": "This link doesn't include the full scores. The dimensions below are illustrative values, not the original test results.",
-  "题库没有加载完整，请刷新后重试。": "The question bank didn't load completely. Please refresh and try again."
+  "题库没有加载完整，请刷新后重试。": "The question bank didn't load completely. Please refresh and try again.",
+  " → 追问后 ": " → after follow-up ",
+  " 题 · ": " questions · ",
+  "T/F 追问 ": "T/F follow-up ",
+  "下方是每题的分数。两边相抵后再换算成倾向百分比，分数不能直接当成百分比相加。明细只在本次结果页可见。": "Below are the scores for each question. The two sides are offset against each other before being converted into a tendency percentage; the scores can't simply be added up as percentages. The breakdown is only visible on this results page.",
+  "两边持平": "Both sides tied",
+  "两边都不加分": "Neither side scores",
+  "主测 ": "Main test ",
+  "你选了“": "You chose \"",
+  "先帮朋友找办法，也可以很关心他。这里看你做决定时更看重什么。H/C 的表达方式题不计入 T/F。": "Helping a friend find a solution first can also mean you care about him a lot. What matters here is what you value more when making a decision. H/C expression-style questions don't count toward T/F.",
+  "哪些回答影响了我的 T/F？": "Which answers influenced my T/F?",
+  "这句话有多像平时的你？": "How much does this sound like the usual you?",
+  "（没有追问）": "(No follow-up)"
  },
  "questions": {
   "g001": {
@@ -836,16 +848,16 @@ window.MBTI_I18N['en'] = {
    "text": "When you see a photo of an old street, what draws you in first is the stories that might have unfolded there."
   },
   "g003": {
-   "tag": "Reworking the rota",
-   "text": "You and two roommates you've lived with for a year take turns cleaning. When someone wants to swap, you first work out how to swap so everyone ends up doing it the same number of times."
+   "tag": "Swapping shifts",
+   "text": "Two roommates want to swap their duty days. You feel it's fair as long as everyone ends up doing it the same number of times after the swap."
   },
   "g004": {
    "tag": "Planning the weekend",
    "text": "You're going out with old classmates on Sunday, and you like to decide which places you'll visit the day before."
   },
   "g005": {
-   "tag": "Choosing",
-   "text": "Both coats fit well. Once you've picked one, you can let the other go."
+   "tag": "Trying on clothes",
+   "text": "Both coats fit. After you've picked one, the shop assistant recommends the other more. You still think the one you chose looks better."
   },
   "g006": {
    "tag": "Running into someone",
@@ -860,8 +872,8 @@ window.MBTI_I18N['en'] = {
    "text": "When learning to make wontons, you'd rather first watch someone do the whole thing start to finish."
   },
   "g009": {
-   "tag": "Family plans",
-   "text": "Everyone in the family has their own idea for the holiday. When choosing a plan, you first ask what matters most to each person."
+   "tag": "Where to spend the holiday",
+   "text": "Your family is going on a trip, and both places are affordable. Your mom keeps saying she'd like to go back to her hometown for a look, and that makes you lean toward choosing the hometown."
   },
   "g010": {
    "tag": "Free time in a new town",
@@ -872,8 +884,8 @@ window.MBTI_I18N['en'] = {
    "text": "After booking your weekend train ticket, even though nothing about the trip has changed, you still want to compare the neighboring departures once more."
   },
   "g012": {
-   "tag": "Saying thanks",
-   "text": "A neighbor who just moved in steadied a cardboard box that was about to topple for you. You tend to smile and thank them briefly."
+   "tag": "Help with moving",
+   "text": "Your new neighbor helped you carry a box of books. When you thank them, you tend to keep your thanks brief."
   },
   "g013": {
    "tag": "When a get-together winds down",
@@ -884,16 +896,16 @@ window.MBTI_I18N['en'] = {
    "text": "When an old friend tells you about a chance encounter on a trip, you first think about how it connects to things he's experienced before."
   },
   "g015": {
-   "tag": "Listening to a close friend",
-   "text": "A close friend of three years was turned down after a job interview and says he wants to vent and hear some advice. The first thing you'd rather ask is: “Where do you think it got stuck?”"
+   "tag": "Rejected after an interview",
+   "text": "A good friend you've known for three years didn't get the job, and wants both to vent and to hear advice. Rather than talking about his feelings first, you'd rather help him think through how to answer next time."
   },
   "g016": {
    "tag": "Packing",
    "text": "Heading out for two nights on the weekend, you like to list what you're bringing before you pack."
   },
   "g017": {
-   "tag": "Booking a table",
-   "text": "Once you've booked a restaurant for a family dinner and nothing new has come up, you can happily wait for the day."
+   "tag": "Booking a restaurant",
+   "text": "Your family says the place for the get-together meal is up to you. Once you've booked the restaurant, you trust everyone will like your choice."
   },
   "g018": {
    "tag": "Showing gratitude",
@@ -908,20 +920,20 @@ window.MBTI_I18N['en'] = {
    "text": "When checking out a room for rent, you look at the actual photos first."
   },
   "g021": {
-   "tag": "Mediating a disagreement",
-   "text": "Two roommates you've lived with for a year have fallen out over chores and ask you to help find a solution. You first ask each of them where they feel hard done by."
+   "tag": "Splitting housework",
+   "text": "Both of you sharing the flat are willing to do a bit more. You think each person picking chores they don't mind matters more than splitting everything exactly evenly."
   },
   "g022": {
    "tag": "A free afternoon",
    "text": "On a free afternoon, you prefer to see how you feel at the time before choosing what to do."
   },
   "g023": {
-   "tag": "After sending a message",
-   "text": "After sending an ordinary message to a coworker you've known for six months, you turn the wording over in your head again."
+   "tag": "Replying to a colleague",
+   "text": "A colleague you've worked with for six months asks if you can swap shifts. You say it doesn't work for you this time, and afterwards you still wonder whether you sounded too blunt."
   },
   "g024": {
-   "tag": "Responding to good news",
-   "text": "A close friend of three years has passed a tough exam. You'd congratulate him with a calm “I'm really happy for you.”"
+   "tag": "A friend passes",
+   "text": "A good friend you've known for three years has passed his driving test. You're really happy for him inside, but your tone stays calm when you congratulate him."
   },
   "g025": {
    "tag": "Coming up with ideas",
@@ -932,16 +944,16 @@ window.MBTI_I18N['en'] = {
    "text": "When you see an empty cookie tin, you first think about what else it could be turned into."
   },
   "g027": {
-   "tag": "Choosing a venue",
-   "text": "Four old classmates are picking a place to meet, and everyone likes both options. You first compare how long the round trip takes for each person."
+   "tag": "Where to meet",
+   "text": "Four old classmates are getting together, and everyone likes both restaurants. You first work out how much time everyone will spend on the road in total."
   },
   "g028": {
    "tag": "Setting a time",
    "text": "You've agreed to meet a neighbor you've known for six months sometime next week, and any day works. You want to pin down the exact time now."
   },
   "g029": {
-   "tag": "A small decision",
-   "text": "Two walking routes have similar conditions. Once you've picked one, you want to just set off."
+   "tag": "Choosing a route",
+   "text": "On a walk with an old friend, the route you chose took ten minutes longer than expected. You still feel the route you took was a good choice."
   },
   "g030": {
    "tag": "Sharing joy",
@@ -956,8 +968,8 @@ window.MBTI_I18N['en'] = {
    "text": "Thinking back on yesterday's walk in the park, you first recall the specific things you saw."
   },
   "g033": {
-   "tag": "Listening to a friend",
-   "text": "A friend of three years failed his driving test and wants to vent and hear some advice. The first thing you want to say is: “After preparing for so long, you must feel pretty down, huh?”"
+   "tag": "Not passing",
+   "text": "A good friend you've known for three years failed his driving test, and wants both to vent and to hear advice. You'd rather first hear him talk about how disappointed he is, then discuss how to prepare next time."
   },
   "g034": {
    "tag": "The dinner menu",
@@ -968,8 +980,8 @@ window.MBTI_I18N['en'] = {
    "text": "After picking your cinema seat, even though you're already happy with it, you still want to look at the seats next to it."
   },
   "g036": {
-   "tag": "Saying hello",
-   "text": "An old classmate you haven't seen in ages arrives at the get-together. You like to welcome them with a nod and a smile."
+   "tag": "Reunion after a long time",
+   "text": "Seeing an old classmate you haven't seen in a year, you're happy inside, but you greet them much the same way as usual."
   },
   "g037": {
    "tag": "Weekend rest",
@@ -980,20 +992,20 @@ window.MBTI_I18N['en'] = {
    "text": "When you look at a city map, you first wonder why this area is laid out the way it is."
   },
   "g039": {
-   "tag": "Lending things",
-   "text": "Two neighbors in your building both want to borrow your camera this weekend. When neither is in a rush, you arrange it in the order they asked."
+   "tag": "Borrowing a camera",
+   "text": "Two neighbors both want to borrow your camera this weekend, and neither is in a rush. You feel whoever asked first should get it first."
   },
   "g040": {
    "tag": "Holiday rhythm",
    "text": "With three days of holiday to plan yourself, you like to work out each day's plan before the break starts."
   },
   "g041": {
-   "tag": "Naming something",
-   "text": "You've given your new photo album a name, and it sounds right when you read it, so you feel you can go with it."
+   "tag": "Choosing a name",
+   "text": "You've picked a name for the kitten, and an old friend thinks it's a bit odd. You still like the name you chose."
   },
   "g042": {
-   "tag": "Welcoming a guest",
-   "text": "An old friend you've known for two years comes to your home, and when you greet him you like to say outright, “Finally, you're here.”"
+   "tag": "A friend visits",
+   "text": "A friend you've known for two years comes to visit you at home. When you greet him, you like to let him see how happy you are."
   },
   "g043": {
    "tag": "After a chat",
@@ -1004,20 +1016,20 @@ window.MBTI_I18N['en'] = {
    "text": "When an old friend tells you about a small mishap, you want to first get clear on the order things happened in."
   },
   "g045": {
-   "tag": "Arranging seating",
-   "text": "There are two seating arrangements for an old classmates' reunion. You first consider who each person would feel most at ease sitting next to."
+   "tag": "Seating arrangements",
+   "text": "At an old classmates' dinner, people can sit in order of arrival or sit with people they know well. You'd rather have everyone sit next to people they get along with."
   },
   "g046": {
    "tag": "Reading rhythm",
    "text": "When you've borrowed several novels at once, you'd rather open your bag each time and then decide which one to read today."
   },
   "g047": {
-   "tag": "Replaying a conversation",
-   "text": "Yesterday you had a pleasant chat with a new neighbor. Thinking about it today, you still want to see which line could have been phrased differently."
+   "tag": "Seeing a neighbor",
+   "text": "Yesterday you had a pleasant chat with your new neighbor. After getting home, you think again about a joke you made and worry it may have sounded awkward to him."
   },
   "g048": {
-   "tag": "Showing care",
-   "text": "A roommate you've lived with for a year comes home after a busy day. Your way of showing care is more like quietly handing him a glass of water."
+   "tag": "Roommate comes home",
+   "text": "The roommate you've lived with for a year worked late into the night. You tend to show you care through practical actions, without saying much."
   },
   "g049": {
    "tag": "Just met",
@@ -1028,16 +1040,16 @@ window.MBTI_I18N['en'] = {
    "text": "When learning to bake bread, you first want to understand why each step affects the final texture."
   },
   "g051": {
-   "tag": "An extra passenger",
-   "text": "Three old friends are sharing a chartered car, and one more person joins halfway. When discussing how to split the cost, you first work out how far each person actually rode."
+   "tag": "Splitting the cab fare",
+   "text": "Three friends share a cab, and one of them gets in halfway. You're in favor of splitting the fare according to how far each person rode."
   },
   "g052": {
    "tag": "Grocery shopping",
    "text": "Heading out to buy several days' worth of groceries, you prefer to shop from the list you wrote before leaving."
   },
   "g053": {
-   "tag": "Accepting an invitation",
-   "text": "You've already said yes to a neighbor's party, and nothing about the day has changed, so you can happily wait to go."
+   "tag": "First meeting",
+   "text": "After chatting with your new neighbor, who didn't say much, you feel you came across quite naturally just now."
   },
   "g054": {
    "tag": "Responding to a compliment",
@@ -1052,20 +1064,20 @@ window.MBTI_I18N['en'] = {
    "text": "Hearing a piano piece for the first time, what you notice first is how the sound itself changes."
   },
   "g057": {
-   "tag": "How to celebrate",
-   "text": "A cousin you grew up with wants you to pick a way to celebrate for him. You first think about which option would make him feel most remembered and cared for."
+   "tag": "Birthday gift",
+   "text": "Buying a gift for a cousin you've played with since childhood, you'd choose the one tied to shared memories, even if he wouldn't use it as often day to day."
   },
   "g058": {
    "tag": "An unplanned discovery",
    "text": "With an extra hour on a trip, you like to pick a small street at random and wander down it."
   },
   "g059": {
-   "tag": "Torn between two",
-   "text": "You've picked out headphones for yourself but haven't paid yet. Even though nothing has changed, you still want to hear an old friend's take."
+   "tag": "Buying headphones",
+   "text": "You've tried both pairs of headphones. After choosing one, you still want to hear an old friend's opinion before you feel settled."
   },
   "g060": {
-   "tag": "Complimenting someone",
-   "text": "A familiar coworker did something you admire. You like to affirm him with a short sentence."
+   "tag": "Praising a colleague",
+   "text": "A colleague you know well organized the get-together meal really well. You admire him for it, but when you praise him you tend to keep it brief and to the point."
   },
   "g061": {
    "tag": "Good news",
@@ -1073,11 +1085,11 @@ window.MBTI_I18N['en'] = {
   },
   "g062": {
    "tag": "Listening to a song",
-   "text": "Hearing an unfamiliar old song, what you notice first is the images it brings to mind."
+   "text": "Hearing a song for the first time, what first comes to your mind is the story that might be unfolding in it."
   },
   "g063": {
-   "tag": "Giving advice",
-   "text": "A neighbor you've known for a year wants to open a small shop and asks you for one piece of advice. You first ask how he plans to tell whether it's working."
+   "tag": "Moving to a new shopfront",
+   "text": "An old neighbor who runs a noodle shop wants to move to a corner with higher rent. You first work out how much more he'd need to sell each day to cover the rent."
   },
   "g064": {
    "tag": "Storing things at home",
@@ -1085,7 +1097,7 @@ window.MBTI_I18N['en'] = {
   },
   "g065": {
    "tag": "Choosing a photo",
-   "text": "You've picked a travel photo to print, and once you've confirmed it's clear, you feel the choice is made."
+   "text": "You posted a travel photo you quite like, and it got fewer likes than usual. You still think it's a good photo."
   },
   "g066": {
    "tag": "A greeting",
@@ -1100,8 +1112,8 @@ window.MBTI_I18N['en'] = {
    "text": "When choosing a pillow, what you notice first is how it feels in your hand."
   },
   "g069": {
-   "tag": "Lending a book",
-   "text": "A neighbor you've known for six months wants to return a book a few days late. When deciding how to arrange it, you first hear what difficulties he's been dealing with lately."
+   "tag": "Returning a book",
+   "text": "A neighbor wants to return your book a few days late, and you don't need it soon anyway. You care more about why he wants to keep it a few more days; the original date can be renegotiated."
   },
   "g070": {
    "tag": "Chore timing",
@@ -1112,8 +1124,8 @@ window.MBTI_I18N['en'] = {
    "text": "After choosing a color scheme for a room, you often imagine how it would look in a different set of colors."
   },
   "g072": {
-   "tag": "How you greet people",
-   "text": "Seeing a neighbor just back from a trip, you're more in the habit of calmly asking, “Was the journey smooth?”"
+   "tag": "Back from a trip",
+   "text": "A neighbor you know well has come back from traveling. You're pleased to see him, but your tone when you greet him is much the same as usual."
   },
   "g073": {
    "tag": "Learning the rules",
@@ -1124,20 +1136,20 @@ window.MBTI_I18N['en'] = {
    "text": "Seeing several new shops open near your home, you first think about what this neighborhood might become in the future."
   },
   "g075": {
-   "tag": "Picking a show",
-   "text": "Choosing tonight's show with family, when no one has a strong preference, you tend to go by the rotation you agreed on beforehand."
+   "tag": "Movie tickets",
+   "text": "Friends are choosing a movie together and the votes are tied. You suggest letting the person who didn't get to pick last time decide."
   },
   "g076": {
    "tag": "Dividing tasks on a trip",
    "text": "Going out with two friends you've known for years, you like to agree before setting off on who handles what."
   },
   "g077": {
-   "tag": "Trying a new hobby",
-   "text": "After choosing one of two equally convenient hobby classes, you want to try a few sessions based on your choice first."
+   "tag": "A new hobby",
+   "text": "Learning to swim for the first time, you're progressing more slowly than others in the class. You still believe you can learn it."
   },
   "g078": {
    "tag": "Birthday wishes",
-   "text": "Writing a birthday card for a friend of five years, you prefer to put into words how fond of him you usually are."
+   "text": "It's a good friend's birthday, and you like to tell him directly how much this friendship means to you."
   },
   "g079": {
    "tag": "Weekend morning",
@@ -1148,40 +1160,40 @@ window.MBTI_I18N['en'] = {
    "text": "Introducing a market you frequent to someone you just met, you like to start with one specific shop."
   },
   "g081": {
-   "tag": "Choosing where to go",
-   "text": "Going for a walk with a friend you've known for years, when two places are a similar distance away, you prioritize the one with more sentimental meaning for the two of you."
+   "tag": "Choosing a restaurant",
+   "text": "An old friend is moving away to another city. For the farewell meal, you'd rather go back to the place where you first met, even if you have to queue."
   },
   "g082": {
    "tag": "Free activities",
    "text": "An open-air market has several events, and you like to pick which one to join once you're there."
   },
   "g083": {
-   "tag": "Sending an invitation",
-   "text": "An old classmate has accepted your weekend invitation, and you still want to double-check whether the activity you just picked is the best fit."
+   "tag": "Weekend plans",
+   "text": "An old classmate has agreed to go to the night market with you this weekend. You still wonder whether he'd rather go somewhere else."
   },
   "g084": {
-   "tag": "Receiving kindness",
-   "text": "A friend of two years brought you hometown snacks specially. You prefer to express your gratitude with a soft-spoken thank-you."
+   "tag": "Hometown specialties",
+   "text": "A friend you've known for two years brought you snacks you love. You're quite touched, but when you thank him you tend to just say a few everyday things."
   },
   "g085": {
    "tag": "Talking over the day",
    "text": "After dinner, you unwind more easily chatting with familiar family about what you saw and did today."
   },
   "g086": {
-   "tag": "Talking about a film",
-   "text": "After watching a thriller, what you most want to discuss with the old friend you watched it with is what the story was trying to say underneath."
+   "tag": "After the movie",
+   "text": "After watching a thriller, chatting with an old friend, you'd rather talk about why the director arranged the ending that way."
   },
   "g087": {
-   "tag": "Mending a disagreement",
-   "text": "A chess partner of two years misremembered an earlier agreement. You plan to talk it over with him, and you'd start by checking what was actually said at the time."
+   "tag": "Playing chess",
+   "text": "While playing chess, your longtime chess partner wants to take back a move. Before deciding whether it counts, you first recall what everyone agreed at the start of the game."
   },
   "g088": {
    "tag": "Preparing dinner",
    "text": "Inviting family over for a weekend meal, you're in the habit of settling the menu first, then buying groceries."
   },
   "g089": {
-   "tag": "A difference of opinion",
-   "text": "A familiar roommate prefers a different color. Since it's your own thing, you still feel confident about the color you just chose."
+   "tag": "Picking a color",
+   "text": "You chose pale green curtains for the room, and a good friend thinks gray would look better. You're still happy with your own choice."
   },
   "g090": {
    "tag": "A word of encouragement",
@@ -1196,8 +1208,8 @@ window.MBTI_I18N['en'] = {
    "text": "When learning to use a projector, you prefer to try it out following a ready-made example."
   },
   "g093": {
-   "tag": "Giving feedback",
-   "text": "A familiar neighbor asks you to rate the pastry he made. Before speaking, you first think about which part he most hopes will be praised."
+   "tag": "A cooking contest",
+   "text": "Voting on snacks made by neighbors, two are equally delicious. Knowing one of them is a hometown flavor he specially learned to make, you'd lean toward that one."
   },
   "g094": {
    "tag": "Arranging a room",
@@ -1208,20 +1220,20 @@ window.MBTI_I18N['en'] = {
    "text": "A handwritten card is already written and there's plenty of time before sending it. You'll think over a different opening."
   },
   "g096": {
-   "tag": "Expressing that you miss someone",
-   "text": "You kind of miss your former roommate, and you're more in the habit of sending him a photo of a street you both know to show it."
+   "tag": "Missing a roommate",
+   "text": "You miss your former roommate. When you get in touch with him, you tend to chat about fun times from before and tuck how much you miss him into the conversation."
   },
   "g097": {
    "tag": "Unscheduled time",
    "text": "Choir rehearsal ends early, and you want to spend the extra half hour with a few familiar teammates."
   },
   "g098": {
-   "tag": "A new game",
-   "text": "Just getting into a puzzle game, you like to first find the common pattern behind the different levels."
+   "tag": "Playing a game",
+   "text": "After clearing several levels of a match-three game in a row, you start wondering whether there's a trick that works on every level."
   },
   "g099": {
-   "tag": "Picking a gift",
-   "text": "Choosing a gift for a friend of five years, when he likes both options, you first compare which one will last longer in use."
+   "tag": "Choosing a gift",
+   "text": "It's a good friend's birthday, and you've got your eye on headphones and a speaker, both of which he'd like. You'd choose the one he'd use more often."
   },
   "g100": {
    "tag": "Several errands",
@@ -1245,19 +1257,19 @@ window.MBTI_I18N['en'] = {
   },
   "g105": {
    "tag": "Switching partners",
-   "text": "A dance partner of six months suggests switching partners. You want to first hear how he's felt dancing with you lately."
+   "text": "Two partners are about equal in skill at ball games. You'd rather team up with the one you feel at ease with, even if the other's schedule works better."
   },
   "g106": {
    "tag": "Choosing what to do",
    "text": "Meeting a friend you've known for years this weekend, you prefer to decide what to do after you've met up."
   },
   "g107": {
-   "tag": "Menu already set",
-   "text": "You've set the dinner menu for the family and have enough ingredients. You still run through another combination in your head."
+   "tag": "Family dinner",
+   "text": "Your family says the food you cooked is pretty good. One dish has quite a lot left over, and you wonder whether you didn't make it well."
   },
   "g108": {
-   "tag": "How you keep someone company",
-   "text": "A close friend of three years is feeling down and wants you to keep him company for a while. You prefer to sit quietly beside him."
+   "tag": "Thinking of a friend",
+   "text": "A good friend you've known for three years has gone to work in another city, and you think of him often. You tend to tuck your concern into everyday small talk."
   },
   "g109": {
    "tag": "Experiencing it together",
@@ -1268,16 +1280,16 @@ window.MBTI_I18N['en'] = {
    "text": "Thinking back on your childhood home, you first recall what that period of life meant to you."
   },
   "g111": {
-   "tag": "Moving house",
-   "text": "You and a roommate of two years are both willing to move. When choosing a new place, you first list the conditions you both agree on to compare options."
+   "tag": "Sharing a flat",
+   "text": "Your roommate wants to live closer in, and you both want to save on rent. You first add up the rent and commuting costs to compare."
   },
   "g112": {
    "tag": "Living arrangements",
    "text": "You and your roommate both want to cook once a week on a fixed schedule, and you tend to pick which day of the week in advance."
   },
   "g113": {
-   "tag": "Picking a time",
-   "text": "You've already agreed on a meeting time with an old classmate and it works for both of you, so you feel you can put the matter aside for now."
+   "tag": "Replying to a message",
+   "text": "You've set a meeting place with an old classmate, and he just replied \"OK.\" You feel the way you arranged it just now was fine."
   },
   "g114": {
    "tag": "Receiving a gift",
@@ -1292,8 +1304,8 @@ window.MBTI_I18N['en'] = {
    "text": "After watching a soccer match, what you most want to talk about is the details of one brilliant play."
   },
   "g117": {
-   "tag": "A keepsake",
-   "text": "Keeping one item from your old home, you'd prioritize the one that most brings back the people from that time."
+   "tag": "What to keep when moving",
+   "text": "Moving house, you can only take one piece of old furniture. You'd rather keep the wooden chair your grandfather made, even though the other piece is newer."
   },
   "g118": {
    "tag": "Cooking",
@@ -1304,8 +1316,8 @@ window.MBTI_I18N['en'] = {
    "text": "Planning a trip to the botanical garden, after choosing a suitable route you still want to look over the other routes again."
   },
   "g120": {
-   "tag": "How to celebrate",
-   "text": "An old friend has reached a small goal. You want to leave him a short congratulatory note."
+   "tag": "A friend's good news",
+   "text": "An old friend has run five kilometers for the first time. You're happy for him inside, but you express it rather reservedly."
   },
   "q001": {
    "tag": "A free half day",
@@ -1316,16 +1328,16 @@ window.MBTI_I18N['en'] = {
    "text": "When you see a photo of an old train station, what draws you in first is the stories that might have unfolded there."
   },
   "q003": {
-   "tag": "Reworking the rota",
-   "text": "You and two ball-game friends you've known for a year take turns cleaning. When someone wants to swap, you first work out how to swap so everyone ends up doing it the same number of times."
+   "tag": "Swapping shifts",
+   "text": "Two teammates want to swap their duty days. You feel it's fair as long as everyone ends up doing it the same number of times after the swap."
   },
   "q004": {
    "tag": "Planning the weekend",
    "text": "You're going out with your boyfriend of a year on Sunday, and you like to decide which places you'll visit the day before."
   },
   "q005": {
-   "tag": "Choosing",
-   "text": "Both shirts fit well. Once you've picked one, you can let the other go."
+   "tag": "Trying on clothes",
+   "text": "Both coats fit. After you've picked one, the shop assistant recommends the other more. You still trust your own eye."
   },
   "q006": {
    "tag": "Running into someone",
@@ -1340,8 +1352,8 @@ window.MBTI_I18N['en'] = {
    "text": "When learning to make a cake, you'd rather first watch someone do the whole thing start to finish."
   },
   "q009": {
-   "tag": "Family plans",
-   "text": "Several friends you've known for years each have their own idea for the holiday. When choosing a plan, you first ask what matters most to each person."
+   "tag": "Where to spend the holiday",
+   "text": "Your family is going on a trip, and both places are affordable. Your dad keeps saying he'd like to go back to his hometown for a look, and that makes you lean toward choosing the hometown."
   },
   "q010": {
    "tag": "Free time in a new area",
@@ -1352,8 +1364,8 @@ window.MBTI_I18N['en'] = {
    "text": "After booking your train ticket to see a show, even though nothing about the trip has changed, you still want to compare the neighboring departures once more."
   },
   "q012": {
-   "tag": "Saying thanks",
-   "text": "A ball-game friend you just met steadied a cardboard box that was about to topple for you. You tend to smile and thank him briefly."
+   "tag": "Help with moving",
+   "text": "Your new neighbor helped you steady a cardboard box that was about to topple over. When you thank them, you tend to keep your thanks brief."
   },
   "q013": {
    "tag": "First time getting a hotel room",
@@ -1364,16 +1376,16 @@ window.MBTI_I18N['en'] = {
    "text": "When an old friend tells you about his first time on stage, you first think about how it connects to things he's experienced before."
   },
   "q015": {
-   "tag": "Listening to a close friend",
-   "text": "Your boyfriend of three years didn't pass an audition and says he wants to vent and hear some advice. The first thing you'd rather ask is: “Where do you think it got stuck?”"
+   "tag": "Rejected after an interview",
+   "text": "A good friend you've known for three years didn't get the job, and wants both to vent and to hear advice. Rather than talking about his feelings first, you'd rather help him practice the hardest question to answer."
   },
   "q016": {
    "tag": "Marks on the sheets",
    "text": "After sex with your boyfriend, you notice a stain on the sheets. Neither of you is in a rush, and you like to get the changing and washing sorted that same night."
   },
   "q017": {
-   "tag": "Booking a table",
-   "text": "Once you've booked a restaurant for a get-together with old friends and nothing new has come up, you can happily wait for the day."
+   "tag": "Booking a restaurant",
+   "text": "Your family says the place for the get-together meal is up to you. Once you've booked the restaurant, you feel confident about the place you picked."
   },
   "q018": {
    "tag": "Showing gratitude",
@@ -1388,20 +1400,20 @@ window.MBTI_I18N['en'] = {
    "text": "When checking out a venue you're going to this weekend, you look at the actual photos first."
   },
   "q021": {
-   "tag": "Mediating a disagreement",
-   "text": "Two ball-game friends you're close with have fallen out over chores and ask you to help find a solution. You first ask each of them where they feel hard done by."
+   "tag": "Splitting housework",
+   "text": "Both of you sharing the flat are willing to do a bit more. You think letting the one who hates cooking fumes spend less time in the kitchen matters more than splitting everything exactly evenly."
   },
   "q022": {
    "tag": "A free afternoon",
    "text": "On a free afternoon, you prefer to wait until after lunch to think about where to go."
   },
   "q023": {
-   "tag": "After sending a message",
-   "text": "After sending an ordinary message to a ball-game friend you've known for six months, you turn the wording over in your head again."
+   "tag": "Replying to a colleague",
+   "text": "A colleague you've worked with for six months asks if you can swap shifts. You say it doesn't work for you this time, and afterwards you still wonder whether phrasing it differently would have been better."
   },
   "q024": {
-   "tag": "Responding to good news",
-   "text": "Your boyfriend of a year has passed a tough exam. You'd congratulate him with a calm “I'm really happy for you.”"
+   "tag": "A friend passes",
+   "text": "A good friend you've known for three years has passed his interview. You're really happy for him inside, but your tone stays calm when you congratulate him."
   },
   "q025": {
    "tag": "When a get-together winds down",
@@ -1412,16 +1424,16 @@ window.MBTI_I18N['en'] = {
    "text": "When you see an old wooden crate, you first think about what else it could be turned into."
   },
   "q027": {
-   "tag": "Choosing a venue",
-   "text": "Three regular ball-game friends are picking a place to meet, and everyone likes both options. You first compare how long the round trip takes for each person."
+   "tag": "Where to meet",
+   "text": "Four old classmates are getting together, and both places work for everyone. You first work out how much time everyone will spend on the road in total."
   },
   "q028": {
    "tag": "Packing",
    "text": "Heading out of town to watch a match, you like to list what you're bringing before you pack."
   },
   "q029": {
-   "tag": "A small decision",
-   "text": "Two cycling routes have similar conditions. Once you've picked one, you want to just set off."
+   "tag": "Choosing a route",
+   "text": "On a walk with an old friend, the route you chose took ten minutes longer than expected. You still feel you didn't pick the wrong route."
   },
   "q030": {
    "tag": "Sharing joy",
@@ -1436,8 +1448,8 @@ window.MBTI_I18N['en'] = {
    "text": "Thinking back on yesterday's exhibition visit, you first recall the specific things you saw."
   },
   "q033": {
-   "tag": "Listening to a friend",
-   "text": "Your boyfriend of two years wasn't chosen as team captain and wants to vent and hear some advice. The first thing you want to say is: “After preparing for so long, you must feel pretty down, huh?”"
+   "tag": "Not passing",
+   "text": "A good friend you've known for three years missed passing his exam by one point, and wants both to vent and to hear advice. You'd rather first hear him talk about how disappointed he is, then discuss how to prepare next time."
   },
   "q034": {
    "tag": "The dinner menu",
@@ -1448,8 +1460,8 @@ window.MBTI_I18N['en'] = {
    "text": "After picking your concert seat, even though you're already happy with it, you still want to look at the seats next to it."
   },
   "q036": {
-   "tag": "Saying hello",
-   "text": "A ball-game friend you haven't seen in six months arrives at the get-together. You like to welcome him with a nod and a smile."
+   "tag": "Reunion after a long time",
+   "text": "Seeing an old classmate you haven't seen in two years, you're happy inside, but you greet them much the same way as usual."
   },
   "q037": {
    "tag": "Coming up with ideas",
@@ -1460,20 +1472,20 @@ window.MBTI_I18N['en'] = {
    "text": "Opening a park guide map, you first wonder why this area is laid out the way it is."
   },
   "q039": {
-   "tag": "Lending things",
-   "text": "Two friends you've known for six months both want to borrow your camera this weekend. When neither is in a rush, you arrange it in the order they asked."
+   "tag": "Borrowing a camera",
+   "text": "Two old classmates both want to borrow your camera this weekend, and neither is in a rush. You feel whoever asked first should get it first."
   },
   "q040": {
    "tag": "Setting a time",
    "text": "You've agreed to meet a few old friends sometime next week, and any day works. You want to pin down the exact time now."
   },
   "q041": {
-   "tag": "Naming something",
-   "text": "You've given your playlist a name, and it sounds right when you read it, so you feel you can go with it."
+   "tag": "Choosing a name",
+   "text": "You've picked a name for the puppy, and an old friend thinks it's a bit odd. You still like the name you chose."
   },
   "q042": {
-   "tag": "Welcoming a guest",
-   "text": "Your boyfriend, whom you haven't seen in six months, comes to your home, and when you greet him you like to say outright, “Finally, you're here.”"
+   "tag": "A friend visits",
+   "text": "A friend you've known for two years comes to your home for a meal. When you greet him, you like to let him see how happy you are."
   },
   "q043": {
    "tag": "After a chat",
@@ -1484,20 +1496,20 @@ window.MBTI_I18N['en'] = {
    "text": "When an old friend tells you about a special encounter, you want to first get clear on the order things happened in."
   },
   "q045": {
-   "tag": "Arranging seating",
-   "text": "There are two seating arrangements for a dinner with friends you've known for a year. You first consider who each person would feel most at ease sitting next to."
+   "tag": "Seating arrangements",
+   "text": "At an old classmates' dinner, people can sit in order of arrival or find their own companions to sit with. You'd rather have everyone sit next to people they get along with."
   },
   "q046": {
    "tag": "Reading rhythm",
    "text": "When you've borrowed several travelogues at once, you'd rather open your bag each time and then decide which one to read today."
   },
   "q047": {
-   "tag": "Replaying a conversation",
-   "text": "Yesterday you had a pleasant chat with a friend you just met. Thinking about it today, you still want to see which line could have been phrased differently."
+   "tag": "Seeing a neighbor",
+   "text": "Yesterday you had a pleasant chat with your new neighbor. After getting home, you think again about something you said while chatting and wonder whether it came out wrong."
   },
   "q048": {
-   "tag": "Showing care",
-   "text": "Your boyfriend of two years comes home after a busy day. Your way of showing care is more like quietly handing him a glass of water."
+   "tag": "Roommate comes home",
+   "text": "The roommate you've lived with for a year worked late into the night. You tend to show you care by lending a hand where you can, without saying much."
   },
   "q049": {
    "tag": "Weekend rest",
@@ -1508,16 +1520,16 @@ window.MBTI_I18N['en'] = {
    "text": "When learning to make ice cream, you first want to understand why each step affects the final texture."
   },
   "q051": {
-   "tag": "An extra passenger",
-   "text": "Several classmates you've known for two years are sharing a chartered car, and one more person joins halfway. When discussing how to split the cost, you first work out how far each person actually rode."
+   "tag": "Splitting the cab fare",
+   "text": "Sharing a cab with old classmates, someone gets out halfway. You're in favor of splitting the fare according to how far each person rode."
   },
   "q052": {
    "tag": "Holiday rhythm",
    "text": "With three days of holiday to plan yourself, you like to pick each day's main activity in advance."
   },
   "q053": {
-   "tag": "Accepting an invitation",
-   "text": "You've already said yes to an old friend's birthday party, and nothing about the day has changed, so you can happily wait to go."
+   "tag": "First meeting",
+   "text": "After chatting with your new neighbor, who didn't say much, you feel quite confident about the first impression you made."
   },
   "q054": {
    "tag": "Pillow talk",
@@ -1532,8 +1544,8 @@ window.MBTI_I18N['en'] = {
    "text": "Hearing a song performed live for the first time, what you notice first is how the sound itself changes."
   },
   "q057": {
-   "tag": "How to celebrate",
-   "text": "Your boyfriend of a year wants you to pick a way to celebrate for him. You first think about which option would make him feel most remembered and cared for."
+   "tag": "Birthday gift",
+   "text": "Buying a gift for a good friend you've known for years, you'd choose the one tied to shared memories, even if he wouldn't use it as often day to day."
   },
   "q058": {
    "tag": "An unplanned discovery",
@@ -1553,11 +1565,11 @@ window.MBTI_I18N['en'] = {
   },
   "q062": {
    "tag": "Listening to a song",
-   "text": "Hearing a piece a friend wrote, what you notice first is the images it brings to mind."
+   "text": "Hearing a song for the first time, what first comes to your mind is the imagery you picture along with the melody."
   },
   "q063": {
-   "tag": "Helping a friend with his résumé",
-   "text": "A close friend of three years has hit setbacks job hunting and wants both to talk it out and hear advice. You first ask which job requirement is hardest for him to meet."
+   "tag": "Moving to a new shopfront",
+   "text": "An old friend who runs a flower shop wants to move to a corner with higher rent. You first work out how much more he'd need to sell each day to cover the rent."
   },
   "q064": {
    "tag": "Grocery shopping",
@@ -1565,7 +1577,7 @@ window.MBTI_I18N['en'] = {
   },
   "q065": {
    "tag": "Choosing a photo",
-   "text": "You've picked a landscape photo to print, and once you've confirmed it's clear, you feel the choice is made."
+   "text": "You posted a travel photo you quite like, and it got fewer likes than usual. You're still happy with your own choice."
   },
   "q066": {
    "tag": "Responding to a compliment",
@@ -1580,8 +1592,8 @@ window.MBTI_I18N['en'] = {
    "text": "When choosing a coat, what you notice first is how it feels in your hand."
   },
   "q069": {
-   "tag": "Lending a book",
-   "text": "A friend of two years wants to return a book a few days late. When deciding how to arrange it, you first hear what difficulties he's been dealing with lately."
+   "tag": "Returning a book",
+   "text": "An old classmate wants to return your book a few days late, and you don't need it soon anyway. You care more about why he wants to keep it a few more days; the original date can be renegotiated."
   },
   "q070": {
    "tag": "Chore timing",
@@ -1592,8 +1604,8 @@ window.MBTI_I18N['en'] = {
    "text": "You've picked out a watch for yourself but haven't paid yet. Even though nothing has changed, you still want to hear an old friend's take."
   },
   "q072": {
-   "tag": "Complimenting someone",
-   "text": "A friend you've known for six months did something you admire. You like to affirm him with a short sentence."
+   "tag": "Back from a trip",
+   "text": "A neighbor you know well has come back from visiting relatives. You're pleased to see him, but your tone when you greet him is much the same as usual."
   },
   "q073": {
    "tag": "Good news",
@@ -1604,20 +1616,20 @@ window.MBTI_I18N['en'] = {
    "text": "Seeing a new pedestrian street near your home, you first think about what this neighborhood might become in the future."
   },
   "q075": {
-   "tag": "Picking a show",
-   "text": "Choosing tonight's show with your boyfriend of a year, when neither of you has a strong preference, you tend to go by the rotation you agreed on beforehand."
+   "tag": "Movie tickets",
+   "text": "Friends are choosing what to have for dinner together and the votes are tied. You suggest letting the person who didn't get to pick the restaurant last time decide."
   },
   "q076": {
    "tag": "Storing things at home",
    "text": "When putting away seasonings you use often, you like to decide in advance where each thing belongs."
   },
   "q077": {
-   "tag": "Trying a new hobby",
-   "text": "After choosing one of two equally convenient sports classes, you want to try a few sessions based on your choice first."
+   "tag": "A new hobby",
+   "text": "Learning to ice-skate for the first time, you're progressing more slowly than others in the class. You still believe you can learn it."
   },
   "q078": {
-   "tag": "A greeting",
-   "text": "Your weekly ball-game friend is back after a month's leave. When you greet him, you want him to know everyone missed him."
+   "tag": "Birthday wishes",
+   "text": "It's a good friend's birthday, and you'd rather say out loud the gratitude you usually keep to yourself."
   },
   "q079": {
    "tag": "Getting things done",
@@ -1628,40 +1640,40 @@ window.MBTI_I18N['en'] = {
    "text": "Introducing a familiar alley to someone you just met, you like to start with one specific shop."
   },
   "q081": {
-   "tag": "Choosing where to go",
-   "text": "Going for a walk with your boyfriend of two years, when two places are a similar distance away, you prioritize the one with more sentimental meaning for the two of you."
+   "tag": "Choosing a restaurant",
+   "text": "Your boyfriend of two years is moving away to another city. For the farewell meal, you'd rather go back to the place where you first met, even if you have to queue."
   },
   "q082": {
    "tag": "Free activities",
    "text": "A music festival has several events, and you like to pick which one to join once you're there."
   },
   "q083": {
-   "tag": "A different angle",
-   "text": "After choosing a color scheme for the balcony, you often imagine how it would look in a different set of colors."
+   "tag": "Weekend plans",
+   "text": "An old classmate has agreed to go hiking with you this weekend. You still wonder whether he'd rather go somewhere else."
   },
   "q084": {
-   "tag": "How you greet people",
-   "text": "Seeing an old classmate just back from a trip, you're more in the habit of calmly asking, “Was the journey smooth?”"
+   "tag": "Hometown specialties",
+   "text": "A friend you've known for two years brought you fruit you love. You're quite touched, but when you thank him you tend to just say a few everyday things."
   },
   "q085": {
    "tag": "Learning the rules",
    "text": "When learning a new card game, you like to work out the rules by discussing them with the old friends you're playing with."
   },
   "q086": {
-   "tag": "Talking about a film",
-   "text": "After watching a sci-fi film, what you most want to discuss with the old friend you watched it with is what the story was trying to say underneath."
+   "tag": "After the movie",
+   "text": "After watching a thriller, chatting with an old friend, you'd rather talk about how the story would differ if the ending were changed."
   },
   "q087": {
-   "tag": "Mending a disagreement",
-   "text": "A partner you've known for two years misremembered an earlier agreement. You plan to talk it over with him, and you'd start by checking what was actually said at the time."
+   "tag": "Playing chess",
+   "text": "While playing chess, an old classmate wants to take back a move. Before deciding whether it counts, you first recall what everyone agreed at the start of the game."
   },
   "q088": {
    "tag": "Dividing tasks on a trip",
    "text": "Going out with old classmates you've traveled with before, you like to agree before setting off on who handles what."
   },
   "q089": {
-   "tag": "A difference of opinion",
-   "text": "Your boyfriend of a year prefers a different color. Since it's your own thing, you still feel confident about the color you just chose."
+   "tag": "Picking a color",
+   "text": "You chose cream-yellow curtains for the room, and a good friend thinks gray would look better. You're still happy with your own choice."
   },
   "q090": {
    "tag": "Birthday wishes",
@@ -1676,8 +1688,8 @@ window.MBTI_I18N['en'] = {
    "text": "When learning to use a coffee machine, you prefer to try it out following a ready-made example."
   },
   "q093": {
-   "tag": "Giving feedback",
-   "text": "An old classmate asks you to rate the pastry he made. Before speaking, you first think about which part he most hopes will be praised."
+   "tag": "A cooking contest",
+   "text": "Voting on home-style dishes made by neighbors, two are equally delicious. Knowing one of them is a hometown flavor he specially learned to make, you'd lean toward that one."
   },
   "q094": {
    "tag": "Decide in the morning",
@@ -1688,20 +1700,20 @@ window.MBTI_I18N['en'] = {
    "text": "Your boyfriend of six months has accepted your weekend invitation, and you still want to double-check whether the activity you just picked is the best fit."
   },
   "q096": {
-   "tag": "Receiving kindness",
-   "text": "Your boyfriend of six months brought you hometown snacks specially. You prefer to express your gratitude with a soft-spoken thank-you."
+   "tag": "Missing a roommate",
+   "text": "You miss your former roommate. When you get in touch with him, you tend to ask how he's been lately and tuck how much you miss him into the conversation."
   },
   "q097": {
    "tag": "Talking over the day",
    "text": "After dinner, you unwind more easily chatting with your boyfriend of six months about what you saw and did today."
   },
   "q098": {
-   "tag": "A new game",
-   "text": "Just getting into a word-guessing game, you like to first find the common pattern behind the different levels."
+   "tag": "Playing a game",
+   "text": "After clearing several levels of a match-three game in a row, you start wondering whether these levels share a common way to beat them."
   },
   "q099": {
-   "tag": "Picking a gift",
-   "text": "Choosing a gift for your boyfriend of a year, when he likes both options, you first compare which one will last longer in use."
+   "tag": "Choosing a gift",
+   "text": "It's a good friend's birthday, and you've got your eye on a coat and a pair of shoes, both of which he'd like. You'd choose the one he'd use more often."
   },
   "q100": {
    "tag": "Preparing dinner",
@@ -1725,19 +1737,19 @@ window.MBTI_I18N['en'] = {
   },
   "q105": {
    "tag": "Switching partners",
-   "text": "A ball-game friend you see weekly suggests switching partners. You want to first hear how he's felt playing with you lately."
+   "text": "Two partners are about equal in skill at dancing. You'd rather team up with the one you feel at ease with, even if the other's schedule works better."
   },
   "q106": {
    "tag": "Arranging a room",
    "text": "When organizing the balcony, you like to put a few things in place first, then decide what goes next based on how it looks so far."
   },
   "q107": {
-   "tag": "Which version to use",
-   "text": "A party invitation is already written and there's plenty of time before sending it. You'll think over a different opening."
+   "tag": "Family dinner",
+   "text": "Your family says the food you cooked is pretty good. One dish has quite a lot left over, and you wonder whether you didn't get the seasoning right."
   },
   "q108": {
-   "tag": "Expressing that you miss someone",
-   "text": "You kind of miss your long-distance boyfriend, and you're more in the habit of sending him a photo of a street you both know to show it."
+   "tag": "Thinking of a friend",
+   "text": "A good friend you've known for three years has just moved to a new city, and you think of him often. You tend to tuck your concern into everyday small talk."
   },
   "q109": {
    "tag": "Unscheduled time",
@@ -1748,16 +1760,16 @@ window.MBTI_I18N['en'] = {
    "text": "Thinking back on the first room you moved into, you first recall what that period of life meant to you."
   },
   "q111": {
-   "tag": "Moving house",
-   "text": "You and your boyfriend of two years are both willing to move. When choosing a new place, you first list the conditions you both agree on to compare options."
+   "tag": "Sharing a flat",
+   "text": "Your boyfriend likes homes near a park, and you both want to save on rent. You first add up the rent and commuting costs to compare."
   },
   "q112": {
    "tag": "Several errands",
    "text": "When you have to hit both the bookstore and the laundromat on the same day, you want to plan which to go to first before heading out."
   },
   "q113": {
-   "tag": "A small slip",
-   "text": "You just got a date wrong at a get-together; after clearing it up, you can quickly bring your attention back to the conversation."
+   "tag": "Replying to a message",
+   "text": "You've set a meeting place with an old classmate, and he just replied \"OK.\" You still feel fine about the place you chose."
   },
   "q114": {
    "tag": "First time working together",
@@ -1772,8 +1784,8 @@ window.MBTI_I18N['en'] = {
    "text": "After watching a basketball game, what you most want to talk about is the details of one brilliant play."
   },
   "q117": {
-   "tag": "A keepsake",
-   "text": "Keeping one souvenir from a trip together, you'd prioritize the one that most brings back the people from that time."
+   "tag": "What to keep when moving",
+   "text": "Moving house, you can only take one piece of old furniture. You'd rather keep the table an old friend gave you, even though the other piece is newer."
   },
   "q118": {
    "tag": "Choosing what to do",
@@ -1784,8 +1796,8 @@ window.MBTI_I18N['en'] = {
    "text": "You've set the dinner menu for your boyfriend of two years and have enough ingredients. You still run through another combination in your head."
   },
   "q120": {
-   "tag": "How you keep someone company",
-   "text": "Your boyfriend of a year is feeling down and wants you to keep him company for a while. You prefer to sit quietly beside him."
+   "tag": "A friend's good news",
+   "text": "An old friend has learned to swim for the first time. You're happy for him inside, but you express it rather reservedly."
   },
   "eg001": {
    "tag": "Picking an activity",
@@ -1816,8 +1828,8 @@ window.MBTI_I18N['en'] = {
    "text": "After a run with a few old teammates, chatting while you rest leaves you feeling more relaxed."
   },
   "eg008": {
-   "tag": "Reviewing the day",
-   "text": "Thinking back on today's outing to the park, you'd rather sort out your feelings while on the phone with an old friend."
+   "tag": "A day out",
+   "text": "After a day at the amusement park, you still want to chat a while longer with the old friends who came with you, and the more you talk the more energized you feel."
   },
   "eg009": {
    "tag": "Sunday evening",
@@ -1888,8 +1900,8 @@ window.MBTI_I18N['en'] = {
    "text": "Your regular little restaurant has changed its sign, and you first guess what new plans the owner might have next."
   },
   "eg026": {
-   "tag": "Reading",
-   "text": "When reading an essay, you first notice what a recurring object might symbolize."
+   "tag": "Watching a movie",
+   "text": "A red umbrella keeps appearing in the movie, and you find yourself guessing how it connects to the ending."
   },
   "eg027": {
    "tag": "Understanding something",
@@ -1980,96 +1992,96 @@ window.MBTI_I18N['en'] = {
    "text": "Thinking back on the first time you slept with your current partner, the first thing that surfaces in your mind is the feel of skin against skin."
   },
   "eg049": {
-   "tag": "A trip together",
-   "text": "Choosing a travel route with two college classmates when everyone disagrees, you tend to first agree on a set of criteria for narrowing it down."
+   "tag": "Walking a bit further",
+   "text": "Two classmates are choosing between different hiking routes, both with nice scenery. You suggest picking the one that takes everyone the least time to walk in full."
   },
   "eg050": {
-   "tag": "Voting on works",
-   "text": "Voting in a community photography exhibition, you care more about how well a work fits this theme."
+   "tag": "Photography vote",
+   "text": "The theme of a photography contest is a rainy day. You like both photos, and you'd vote for the one where the theme is obvious at a glance."
   },
   "eg051": {
-   "tag": "Negotiating costs",
-   "text": "Something you and a roommate of six months share has broken. When discussing repair costs, you first look at your previous agreement on splitting them."
+   "tag": "Repair costs",
+   "text": "The washing machine in your shared flat has broken down, and nobody broke it. You argue the repair cost should be split in the same proportions as what each person paid when it was bought."
   },
   "eg052": {
-   "tag": "Helping a friend choose",
-   "text": "Helping a friend of five years choose a bicycle when he likes both models, you first walk him through comparing what each costs to use."
+   "tag": "Buying a vehicle",
+   "text": "An old friend is choosing an electric scooter and likes both. You'd suggest he also factor in what repairs will cost down the line."
   },
   "eg053": {
-   "tag": "A difference of opinion",
-   "text": "A familiar neighbor disagrees with your suggestion. You first ask what facts he based his conclusion on."
+   "tag": "Queuing up",
+   "text": "Only one time slot is left at the neighborhood sports court. Two people you know both want it, and you support giving it to whoever booked first."
   },
   "eg054": {
-   "tag": "Judging a contest",
-   "text": "Asked to score a community singing contest, you first assign points to each criterion."
+   "tag": "Scoring contestants",
+   "text": "Scoring a singing contest, someone makes a mistake and then recovers really well. You still want to score by the deduction rules set before the contest."
   },
   "eg055": {
-   "tag": "Arranging an order",
-   "text": "Allocating limited spots at a community book swap, you tend to go by the publicly announced order of sign-ups."
+   "tag": "Splitting the dinner bill",
+   "text": "At a group dinner, two people didn't drink alcohol. You feel that part should be calculated separately and split among those who drank."
   },
   "eg056": {
-   "tag": "Choosing a place to stay",
-   "text": "Recommending a hotel to a cousin visiting for the first time, when two places have similar ratings, you first compare the distance to various places."
+   "tag": "Choosing a hotel",
+   "text": "You're showing a cousin around, and anywhere to stay is fine. You prioritize the hotel that means the fewest transfers to the places you'll visit over the next few days."
   },
   "eg057": {
-   "tag": "Talking about an experience",
-   "text": "A friend you've known for six months got lost cycling and wants to talk about it and hear your take. The first thing you want to ask is which intersection he started going wrong at."
+   "tag": "Losing something",
+   "text": "A good friend you've known for five years has lost his wallet, and wants both to vent and to hear ideas. You'd rather first discuss with him where to look, then talk about how he feels."
   },
   "eg058": {
-   "tag": "Choosing a helper",
-   "text": "Two old neighbors who are equally free both want to help you run an event. You tend to first look at who has done something more similar before."
+   "tag": "Choosing someone",
+   "text": "Two people you know both want to take your wedding photos for you. You'd first look at photos they've taken before, then choose one."
   },
   "eg059": {
-   "tag": "Discussing a film",
-   "text": "Discussing a film protagonist's decision with a roommate of a year, you first assess whether his approach can actually solve the problem."
+   "tag": "A friend making a decision",
+   "text": "A good friend is hesitating over whether to switch to a lower-paying job to be closer to home. You want to first help him work out how much less he'd take home each month."
   },
   "eg060": {
    "tag": "Where the chemistry is off",
    "text": "Your partner of six months says your sex life hasn't been quite in sync lately and wants to talk. You want to first pinpoint exactly which step has changed compared with before."
   },
   "eg061": {
-   "tag": "Assigning roles",
-   "text": "In a community performance, two people are both suited to the same role. You first learn what the role means to each of them."
+   "tag": "Who gets to perform",
+   "text": "At a class reunion, two people could both sing the opening song well. You'd rather give the chance to the one who has long been hoping to get on stage."
   },
   "eg062": {
-   "tag": "Changing plans",
-   "text": "You and an old friend have two holiday plans you can both accept. You first think about which one better matches your hopes for this get-together."
+   "tag": "Where to travel",
+   "text": "Two routes cost the same. Traveling with an old friend, you'd rather go to the place you two have talked about for years, even if it means one fewer sight to see."
   },
   "eg063": {
-   "tag": "Advice on changing jobs",
-   "text": "A friend you've known for three years wants to change jobs and asks what you think. You first ask what he'd miss most about his current job."
+   "tag": "Changing jobs",
+   "text": "A friend you've known for three years wants to quit his job and asks whether it's worth it. You'd first ask him, \"If you really left, what would you miss most?\""
   },
   "eg064": {
    "tag": "Choosing a job",
-   "text": "A close friend of three years has two job offers with comparable terms and asks your opinion. You first ask where he feels more valued."
+   "text": "A good friend has two jobs to choose from. One pays a bit more, and at the other he'd get along better with his colleagues. You'd more likely advise him to choose the latter."
   },
   "eg065": {
-   "tag": "A teammate loses",
-   "text": "A teammate of six months lost a match and wants both to talk about how he feels and to review what happened. You first ask which moment was hardest for him."
+   "tag": "Plans fall through",
+   "text": "A concert an old friend had been looking forward to for ages has been canceled. He comes to you to vent and to talk over where to go this weekend. You'd rather first hear him talk about the disappointment, then think of other plans together."
   },
   "eg066": {
-   "tag": "Moving a date",
-   "text": "Two old classmates want to move a get-together to another day. Both dates work, and you care more about whom that day holds special meaning for."
+   "tag": "Moving a birthday",
+   "text": "It's an old friend's birthday. On the day itself you can only meet for an hour, while the weekend offers a whole day. You feel celebrating together on the actual day means more."
   },
   "eg067": {
-   "tag": "Talking through an argument",
-   "text": "An old friend of ten years got into a spat with someone and asks you to help judge who's right. You first think about what each side was feeling at the time."
+   "tag": "An old shop moves",
+   "text": "The noodle shop by your home is moving, and both the old name and the new name are easy to remember. You hope they keep the old name, because the neighbors are used to calling it that."
   },
   "eg068": {
-   "tag": "Shared expenses",
-   "text": "Discussing how to split expenses with a roommate of a year, you first hear which approach each person finds easiest to accept."
+   "tag": "Dividing up rooms",
+   "text": "Splitting rooms in a shared flat, one room faces south and everyone pays the same rent. You'd rather first hear why each person likes that room, then decide who gets it."
   },
   "eg069": {
-   "tag": "A farewell",
-   "text": "A coworker of three years is moving to another city. When discussing how to see him off, you first consider how to express everyone's affection."
+   "tag": "A farewell gift",
+   "text": "A colleague you've worked with for three years is leaving. You'd rather give a notebook of handwritten messages from the whole team, even if a gift card would be more practical."
   },
   "eg070": {
-   "tag": "Recommending a course",
-   "text": "An old friend is torn between two courses. When you give advice, you first ask which course is closer to who he wants to become."
+   "tag": "Choosing a class",
+   "text": "A good friend has wanted to learn painting for years, while another course would help more with finding a job. You'd encourage him to first learn the one he's always loved."
   },
   "eg071": {
-   "tag": "Discussing a story",
-   "text": "Discussing a choice in a story with a familiar classmate, you first think about how the decision affects the feelings between the characters."
+   "tag": "Old photos",
+   "text": "Old classmates are picking a group photo from a get-together, and both shots are clear. You'd choose the one where everyone is smiling most happily, even if they're not standing as neatly."
   },
   "eg072": {
    "tag": "Mismatched libidos",
@@ -2112,8 +2124,8 @@ window.MBTI_I18N['en'] = {
    "text": "Planning to start jogging, you like to exercise at a few preset times each week."
   },
   "eg082": {
-   "tag": "A longer plan",
-   "text": "Preparing to finish a photo album over three months, you want to first set end dates for each stage."
+   "tag": "Making an album",
+   "text": "You plan to finish a travel album by the end of the month. You like to decide in advance which day to pick photos and which day to lay them out."
   },
   "eg083": {
    "tag": "Heading out in the morning",
@@ -2176,44 +2188,44 @@ window.MBTI_I18N['en'] = {
    "text": "After choosing a water bottle and confirming it meets your needs, you're happy to stop comparing."
   },
   "eg098": {
-   "tag": "A conversation just finished",
-   "text": "After explaining your idea to a casual coworker, you feel confident about how you put it."
+   "tag": "Making a suggestion",
+   "text": "A casual colleague asks where to go for lunch. After hearing your recommendation, he chooses a different place. You still think your recommendation was a good one."
   },
   "eg099": {
-   "tag": "Giving advice",
-   "text": "An old friend asks which of two weekend plans is better. After giving your advice, you still feel good about your judgment."
+   "tag": "Showing the way",
+   "text": "Out with two old friends, you're in charge of directions. Someone says another road would also get you there, and you still trust your own judgment."
   },
   "eg100": {
-   "tag": "Arranging small things",
-   "text": "Both storage boxes would fit. After measuring and choosing one, you feel you can just use it."
+   "tag": "A new hairstyle",
+   "text": "You've just had a haircut and you're quite happy with it. A colleague you know well says he's more used to how you looked before, and you still like the new hairstyle."
   },
   "eg101": {
-   "tag": "Settling on a theme",
-   "text": "After choosing a theme for a birthday party, you'd rather keep preparing around that idea."
+   "tag": "Birthday party",
+   "text": "Someone thinks the birthday cake you ordered for yourself is too sweet. You still think you chose well."
   },
   "eg102": {
    "tag": "After making a choice",
    "text": "After picking your dinner, even if the friend at your table ordered something else, you're still happy with your choice."
   },
   "eg103": {
-   "tag": "Sending a message",
-   "text": "After sending an everyday invitation to a roommate of six months, you can move on to other things."
+   "tag": "Inviting a roommate",
+   "text": "You message the roommate you've lived with for six months inviting him to hot pot; he's seen it but hasn't replied yet. You still feel the way you asked just now was natural."
   },
   "eg104": {
-   "tag": "A new attempt",
-   "text": "Two swimming classes have similar conditions; after choosing based on what matters to you, you can sign up with peace of mind."
+   "tag": "Learning to swim",
+   "text": "You've signed up for weekend swimming lessons, and a good friend says weekday evenings are less crowded. You still feel weekends suit you."
   },
   "eg105": {
    "tag": "Looking back",
    "text": "Thinking back on the birthday gift you chose for family yesterday, you still trust your judgment at the time."
   },
   "eg106": {
-   "tag": "Making a decision",
-   "text": "You've picked a desk lamp for your room, and with no new information you tend to stick with that choice."
+   "tag": "Buying a desk lamp",
+   "text": "You've got your eye on a desk lamp, and the shop assistant recommends another one at the same price. You still trust your own judgment."
   },
   "eg107": {
-   "tag": "Voicing a preference",
-   "text": "You tell your partner of six months about your sexual fantasy for the first time, and he says he's pretty surprised. You still feel you put it just right."
+   "tag": "Sharing a fantasy",
+   "text": "The first time you tell your partner of six months about a sexual fantasy, they say they don't like that kind of play. You still feel it was right to speak up about what you like."
   },
   "eg108": {
    "tag": "After a one-night stand",
@@ -2224,20 +2236,20 @@ window.MBTI_I18N['en'] = {
    "text": "You've chosen a profile picture and used it for half a day. You want to switch back to the other one and compare once more."
   },
   "eg110": {
-   "tag": "Hearing an opinion",
-   "text": "A neighbor you've known for a year mentions in passing that another model is good too. You'll reweigh the choice you just made."
+   "tag": "Buying shoes",
+   "text": "You're quite happy wearing the shoes you just bought. An old friend says another pair looks better, and you start to doubt whether you chose wrong."
   },
   "eg111": {
    "tag": "After making an appointment",
    "text": "You've booked a haircut and have nothing else on that day. You still want to see whether a different time slot would be better."
   },
   "eg112": {
-   "tag": "After an event",
-   "text": "A family dinner went smoothly, and afterwards you'll think again about whether a few of the decisions could have gone another way."
+   "tag": "After the dinner",
+   "text": "The dinner you organized is over, and your friends all say they had a great time. You still find yourself wondering whether you neglected anyone just now."
   },
   "eg113": {
-   "tag": "A small decision",
-   "text": "Two kinds of tea cost the same. After choosing one, you want to savor the other's flavor again before you feel at ease."
+   "tag": "Serving tea",
+   "text": "An old friend takes just one sip of the tea you brewed and puts it down. You wonder whether you brewed it too strong."
   },
   "eg114": {
    "tag": "After reading the details",
@@ -2248,20 +2260,20 @@ window.MBTI_I18N['en'] = {
    "text": "You shared your view at a book club and everyone understood. Back home, you'll think over how you expressed it again."
   },
   "eg116": {
-   "tag": "Name chosen",
-   "text": "After naming your small potted plant, you'll say the backup names out loud once more."
+   "tag": "Chatting in the group",
+   "text": "You crack a joke in the old classmates' group chat and nobody picks it up. You go back over whether what you sent just now was appropriate."
   },
   "eg117": {
-   "tag": "After arranging things",
-   "text": "Tomorrow's visit time is already set. With nothing new coming up, you'll still wonder whether another arrangement would be better."
+   "tag": "Time to head out",
+   "text": "You and a good friend have agreed to head out at eight tomorrow morning, and there's plenty of time. Before going to sleep, you still wonder whether leaving earlier would be better."
   },
   "eg118": {
    "tag": "Revisiting a recommendation",
    "text": "You recommended a book to a close friend, and back home you'll wonder whether another volume would suit him better."
   },
   "eg119": {
-   "tag": "A pause in bed",
-   "text": "During sex with your regular fuck buddy, he suddenly goes quiet for a few seconds. Afterwards he says he just zoned out, but you still want to check once more how that moment felt."
+   "tag": "Looking back afterwards",
+   "text": "Your regular hookup says a position last time was uncomfortable, and you've already agreed to switch to a different one next time. A few days later, you're still thinking about what you didn't do well at the time."
   },
   "eg120": {
    "tag": "Rolling over to sleep",
@@ -2272,8 +2284,8 @@ window.MBTI_I18N['en'] = {
    "text": "A roommate you lived with for two years has gone out of town for a week. When you chat, you'll say outright that you kind of miss him."
   },
   "eg122": {
-   "tag": "A meal together",
-   "text": "A familiar neighbor cooked you a delicious meal, and you like to tell him face to face how happy it makes you to be thought of."
+   "tag": "A neighbor treats you",
+   "text": "A neighbor you know well specially made a hometown dish you like. When you thank them, you say directly how touched you are."
   },
   "eg123": {
    "tag": "Expressing reluctance to part",
@@ -2288,8 +2300,8 @@ window.MBTI_I18N['en'] = {
    "text": "Seeing a great photo taken by a neighbor you just met, you'll voice your appreciation in an excited tone."
   },
   "eg126": {
-   "tag": "How you comfort",
-   "text": "A close friend of five years just wants a few words of comfort. You'd rather say directly, “Hearing this, my heart aches for you too.”"
+   "tag": "Reuniting with a friend",
+   "text": "A good friend you've known for five years has come back from out of town, and you've missed him a lot. When you meet, you tell him directly how much you've missed him during this time."
   },
   "eg127": {
    "tag": "Replying to a greeting",
@@ -2316,40 +2328,40 @@ window.MBTI_I18N['en'] = {
    "text": "The guy you hooked up with for the first time messages the next day saying last night was more in sync than he'd imagined. You feel the same and want to say openly, “I want to see you again.”"
   },
   "eg133": {
-   "tag": "Seeing someone off",
-   "text": "Seeing a friend of five years onto his train, you like to express your reluctance to part with a soft-spoken “Safe travels.”"
+   "tag": "A friend leaves",
+   "text": "Seeing a good friend you've known for five years off at the station, you're reluctant to part inside, but your goodbye comes out rather flat."
   },
   "eg134": {
-   "tag": "Accepting a compliment",
-   "text": "A casual coworker compliments your new hairstyle. You usually smile and reply, “Thank you.”"
+   "tag": "Receiving a compliment",
+   "text": "A casual colleague compliments your new hairstyle. You're happy to hear it, but your tone stays fairly calm when you respond."
   },
   "eg135": {
    "tag": "Expressing your feelings",
    "text": "Giving family an anniversary gift, you prefer a short signature and let the gift convey your feelings."
   },
   "eg136": {
-   "tag": "Cheering someone on",
-   "text": "A familiar teammate is about to compete, and you prefer to encourage him with an affirming gesture."
+   "tag": "Cheering before a match",
+   "text": "A teammate you know well is about to play in the final. When you cheer him on, you prefer to use your everyday conversational tone."
   },
   "eg137": {
-   "tag": "Welcoming someone new",
-   "text": "A new member has joined the reading group you frequent. You're in the habit of smiling and saying, “Welcome.”"
+   "tag": "Welcoming a newcomer",
+   "text": "A new member has joined the reading group. You warmly welcome him, but you tend to keep your greeting brief."
   },
   "eg138": {
-   "tag": "Meeting as arranged",
-   "text": "A casual coworker invites you to dinner and you're happy to go. When you reply, you like to simply say, “Sure, see you then.”"
+   "tag": "A dinner invitation",
+   "text": "A colleague you know well invites you to dinner after work, and you're really looking forward to it. When you reply, you tend to express that anticipation rather reservedly."
   },
   "eg139": {
-   "tag": "End of a collaboration",
-   "text": "You've worked smoothly with a coworker you're collaborating with for the first time. When you part, you'll calmly say, “It's been a pleasure working with you.”"
+   "tag": "Smooth teamwork",
+   "text": "Setting up a venue with a colleague you're paired with for the first time, you work together very smoothly. You're happy inside, but your goodbye is rather flat."
   },
   "eg140": {
    "tag": "An everyday greeting",
    "text": "A familiar neighbor is back after a few days of rest and recovery. You're in the habit of expressing care with a short greeting."
   },
   "eg141": {
-   "tag": "After a meal",
-   "text": "An old friend cooked you a tasty meal. You prefer to express how much you liked it with a short “That was delicious.”"
+   "tag": "A friend cooks",
+   "text": "The braised pork an old friend made suits your taste perfectly. Even though you especially love it, you tend to just offer a couple of simple compliments."
   },
   "eg142": {
    "tag": "Receiving a message",
@@ -2392,8 +2404,8 @@ window.MBTI_I18N['en'] = {
    "text": "On an hour-long train ride next to a friend of two years, chatting the whole way leaves you more energized when you get off."
   },
   "eq008": {
-   "tag": "After exercise",
-   "text": "After a hike with familiar friends, chatting while you rest leaves you feeling more relaxed."
+   "tag": "A day out",
+   "text": "After a day at the zoo, you still want to chat a while longer with the old friends who came with you, and the more you talk the more energized you feel."
   },
   "eq009": {
    "tag": "Reviewing the day",
@@ -2464,8 +2476,8 @@ window.MBTI_I18N['en'] = {
    "text": "Your regular barbershop has changed its sign, and you first guess what new plans the owner might have next."
   },
   "eq026": {
-   "tag": "Reading",
-   "text": "When reading a short story, you first notice what a recurring object might symbolize."
+   "tag": "Watching a movie",
+   "text": "An old key keeps appearing in the movie, and you find yourself guessing how it connects to the ending."
   },
   "eq027": {
    "tag": "Understanding something",
@@ -2556,96 +2568,96 @@ window.MBTI_I18N['en'] = {
    "text": "Thinking back on last week's first hookup with that guy from Blued, the first thing you remember is how he smelled when you got close to him."
   },
   "eq049": {
-   "tag": "A trip together",
-   "text": "Choosing a travel route with two friends you see often when everyone disagrees, you tend to first agree on a set of criteria for narrowing it down."
+   "tag": "Walking a bit further",
+   "text": "Two old friends are choosing between different hiking routes, both with nice scenery. You suggest picking the one that takes everyone the least time to walk in full."
   },
   "eq050": {
-   "tag": "Voting on works",
-   "text": "Voting in a weekend art exhibition, you care more about how well a work fits this theme."
+   "tag": "Photography vote",
+   "text": "The theme of a photography contest is a night market. You like both photos, and you'd vote for the one where the theme is obvious at a glance."
   },
   "eq051": {
-   "tag": "Negotiating costs",
-   "text": "Something you and a friend of two years share has broken. When discussing repair costs, you first look at your previous agreement on splitting them."
+   "tag": "Repair costs",
+   "text": "The fridge you share with your roommate has broken down, and nobody broke it. You argue the repair cost should be split in the same proportions as what each person paid when it was bought."
   },
   "eq052": {
-   "tag": "Helping a friend choose",
-   "text": "Helping your boyfriend of a year choose headphones when he likes both models, you first walk him through comparing what each costs to use."
+   "tag": "Buying a vehicle",
+   "text": "Your boyfriend is choosing a bicycle and likes both. You'd suggest he also factor in what repairs will cost down the line."
   },
   "eq053": {
-   "tag": "A difference of opinion",
-   "text": "A friend you run with often disagrees with your suggestion. You first ask what facts he based his conclusion on."
+   "tag": "Queuing up",
+   "text": "Only one time slot is left at the neighborhood activity room. Two people you know both want it, and you support giving it to whoever booked first."
   },
   "eq054": {
-   "tag": "Judging a contest",
-   "text": "Asked to score a cooking contest among friends, you first assign points to each criterion."
+   "tag": "Scoring contestants",
+   "text": "Scoring a dance contest, someone makes a mistake and then recovers really well. You still want to score by the deduction rules set before the contest."
   },
   "eq055": {
-   "tag": "Arranging an order",
-   "text": "Allocating limited spots at a weekend ball-game friends' gathering, you tend to go by the publicly announced order of sign-ups."
+   "tag": "Splitting the dinner bill",
+   "text": "At a group dinner, two people didn't have any drinks. You feel that part should be calculated separately and split among those who drank."
   },
   "eq056": {
-   "tag": "Choosing a place to stay",
-   "text": "Recommending a hotel to a visiting old friend, when two places have similar ratings, you first compare the distance to various places."
+   "tag": "Choosing a hotel",
+   "text": "You're showing an old classmate around, and anywhere to stay is fine. You prioritize the hotel that means the fewest transfers to the places you'll visit over the next few days."
   },
   "eq057": {
-   "tag": "Talking about an experience",
-   "text": "A guy you've exercised with for a year got lost cycling and wants to talk about it and hear your take. The first thing you want to ask is which intersection he started going wrong at."
+   "tag": "Losing something",
+   "text": "A good friend you've known for five years has lost his suitcase, and wants both to vent and to hear ideas. You'd rather first discuss with him where to look, then talk about how he feels."
   },
   "eq058": {
-   "tag": "Choosing a helper",
-   "text": "Two old classmates who are equally free both want to help you run an event. You tend to first look at who has done something more similar before."
+   "tag": "Choosing someone",
+   "text": "Two people you know both want to take your graduation photos for you. You'd first look at photos they've taken before, then choose one."
   },
   "eq059": {
-   "tag": "Discussing a film",
-   "text": "Discussing a film protagonist's decision with your boyfriend of six months, you first assess whether his approach can actually solve the problem."
+   "tag": "A friend making a decision",
+   "text": "A good friend is hesitating over whether to switch to a lower-paying job for one extra day off. You want to first help him work out how much less he'd take home each month."
   },
   "eq060": {
    "tag": "Meaning different things",
    "text": "A fuck buddy you've hooked up with twice says the two of you mean different things by “slow down.” You want to first talk it through against the specifics of last time."
   },
   "eq061": {
-   "tag": "Assigning roles",
-   "text": "In a short play a friend wrote, two people are both suited to the same role. You first learn what the role means to each of them."
+   "tag": "Who gets to perform",
+   "text": "At a community performance, two people could both sing the opening song well. You'd rather give the chance to the one who has long been hoping to get on stage."
   },
   "eq062": {
-   "tag": "Changing plans",
-   "text": "You and your boyfriend of three years have two holiday plans you can both accept. You first think about which one better matches your hopes for this get-together."
+   "tag": "Where to travel",
+   "text": "Two routes cost the same. Traveling with your boyfriend, you'd rather go to the place you two have talked about for years, even if it means one fewer sight to see."
   },
   "eq063": {
-   "tag": "Hearing advice",
-   "text": "An old friend you travel with often doesn't quite agree with your proposal. You first ask what about the arrangement makes him uncomfortable."
+   "tag": "Changing jobs",
+   "text": "Your boyfriend of one year wants to quit his job and asks whether it's worth it. You'd first ask him, \"If you really left, what would you miss most?\""
   },
   "eq064": {
    "tag": "Choosing a job",
-   "text": "A guy you've known for two years has two job offers with comparable terms and asks your opinion. You first ask where he feels more valued."
+   "text": "A good friend has two jobs to choose from. One pays a bit more, and at the other he'd feel more at ease with his colleagues. You'd more likely advise him to choose the latter."
   },
   "eq065": {
-   "tag": "A teammate loses",
-   "text": "A friend you've practiced ball with for a year lost a match and wants both to talk about how he feels and to review what happened. You first ask which moment was hardest for him."
+   "tag": "Plans fall through",
+   "text": "A ball game an old friend had been looking forward to for ages has been canceled. He comes to you to vent and to talk over where to go this weekend. You'd rather first hear him talk about the disappointment, then think of other plans together."
   },
   "eq066": {
-   "tag": "Moving a date",
-   "text": "Two familiar neighbors want to move a get-together to another day. Both dates work, and you care more about whom that day holds special meaning for."
+   "tag": "Moving a birthday",
+   "text": "It's your boyfriend's birthday. On the day itself you can only meet for an hour, while the weekend offers a whole day. You feel celebrating together on the actual day means more."
   },
   "eq067": {
-   "tag": "Talking through an argument",
-   "text": "Your boyfriend of a year got into a spat with someone and asks you to help judge who's right. You first think about what each side was feeling at the time."
+   "tag": "An old shop moves",
+   "text": "The little shop next to your old school is moving, and both the old name and the new name are easy to remember. You hope they keep the old name, because the neighbors are used to calling it that."
   },
   "eq068": {
-   "tag": "Shared expenses",
-   "text": "Discussing how to split expenses with an old friend you've traveled with many times, you first hear which approach each person finds easiest to accept."
+   "tag": "Dividing up rooms",
+   "text": "Splitting rooms in a shared flat, one room has a balcony and everyone pays the same rent. You'd rather first hear why each person likes that room, then decide who gets it."
   },
   "eq069": {
-   "tag": "A farewell",
-   "text": "A neighbor you've known for years is moving to another city. When discussing how to see him off, you first consider how to express everyone's affection."
+   "tag": "A farewell gift",
+   "text": "A colleague you've worked with for three years is leaving. You'd rather give a group photo signed by everyone, even if a gift card would be more practical."
   },
   "eq070": {
-   "tag": "Recommending a course",
-   "text": "Your boyfriend of six months is torn between two courses. When you give advice, you first ask which course is closer to who he wants to become."
+   "tag": "Choosing a class",
+   "text": "A good friend has wanted to learn guitar for years, while another course would help more with finding a job. You'd encourage him to first learn the one he's always loved."
   },
   "eq071": {
-   "tag": "Discussing a story",
-   "text": "Discussing a choice in a story with a friend you've known for a year, you first think about how the decision affects the feelings between the characters."
+   "tag": "Old photos",
+   "text": "Old classmates are picking a group photo from a get-together, and both shots are clear. You'd choose the one that feels most like those days, even if they're not standing as neatly."
   },
   "eq072": {
    "tag": "He wants you to stay over",
@@ -2688,8 +2700,8 @@ window.MBTI_I18N['en'] = {
    "text": "With tomorrow evening completely free, you like to decide today which book you'll read then."
   },
   "eq082": {
-   "tag": "A fixed habit",
-   "text": "Planning to start practicing calligraphy, you like to practice at a few preset times each week."
+   "tag": "Making an album",
+   "text": "You plan to finish a graduation album by the end of the month. You like to decide in advance which day to pick photos and which day to lay them out."
   },
   "eq083": {
    "tag": "A longer plan",
@@ -2752,44 +2764,44 @@ window.MBTI_I18N['en'] = {
    "text": "You've already agreed on a meeting time with a friend you travel with often and it works for both of you, so you feel you can put the matter aside for now."
   },
   "eq098": {
-   "tag": "Placing an order",
-   "text": "After choosing a backpack and confirming it meets your needs, you're happy to stop comparing."
+   "tag": "Making a suggestion",
+   "text": "A casual colleague asks where to go for lunch. After hearing your recommendation, he chooses a different place. You still think the suggestion you just made was a good one."
   },
   "eq099": {
-   "tag": "A conversation just finished",
-   "text": "After explaining your idea to a ball-game friend you just met, you feel confident about how you put it."
+   "tag": "Showing the way",
+   "text": "Out with two old friends, you're in charge of directions. Someone says another road would also get you there, and you still feel confident about the route you chose."
   },
   "eq100": {
-   "tag": "Giving advice",
-   "text": "A guy you've known for a year asks which of two weekend plans is better. After giving your advice, you still feel good about your judgment."
+   "tag": "A new hairstyle",
+   "text": "You've just had a haircut and you're quite happy with it. A colleague you know well says he's more used to how you looked before, and you still think this cut looks good."
   },
   "eq101": {
-   "tag": "Arranging small things",
-   "text": "Both small bookshelves would fit. After measuring and choosing one, you feel you can just use it."
+   "tag": "Birthday party",
+   "text": "Someone thinks the birthday cake you ordered for yourself has too much cream. You still think you chose well."
   },
   "eq102": {
    "tag": "Settling on a theme",
    "text": "After choosing a theme for a weekend outing, you'd rather keep preparing around that idea."
   },
   "eq103": {
-   "tag": "After making a choice",
-   "text": "After picking your dessert, even if the friend at your table ordered something else, you're still happy with your choice."
+   "tag": "Inviting a roommate",
+   "text": "You message the roommate you've lived with for six months inviting him to a movie; he's seen it but hasn't replied yet. You still feel the way you asked just now was natural."
   },
   "eq104": {
-   "tag": "Sending a message",
-   "text": "After sending an everyday invitation to a friend you've exercised with for six months, you can move on to other things."
+   "tag": "Learning to swim",
+   "text": "You've signed up for weekend swimming lessons, and a good friend says weekday evenings are less crowded. You still feel confident about the time you chose."
   },
   "eq105": {
    "tag": "A new attempt",
    "text": "Two dance classes have similar conditions; after choosing based on what matters to you, you can sign up with peace of mind."
   },
   "eq106": {
-   "tag": "Looking back",
-   "text": "Thinking back on the birthday gift you chose for your boyfriend yesterday, you still trust your judgment at the time."
+   "tag": "Buying a desk lamp",
+   "text": "You've got your eye on a desk lamp, and the shop assistant recommends another one at the same price. You still think the original one suits you better."
   },
   "eq107": {
-   "tag": "Seeing his real body",
-   "text": "The first time you sleep with a guy you've chatted with on Blued for half a month, he says you're more built in person than in your photos. You still feel the photos you chose look like you."
+   "tag": "What he said after you met",
+   "text": "The first time you sleep with a guy you've been chatting with on Blued for two weeks, he says, \"You don't look as good in person as in your photos.\" Hearing that, your view of your own looks stays the same as before."
   },
   "eq108": {
    "tag": "Once is enough",
@@ -2800,20 +2812,20 @@ window.MBTI_I18N['en'] = {
    "text": "Planning a trip to the zoo, after choosing a suitable route you still want to look over the other routes again."
   },
   "eq110": {
-   "tag": "Wrapping up",
-   "text": "You've chosen a desktop photo and used it for half a day. You want to switch back to the other one and compare once more."
+   "tag": "Buying shoes",
+   "text": "You're quite happy wearing the shoes you just bought. An old friend says another pair looks better, and you start reconsidering whether to swap them for a different pair."
   },
   "eq111": {
    "tag": "Hearing an opinion",
    "text": "An old friend you see often mentions in passing that another model is good too. You'll reweigh the choice you just made."
   },
   "eq112": {
-   "tag": "After making an appointment",
-   "text": "You've booked a trial class and have nothing else on that day. You still want to see whether a different time slot would be better."
+   "tag": "After the dinner",
+   "text": "The dinner you organized is over, and your friends all say they had a great time. You still find yourself wondering whether someone didn't have as much fun as they could have."
   },
   "eq113": {
-   "tag": "After an event",
-   "text": "A get-together with friends went smoothly, and afterwards you'll think again about whether a few of the decisions could have gone another way."
+   "tag": "Serving tea",
+   "text": "An old friend takes just one sip of the tea you brewed and puts it down. You wonder whether the tea you picked doesn't suit his taste."
   },
   "eq114": {
    "tag": "A small decision",
@@ -2824,12 +2836,12 @@ window.MBTI_I18N['en'] = {
    "text": "You've already chosen your suitcase and confirmed the size. You still want to look over each model's strengths once more."
   },
   "eq116": {
-   "tag": "Expressing a view",
-   "text": "You shared your view in a hobby class and everyone understood. Back home, you'll think over how you expressed it again."
+   "tag": "Chatting in the group",
+   "text": "You post a sticker in the old classmates' group chat and nobody picks it up. You go back over whether what you sent just now was appropriate."
   },
   "eq117": {
-   "tag": "Name chosen",
-   "text": "After naming your handmade piece, you'll say the backup names out loud once more."
+   "tag": "Time to head out",
+   "text": "You and a good friend have agreed to head out at nine tomorrow morning, and there's plenty of time. Before going to sleep, you still wonder whether leaving earlier would be better."
   },
   "eq118": {
    "tag": "After arranging things",
@@ -2840,16 +2852,16 @@ window.MBTI_I18N['en'] = {
    "text": "Your regular fuck buddy suddenly goes quiet after sex and says he's just tired. In your head, you'll still wonder whether something just now didn't quite do it for him."
   },
   "eq120": {
-   "tag": "Just an emoji",
-   "text": "After your first hookup, you say “See you next time” and he replies with just a smiley face. You'll scroll back and forth through the chat trying to figure out whether he still wants to meet again."
+   "tag": "Meeting again",
+   "text": "After your first hookup, you ask the guy whether he'll see you again, and he says he'd like to. Back home, you still find yourself wondering whether you asked too soon."
   },
   "eq121": {
    "tag": "Receiving a gift",
    "text": "A friend you've known for a year gave you a gift that's exactly to your taste. When you thank him, you enthusiastically tell him how much you like it."
   },
   "eq122": {
-   "tag": "Expressing that you miss someone",
-   "text": "Your boyfriend of three years has gone out of town for a week. When you chat, you'll say outright that you kind of miss him."
+   "tag": "A neighbor treats you",
+   "text": "A neighbor you know well specially made snacks you like. When you thank them, you say directly how touched you are."
   },
   "eq123": {
    "tag": "A meal together",
@@ -2864,8 +2876,8 @@ window.MBTI_I18N['en'] = {
    "text": "A classmate of six months thanks you for your help, and you like to tell him you're glad you could help too."
   },
   "eq126": {
-   "tag": "Expressing appreciation",
-   "text": "Seeing a great photo taken by a friend you exercise with often, you'll voice your appreciation in an excited tone."
+   "tag": "Reuniting with a friend",
+   "text": "A good friend you've known for five years has come back from out of town, and you've missed him a lot. When you meet, you like to say openly how much you've missed him."
   },
   "eq127": {
    "tag": "How you comfort",
@@ -2892,40 +2904,40 @@ window.MBTI_I18N['en'] = {
    "text": "Waking up at your regular fuck buddy's place and remembering a thoughtful detail in how he took care of you last night, you're willing to tell him face to face how much that moment touched you."
   },
   "eq133": {
-   "tag": "How to celebrate",
-   "text": "Your boyfriend of two years has reached a small goal. You want to leave him a short congratulatory note."
+   "tag": "A friend leaves",
+   "text": "Seeing a good friend you've known for five years off at the airport, you're reluctant to part inside, but your goodbye comes out rather flat."
   },
   "eq134": {
-   "tag": "Seeing someone off",
-   "text": "Seeing an old classmate you haven't seen in ages onto his train, you like to express your reluctance to part with a soft-spoken “Safe travels.”"
+   "tag": "Receiving a compliment",
+   "text": "A casual colleague compliments your new glasses. You're happy to hear it, but your tone stays fairly calm when you respond."
   },
   "eq135": {
    "tag": "Accepting a compliment",
    "text": "A ball-game friend you've known for six months compliments your new hairstyle. You usually smile and reply, “Thank you.”"
   },
   "eq136": {
-   "tag": "Expressing your feelings",
-   "text": "Giving your boyfriend of a year an anniversary gift, you prefer a short signature and let the gift convey your feelings."
+   "tag": "Cheering before a match",
+   "text": "A teammate you know well is about to play his first match. When you cheer him on, you prefer to use your everyday conversational tone."
   },
   "eq137": {
-   "tag": "Cheering someone on",
-   "text": "A classmate of six months is about to compete, and you prefer to encourage him with an affirming gesture."
+   "tag": "Welcoming a newcomer",
+   "text": "A new member has joined the badminton team. You warmly welcome him, but you tend to keep your greeting brief."
   },
   "eq138": {
-   "tag": "Welcoming someone new",
-   "text": "A new member has joined the running group you frequent. You're in the habit of smiling and saying, “Welcome.”"
+   "tag": "A dinner invitation",
+   "text": "A colleague you know well invites you for coffee after work, and you're really looking forward to it. When you reply, you tend to express that anticipation rather reservedly."
   },
   "eq139": {
-   "tag": "Meeting as arranged",
-   "text": "A friend you've just gotten to know invites you to dinner and you're happy to go. When you reply, you like to simply say, “Sure, see you then.”"
+   "tag": "Smooth teamwork",
+   "text": "Receiving guests with a colleague you're paired with for the first time, you work together very smoothly. You're happy inside, but your goodbye is rather flat."
   },
   "eq140": {
    "tag": "End of a collaboration",
    "text": "You've worked smoothly with a classmate you've known for six months. When you part, you'll calmly say, “It's been a pleasure working with you.”"
   },
   "eq141": {
-   "tag": "An everyday greeting",
-   "text": "A friend you exercise with is back after a few days of rest and recovery. You're in the habit of expressing care with a short greeting."
+   "tag": "A friend cooks",
+   "text": "The noodles an old friend made suit your taste perfectly. Even though you especially love them, you tend to just offer a couple of simple compliments."
   },
   "eq142": {
    "tag": "After a meal",
@@ -3084,196 +3096,196 @@ window.MBTI_I18N['en'] = {
    "text": "Your boyfriend takes you to meet his familiar circle of friends from the scene for the first time. You're more in the habit of squeezing his hand under the table to let him know you're happy."
   },
   "occ-tech-ei-p1": {
-   "tag": "End of an event",
-   "text": "After wrapping up a new-feature demo with two familiar coworkers, you want to recharge by chatting together for a while."
+   "tag": "Before the end of the workday",
+   "text": "After searching for ages with two colleagues you know well, you finally figure out why the web page won't open. You want to chat together for a while and unwind."
   },
   "occ-tech-ei-p2": {
-   "tag": "Finding inspiration",
-   "text": "When you're in charge of recording a demo video, ideas come to you more easily in back-and-forth conversation with two coworkers on your team."
+   "tag": "Thinking of a name",
+   "text": "You need to name a newly released bookkeeping app. Bouncing ideas back and forth with colleagues, you find it easier to come up with a good name."
   },
   "occ-tech-ei-p3": {
-   "tag": "Break time",
-   "text": "During a ten-minute break in new-hire training, you feel chatting for a bit with the person next to you whom you just met relaxes you more."
+   "tag": "A short break",
+   "text": "After an hour-long video meeting, there's now a ten-minute break. You like chatting with a familiar colleague next to you about things outside work."
   },
   "occ-tech-ei-p4": {
-   "tag": "Exchanging views",
-   "text": "After seeing a feature introduction, you like to sort out your views by talking them through with a few coworkers you work with."
+   "tag": "Discussing how to use it",
+   "text": "A colleague asks you how many buttons would work well on the home page. You like thinking through the answer while chatting with him."
   },
   "occ-tech-ei-m1": {
-   "tag": "Between activities",
-   "text": "After a morning of talking with people at a product experience event, at lunch you’d rather go for a walk on your own."
+   "tag": "Lunch break",
+   "text": "You spent the morning trying out a new phone with colleagues and had a great time chatting. At lunch, you want to go out for a walk on your own."
   },
   "occ-tech-ei-m2": {
-   "tag": "Sharing suggestions",
-   "text": "A coworker on your team wants your suggestions on the user guide, and you prefer to write your thoughts down alone first, then talk."
+   "tag": "Replying to a message",
+   "text": "A teammate asks you whether the new menu is easy to use. You want to try it yourself for a few minutes first, then talk with him about it."
   },
   "occ-tech-ei-m3": {
-   "tag": "Before starting",
-   "text": "You and two coworkers on your team are going to organize user comments together. You want to try it on your own first, then swap notes with them."
+   "tag": "Figuring it out together",
+   "text": "Two colleagues you know well invite you to think together about how to make the text easier to read. You like coming up with a few ideas on your own first."
   },
   "occ-tech-ei-m4": {
-   "tag": "Winding down an event",
-   "text": "A pleasant phone tryout session has ended and there's half an hour before you head home. You’d rather have some quiet time alone to recharge."
+   "tag": "After the event",
+   "text": "You chatted with colleagues all afternoon about new features. After closing the video call, spending a quiet while on your own relaxes you most."
   },
   "occ-tech-sn-p1": {
-   "tag": "Reading material",
-   "text": "Seeing user feedback for the first time, your attention first lands on what patterns lie behind it."
+   "tag": "Reading comments",
+   "text": "Several people have left comments saying they can't find where to exit. It occurs to you that other pages might have similar problems."
   },
   "occ-tech-sn-p2": {
-   "tag": "Listening to a presentation",
-   "text": "Listening to a coworker on your team talk about the last release-notes meeting, you first think about what new ideas you can borrow from it."
+   "tag": "Seeing a new feature",
+   "text": "Discovering that a phone can turn recordings into text, you immediately think of other places it could be used."
   },
   "occ-tech-sn-p3": {
-   "tag": "Sharing what you've seen",
-   "text": "Introducing the issue log to a coworker who just joined the team, you tend to start with what patterns can be seen in it."
+   "tag": "Noticing a change",
+   "text": "Lately everyone has been sending fewer voice messages and typing more. Your first curiosity is what made everyone change their habit."
   },
   "occ-tech-sn-p4": {
-   "tag": "Learning an approach",
-   "text": "Watching a familiar coworker demonstrate how to try out a new device, you first mull over what other problems this approach could solve."
+   "tag": "A new discovery",
+   "text": "Seeing a colleague use his phone as a computer webcam, you wonder how else these two devices could work together."
   },
   "occ-tech-sn-m1": {
-   "tag": "Reading order",
-   "text": "Given a new product manual, what draws you in first is the specific details listed in it."
+   "tag": "A new phone",
+   "text": "Holding a foldable-screen phone for the first time, the first thing you notice is how heavy it feels in your hand."
   },
   "occ-tech-sn-m2": {
-   "tag": "Recalling a meeting",
-   "text": "Thinking back on the last developer exchange session, the first thing you recall is a scene from the room."
+   "tag": "After using it",
+   "text": "Thinking back to the new keyboard you tried yesterday, the first thing you remember is how the keys felt."
   },
   "occ-tech-sn-m3": {
-   "tag": "Learning a new task",
-   "text": "Updating the help page for the first time, you’d rather watch a live demonstration first."
+   "tag": "Learning how it works",
+   "text": "To learn how to put your phone screen on the TV, what you most want first is to watch a colleague do it from start to finish."
   },
   "occ-tech-sn-m4": {
-   "tag": "Reviewing changes",
-   "text": "A coworker on your team revised the redesign sketch. You first look at exactly which parts differ from last time."
+   "tag": "What changed",
+   "text": "A colleague shows you the login page he just revised. The first thing you look for is which buttons have moved."
   },
   "occ-tech-tf-p1": {
-   "tag": "Receiving feedback",
-   "text": "A partner of six months got a bad review after running a customer-service roundtable and wants to vent and hear advice. You first work with him to find which step went wrong."
+   "tag": "Helping a friend",
+   "text": "A good friend you've known for five years accidentally deleted some photos, and wants both to vent and to hear advice. You'd rather first help him figure out how to get them back, then talk about how he feels."
   },
   "occ-tech-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a coworker on your team have to pick one of two trial reports. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Recommending a method",
+   "text": "Teaching an old friend how to find photos, one method has fewer steps and the other is the one he's used to. You lean toward recommending the one with fewer steps."
   },
   "occ-tech-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar coworkers both want to draw the operation diagram and have comparable seniority. You tend to decide by the existing rotation order."
+   "tag": "Shared equipment",
+   "text": "Two colleagues both want to borrow the team's only tablet, and neither is in a rush. You suggest lending it in the order people signed up."
   },
   "occ-tech-tf-p4": {
-   "tag": "Changing the date",
-   "text": "An internal sharing session has two possible dates and everyone can make both. You suggest prioritizing whichever involves less preparation cost."
+   "tag": "What to fix first",
+   "text": "Search is slow and images load slowly; both problems need fixing. You lean toward fixing first the one that affects more people."
   },
   "occ-tech-tf-m1": {
-   "tag": "Discussing opinions",
-   "text": "A coworker of a year disagrees with the update announcement you organized together. You want to first hear what he cares about most."
+   "tag": "Which version to choose",
+   "text": "The new version has fewer buttons, and everyone is already used to the old one. You'd put first the habits longtime users are reluctant to give up."
   },
   "occ-tech-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner of a year has two ways to design the welcome page with the same time cost. When you give advice, you first ask which one would give him more sense of accomplishment."
+   "tag": "Choosing a phone",
+   "text": "An old friend has his eye on two phones at the same price. One has a longer-lasting battery, and the other feels easier for him to use. You lean toward recommending the one that feels comfortable in his hands."
   },
   "occ-tech-tf-m3": {
-   "tag": "Dividing event work",
-   "text": "A new-feature demo needs its work redistributed and several plans can meet the deadline. You first consider how everyone on the team feels about the new division."
+   "tag": "How to split it up",
+   "text": "The team needs to split two tasks: testing a new device and writing the instructions. Everyone can do both, and you suggest letting each person first pick the one they like."
   },
   "occ-tech-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A coworker of six months says he was in charge of naming a feature but didn't get recognized, and wants to vent and hear advice. You first respond to his disappointment."
+   "tag": "A friend comes to you",
+   "text": "An old friend's internet cut out during a video interview, and he wants both to vent and to hear ideas. You'd rather first hear him talk about how anxious he felt, then discuss together how to make up for it."
   },
   "occ-tech-jp-p1": {
-   "tag": "Scheduling",
-   "text": "You're recording a demo video next week and the timing is up to you. You like to pick the exact day this week."
+   "tag": "Choosing a time",
+   "text": "Any day next week works for helping a colleague switch computers. You like to lock in the time this week."
   },
   "occ-tech-jp-p2": {
-   "tag": "Preparing an event",
-   "text": "New-hire training is still two weeks away, and you like to arrange the order of preparations now."
+   "tag": "Before starting",
+   "text": "You're going to show a new colleague how to use the meeting software. You want to plan in advance what to cover first and what to cover next."
   },
   "occ-tech-jp-p3": {
-   "tag": "Organizing material",
-   "text": "Organizing a feature introduction with a familiar coworker, you tend to divide up who handles what before starting."
+   "tag": "Working as a pair",
+   "text": "You and a colleague are checking a website for typos together. You like to divide up in advance who looks at which pages before you start."
   },
   "occ-tech-jp-p4": {
-   "tag": "After-event plans",
-   "text": "The team wants to get together after the product experience event, and you want to settle on where to go before the event."
+   "tag": "Before heading out",
+   "text": "Next week you're going to a new phone expo. You hope to decide before setting out which booths to visit first."
   },
   "occ-tech-jp-m1": {
-   "tag": "Work rhythm",
-   "text": "Today you only need to finish one thing by evening: organizing user comments. You prefer to decide the next step as you go."
+   "tag": "Deciding as you go",
+   "text": "You have time today to tidy your computer desktop. You like to sort out part of it first, then see what to do next."
   },
   "occ-tech-jp-m2": {
-   "tag": "Order of work",
-   "text": "The user guide needs adjustments in several places with no required order. You’d rather finish one spot, then pick the next."
+   "tag": "Starting with what's at hand",
+   "text": "A new website has a few images to replace, with no required order. You like to change whichever one you happen to come across first."
   },
   "occ-tech-jp-m3": {
-   "tag": "Free time",
-   "text": "There's an hour of free time in the middle of a phone tryout session. You like to wait until the break starts to decide how to spend it."
+   "tag": "Free time that opens up",
+   "text": "A computer update will take another half hour. You like to decide on the spot what to do with that time."
   },
   "occ-tech-jp-m4": {
-   "tag": "Flexible scheduling",
-   "text": "You need to try out a new device this week and any day works. You want to arrange it on the fly based on how each day goes."
+   "tag": "Which day to do it",
+   "text": "This week you need to pick a day to try out a new mouse, and any day works. You're happy to wait until you're in the mood that day to try it."
   },
   "occ-tech-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both pieces of user feedback meet the requirements. After picking one, you'll put the matter aside for now."
+   "tag": "Choosing an avatar",
+   "text": "You've picked an avatar for the work group, and another one is pretty good too. You feel you'll just go with the one you picked; your mind is already made up."
   },
   "occ-tech-ao-p2": {
-   "tag": "After making a choice",
-   "text": "You've chosen a venue for the release-notes meeting. With nothing new coming up, you tend to stick with that choice."
+   "tag": "Meeting place",
+   "text": "Both meeting rooms are big enough, and you've picked the one by the window. Once it's booked, you feel the matter is settled."
   },
   "occ-tech-ao-p3": {
-   "tag": "Trying an approach",
-   "text": "There are two familiar ways to update the help page with comparable results. After choosing one, you want to just get started."
+   "tag": "Renaming something",
+   "text": "You've given a shared folder a new name. Seeing it again a little later, you still think the name you chose fits well."
   },
   "occ-tech-ao-p4": {
-   "tag": "Hearing a different opinion",
-   "text": "The issue log you picked has already been adopted. Hearing a coworker who just joined the team prefers the other version, you still tend to keep your original choice."
+   "tag": "A colleague's opinion",
+   "text": "You chose a light color for the web page background, and a colleague prefers a different one. Both are easy to read, and you still think your choice is the right one."
   },
   "occ-tech-ao-m1": {
-   "tag": "Post-meeting review",
-   "text": "Your suggestion at the developer exchange session has been adopted. Back home, you'll run through the other option in your head again."
+   "tag": "After sending a message",
+   "text": "After sending a meeting notice in the team group chat, the content is correct, yet you still replay whether your tone just now was appropriate."
   },
   "occ-tech-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the product manual and there's plenty of time before the deadline. You want to look at the two versions side by side once more."
+   "tag": "Picking wallpaper",
+   "text": "You've picked a landscape photo as your computer wallpaper. After setting it, you still want to switch back to the other one and compare again."
   },
   "occ-tech-ao-m3": {
-   "tag": "Choosing a method",
-   "text": "After deciding how to draw the operation diagram, even with no new information, you want to hear a different take from a familiar coworker."
+   "tag": "Wanting to ask one more person",
+   "text": "Everyone can understand the name you gave the new button. You still want to ask one more teammate and hear what they would have named it."
   },
   "occ-tech-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the customer-service roundtable. The next day, you'll still want to pull out the other theme and compare."
+   "tag": "Having made a choice",
+   "text": "You've already chosen a keyboard but haven't ordered it yet. You can't resist opening the other model's description to take another look."
   },
   "occ-tech-hc-p1": {
-   "tag": "Showing gratitude",
-   "text": "A coworker who just joined the team helped you find the redesign sketch. When you thank him, you'll say how happy his help made you."
+   "tag": "Recovering a file",
+   "text": "A colleague you know well helped you recover a lost document. You breathe a sigh of relief, and when you thank him, you let him hear how happy you are."
   },
   "occ-tech-hc-p2": {
-   "tag": "Expressing appreciation",
-   "text": "A partner of a year was in charge of designing the welcome page this time, and you admire his thoughtfulness. When you give feedback, you prefer to praise him warmly face to face."
+   "tag": "Praising someone face to face",
+   "text": "Your partner enlarged the small text on the phone. You're very pleased, and when you praise him, you say that happiness out loud directly."
   },
   "occ-tech-hc-p3": {
-   "tag": "Seeing a familiar face",
-   "text": "Running into an old coworker you haven't seen in six months at an internal sharing session, when you greet him you'll say outright how happy you are to see him."
+   "tag": "Meeting again",
+   "text": "You haven't seen an old colleague you used to build websites with for six months. When you run into him, you directly express your joy at the reunion."
   },
   "occ-tech-hc-p4": {
-   "tag": "Hearing good news",
-   "text": "A coworker on your team for six months says the trial report he made was praised. When you congratulate him, you let him hear that you're excited right along with him."
+   "tag": "Good news",
+   "text": "Someone has paid for the little tool your teammate made for the first time. When you congratulate him, you let him hear that you're excited too."
   },
   "occ-tech-hc-m1": {
-   "tag": "Expressing thanks",
-   "text": "A coworker you just met helped you name a feature together. You prefer to express your gratitude with a short “Thanks for the help.”"
+   "tag": "Lending a hand",
+   "text": "A colleague you've just met helped you connect to the projector. You're grateful inside, but you tend to keep your thanks brief."
   },
   "occ-tech-hc-m2": {
-   "tag": "How you compliment",
-   "text": "A coworker of six months did an outstanding job on the update announcement. You're more in the habit of calmly naming the part you admire."
+   "tag": "Praising a partner",
+   "text": "A colleague you've worked with for six months wrote the operating steps very clearly. You admire his work, but your tone stays fairly calm when you praise him."
   },
   "occ-tech-hc-m3": {
-   "tag": "Partner wrapping up",
-   "text": "A teammate of two years spent a busy day helping you organize the FAQ. When you show care, you'll quietly hand him a glass of water."
+   "tag": "Helping all day",
+   "text": "A teammate spent half the day helping you fix your computer. You tend to express your thanks through actions and keep the gratitude in your heart."
   },
   "occ-tech-hc-m4": {
-   "tag": "Finishing a task",
-   "text": "A coworker who just joined the team independently finished a task for the first time: organizing the FAQ. You tend to nod and smile in recognition."
+   "tag": "Agreeing with a suggestion",
+   "text": "A new colleague suggests making the commonly used buttons bigger, and you think it's a great idea. You tend to express your agreement in your everyday speaking tone."
   },
   "occ-design-ei-p1": {
    "tag": "End of an event",
@@ -3308,8 +3320,8 @@ window.MBTI_I18N['en'] = {
    "text": "A pleasant client draft-review meeting has ended and there's half an hour before you head home. You’d rather have some quiet time alone to recharge."
   },
   "occ-design-sn-p1": {
-   "tag": "Reading material",
-   "text": "Seeing a work description for the first time, your attention first lands on what patterns lie behind it."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last photography sharing session, the first thing that comes to mind is what might have happened there."
   },
   "occ-design-sn-p2": {
    "tag": "Listening to a presentation",
@@ -3317,15 +3329,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-design-sn-p3": {
    "tag": "Sharing what you've seen",
-   "text": "Introducing the sample booklet to a coworker who just joined the team, you tend to start with what patterns can be seen in it."
+   "text": "Introducing past years' exhibitions to a colleague who just arrived, you like to first talk about what has changed over these years, then give examples."
   },
   "occ-design-sn-p4": {
    "tag": "Learning an approach",
    "text": "Watching a familiar coworker demonstrate how to design an exhibition label, you first mull over what other problems this approach could solve."
   },
   "occ-design-sn-m1": {
-   "tag": "Reading order",
-   "text": "Given a new hand-drawn sketch, what draws you in first is the specific details listed in it."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last new product launch, the first thing you remember is the scene you saw with your own eyes at the time."
   },
   "occ-design-sn-m2": {
    "tag": "Recalling a meeting",
@@ -3340,36 +3352,36 @@ window.MBTI_I18N['en'] = {
    "text": "A coworker on your team revised the product photos. You first look at exactly which parts differ from last time."
   },
   "occ-design-tf-p1": {
-   "tag": "Receiving feedback",
-   "text": "A partner of six months got a bad review after running a creative lecture and wants to vent and hear advice. You first work with him to find which step went wrong."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a creative talk with has been criticized, and wants both to vent and to hear advice. You'd rather first discuss with him how to improve next time, then talk about feelings."
   },
   "occ-design-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a coworker on your team have to pick one of two art-book covers. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Picking one",
+   "text": "Both album covers could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing by the original requirements."
   },
   "occ-design-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar coworkers both want to make the samples and have comparable seniority. You tend to decide by the existing rotation order."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of making the sample, and they're equally capable. Rather than who wants to try it more, you care more about whose turn it is this time in the rotation."
   },
   "occ-design-tf-p4": {
-   "tag": "Changing the date",
-   "text": "A topic-selection meeting has two possible dates and everyone can make both. You suggest prioritizing whichever involves less preparation cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the topic-selection meeting, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You care more about how much venue cost can be saved."
   },
   "occ-design-tf-m1": {
-   "tag": "Discussing opinions",
-   "text": "A coworker of a year disagrees with the color scheme you organized together. You want to first hear what he cares about most."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing a color palette with suggests a different approach. You'd rather first hear what he personally cares about most, then compare how well the two methods work."
   },
   "occ-design-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner of a year has two ways to organize materials with the same time cost. When you give advice, you first ask which one would give him more sense of accomplishment."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who organizes the materials, rather than who works faster, you care more about who actually wants to do it."
   },
   "occ-design-tf-m3": {
-   "tag": "Dividing event work",
-   "text": "An exhibition needs its work redistributed and several plans can meet the deadline. You first consider how everyone on the team feels about the new division."
+   "tag": "Dividing up the work",
+   "text": "Preparing an exhibition, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You lean toward letting everyone pick the tasks they like doing."
   },
   "occ-design-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A coworker of six months says he was in charge of picking the paper but didn't get recognized, and wants to vent and hear advice. You first respond to his disappointment."
+   "tag": "A friend confides in you",
+   "text": "The paper an old friend chose for an album was rejected by the client. He wants both to vent and to hear advice. You'd rather first hear him talk about the disappointment he feels inside, then think of solutions."
   },
   "occ-design-jp-p1": {
    "tag": "Scheduling",
@@ -3404,8 +3416,8 @@ window.MBTI_I18N['en'] = {
    "text": "You need to design exhibition labels this week and any day works. You want to arrange it on the fly based on how each day goes."
   },
   "occ-design-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both work descriptions meet the requirements. After picking one, you'll put the matter aside for now."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for the client review meeting is already decided, and your partner prefers a different one. You still trust your own judgment."
   },
   "occ-design-ao-p2": {
    "tag": "After making a choice",
@@ -3424,16 +3436,16 @@ window.MBTI_I18N['en'] = {
    "text": "Your suggestion at the sample showcase has been adopted. Back home, you'll run through the other option in your head again."
   },
   "occ-design-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the hand-drawn sketch and there's plenty of time before the deadline. You want to look at the two versions side by side once more."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to choose the background music, and your longtime partner casually mentions a different approach. You start to doubt your own choice."
   },
   "occ-design-ao-m3": {
    "tag": "Choosing a method",
    "text": "After deciding how to make the samples, even with no new information, you want to hear a different take from a familiar coworker."
   },
   "occ-design-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the creative lecture. The next day, you'll still want to pull out the other theme and compare."
+   "tag": "After it ends",
+   "text": "You said a few words at a creative talk, and the response on site was good. Back home, you still wonder whether anything you said was inappropriate."
   },
   "occ-design-hc-p1": {
    "tag": "Showing gratitude",
@@ -3441,7 +3453,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-design-hc-p2": {
    "tag": "Expressing appreciation",
-   "text": "A partner of a year was in charge of organizing materials this time, and you admire his thoughtfulness. When you give feedback, you prefer to praise him warmly face to face."
+   "text": "A partner you've worked with for a year was in charge of organizing the materials this time. You really like how it turned out, and when you praise him, you say that liking out loud directly."
   },
   "occ-design-hc-p3": {
    "tag": "Seeing a familiar face",
@@ -3464,8 +3476,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you design invitations. When you show care, you'll quietly hand him a glass of water."
   },
   "occ-design-hc-m4": {
-   "tag": "Finishing a task",
-   "text": "A coworker who just joined the team independently finished a task for the first time: designing invitations. You tend to nod and smile in recognition."
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of designing the invitations this time and did an excellent job. You admire him inside, but your tone stays as calm as usual when you praise him."
   },
   "occ-finance-ei-p1": {
    "tag": "End of an event",
@@ -3500,8 +3512,8 @@ window.MBTI_I18N['en'] = {
    "text": "A pleasant financial-literacy seminar has ended and there's half an hour before you head home. You’d rather have some quiet time alone to recharge."
   },
   "occ-finance-sn-p1": {
-   "tag": "Reading material",
-   "text": "Seeing a sample contract for the first time, your attention first lands on what patterns lie behind it."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last consultation exchange session, the first thing that comes to mind is what might have happened there."
   },
   "occ-finance-sn-p2": {
    "tag": "Listening to a presentation",
@@ -3509,15 +3521,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-finance-sn-p3": {
    "tag": "Sharing what you've seen",
-   "text": "Introducing the fee list to a coworker who just joined the team, you tend to start with what patterns can be seen in it."
+   "text": "Introducing past years' client lectures to a colleague who just arrived, you like to first talk about what has changed over these years, then give examples."
   },
   "occ-finance-sn-p4": {
    "tag": "Learning an approach",
    "text": "Watching a familiar coworker demonstrate how to write a how-to guide, you first mull over what other problems this approach could solve."
   },
   "occ-finance-sn-m1": {
-   "tag": "Reading order",
-   "text": "Given a new case summary, what draws you in first is the specific details listed in it."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last newcomers' meetup, the first thing you remember is the scene you saw with your own eyes at the time."
   },
   "occ-finance-sn-m2": {
    "tag": "Recalling a meeting",
@@ -3532,36 +3544,36 @@ window.MBTI_I18N['en'] = {
    "text": "A coworker on your team revised the consultation records. You first look at exactly which parts differ from last time."
   },
   "occ-finance-tf-p1": {
-   "tag": "Receiving feedback",
-   "text": "A partner of six months got a bad review after running a business introduction session and wants to vent and hear advice. You first work with him to find which step went wrong."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a business introduction session with has been criticized, and wants both to vent and to hear advice. You'd rather first discuss with him how to improve next time, then talk about feelings."
   },
   "occ-finance-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a coworker on your team have to pick one of two budget sheets. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Picking one",
+   "text": "Both budget sheets could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing by the original requirements."
   },
   "occ-finance-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar coworkers both want to make the introduction page and have comparable seniority. You tend to decide by the existing rotation order."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of making the introduction page, and they're equally capable. Rather than who wants to try it more, you care more about whose turn it is this time in the rotation."
   },
   "occ-finance-tf-p4": {
-   "tag": "Changing the date",
-   "text": "A consultation open day has two possible dates and everyone can make both. You suggest prioritizing whichever involves less preparation cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the consultation open day, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You care more about how much venue cost can be saved."
   },
   "occ-finance-tf-m1": {
-   "tag": "Discussing opinions",
-   "text": "A coworker of a year disagrees with the project brief you organized together. You want to first hear what he cares about most."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing a project brief with suggests a different approach. You'd rather first hear what he personally cares about most, then compare how well the two methods work."
   },
   "occ-finance-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner of a year has two ways to categorize cases with the same time cost. When you give advice, you first ask which one would give him more sense of accomplishment."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of categorizing cases, rather than who works faster, you care more about who actually wants to do it."
   },
   "occ-finance-tf-m3": {
-   "tag": "Dividing event work",
-   "text": "A client seminar needs its work redistributed and several plans can meet the deadline. You first consider how everyone on the team feels about the new division."
+   "tag": "Dividing up the work",
+   "text": "Preparing a client lecture, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You lean toward letting everyone pick the tasks they like doing."
   },
   "occ-finance-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A coworker of six months says he was in charge of organizing training notes but didn't get recognized, and wants to vent and hear advice. You first respond to his disappointment."
+   "tag": "A friend confides in you",
+   "text": "The training notes an old friend put together for newcomers were said to be hard to understand. He wants both to vent and to hear advice. You'd rather first hear him talk about the disappointment he feels inside, then think of solutions."
   },
   "occ-finance-jp-p1": {
    "tag": "Scheduling",
@@ -3596,8 +3608,8 @@ window.MBTI_I18N['en'] = {
    "text": "You need to write a how-to guide this week and any day works. You want to arrange it on the fly based on how each day goes."
   },
   "occ-finance-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both sample contracts meet the requirements. After picking one, you'll put the matter aside for now."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a personal-finance knowledge lecture is already decided, and your partner prefers a different one. You still trust your own judgment."
   },
   "occ-finance-ao-p2": {
    "tag": "After making a choice",
@@ -3616,16 +3628,16 @@ window.MBTI_I18N['en'] = {
    "text": "Your suggestion at the case-sharing session has been adopted. Back home, you'll run through the other option in your head again."
   },
   "occ-finance-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the case summary and there's plenty of time before the deadline. You want to look at the two versions side by side once more."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to prepare the lecture materials, and your longtime partner casually mentions a different approach. You start to doubt your own choice."
   },
   "occ-finance-ao-m3": {
    "tag": "Choosing a method",
    "text": "After deciding how to make the introduction page, even with no new information, you want to hear a different take from a familiar coworker."
   },
   "occ-finance-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the business introduction session. The next day, you'll still want to pull out the other theme and compare."
+   "tag": "After it ends",
+   "text": "You said a few words at a business introduction session, and the response on site was good. Back home, you still wonder whether anything you said was inappropriate."
   },
   "occ-finance-hc-p1": {
    "tag": "Showing gratitude",
@@ -3633,7 +3645,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-finance-hc-p2": {
    "tag": "Expressing appreciation",
-   "text": "A partner of a year was in charge of categorizing cases this time, and you admire his thoughtfulness. When you give feedback, you prefer to praise him warmly face to face."
+   "text": "A partner you've worked with for a year was in charge of categorizing cases this time. You really like how it turned out, and when you praise him, you say that liking out loud directly."
   },
   "occ-finance-hc-p3": {
    "tag": "Seeing a familiar face",
@@ -3656,8 +3668,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you update the appointment instructions. When you show care, you'll quietly hand him a glass of water."
   },
   "occ-finance-hc-m4": {
-   "tag": "Finishing a task",
-   "text": "A coworker who just joined the team independently finished a task for the first time: updating the appointment instructions. You tend to nod and smile in recognition."
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of updating the appointment instructions this time and did an excellent job. You admire him inside, but your tone stays as calm as usual when you praise him."
   },
   "occ-medical-ei-p1": {
    "tag": "End of an event",
@@ -3692,8 +3704,8 @@ window.MBTI_I18N['en'] = {
    "text": "A pleasant health consultation day has ended and there's half an hour before you head home. You’d rather have some quiet time alone to recharge."
   },
   "occ-medical-sn-p1": {
-   "tag": "Reading material",
-   "text": "Seeing the appointment instructions for the first time, your attention first lands on what patterns lie behind it."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last free clinic event, the first thing that comes to mind is what might have happened there."
   },
   "occ-medical-sn-p2": {
    "tag": "Listening to a presentation",
@@ -3701,15 +3713,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-medical-sn-p3": {
    "tag": "Sharing what you've seen",
-   "text": "Introducing the waiting-area poster to a coworker who just joined the team, you tend to start with what patterns can be seen in it."
+   "text": "Introducing past years' health lectures to a colleague who just arrived, you like to first talk about what has changed over these years, then give examples."
   },
   "occ-medical-sn-p4": {
    "tag": "Learning an approach",
    "text": "Watching a familiar coworker demonstrate how to organize reader letters, you first mull over what other problems this approach could solve."
   },
   "occ-medical-sn-m1": {
-   "tag": "Reading order",
-   "text": "Given a new consultation record, what draws you in first is the specific details listed in it."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last department exchange session, the first thing you remember is the scene you saw with your own eyes at the time."
   },
   "occ-medical-sn-m2": {
    "tag": "Recalling a meeting",
@@ -3724,36 +3736,36 @@ window.MBTI_I18N['en'] = {
    "text": "A coworker on your team revised the event briefing. You first look at exactly which parts differ from last time."
   },
   "occ-medical-tf-p1": {
-   "tag": "Receiving feedback",
-   "text": "A partner of six months got a bad review after running a book club and wants to vent and hear advice. You first work with him to find which step went wrong."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a reading group with has been criticized, and wants both to vent and to hear advice. You'd rather first discuss with him how to improve next time, then talk about feelings."
   },
   "occ-medical-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a coworker on your team have to pick one of two service introductions. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Picking one",
+   "text": "Both service introductions could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing by the original requirements."
   },
   "occ-medical-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar coworkers both want to design the flyer and have comparable seniority. You tend to decide by the existing rotation order."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of designing the publicity page, and they're equally capable. Rather than who wants to try it more, you care more about whose turn it is this time in the rotation."
   },
   "occ-medical-tf-p4": {
-   "tag": "Changing the date",
-   "text": "A health expo has two possible dates and everyone can make both. You suggest prioritizing whichever involves less preparation cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the health expo, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You care more about how much venue cost can be saved."
   },
   "occ-medical-tf-m1": {
-   "tag": "Discussing opinions",
-   "text": "A coworker of a year disagrees with the popular-science infographic you organized together. You want to first hear what he cares about most."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing a popular-science infographic with suggests a different approach. You'd rather first hear what he personally cares about most, then compare how well the two methods work."
   },
   "occ-medical-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner of a year has two ways to write the visit tips with the same time cost. When you give advice, you first ask which one would give him more sense of accomplishment."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of writing the visitor tips, rather than who works faster, you care more about who actually wants to do it."
   },
   "occ-medical-tf-m3": {
-   "tag": "Dividing event work",
-   "text": "A health seminar needs its work redistributed and several plans can meet the deadline. You first consider how everyone on the team feels about the new division."
+   "tag": "Dividing up the work",
+   "text": "Preparing a health lecture, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You lean toward letting everyone pick the tasks they like doing."
   },
   "occ-medical-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A coworker of six months says he was in charge of preparing the seminar illustrations but didn't get recognized, and wants to vent and hear advice. You first respond to his disappointment."
+   "tag": "A friend confides in you",
+   "text": "The illustrations an old friend drew for a lecture weren't used. He wants both to vent and to hear advice. You'd rather first hear him talk about the disappointment he feels inside, then think of solutions."
   },
   "occ-medical-jp-p1": {
    "tag": "Scheduling",
@@ -3788,8 +3800,8 @@ window.MBTI_I18N['en'] = {
    "text": "You need to organize reader letters this week and any day works. You want to arrange it on the fly based on how each day goes."
   },
   "occ-medical-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both sets of appointment instructions meet the requirements. After picking one, you'll put the matter aside for now."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a health consultation day is already decided, and your partner prefers a different one. You still trust your own judgment."
   },
   "occ-medical-ao-p2": {
    "tag": "After making a choice",
@@ -3808,16 +3820,16 @@ window.MBTI_I18N['en'] = {
    "text": "Your suggestion at the community open day has been adopted. Back home, you'll run through the other option in your head again."
   },
   "occ-medical-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the consultation record and there's plenty of time before the deadline. You want to look at the two versions side by side once more."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to set up the consultation desk, and your longtime partner casually mentions a different approach. You start to doubt your own choice."
   },
   "occ-medical-ao-m3": {
    "tag": "Choosing a method",
    "text": "After deciding how to design the flyer, even with no new information, you want to hear a different take from a familiar coworker."
   },
   "occ-medical-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the book club. The next day, you'll still want to pull out the other theme and compare."
+   "tag": "After it ends",
+   "text": "You said a few words at a reading group, and the response on site was good. Back home, you still wonder whether anything you said was inappropriate."
   },
   "occ-medical-hc-p1": {
    "tag": "Showing gratitude",
@@ -3825,7 +3837,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-medical-hc-p2": {
    "tag": "Expressing appreciation",
-   "text": "A partner of a year was in charge of writing the visit tips this time, and you admire his thoughtfulness. When you give feedback, you prefer to praise him warmly face to face."
+   "text": "A partner you've worked with for a year was in charge of writing the visitor tips this time. You really like how it turned out, and when you praise him, you say that liking out loud directly."
   },
   "occ-medical-hc-p3": {
    "tag": "Seeing a familiar face",
@@ -3848,8 +3860,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you organize free-clinic photos. When you show care, you'll quietly hand him a glass of water."
   },
   "occ-medical-hc-m4": {
-   "tag": "Finishing a task",
-   "text": "A coworker who just joined the team independently finished a task for the first time: organizing free-clinic photos. You tend to nod and smile in recognition."
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of organizing the free clinic photos this time and did an excellent job. You admire him inside, but your tone stays as calm as usual when you praise him."
   },
   "occ-edu-ei-p1": {
    "tag": "End of an event",
@@ -3884,8 +3896,8 @@ window.MBTI_I18N['en'] = {
    "text": "A pleasant book club has ended and there's half an hour before you head home. You’d rather have some quiet time alone to recharge."
   },
   "occ-edu-sn-p1": {
-   "tag": "Reading material",
-   "text": "Seeing class notes for the first time, your attention first lands on what patterns lie behind it."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last academic lecture, the first thing that comes to mind is what might have happened there."
   },
   "occ-edu-sn-p2": {
    "tag": "Listening to a presentation",
@@ -3893,15 +3905,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-edu-sn-p3": {
    "tag": "Sharing what you've seen",
-   "text": "Introducing the learning feedback to a coworker who just joined the team, you tend to start with what patterns can be seen in it."
+   "text": "Introducing past years' open classes to a colleague who just arrived, you like to first talk about what has changed over these years, then give examples."
   },
   "occ-edu-sn-p4": {
    "tag": "Learning an approach",
    "text": "Watching a familiar coworker demonstrate how to organize a bibliography, you first mull over what other problems this approach could solve."
   },
   "occ-edu-sn-m1": {
-   "tag": "Reading order",
-   "text": "Given a new set of courseware, what draws you in first is the specific details listed in it."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last teaching sharing session, the first thing you remember is the scene you saw with your own eyes at the time."
   },
   "occ-edu-sn-m2": {
    "tag": "Recalling a meeting",
@@ -3916,36 +3928,36 @@ window.MBTI_I18N['en'] = {
    "text": "A coworker on your team revised the book report. You first look at exactly which parts differ from last time."
   },
   "occ-edu-tf-p1": {
-   "tag": "Receiving feedback",
-   "text": "A partner of six months got a bad review after running a research-topic exchange session and wants to vent and hear advice. You first work with him to find which step went wrong."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a research-topic exchange session with has been criticized, and wants both to vent and to hear advice. You'd rather first discuss with him how to improve next time, then talk about feelings."
   },
   "occ-edu-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a coworker on your team have to pick one of two class schedules. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Picking one",
+   "text": "Both class schedules could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing by the original requirements."
   },
   "occ-edu-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar coworkers both want to make the review flashcards and have comparable seniority. You tend to decide by the existing rotation order."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of making review cards, and they're equally capable. Rather than who wants to try it more, you care more about whose turn it is this time in the rotation."
   },
   "occ-edu-tf-p4": {
-   "tag": "Changing the date",
-   "text": "A results showcase has two possible dates and everyone can make both. You suggest prioritizing whichever involves less preparation cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the results showcase, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You care more about how much venue cost can be saved."
   },
   "occ-edu-tf-m1": {
-   "tag": "Discussing opinions",
-   "text": "A coworker of a year disagrees with the experiment records you organized together. You want to first hear what he cares about most."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing experiment records with suggests a different approach. You'd rather first hear what he personally cares about most, then compare how well the two methods work."
   },
   "occ-edu-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner of a year has two ways to categorize anonymous questions with the same time cost. When you give advice, you first ask which one would give him more sense of accomplishment."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of categorizing anonymous questions, rather than who works faster, you care more about who actually wants to do it."
   },
   "occ-edu-tf-m3": {
-   "tag": "Dividing event work",
-   "text": "An open class needs its work redistributed and several plans can meet the deadline. You first consider how everyone on the team feels about the new division."
+   "tag": "Dividing up the work",
+   "text": "Preparing an open class, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You lean toward letting everyone pick the tasks they like doing."
   },
   "occ-edu-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A coworker of six months says he was in charge of picking illustrations but didn't get recognized, and wants to vent and hear advice. You first respond to his disappointment."
+   "tag": "A friend confides in you",
+   "text": "The illustrations an old friend chose for a textbook were sent back. He wants both to vent and to hear advice. You'd rather first hear him talk about the disappointment he feels inside, then think of solutions."
   },
   "occ-edu-jp-p1": {
    "tag": "Scheduling",
@@ -3980,8 +3992,8 @@ window.MBTI_I18N['en'] = {
    "text": "You need to organize a bibliography this week and any day works. You want to arrange it on the fly based on how each day goes."
   },
   "occ-edu-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both sets of class notes meet the requirements. After picking one, you'll put the matter aside for now."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a reading group is already decided, and your partner prefers a different one. You still trust your own judgment."
   },
   "occ-edu-ao-p2": {
    "tag": "After making a choice",
@@ -4000,16 +4012,16 @@ window.MBTI_I18N['en'] = {
    "text": "Your suggestion at the new-semester meet-and-greet has been adopted. Back home, you'll run through the other option in your head again."
   },
   "occ-edu-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the courseware and there's plenty of time before the deadline. You want to look at the two versions side by side once more."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to design a classroom game, and your longtime partner casually mentions a different approach. You start to doubt your own choice."
   },
   "occ-edu-ao-m3": {
    "tag": "Choosing a method",
    "text": "After deciding how to make the review flashcards, even with no new information, you want to hear a different take from a familiar coworker."
   },
   "occ-edu-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the research-topic exchange session. The next day, you'll still want to pull out the other theme and compare."
+   "tag": "After it ends",
+   "text": "You said a few words at a research-topic exchange session, and the response on site was good. Back home, you still wonder whether anything you said was inappropriate."
   },
   "occ-edu-hc-p1": {
    "tag": "Showing gratitude",
@@ -4017,7 +4029,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-edu-hc-p2": {
    "tag": "Expressing appreciation",
-   "text": "A partner of a year was in charge of categorizing anonymous questions this time, and you admire his thoughtfulness. When you give feedback, you prefer to praise him warmly face to face."
+   "text": "A partner you've worked with for a year was in charge of categorizing anonymous questions this time. You really like how it turned out, and when you praise him, you say that liking out loud directly."
   },
   "occ-edu-hc-p3": {
    "tag": "Seeing a familiar face",
@@ -4040,8 +4052,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you set up the reading corner. When you show care, you'll quietly hand him a glass of water."
   },
   "occ-edu-hc-m4": {
-   "tag": "Finishing a task",
-   "text": "A coworker who just joined the team independently finished a task for the first time: setting up the reading corner. You tend to nod and smile in recognition."
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of setting up the reading corner this time and did an excellent job. You admire him inside, but your tone stays as calm as usual when you praise him."
   },
   "occ-public-ei-p1": {
    "tag": "End of an event",
@@ -4076,8 +4088,8 @@ window.MBTI_I18N['en'] = {
    "text": "A pleasant service consultation day has ended and there's half an hour before you head home. You’d rather have some quiet time alone to recharge."
   },
   "occ-public-sn-p1": {
-   "tag": "Reading material",
-   "text": "Seeing meeting minutes for the first time, your attention first lands on what patterns lie behind it."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last volunteers' meetup, the first thing that comes to mind is what might have happened there."
   },
   "occ-public-sn-p2": {
    "tag": "Listening to a presentation",
@@ -4085,15 +4097,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-public-sn-p3": {
    "tag": "Sharing what you've seen",
-   "text": "Introducing the public feedback form to a coworker who just joined the team, you tend to start with what patterns can be seen in it."
+   "text": "Introducing past years' community forums to a colleague who just arrived, you like to first talk about what has changed over these years, then give examples."
   },
   "occ-public-sn-p4": {
    "tag": "Learning an approach",
    "text": "Watching a familiar coworker demonstrate how to make directional signs, you first mull over what other problems this approach could solve."
   },
   "occ-public-sn-m1": {
-   "tag": "Reading order",
-   "text": "Given a new service notice, what draws you in first is the specific details listed in it."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last work training session, the first thing you remember is the scene you saw with your own eyes at the time."
   },
   "occ-public-sn-m2": {
    "tag": "Recalling a meeting",
@@ -4108,36 +4120,36 @@ window.MBTI_I18N['en'] = {
    "text": "A coworker on your team revised the sample application form. You first look at exactly which parts differ from last time."
   },
   "occ-public-tf-p1": {
-   "tag": "Receiving feedback",
-   "text": "A partner of six months got a bad review after running a department exchange session and wants to vent and hear advice. You first work with him to find which step went wrong."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a department exchange session with has been criticized, and wants both to vent and to hear advice. You'd rather first discuss with him how to improve next time, then talk about feelings."
   },
   "occ-public-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a coworker on your team have to pick one of two work briefings. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Picking one",
+   "text": "Both work briefs could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing by the original requirements."
   },
   "occ-public-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar coworkers both want to pick the publicity images and have comparable seniority. You tend to decide by the existing rotation order."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of choosing publicity images, and they're equally capable. Rather than who wants to try it more, you care more about whose turn it is this time in the rotation."
   },
   "occ-public-tf-p4": {
-   "tag": "Changing the date",
-   "text": "A culture exhibition has two possible dates and everyone can make both. You suggest prioritizing whichever involves less preparation cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the culture expo, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You care more about how much venue cost can be saved."
   },
   "occ-public-tf-m1": {
-   "tag": "Discussing opinions",
-   "text": "A coworker of a year disagrees with the announcement draft you organized together. You want to first hear what he cares about most."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing a public notice draft with suggests a different approach. You'd rather first hear what he personally cares about most, then compare how well the two methods work."
   },
   "occ-public-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner of a year has two ways to organize public materials with the same time cost. When you give advice, you first ask which one would give him more sense of accomplishment."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of organizing public materials, rather than who works faster, you care more about who actually wants to do it."
   },
   "occ-public-tf-m3": {
-   "tag": "Dividing event work",
-   "text": "A community roundtable needs its work redistributed and several plans can meet the deadline. You first consider how everyone on the team feels about the new division."
+   "tag": "Dividing up the work",
+   "text": "Preparing a community forum, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You lean toward letting everyone pick the tasks they like doing."
   },
   "occ-public-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A coworker of six months says he was in charge of designing the event flyer but didn't get recognized, and wants to vent and hear advice. You first respond to his disappointment."
+   "tag": "A friend confides in you",
+   "text": "The event flyer an old friend designed wasn't used. He wants both to vent and to hear advice. You'd rather first hear him talk about the disappointment he feels inside, then think of solutions."
   },
   "occ-public-jp-p1": {
    "tag": "Scheduling",
@@ -4172,8 +4184,8 @@ window.MBTI_I18N['en'] = {
    "text": "You need to make directional signs this week and any day works. You want to arrange it on the fly based on how each day goes."
   },
   "occ-public-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both sets of meeting minutes meet the requirements. After picking one, you'll put the matter aside for now."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a public-services consultation day is already decided, and your partner prefers a different one. You still trust your own judgment."
   },
   "occ-public-ao-p2": {
    "tag": "After making a choice",
@@ -4192,16 +4204,16 @@ window.MBTI_I18N['en'] = {
    "text": "Your suggestion at the policy briefing has been adopted. Back home, you'll run through the other option in your head again."
   },
   "occ-public-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the service notice and there's plenty of time before the deadline. You want to look at the two versions side by side once more."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to set up the public-services consultation area, and your longtime partner casually mentions a different approach. You start to doubt your own choice."
   },
   "occ-public-ao-m3": {
    "tag": "Choosing a method",
    "text": "After deciding how to pick the publicity images, even with no new information, you want to hear a different take from a familiar coworker."
   },
   "occ-public-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the department exchange session. The next day, you'll still want to pull out the other theme and compare."
+   "tag": "After it ends",
+   "text": "You said a few words at a department exchange session, and the response on site was good. Back home, you still wonder whether anything you said was inappropriate."
   },
   "occ-public-hc-p1": {
    "tag": "Showing gratitude",
@@ -4209,7 +4221,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-public-hc-p2": {
    "tag": "Expressing appreciation",
-   "text": "A partner of a year was in charge of organizing public materials this time, and you admire his thoughtfulness. When you give feedback, you prefer to praise him warmly face to face."
+   "text": "A partner you've worked with for a year was in charge of organizing public materials this time. You really like how it turned out, and when you praise him, you say that liking out loud directly."
   },
   "occ-public-hc-p3": {
    "tag": "Seeing a familiar face",
@@ -4232,8 +4244,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you update the noticeboard. When you show care, you'll quietly hand him a glass of water."
   },
   "occ-public-hc-m4": {
-   "tag": "Finishing a task",
-   "text": "A coworker who just joined the team independently finished a task for the first time: updating the noticeboard. You tend to nod and smile in recognition."
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of updating the notice board this time and did an excellent job. You admire him inside, but your tone stays as calm as usual when you praise him."
   },
   "occ-biz-ei-p1": {
    "tag": "End of an event",
@@ -4268,8 +4280,8 @@ window.MBTI_I18N['en'] = {
    "text": "A pleasant small market has ended and there's half an hour before you head home. You’d rather have some quiet time alone to recharge."
   },
   "occ-biz-sn-p1": {
-   "tag": "Reading material",
-   "text": "Seeing customer comments for the first time, your attention first lands on what patterns lie behind it."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last new product trial session, the first thing that comes to mind is what might have happened there."
   },
   "occ-biz-sn-p2": {
    "tag": "Listening to a presentation",
@@ -4277,15 +4289,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-biz-sn-p3": {
    "tag": "Sharing what you've seen",
-   "text": "Introducing the sales records to a coworker who just joined the team, you tend to start with what patterns can be seen in them."
+   "text": "Introducing past years' store open days to a colleague who just arrived, you like to first talk about what has changed over these years, then give examples."
   },
   "occ-biz-sn-p4": {
    "tag": "Learning an approach",
    "text": "Watching a familiar coworker demonstrate how to organize customer suggestions, you first mull over what other problems this approach could solve."
   },
   "occ-biz-sn-m1": {
-   "tag": "Reading order",
-   "text": "Given a new product introduction, what draws you in first is the specific details listed in it."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last client meetup, the first thing you remember is the scene you saw with your own eyes at the time."
   },
   "occ-biz-sn-m2": {
    "tag": "Recalling a meeting",
@@ -4300,36 +4312,36 @@ window.MBTI_I18N['en'] = {
    "text": "A coworker on your team revised the partnership proposal. You first look at exactly which parts differ from last time."
   },
   "occ-biz-tf-p1": {
-   "tag": "Receiving feedback",
-   "text": "A partner of six months got a bad review after running a startup sharing session and wants to vent and hear advice. You first work with him to find which step went wrong."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a startup sharing session with has been criticized, and wants both to vent and to hear advice. You'd rather first discuss with him how to improve next time, then talk about feelings."
   },
   "occ-biz-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a coworker on your team have to pick one of two flyers. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Picking one",
+   "text": "Both flyers could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing by the original requirements."
   },
   "occ-biz-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar coworkers both want to prepare the trial samples and have comparable seniority. You tend to decide by the existing rotation order."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of preparing trial-size samples, and they're equally capable. Rather than who wants to try it more, you care more about whose turn it is this time in the rotation."
   },
   "occ-biz-tf-p4": {
-   "tag": "Changing the date",
-   "text": "A trade fair has two possible dates and everyone can make both. You suggest prioritizing whichever involves less preparation cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the trade fair, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You care more about how much venue cost can be saved."
   },
   "occ-biz-tf-m1": {
-   "tag": "Discussing opinions",
-   "text": "A coworker of a year disagrees with the fee list you organized together. You want to first hear what he cares about most."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing an expense list with suggests a different approach. You'd rather first hear what he personally cares about most, then compare how well the two methods work."
   },
   "occ-biz-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner of a year has two ways to design packaging with the same time cost. When you give advice, you first ask which one would give him more sense of accomplishment."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of designing the packaging, rather than who works faster, you care more about who actually wants to do it."
   },
   "occ-biz-tf-m3": {
-   "tag": "Dividing event work",
-   "text": "A shop open day needs its work redistributed and several plans can meet the deadline. You first consider how everyone on the team feels about the new division."
+   "tag": "Dividing up the work",
+   "text": "Preparing a store open day, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You lean toward letting everyone pick the tasks they like doing."
   },
   "occ-biz-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A coworker of six months says he was in charge of picking display racks but didn't get recognized, and wants to vent and hear advice. You first respond to his disappointment."
+   "tag": "A friend confides in you",
+   "text": "The display rack an old friend picked turned out not to fit once it was delivered. He wants both to vent and to hear advice. You'd rather first hear him talk about the disappointment he feels inside, then think of solutions."
   },
   "occ-biz-jp-p1": {
    "tag": "Scheduling",
@@ -4364,8 +4376,8 @@ window.MBTI_I18N['en'] = {
    "text": "You need to organize customer suggestions this week and any day works. You want to arrange it on the fly based on how each day goes."
   },
   "occ-biz-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both sets of customer comments meet the requirements. After picking one, you'll put the matter aside for now."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a small market is already decided, and your partner prefers a different one. You still trust your own judgment."
   },
   "occ-biz-ao-p2": {
    "tag": "After making a choice",
@@ -4384,16 +4396,16 @@ window.MBTI_I18N['en'] = {
    "text": "Your suggestion at the longtime-customer roundtable has been adopted. Back home, you'll run through the other option in your head again."
   },
   "occ-biz-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the product introduction and there's plenty of time before the deadline. You want to look at the two versions side by side once more."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to display the samples, and your longtime partner casually mentions a different approach. You start to doubt your own choice."
   },
   "occ-biz-ao-m3": {
    "tag": "Choosing a method",
    "text": "After deciding how to prepare the trial samples, even with no new information, you want to hear a different take from a familiar coworker."
   },
   "occ-biz-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the startup sharing session. The next day, you'll still want to pull out the other theme and compare."
+   "tag": "After it ends",
+   "text": "You said a few words at a startup sharing session, and the response on site was good. Back home, you still wonder whether anything you said was inappropriate."
   },
   "occ-biz-hc-p1": {
    "tag": "Showing gratitude",
@@ -4401,7 +4413,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-biz-hc-p2": {
    "tag": "Expressing appreciation",
-   "text": "A partner of a year was in charge of designing packaging this time, and you admire his thoughtfulness. When you give feedback, you prefer to praise him warmly face to face."
+   "text": "A partner you've worked with for a year was in charge of designing the packaging this time. You really like how it turned out, and when you praise him, you say that liking out loud directly."
   },
   "occ-biz-hc-p3": {
    "tag": "Seeing a familiar face",
@@ -4424,8 +4436,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you set up the shop window. When you show care, you'll quietly hand him a glass of water."
   },
   "occ-biz-hc-m4": {
-   "tag": "Finishing a task",
-   "text": "A coworker who just joined the team independently finished a task for the first time: setting up the shop window. You tend to nod and smile in recognition."
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of setting up the shop window this time and did an excellent job. You admire him inside, but your tone stays as calm as usual when you praise him."
   },
   "occ-media-ei-p1": {
    "tag": "End of an event",
@@ -4460,8 +4472,8 @@ window.MBTI_I18N['en'] = {
    "text": "A pleasant fashion exhibition has ended and there's half an hour before you head home. You’d rather have some quiet time alone to recharge."
   },
   "occ-media-sn-p1": {
-   "tag": "Reading material",
-   "text": "Seeing interview notes for the first time, your attention first lands on what patterns lie behind them."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last readers' meetup, the first thing that comes to mind is what might have happened there."
   },
   "occ-media-sn-p2": {
    "tag": "Listening to a presentation",
@@ -4469,15 +4481,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-media-sn-p3": {
    "tag": "Sharing what you've seen",
-   "text": "Introducing reader letters to a coworker who just joined the team, you tend to start with what patterns can be seen in them."
+   "text": "Introducing past years' photography exhibitions to a colleague who just arrived, you like to first talk about what has changed over these years, then give examples."
   },
   "occ-media-sn-p4": {
    "tag": "Learning an approach",
    "text": "Watching a familiar coworker demonstrate how to design a cover, you first mull over what other problems this approach could solve."
   },
   "occ-media-sn-m1": {
-   "tag": "Reading order",
-   "text": "Given a new program synopsis, what draws you in first is the specific details listed in it."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last work screening, the first thing you remember is the scene you saw with your own eyes at the time."
   },
   "occ-media-sn-m2": {
    "tag": "Recalling a meeting",
@@ -4492,36 +4504,36 @@ window.MBTI_I18N['en'] = {
    "text": "A coworker on your team revised the poster sketch. You first look at exactly which parts differ from last time."
   },
   "occ-media-tf-p1": {
-   "tag": "Receiving feedback",
-   "text": "A partner of six months got a bad review after running a new-book launch and wants to vent and hear advice. You first work with him to find which step went wrong."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a new book launch with has been criticized, and wants both to vent and to hear advice. You'd rather first discuss with him how to improve next time, then talk about feelings."
   },
   "occ-media-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a coworker on your team have to pick one of two column plans. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Picking one",
+   "text": "Both column plans could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing by the original requirements."
   },
   "occ-media-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar coworkers both want to make the trailer and have comparable seniority. You tend to decide by the existing rotation order."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of making the trailer, and they're equally capable. Rather than who wants to try it more, you care more about whose turn it is this time in the rotation."
   },
   "occ-media-tf-p4": {
-   "tag": "Changing the date",
-   "text": "A media exchange session has two possible dates and everyone can make both. You suggest prioritizing whichever involves less preparation cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the media exchange session, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You care more about how much venue cost can be saved."
   },
   "occ-media-tf-m1": {
-   "tag": "Discussing opinions",
-   "text": "A coworker of a year disagrees with the photography samples you organized together. You want to first hear what he cares about most."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing photography proofs with suggests a different approach. You'd rather first hear what he personally cares about most, then compare how well the two methods work."
   },
   "occ-media-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner of a year has two ways to shoot behind-the-scenes footage with the same time cost. When you give advice, you first ask which one would give him more sense of accomplishment."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of filming behind-the-scenes footage, rather than who works faster, you care more about who actually wants to do it."
   },
   "occ-media-tf-m3": {
-   "tag": "Dividing event work",
-   "text": "A photography exhibition needs its work redistributed and several plans can meet the deadline. You first consider how everyone on the team feels about the new division."
+   "tag": "Dividing up the work",
+   "text": "Preparing a photography exhibition, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You lean toward letting everyone pick the tasks they like doing."
   },
   "occ-media-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A coworker of six months says he was in charge of picking the closing visuals but didn't get recognized, and wants to vent and hear advice. You first respond to his disappointment."
+   "tag": "A friend confides in you",
+   "text": "The end credits an old friend carefully edited were cut. He wants both to vent and to hear advice. You'd rather first hear him talk about the disappointment he feels inside, then think of solutions."
   },
   "occ-media-jp-p1": {
    "tag": "Scheduling",
@@ -4556,8 +4568,8 @@ window.MBTI_I18N['en'] = {
    "text": "You need to design a cover this week and any day works. You want to arrange it on the fly based on how each day goes."
   },
   "occ-media-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both sets of interview notes meet the requirements. After picking one, you'll put the matter aside for now."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a fashion exhibition is already decided, and your partner prefers a different one. You still trust your own judgment."
   },
   "occ-media-ao-p2": {
    "tag": "After making a choice",
@@ -4576,16 +4588,16 @@ window.MBTI_I18N['en'] = {
    "text": "Your suggestion at the program screening session has been adopted. Back home, you'll run through the other option in your head again."
   },
   "occ-media-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the program synopsis and there's plenty of time before the deadline. You want to look at the two versions side by side once more."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to choose the opening music, and your longtime partner casually mentions a different approach. You start to doubt your own choice."
   },
   "occ-media-ao-m3": {
    "tag": "Choosing a method",
    "text": "After deciding how to make the trailer, even with no new information, you want to hear a different take from a familiar coworker."
   },
   "occ-media-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the new-book launch. The next day, you'll still want to pull out the other theme and compare."
+   "tag": "After it ends",
+   "text": "You said a few words at a new book launch, and the response on site was good. Back home, you still wonder whether anything you said was inappropriate."
   },
   "occ-media-hc-p1": {
    "tag": "Showing gratitude",
@@ -4593,7 +4605,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-media-hc-p2": {
    "tag": "Expressing appreciation",
-   "text": "A partner of a year was in charge of shooting behind-the-scenes footage this time, and you admire his thoughtfulness. When you give feedback, you prefer to praise him warmly face to face."
+   "text": "A partner you've worked with for a year was in charge of filming behind-the-scenes footage this time. You really like how it turned out, and when you praise him, you say that liking out loud directly."
   },
   "occ-media-hc-p3": {
    "tag": "Seeing a familiar face",
@@ -4616,8 +4628,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you write the program introduction. When you show care, you'll quietly hand him a glass of water."
   },
   "occ-media-hc-m4": {
-   "tag": "Finishing a task",
-   "text": "A coworker who just joined the team independently finished a task for the first time: writing the program introduction. You tend to nod and smile in recognition."
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of writing the program introduction this time and did an excellent job. You admire him inside, but your tone stays as calm as usual when you praise him."
   },
   "occ-ops-ei-p1": {
    "tag": "End of an event",
@@ -4652,8 +4664,8 @@ window.MBTI_I18N['en'] = {
    "text": "A pleasant member exchange session has ended and there's half an hour before you head home. You’d rather have some quiet time alone to recharge."
   },
   "occ-ops-sn-p1": {
-   "tag": "Reading material",
-   "text": "Seeing customer feedback for the first time, your attention first lands on what patterns lie behind it."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last new product experience session, the first thing that comes to mind is what might have happened there."
   },
   "occ-ops-sn-p2": {
    "tag": "Listening to a presentation",
@@ -4661,15 +4673,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-ops-sn-p3": {
    "tag": "Sharing what you've seen",
-   "text": "Introducing the sign-up form to a coworker who just joined the team, you tend to start with what patterns can be seen in it."
+   "text": "Introducing past years' offline promotional events to a colleague who just arrived, you like to first talk about what has changed over these years, then give examples."
   },
   "occ-ops-sn-p4": {
    "tag": "Learning an approach",
    "text": "Watching a familiar coworker demonstrate how to write an invitation, you first mull over what other problems this approach could solve."
   },
   "occ-ops-sn-m1": {
-   "tag": "Reading order",
-   "text": "Given a new weekly sales report, what draws you in first is the specific details listed in it."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last customer meetup, the first thing you remember is the scene you saw with your own eyes at the time."
   },
   "occ-ops-sn-m2": {
    "tag": "Recalling a meeting",
@@ -4684,36 +4696,36 @@ window.MBTI_I18N['en'] = {
    "text": "A coworker on your team revised the product catalog. You first look at exactly which parts differ from last time."
   },
   "occ-ops-tf-p1": {
-   "tag": "Receiving feedback",
-   "text": "A partner of six months got a bad review after running a customer appreciation event and wants to vent and hear advice. You first work with him to find which step went wrong."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a client appreciation event with has been criticized, and wants both to vent and to hear advice. You'd rather first discuss with him how to improve next time, then talk about feelings."
   },
   "occ-ops-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a coworker on your team have to pick one of two prize lists. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Picking one",
+   "text": "Both prize lists could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing by the original requirements."
   },
   "occ-ops-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar coworkers both want to organize user suggestions and have comparable seniority. You tend to decide by the existing rotation order."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of organizing user suggestions, and they're equally capable. Rather than who wants to try it more, you care more about whose turn it is this time in the rotation."
   },
   "occ-ops-tf-p4": {
-   "tag": "Changing the date",
-   "text": "A marketing sharing session has two possible dates and everyone can make both. You suggest prioritizing whichever involves less preparation cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the marketing sharing session, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You care more about how much venue cost can be saved."
   },
   "occ-ops-tf-m1": {
-   "tag": "Discussing opinions",
-   "text": "A coworker of a year disagrees with the promotional copy you organized together. You want to first hear what he cares about most."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing promotional copy with suggests a different approach. You'd rather first hear what he personally cares about most, then compare how well the two methods work."
   },
   "occ-ops-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner of a year has two ways to design admission tickets with the same time cost. When you give advice, you first ask which one would give him more sense of accomplishment."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of designing the admission tickets, rather than who works faster, you care more about who actually wants to do it."
   },
   "occ-ops-tf-m3": {
-   "tag": "Dividing event work",
-   "text": "An offline promotion needs its work redistributed and several plans can meet the deadline. You first consider how everyone on the team feels about the new division."
+   "tag": "Dividing up the work",
+   "text": "Preparing an offline promotional event, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You lean toward letting everyone pick the tasks they like doing."
   },
   "occ-ops-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A coworker of six months says he was in charge of setting up the check-in desk but didn't get recognized, and wants to vent and hear advice. You first respond to his disappointment."
+   "tag": "A friend confides in you",
+   "text": "An old friend had set up the check-in desk as originally planned, then was suddenly asked to move it elsewhere. He wants both to vent and to hear advice. You'd rather first hear him talk about the disappointment he feels inside, then think of solutions."
   },
   "occ-ops-jp-p1": {
    "tag": "Scheduling",
@@ -4748,8 +4760,8 @@ window.MBTI_I18N['en'] = {
    "text": "You need to write invitations this week and any day works. You want to arrange it on the fly based on how each day goes."
   },
   "occ-ops-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both sets of customer feedback meet the requirements. After picking one, you'll put the matter aside for now."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a members' exchange session is already decided, and your partner prefers a different one. You still trust your own judgment."
   },
   "occ-ops-ao-p2": {
    "tag": "After making a choice",
@@ -4768,16 +4780,16 @@ window.MBTI_I18N['en'] = {
    "text": "Your suggestion at the shop open day has been adopted. Back home, you'll run through the other option in your head again."
   },
   "occ-ops-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the weekly sales report and there's plenty of time before the deadline. You want to look at the two versions side by side once more."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to shoot the promotional photos, and your longtime partner casually mentions a different approach. You start to doubt your own choice."
   },
   "occ-ops-ao-m3": {
    "tag": "Choosing a method",
    "text": "After deciding how to organize user suggestions, even with no new information, you want to hear a different take from a familiar coworker."
   },
   "occ-ops-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the customer appreciation event. The next day, you'll still want to pull out the other theme and compare."
+   "tag": "After it ends",
+   "text": "You said a few words at a client appreciation event, and the response on site was good. Back home, you still wonder whether anything you said was inappropriate."
   },
   "occ-ops-hc-p1": {
    "tag": "Showing gratitude",
@@ -4785,7 +4797,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-ops-hc-p2": {
    "tag": "Expressing appreciation",
-   "text": "A partner of a year was in charge of designing admission tickets this time, and you admire his thoughtfulness. When you give feedback, you prefer to praise him warmly face to face."
+   "text": "A partner you've worked with for a year was in charge of designing the admission tickets this time. You really like how it turned out, and when you praise him, you say that liking out loud directly."
   },
   "occ-ops-hc-p3": {
    "tag": "Seeing a familiar face",
@@ -4808,8 +4820,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you design souvenirs. When you show care, you'll quietly hand him a glass of water."
   },
   "occ-ops-hc-m4": {
-   "tag": "Finishing a task",
-   "text": "A coworker who just joined the team independently finished a task for the first time: designing souvenirs. You tend to nod and smile in recognition."
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of designing the souvenirs this time and did an excellent job. You admire him inside, but your tone stays as calm as usual when you praise him."
   },
   "occ-eng-ei-p1": {
    "tag": "End of an event",
@@ -4844,8 +4856,8 @@ window.MBTI_I18N['en'] = {
    "text": "A pleasant construction experience sharing session has ended and there's half an hour before you head home. You’d rather have some quiet time alone to recharge."
   },
   "occ-eng-sn-p1": {
-   "tag": "Reading material",
-   "text": "Seeing the product manual for the first time, your attention first lands on what patterns lie behind it."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last design exchange session, the first thing that comes to mind is what might have happened there."
   },
   "occ-eng-sn-p2": {
    "tag": "Listening to a presentation",
@@ -4853,15 +4865,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-eng-sn-p3": {
    "tag": "Sharing what you've seen",
-   "text": "Introducing the site plan to a coworker who just joined the team, you tend to start with what patterns can be seen in it."
+   "text": "Introducing past years' sample showcases to a colleague who just arrived, you like to first talk about what has changed over these years, then give examples."
   },
   "occ-eng-sn-p4": {
    "tag": "Learning an approach",
    "text": "Watching a familiar coworker demonstrate how to organize the tour route, you first mull over what other problems this approach could solve."
   },
   "occ-eng-sn-m1": {
-   "tag": "Reading order",
-   "text": "Given a new materials list, what draws you in first is the specific details listed in it."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last factory open day, the first thing you remember is the scene you saw with your own eyes at the time."
   },
   "occ-eng-sn-m2": {
    "tag": "Recalling a meeting",
@@ -4876,36 +4888,36 @@ window.MBTI_I18N['en'] = {
    "text": "A coworker on your team revised the sample photos. You first look at exactly which parts differ from last time."
   },
   "occ-eng-tf-p1": {
-   "tag": "Receiving feedback",
-   "text": "A partner of six months got a bad review after running a project briefing and wants to vent and hear advice. You first work with him to find which step went wrong."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a project briefing with has been criticized, and wants both to vent and to hear advice. You'd rather first discuss with him how to improve next time, then talk about feelings."
   },
   "occ-eng-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a coworker on your team have to pick one of two project progress sheets. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Picking one",
+   "text": "Both project progress charts could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing by the original requirements."
   },
   "occ-eng-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar coworkers both want to pick the exhibits and have comparable seniority. You tend to decide by the existing rotation order."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of choosing exhibits, and they're equally capable. Rather than who wants to try it more, you care more about whose turn it is this time in the rotation."
   },
   "occ-eng-tf-p4": {
-   "tag": "Changing the date",
-   "text": "An equipment demo has two possible dates and everyone can make both. You suggest prioritizing whichever involves less preparation cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the equipment demonstration, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You care more about how much venue cost can be saved."
   },
   "occ-eng-tf-m1": {
-   "tag": "Discussing opinions",
-   "text": "A coworker of a year disagrees with the equipment introduction you organized together. You want to first hear what he cares about most."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing equipment introductions with suggests a different approach. You'd rather first hear what he personally cares about most, then compare how well the two methods work."
   },
   "occ-eng-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner of a year has two ways to make diagrams with the same time cost. When you give advice, you first ask which one would give him more sense of accomplishment."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of making diagrams, rather than who works faster, you care more about who actually wants to do it."
   },
   "occ-eng-tf-m3": {
-   "tag": "Dividing event work",
-   "text": "A sample showcase needs its work redistributed and several plans can meet the deadline. You first consider how everyone on the team feels about the new division."
+   "tag": "Dividing up the work",
+   "text": "Preparing a sample showcase, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You lean toward letting everyone pick the tasks they like doing."
   },
   "occ-eng-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A coworker of six months says he was in charge of organizing project photos but didn't get recognized, and wants to vent and hear advice. You first respond to his disappointment."
+   "tag": "A friend confides in you",
+   "text": "The project photos an old friend had organized can't be found. He wants both to vent and to hear advice. You'd rather first hear him talk about the disappointment he feels inside, then think of solutions."
   },
   "occ-eng-jp-p1": {
    "tag": "Scheduling",
@@ -4940,8 +4952,8 @@ window.MBTI_I18N['en'] = {
    "text": "You need to organize the tour route this week and any day works. You want to arrange it on the fly based on how each day goes."
   },
   "occ-eng-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both product manuals meet the requirements. After picking one, you'll put the matter aside for now."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a construction experience sharing session is already decided, and your partner prefers a different one. You still trust your own judgment."
   },
   "occ-eng-ao-p2": {
    "tag": "After making a choice",
@@ -4960,16 +4972,16 @@ window.MBTI_I18N['en'] = {
    "text": "Your suggestion at the new-hire training has been adopted. Back home, you'll run through the other option in your head again."
   },
   "occ-eng-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the materials list and there's plenty of time before the deadline. You want to look at the two versions side by side once more."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to lay out the sample area, and your longtime partner casually mentions a different approach. You start to doubt your own choice."
   },
   "occ-eng-ao-m3": {
    "tag": "Choosing a method",
    "text": "After deciding how to pick the exhibits, even with no new information, you want to hear a different take from a familiar coworker."
   },
   "occ-eng-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the project briefing. The next day, you'll still want to pull out the other theme and compare."
+   "tag": "After it ends",
+   "text": "You said a few words at a project briefing, and the response on site was good. Back home, you still wonder whether anything you said was inappropriate."
   },
   "occ-eng-hc-p1": {
    "tag": "Showing gratitude",
@@ -4977,7 +4989,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-eng-hc-p2": {
    "tag": "Expressing appreciation",
-   "text": "A partner of a year was in charge of making diagrams this time, and you admire his thoughtfulness. When you give feedback, you prefer to praise him warmly face to face."
+   "text": "A partner you've worked with for a year was in charge of making diagrams this time. You really like how it turned out, and when you praise him, you say that liking out loud directly."
   },
   "occ-eng-hc-p3": {
    "tag": "Seeing a familiar face",
@@ -5000,8 +5012,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you design the exhibition booth. When you show care, you'll quietly hand him a glass of water."
   },
   "occ-eng-hc-m4": {
-   "tag": "Finishing a task",
-   "text": "A coworker who just joined the team independently finished a task for the first time: designing the exhibition booth. You tend to nod and smile in recognition."
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of designing the exhibition booth this time and did an excellent job. You admire him inside, but your tone stays as calm as usual when you praise him."
   },
   "occ-service-ei-p1": {
    "tag": "End of an event",
@@ -5036,8 +5048,8 @@ window.MBTI_I18N['en'] = {
    "text": "A pleasant hotel open day has ended and there's half an hour before you head home. You’d rather have some quiet time alone to recharge."
   },
   "occ-service-sn-p1": {
-   "tag": "Reading material",
-   "text": "Seeing guest comments for the first time, your attention first lands on what patterns lie behind them."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last travelers' forum, the first thing that comes to mind is what might have happened there."
   },
   "occ-service-sn-p2": {
    "tag": "Listening to a presentation",
@@ -5045,15 +5057,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-service-sn-p3": {
    "tag": "Sharing what you've seen",
-   "text": "Introducing the booking instructions to a coworker who just joined the team, you tend to start with what patterns can be seen in them."
+   "text": "Introducing past years' service training sessions to a colleague who just arrived, you like to first talk about what has changed over these years, then give examples."
   },
   "occ-service-sn-p4": {
    "tag": "Learning an approach",
    "text": "Watching a familiar coworker demonstrate how to update welcome cards, you first mull over what other problems this approach could solve."
   },
   "occ-service-sn-m1": {
-   "tag": "Reading order",
-   "text": "Given a new reception log, what draws you in first is the specific details listed in it."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last newcomers' exchange session, the first thing you remember is the scene you saw with your own eyes at the time."
   },
   "occ-service-sn-m2": {
    "tag": "Recalling a meeting",
@@ -5068,36 +5080,36 @@ window.MBTI_I18N['en'] = {
    "text": "A coworker on your team revised the venue diagram. You first look at exactly which parts differ from last time."
   },
   "occ-service-tf-p1": {
-   "tag": "Receiving feedback",
-   "text": "A partner of six months got a bad review after running a tourism promotion event and wants to vent and hear advice. You first work with him to find which step went wrong."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a tourism promotion event with has been criticized, and wants both to vent and to hear advice. You'd rather first discuss with him how to improve next time, then talk about feelings."
   },
   "occ-service-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a coworker on your team have to pick one of two facilities introductions. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Picking one",
+   "text": "Both facility introductions could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing by the original requirements."
   },
   "occ-service-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar coworkers both want to prepare souvenirs and have comparable seniority. You tend to decide by the existing rotation order."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of preparing souvenirs, and they're equally capable. Rather than who wants to try it more, you care more about whose turn it is this time in the rotation."
   },
   "occ-service-tf-p4": {
-   "tag": "Changing the date",
-   "text": "A service experience day has two possible dates and everyone can make both. You suggest prioritizing whichever involves less preparation cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the service experience day, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You care more about how much venue cost can be saved."
   },
   "occ-service-tf-m1": {
-   "tag": "Discussing opinions",
-   "text": "A coworker of a year disagrees with the event schedule you organized together. You want to first hear what he cares about most."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing an event schedule with suggests a different approach. You'd rather first hear what he personally cares about most, then compare how well the two methods work."
   },
   "occ-service-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner of a year has two ways to design directional signs with the same time cost. When you give advice, you first ask which one would give him more sense of accomplishment."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of designing directional signs, rather than who works faster, you care more about who actually wants to do it."
   },
   "occ-service-tf-m3": {
-   "tag": "Dividing event work",
-   "text": "Service training needs its work redistributed and several plans can meet the deadline. You first consider how everyone on the team feels about the new division."
+   "tag": "Dividing up the work",
+   "text": "Preparing service training, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You lean toward letting everyone pick the tasks they like doing."
   },
   "occ-service-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A coworker of six months says he was in charge of making the tour handbook but didn't get recognized, and wants to vent and hear advice. You first respond to his disappointment."
+   "tag": "A friend confides in you",
+   "text": "The tour handbook an old friend made was sent back. He wants both to vent and to hear advice. You'd rather first hear him talk about the disappointment he feels inside, then think of solutions."
   },
   "occ-service-jp-p1": {
    "tag": "Scheduling",
@@ -5132,8 +5144,8 @@ window.MBTI_I18N['en'] = {
    "text": "You need to update welcome cards this week and any day works. You want to arrange it on the fly based on how each day goes."
   },
   "occ-service-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both sets of guest comments meet the requirements. After picking one, you'll put the matter aside for now."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a hotel open day is already decided, and your partner prefers a different one. You still trust your own judgment."
   },
   "occ-service-ao-p2": {
    "tag": "After making a choice",
@@ -5152,16 +5164,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the business sharing session has been adopted. Once you're back, you run through the other option again in your head."
   },
   "occ-service-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the reception record, and the deadline is still a while off. You want to look at the two versions side by side once more."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to set up the reception desk, and your longtime partner casually mentions a different approach. You start to doubt your own choice."
   },
   "occ-service-ao-m3": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about preparing the souvenirs, even with no new information, you still want to find a familiar colleague and hear a different take."
   },
   "occ-service-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the travel promotion event. By the next day, you still want to bring out the other theme and compare the two."
+   "tag": "After it ends",
+   "text": "You said a few words at a tourism promotion event, and the response on site was good. Back home, you still wonder whether anything you said was inappropriate."
   },
   "occ-service-hc-p1": {
    "tag": "Saying thanks",
@@ -5169,7 +5181,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-service-hc-p2": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of designing the directional signs this time, and you really appreciate the care they put in. When giving feedback, you prefer to praise them warmly, face to face."
+   "text": "A partner you've worked with for a year was in charge of designing directional signs this time. You really like how it turned out, and when you praise him, you say that liking out loud directly."
   },
   "occ-service-hc-p3": {
    "tag": "Seeing a familiar face",
@@ -5192,8 +5204,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with organizing the hotel photos. To show you care, you quietly hand them a glass of water."
   },
   "occ-service-hc-m4": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: organizing the hotel photos. You tend to nod and smile to show your approval."
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of organizing hotel photos this time and did an excellent job. You admire him inside, but your tone stays as calm as usual when you praise him."
   },
   "occ-fitness-ei-p1": {
    "tag": "After the event",
@@ -5228,8 +5240,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable fitness talk has just ended, and there's half an hour before you head home. You'd rather have some quiet time alone to recharge."
   },
   "occ-fitness-sn-p1": {
-   "tag": "Reading material",
-   "text": "The first time you look at the member feedback, your attention goes first to the pattern behind it."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last new class showcase, the first thing that comes to mind is what might have happened there."
   },
   "occ-fitness-sn-p2": {
    "tag": "Hearing an introduction",
@@ -5237,15 +5249,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-fitness-sn-p3": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the course schedule to a colleague who has just joined the team, you tend to start with the pattern that can be seen in it."
+   "text": "Introducing past years' members' experience days to a colleague who just arrived, you like to first talk about what has changed over these years, then give examples."
   },
   "occ-fitness-sn-p4": {
    "tag": "Learning an approach",
    "text": "Watching a familiar colleague demonstrate how they go about organizing member suggestions, you first wonder what other problems this approach could solve."
   },
   "occ-fitness-sn-m1": {
-   "tag": "Reading order",
-   "text": "When you get a new venue diagram, the specific details listed in it are what catch your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last training sharing session, the first thing you remember is the scene you saw with your own eyes at the time."
   },
   "occ-fitness-sn-m2": {
    "tag": "Looking back",
@@ -5260,36 +5272,36 @@ window.MBTI_I18N['en'] = {
    "text": "A colleague on your team has revised the registration guide. You first check exactly which parts are different from last time."
   },
   "occ-fitness-tf-p1": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the sports meet, and wants both to vent and to hear advice. You first work with them to pinpoint which step went wrong."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a sports meet with has been criticized, and wants both to vent and to hear advice. You'd rather first discuss with him how to improve next time, then talk about feelings."
   },
   "occ-fitness-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the event record. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Picking one",
+   "text": "Both activity records could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing by the original requirements."
   },
   "occ-fitness-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of choosing the warm-up music, and they're equally experienced. You tend to decide by the existing rotation order."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of choosing warm-up music, and they're equally capable. Rather than who wants to try it more, you care more about whose turn it is this time in the rotation."
   },
   "occ-fitness-tf-p4": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the venue open day, and everyone can make either. You suggest prioritizing whichever one means lower preparation costs."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the venue open day, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You care more about how much venue cost can be saved."
   },
   "occ-fitness-tf-m1": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the training log you put together. You want to hear first what matters most to them."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing training logs with suggests a different approach. You'd rather first hear what he personally cares about most, then compare how well the two methods work."
   },
   "occ-fitness-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of making the venue map, both taking the same amount of time. When you give advice, you first ask which one would give them more of a sense of accomplishment."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of making a venue map, rather than who works faster, you care more about who actually wants to do it."
   },
   "occ-fitness-tf-m3": {
    "tag": "Dividing up the work",
-   "text": "The member experience day needs a reshuffle of responsibilities, and several plans would work in time. You first consider how everyone on the team feels about the new split."
+   "text": "Preparing a members' experience day, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You lean toward letting everyone pick the tasks they like doing."
   },
   "occ-fitness-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of preparing the souvenirs but got no recognition, and wants both to vent and to hear advice. You respond first to that sense of disappointment."
+   "tag": "A friend confides in you",
+   "text": "The souvenirs an old friend ordered for the competition arrived late. He wants both to vent and to hear advice. You'd rather first hear him talk about the disappointment he feels inside, then think of solutions."
   },
   "occ-fitness-jp-p1": {
    "tag": "Scheduling",
@@ -5324,8 +5336,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be organizing member suggestions, and any day works. You'd rather play it by ear depending on how each day goes."
   },
   "occ-fitness-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both versions of the member feedback meet the requirements. Once you've picked one, you put the matter aside."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a fitness lecture is already decided, and your partner prefers a different one. You still trust your own judgment."
   },
   "occ-fitness-ao-p2": {
    "tag": "Choice made",
@@ -5344,16 +5356,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the member meetup has been adopted. Once you're back, you run through the other option again in your head."
   },
   "occ-fitness-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the venue diagram, and the deadline is still a while off. You want to look at the two versions side by side once more."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to shoot the course introduction video, and your longtime partner casually mentions a different approach. You start to doubt your own choice."
   },
   "occ-fitness-ao-m3": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about choosing the warm-up music, even with no new information, you still want to find a familiar colleague and hear a different take."
   },
   "occ-fitness-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the sports meet. By the next day, you still want to bring out the other theme and compare the two."
+   "tag": "After it ends",
+   "text": "You said a few words at a sports meet, and the response on site was good. Back home, you still wonder whether anything you said was inappropriate."
   },
   "occ-fitness-hc-p1": {
    "tag": "Saying thanks",
@@ -5361,7 +5373,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-fitness-hc-p2": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of making the venue map this time, and you really appreciate the care they put in. When giving feedback, you prefer to praise them warmly, face to face."
+   "text": "A partner you've worked with for a year was in charge of making a venue map this time. You really like how it turned out, and when you praise him, you say that liking out loud directly."
   },
   "occ-fitness-hc-p3": {
    "tag": "Seeing a familiar face",
@@ -5384,8 +5396,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with designing the event invitations. To show you care, you quietly hand them a glass of water."
   },
   "occ-fitness-hc-m4": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: designing the event invitations. You tend to nod and smile to show your approval."
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of designing the event invitations this time and did an excellent job. You admire him inside, but your tone stays as calm as usual when you praise him."
   },
   "occ-student-ei-p1": {
    "tag": "After the event",
@@ -5420,8 +5432,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable reading exchange session has just ended, and there's half an hour before you head home. You'd rather have some quiet time alone to recharge."
   },
   "occ-student-sn-p1": {
-   "tag": "Reading material",
-   "text": "The first time you look at the internship report, your attention goes first to the pattern behind it."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last course showcase, the first thing that comes to mind is what might have happened there."
   },
   "occ-student-sn-p2": {
    "tag": "Hearing an introduction",
@@ -5429,15 +5441,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-student-sn-p3": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the class presentation draft to a classmate who has just joined the team, you tend to start with the pattern that can be seen in it."
+   "text": "Introducing past years' club recruitment drives to a classmate who just arrived, you like to first talk about what has changed over these years, then give examples."
   },
   "occ-student-sn-p4": {
    "tag": "Learning an approach",
    "text": "Watching a familiar classmate demonstrate how they go about organizing the review materials, you first wonder what other problems this approach could solve."
   },
   "occ-student-sn-m1": {
-   "tag": "Reading order",
-   "text": "When you get a new reading reflection, the specific details listed in it are what catch your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last class sharing session, the first thing you remember is the scene you saw with your own eyes at the time."
   },
   "occ-student-sn-m2": {
    "tag": "Looking back",
@@ -5452,36 +5464,36 @@ window.MBTI_I18N['en'] = {
    "text": "A classmate on your team has revised the event plan. You first check exactly which parts are different from last time."
   },
   "occ-student-tf-p1": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the welcome event for newcomers, and wants both to vent and to hear advice. You first work with them to pinpoint which step went wrong."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a new-student welcome event with has been criticized, and wants both to vent and to hear advice. You'd rather first discuss with him how to improve next time, then talk about feelings."
   },
   "occ-student-tf-p2": {
-   "tag": "Choosing a version",
-   "text": "You and a classmate on your team have to pick between two versions of the course selection guide. When you disagree, you first check them against the requirements you agreed on beforehand."
+   "tag": "Picking one",
+   "text": "Both course-selection guides could work: one fits the requirements set in advance better, and the other is more popular with classmates. You lean toward choosing by the original requirements."
   },
   "occ-student-tf-p3": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar classmates both want to be in charge of writing the recruitment introduction, and they're equally experienced. You tend to decide by the existing rotation order."
+   "tag": "Whose turn it is",
+   "text": "Two classmates both want to be in charge of writing the club recruitment introduction, and they're equally capable. Rather than who wants to try it more, you care more about whose turn it is this time in the rotation."
   },
   "occ-student-tf-p4": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the graduation exhibition, and everyone can make either. You suggest prioritizing whichever one means lower preparation costs."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the graduation exhibition, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You care more about how much venue cost can be saved."
   },
   "occ-student-tf-m1": {
-   "tag": "Discussing feedback",
-   "text": "A classmate you've worked with for a year has objections to the survey record you put together. You want to hear first what matters most to them."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing survey records with suggests a different approach. You'd rather first hear what he personally cares about most, then compare how well the two methods work."
   },
   "occ-student-tf-m2": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of making the campus map, both taking the same amount of time. When you give advice, you first ask which one would give them more of a sense of accomplishment."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of making a campus map, rather than who works faster, you care more about who actually wants to do it."
   },
   "occ-student-tf-m3": {
    "tag": "Dividing up the work",
-   "text": "The club recruitment drive needs a reshuffle of responsibilities, and several plans would work in time. You first consider how everyone on the team feels about the new split."
+   "text": "Preparing club recruitment, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You lean toward letting everyone pick the tasks they like doing."
   },
   "occ-student-tf-m4": {
-   "tag": "Responding to a partner",
-   "text": "A classmate you've worked with for six months says they were in charge of preparing the performance props but got no recognition, and wants both to vent and to hear advice. You respond first to that sense of disappointment."
+   "tag": "A friend confides in you",
+   "text": "The props an old friend made for the performance weren't used. He wants both to vent and to hear advice. You'd rather first hear him talk about the disappointment he feels inside, then think of solutions."
   },
   "occ-student-jp-p1": {
    "tag": "Scheduling",
@@ -5516,8 +5528,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be organizing the review materials, and any day works. You'd rather play it by ear depending on how each day goes."
   },
   "occ-student-ao-p1": {
-   "tag": "Version chosen",
-   "text": "Both versions of the internship report meet the requirements. Once you've picked one, you put the matter aside."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a reading exchange session is already decided, and your partner prefers a different one. You still trust your own judgment."
   },
   "occ-student-ao-p2": {
    "tag": "Choice made",
@@ -5536,16 +5548,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the campus market fair has been adopted. Once you're back, you run through the other option again in your head."
   },
   "occ-student-ao-m2": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the reading reflection, and the deadline is still a while off. You want to look at the two versions side by side once more."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to shoot the club introduction video, and your longtime partner casually mentions a different approach. You start to doubt your own choice."
   },
   "occ-student-ao-m3": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about writing the recruitment introduction, even with no new information, you still want to find a familiar classmate and hear a different take."
   },
   "occ-student-ao-m4": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the welcome event for newcomers. By the next day, you still want to bring out the other theme and compare the two."
+   "tag": "After it ends",
+   "text": "You said a few words at a new-student welcome event, and the response on site was good. Back home, you still wonder whether anything you said was inappropriate."
   },
   "occ-student-hc-p1": {
    "tag": "Saying thanks",
@@ -5553,7 +5565,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-student-hc-p2": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of making the campus map this time, and you really appreciate the care they put in. When giving feedback, you prefer to praise them warmly, face to face."
+   "text": "A partner you've worked with for a year was in charge of making a campus map this time. You really like how it turned out, and when you praise him, you say that liking out loud directly."
   },
   "occ-student-hc-p3": {
    "tag": "Seeing a familiar face",
@@ -5576,200 +5588,200 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with organizing the event photos. To show you care, you quietly hand them a glass of water."
   },
   "occ-student-hc-m4": {
-   "tag": "Task completed",
-   "text": "A classmate who just joined the team completed a task on their own for the first time: organizing the event photos. You tend to nod and smile to show your approval."
+   "tag": "Expressing approval",
+   "text": "A new classmate was in charge of organizing event photos this time and did an excellent job. You admire him inside, but your tone stays as calm as usual when you praise him."
   },
   "occ-tech-ei-p1-g": {
-   "tag": "After the event",
-   "text": "After wrapping up the new feature demo with two colleagues who've been on your team for six months, you want to recharge by chatting together for a while."
+   "tag": "Before the end of the workday",
+   "text": "After searching for ages with two colleagues you know well, you finally figure out why the phone isn't receiving messages. You want to chat together for a while and unwind."
   },
   "occ-tech-ei-p2-g": {
-   "tag": "Finding inspiration",
-   "text": "When you're in charge of recording the demo video, ideas come more easily while bouncing thoughts back and forth with a colleague you've partnered with for six months."
+   "tag": "Thinking of a name",
+   "text": "You need to name a little game your team made. Bouncing ideas back and forth with colleagues, you find it easier to come up with a good name."
   },
   "occ-tech-ei-p3-g": {
-   "tag": "Break time",
-   "text": "During a ten-minute break in the newcomer training, joining the conversation of a few people you've just met nearby is what relaxes you most."
+   "tag": "A short break",
+   "text": "After an hour-long morning meeting, there's now a ten-minute break. You like chatting with a familiar colleague next to you about things outside work."
   },
   "occ-tech-ei-p4-g": {
-   "tag": "Talking it over",
-   "text": "After going through the feature introduction, you like talking it over with two familiar colleagues on your team to sort out what you think."
+   "tag": "Discussing how to use it",
+   "text": "A colleague asks you where the search box should go. You like thinking through the answer while chatting with him."
   },
   "occ-tech-ei-m1-g": {
-   "tag": "Between activities",
-   "text": "After a whole morning of talking to people at the product experience session, you'd rather sit quietly on your own during the lunch break."
+   "tag": "Lunch break",
+   "text": "You spent the morning looking at a new website with colleagues and had a great time chatting. At lunch, you want to go out for a walk on your own."
   },
   "occ-tech-ei-m2-g": {
-   "tag": "Giving suggestions",
-   "text": "A colleague on your team wants your suggestions on the user guide; you prefer to sort out your main points on your own before meeting up."
+   "tag": "Replying to a message",
+   "text": "A teammate asks you whether the new icon is easy to recognize. You want to try it yourself for a few minutes first, then talk with him about it."
   },
   "occ-tech-ei-m3-g": {
-   "tag": "Before starting",
-   "text": "You and two colleagues on your team are teaming up on organizing user messages. You'd like to explore it on your own for a bit first, then talk it through with them."
+   "tag": "Figuring it out together",
+   "text": "Two colleagues you know well invite you to think together about how to make finding photos easier. You like coming up with a few ideas on your own first."
   },
   "occ-tech-ei-m4-g": {
-   "tag": "Wrapping up",
-   "text": "An enjoyable phone trial session has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
+   "tag": "After the event",
+   "text": "You chatted with colleagues all afternoon about the new version of the map. After closing the video call, spending a quiet while on your own relaxes you most."
   },
   "occ-tech-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the user feedback, your attention goes first to how the different parts connect with each other."
+   "tag": "Reading comments",
+   "text": "Several people have left comments saying they don't know where their photos are stored. It occurs to you that other pages might have similar problems."
   },
   "occ-tech-sn-p2-g": {
-   "tag": "Hearing an introduction",
-   "text": "Listening to a colleague on your team talk about the last version briefing, the first thing you think of is where else this format could be used."
+   "tag": "Seeing a new feature",
+   "text": "Discovering that a phone can read out the text in a photo, you immediately think of other places it could be used."
   },
   "occ-tech-sn-p3-g": {
-   "tag": "Sharing what you've seen",
-   "text": "When introducing the issue log to a colleague who has just joined the team, you tend to start with the theme the material revolves around."
+   "tag": "Noticing a change",
+   "text": "Lately everyone has been using computers less and phones more. Your first curiosity is what made everyone change their habit."
   },
   "occ-tech-sn-p4-g": {
-   "tag": "Learning an approach",
-   "text": "Watching a familiar colleague demonstrate how they go about trying out the new equipment, you first wonder where else this approach could be applied."
+   "tag": "A new discovery",
+   "text": "Seeing a colleague use his watch as a shutter button to take photos with his phone, you wonder how else these two devices could work together."
   },
   "occ-tech-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new product description, the information spelled out item by item is what catches your attention first."
+   "tag": "A new phone",
+   "text": "Holding a small tablet for the first time, the first thing you notice is how heavy it feels in your hand."
   },
   "occ-tech-sn-m2-g": {
-   "tag": "Looking back",
-   "text": "Recalling the last developer exchange session, the first thing that comes to mind is something someone said there."
+   "tag": "After using it",
+   "text": "Thinking back to the new earbuds you tried yesterday, the first thing you remember is how they felt in your ears."
   },
   "occ-tech-sn-m3-g": {
-   "tag": "Learning a new task",
-   "text": "The first time you're tasked with updating the help page, you'd rather have a finished example to refer to."
+   "tag": "Learning how it works",
+   "text": "To learn how to add subtitles to a video, what you most want first is to watch a colleague do it from start to finish."
   },
   "occ-tech-sn-m4-g": {
-   "tag": "Reviewing changes",
-   "text": "A colleague on your team has revised the redesign sketch. You first check how one particular detail was changed."
+   "tag": "What changed",
+   "text": "A colleague shows you the shopping cart page he just revised. The first thing you look for is which buttons have moved."
   },
   "occ-tech-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the customer service forum, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "Helping a friend",
+   "text": "A good friend you've known for five years accidentally deleted his resume, and wants both to vent and to hear advice. You'd rather first help him figure out how to get it back, then talk about how he feels."
   },
   "occ-tech-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the trial report. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Recommending a method",
+   "text": "Teaching an old friend how to transfer files, one method has fewer steps and the other is the one he's used to. You lean toward recommending the one with fewer steps."
   },
   "occ-tech-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of drawing the how-to diagram, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Shared equipment",
+   "text": "Two colleagues both want to borrow the team's only new phone, and neither is in a rush. You suggest lending it in the order people signed up."
   },
   "occ-tech-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the internal sharing session, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "What to fix first",
+   "text": "Downloads are slow and videos load slowly; both problems need fixing. You lean toward fixing first the one that affects more people."
   },
   "occ-tech-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the update announcement you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "Which version to choose",
+   "text": "The text is bigger in the new version, and everyone is already used to the old one. You'd put first the habits longtime users are reluctant to give up."
   },
   "occ-tech-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of designing the welcome page, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Choosing a phone",
+   "text": "An old friend has his eye on two phones at the same price. One takes clearer photos, and the other feels easier for him to use. You lean toward recommending the one that feels comfortable in his hands."
   },
   "occ-tech-tf-m3-g": {
-   "tag": "Dividing up the work",
-   "text": "The new feature demo needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "tag": "How to split it up",
+   "text": "The team needs to split two tasks: filming a demo video and editing the video. Everyone can do both, and you suggest letting each person first pick the one they like."
   },
   "occ-tech-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of naming the feature but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend comes to you",
+   "text": "An old friend's computer froze during an online exam, and he wants both to vent and to hear ideas. You'd rather first hear him talk about how anxious he felt, then discuss together how to make up for it."
   },
   "occ-tech-jp-p1-g": {
-   "tag": "Scheduling",
-   "text": "Next week you'll be recording the demo video, and the timing is up to you. You like to block out a time for it in your calendar first."
+   "tag": "Choosing a time",
+   "text": "Any day next week works for recording a phone-use tutorial. You like to lock in the time this week."
   },
   "occ-tech-jp-p2-g": {
-   "tag": "Preparing an event",
-   "text": "The newcomer training is still two weeks away, and you like to write out in advance what needs doing at each step."
+   "tag": "Before starting",
+   "text": "You're going to show a new colleague how to use the company printer. You want to plan in advance what to cover first and what to cover next."
   },
   "occ-tech-jp-p3-g": {
-   "tag": "Organizing materials",
-   "text": "When you and a familiar colleague are about to organize the feature introduction together, you tend to settle who handles which part before starting."
+   "tag": "Working as a pair",
+   "text": "You and a colleague are checking the new menu on a phone together. You like to divide up in advance who looks at which pages before you start."
   },
   "occ-tech-jp-p4-g": {
-   "tag": "Plans after the event",
-   "text": "The team wants to get together after the product experience session, and you hope to pick the spot before you set out."
+   "tag": "Before heading out",
+   "text": "Next week you're going to a computer expo. You hope to decide before setting out which booths to visit first."
   },
   "occ-tech-jp-m1-g": {
-   "tag": "Work rhythm",
-   "text": "Today there's just one thing to finish by evening: organizing user messages. You prefer to change the order as things progress."
+   "tag": "Deciding as you go",
+   "text": "You have time today to organize your phone photo album. You like to sort out part of it first, then see what to do next."
   },
   "occ-tech-jp-m2-g": {
-   "tag": "Order of tasks",
-   "text": "The user guide needs a few adjustments, with no required order. You'd rather work out the order as you go."
+   "tag": "Starting with what's at hand",
+   "text": "A new website has a few pieces of text to revise, with no required order. You like to change whichever one you happen to come across first."
   },
   "occ-tech-jp-m3-g": {
-   "tag": "Free time",
-   "text": "There's an hour of free time in the middle of the phone trial session. You like to decide once you're there, depending on your mood."
+   "tag": "Free time that opens up",
+   "text": "A computer update will take another half hour. You like to decide how to spend that time based on how you feel at the moment."
   },
   "occ-tech-jp-m4-g": {
-   "tag": "Flexible plans",
-   "text": "This week you'll be trying out the new equipment, and any day works. You'd rather leave the exact timing to decide on the day."
+   "tag": "Which day to do it",
+   "text": "This week you need to pick a day to try out new earbuds, and any day works. You're happy to wait until you're in the mood that day to try them."
   },
   "occ-tech-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the user feedback meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing an avatar",
+   "text": "You've picked an avatar for your own account, and another one is pretty good too. You feel you'll just go with the one you picked; your mind is already made up."
   },
   "occ-tech-ao-p2-g": {
-   "tag": "Choice made",
-   "text": "You've picked a venue for the version briefing. If nothing new comes up, you tend to keep preparing around the place you chose."
+   "tag": "Meeting place",
+   "text": "Both meeting rooms are big enough, and you've picked the one close to your desk. Once it's booked, you feel the matter is settled."
   },
   "occ-tech-ao-p3-g": {
-   "tag": "Trying an approach",
-   "text": "There are two familiar ways of updating the help page, and they work about equally well. Once you've chosen one, you start based on your own judgment."
+   "tag": "Renaming something",
+   "text": "You've given the team group chat a new name. Seeing it again a little later, you still think the name you chose fits well."
   },
   "occ-tech-ao-p4-g": {
-   "tag": "Hearing a different view",
-   "text": "The issue log you picked has already been adopted. Hearing that a colleague who just joined the team prefers the other version, you still feel confident in your judgment."
+   "tag": "A colleague's opinion",
+   "text": "You chose a dark color for the web page background, and a colleague prefers a different one. Both are easy to read, and you still think your choice is the right one."
   },
   "occ-tech-ao-m1-g": {
-   "tag": "Reviewing afterward",
-   "text": "The suggestion you made at the developer exchange session has been adopted. Once you're back, you reconsider whether there might have been a better option."
+   "tag": "After sending a message",
+   "text": "After sending the holiday schedule in the team group chat, the content is correct, yet you still replay whether your tone just now was appropriate."
   },
   "occ-tech-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the product description, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Picking wallpaper",
+   "text": "You've picked a night-scene image as your computer wallpaper. After setting it, you still want to switch back to the other one and compare again."
   },
   "occ-tech-ao-m3-g": {
-   "tag": "Choosing a method",
-   "text": "After deciding how to go about drawing the how-to diagram, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
+   "tag": "Wanting to ask one more person",
+   "text": "Everyone can understand the name you gave the new button. You still want to ask one more colleague you know well and hear what he would have named it."
   },
   "occ-tech-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the customer service forum. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "Having made a choice",
+   "text": "You've already chosen earbuds but haven't ordered them yet. You can't resist opening the other model's description to take another look."
   },
   "occ-tech-hc-p1-g": {
-   "tag": "Saying thanks",
-   "text": "A colleague who just joined the team helped you find the redesign sketch. When you thank them, you tell them straight out that you're relieved."
+   "tag": "Recovering a file",
+   "text": "A colleague you know well helped you recover photos you accidentally deleted. You breathe a sigh of relief, and when you thank him, you let him hear how happy you are."
   },
   "occ-tech-hc-p2-g": {
-   "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of designing the welcome page this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "tag": "Praising someone face to face",
+   "text": "Your partner turned an operation that used to take several taps into a single step. You're very pleased, and when you praise him, you say that happiness out loud directly."
   },
   "occ-tech-hc-p3-g": {
-   "tag": "Seeing a familiar face",
-   "text": "Running into an old colleague you haven't seen in six months at the internal sharing session, you voice your joy at seeing them again when you greet them."
+   "tag": "Meeting again",
+   "text": "You haven't seen an old colleague you used to have video meetings with every day for six months. When you run into him, you directly express your joy at the reunion."
   },
   "occ-tech-hc-p4-g": {
-   "tag": "Hearing good news",
-   "text": "A colleague who's been on your team for six months says the trial report they made was praised. When you congratulate them, you say straight out how happy you are for them."
+   "tag": "Good news",
+   "text": "Someone has paid for the little game your teammate made for the first time. When you congratulate him, you let him hear that you're excited too."
   },
   "occ-tech-hc-m1-g": {
-   "tag": "Expressing gratitude",
-   "text": "A colleague you've just met helped you with naming the feature. You prefer to say your thanks in a calm, even tone."
+   "tag": "Lending a hand",
+   "text": "A colleague you've just met helped you adjust your microphone. You're grateful inside, but you tend to keep your thanks brief."
   },
   "occ-tech-hc-m2-g": {
-   "tag": "How you praise",
-   "text": "A colleague you've worked with for six months did an excellent job on the update announcement. You're more in the habit of expressing appreciation with one brief word of affirmation."
+   "tag": "Praising a partner",
+   "text": "A colleague you've worked with for six months edited the demo video very smoothly. You admire his work, but your tone stays fairly calm when you praise him."
   },
   "occ-tech-hc-m3-g": {
-   "tag": "Partner finishing up",
-   "text": "A teammate of two years spent a busy day helping you with organizing the frequently asked questions. To show you care, you set a cup of hot tea by their hand."
+   "tag": "Helping all day",
+   "text": "A teammate spent half the day helping you replace your monitor. You tend to express your thanks through actions and keep the gratitude in your heart."
   },
   "occ-tech-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: organizing the frequently asked questions. You tend to affirm them with a brief “nice work.”"
+   "tag": "Agreeing with a suggestion",
+   "text": "A new colleague suggests adding dates to file names, and you think it's a great idea. You tend to express your agreement in your everyday speaking tone."
   },
   "occ-design-ei-p1-g": {
    "tag": "After the event",
@@ -5804,8 +5816,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable client draft review has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
   },
   "occ-design-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the description of the work, your attention goes first to how the different parts connect with each other."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last photography sharing session, the first thing that comes to mind is what would have happened if you'd been there yourself."
   },
   "occ-design-sn-p2-g": {
    "tag": "Hearing an introduction",
@@ -5813,15 +5825,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-design-sn-p3-g": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the sample booklet to a colleague who has just joined the team, you tend to start with the theme the material revolves around."
+   "text": "Introducing past years' exhibitions to a colleague who just arrived, you like to first talk about what each event had in common, then give examples."
   },
   "occ-design-sn-p4-g": {
    "tag": "Learning an approach",
    "text": "Watching a familiar colleague demonstrate how they go about designing the exhibit labels, you first wonder where else this approach could be applied."
   },
   "occ-design-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new hand-drawn sketch, the information spelled out item by item is what catches your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last new product launch, the first thing you remember is something you heard said there."
   },
   "occ-design-sn-m2-g": {
    "tag": "Looking back",
@@ -5836,36 +5848,36 @@ window.MBTI_I18N['en'] = {
    "text": "A colleague on your team has revised the product photos. You first check how one particular detail was changed."
   },
   "occ-design-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the creative talk, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a creative talk with has been criticized, and wants both to vent and to hear advice. You'd rather first help him think through how to handle it, then talk about feelings."
   },
   "occ-design-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the album cover. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Picking one",
+   "text": "Both album covers could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing the one that fits the requirements better."
   },
   "occ-design-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of making the samples, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of making the sample, and they're equally capable. Rather than who wants to try it more, you care more about the rotation order agreed beforehand."
   },
   "occ-design-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the topic selection meeting, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the topic-selection meeting, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You lean toward choosing the day with the lower venue cost."
   },
   "occ-design-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the color scheme you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing a color palette with suggests a different approach. You'd rather first hear what concerns he has about the original approach, then compare how well the two methods work."
   },
   "occ-design-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of organizing the materials, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of organizing the materials, rather than who works faster, you care more about whose heart the task suits better."
   },
   "occ-design-tf-m3-g": {
    "tag": "Dividing up the work",
-   "text": "The exhibition of works needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "text": "Preparing an exhibition, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You care more about everyone being able to do what they want to do."
   },
   "occ-design-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of choosing the paper but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend confides in you",
+   "text": "The paper an old friend chose for an album was rejected by the client. He wants both to vent and to hear advice. You'd rather first talk with him about where it hurts most, then think of solutions."
   },
   "occ-design-jp-p1-g": {
    "tag": "Scheduling",
@@ -5900,8 +5912,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be designing the exhibit labels, and any day works. You'd rather leave the exact timing to decide on the day."
   },
   "occ-design-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the description of the work meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for the client review meeting is already decided, and your partner prefers a different one. You still think you chose well."
   },
   "occ-design-ao-p2-g": {
    "tag": "Choice made",
@@ -5920,16 +5932,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the sample showcase has been adopted. Once you're back, you reconsider whether there might have been a better option."
   },
   "occ-design-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the hand-drawn sketch, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to choose the background music, and your longtime partner casually mentions a different approach. You start reconsidering whether you chose right."
   },
   "occ-design-ao-m3-g": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about making the samples, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
   },
   "occ-design-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the creative talk. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "After it ends",
+   "text": "You said a few words at a creative talk, and the response on site was good. Back home, you still wonder whether phrasing it differently would have been better."
   },
   "occ-design-hc-p1-g": {
    "tag": "Saying thanks",
@@ -5937,7 +5949,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-design-hc-p2-g": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of organizing the materials this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "text": "A partner you've worked with for a year was in charge of organizing the materials this time. You really like how it turned out, and when you praise him, you let him hear how much you appreciate the care he put in."
   },
   "occ-design-hc-p3-g": {
    "tag": "Seeing a familiar face",
@@ -5960,8 +5972,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with designing the invitations. To show you care, you set a cup of hot tea by their hand."
   },
   "occ-design-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: designing the invitations. You tend to affirm them with a brief “nice work.”"
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of designing the invitations this time and did an excellent job. You admire him inside, but you tend to be more reserved when you praise him."
   },
   "occ-finance-ei-p1-g": {
    "tag": "After the event",
@@ -5996,8 +6008,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable personal finance talk has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
   },
   "occ-finance-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the sample contract, your attention goes first to how the different parts connect with each other."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last consultation exchange session, the first thing that comes to mind is what would have happened if you'd been there yourself."
   },
   "occ-finance-sn-p2-g": {
    "tag": "Hearing an introduction",
@@ -6005,15 +6017,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-finance-sn-p3-g": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the fee list to a colleague who has just joined the team, you tend to start with the theme the material revolves around."
+   "text": "Introducing past years' client lectures to a colleague who just arrived, you like to first talk about what each event had in common, then give examples."
   },
   "occ-finance-sn-p4-g": {
    "tag": "Learning an approach",
    "text": "Watching a familiar colleague demonstrate how they go about writing the service guide, you first wonder where else this approach could be applied."
   },
   "occ-finance-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new case summary, the information spelled out item by item is what catches your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last newcomers' meetup, the first thing you remember is something you heard said there."
   },
   "occ-finance-sn-m2-g": {
    "tag": "Looking back",
@@ -6028,36 +6040,36 @@ window.MBTI_I18N['en'] = {
    "text": "A colleague on your team has revised the consultation record. You first check how one particular detail was changed."
   },
   "occ-finance-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the business briefing session, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a business introduction session with has been criticized, and wants both to vent and to hear advice. You'd rather first help him think through how to handle it, then talk about feelings."
   },
   "occ-finance-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the budget sheet. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Picking one",
+   "text": "Both budget sheets could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing the one that fits the requirements better."
   },
   "occ-finance-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of making the intro page, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of making the introduction page, and they're equally capable. Rather than who wants to try it more, you care more about the rotation order agreed beforehand."
   },
   "occ-finance-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the consultation open day, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the consultation open day, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You lean toward choosing the day with the lower venue cost."
   },
   "occ-finance-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the project briefing you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing a project brief with suggests a different approach. You'd rather first hear what concerns he has about the original approach, then compare how well the two methods work."
   },
   "occ-finance-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of categorizing the cases, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of categorizing cases, rather than who works faster, you care more about whose heart the task suits better."
   },
   "occ-finance-tf-m3-g": {
    "tag": "Dividing up the work",
-   "text": "The client talk needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "text": "Preparing a client lecture, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You care more about everyone being able to do what they want to do."
   },
   "occ-finance-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of organizing the training notes but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend confides in you",
+   "text": "The training notes an old friend put together for newcomers were said to be hard to understand. He wants both to vent and to hear advice. You'd rather first talk with him about where it hurts most, then think of solutions."
   },
   "occ-finance-jp-p1-g": {
    "tag": "Scheduling",
@@ -6092,8 +6104,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be writing the service guide, and any day works. You'd rather leave the exact timing to decide on the day."
   },
   "occ-finance-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the sample contract meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a personal-finance knowledge lecture is already decided, and your partner prefers a different one. You still think you chose well."
   },
   "occ-finance-ao-p2-g": {
    "tag": "Choice made",
@@ -6112,16 +6124,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the case sharing session has been adopted. Once you're back, you reconsider whether there might have been a better option."
   },
   "occ-finance-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the case summary, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to prepare the lecture materials, and your longtime partner casually mentions a different approach. You start reconsidering whether you chose right."
   },
   "occ-finance-ao-m3-g": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about making the intro page, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
   },
   "occ-finance-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the business briefing session. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "After it ends",
+   "text": "You said a few words at a business introduction session, and the response on site was good. Back home, you still wonder whether phrasing it differently would have been better."
   },
   "occ-finance-hc-p1-g": {
    "tag": "Saying thanks",
@@ -6129,7 +6141,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-finance-hc-p2-g": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of categorizing the cases this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "text": "A partner you've worked with for a year was in charge of categorizing cases this time. You really like how it turned out, and when you praise him, you let him hear how much you appreciate the care he put in."
   },
   "occ-finance-hc-p3-g": {
    "tag": "Seeing a familiar face",
@@ -6152,8 +6164,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with updating the booking instructions. To show you care, you set a cup of hot tea by their hand."
   },
   "occ-finance-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: updating the booking instructions. You tend to affirm them with a brief “nice work.”"
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of updating the appointment instructions this time and did an excellent job. You admire him inside, but you tend to be more reserved when you praise him."
   },
   "occ-medical-ei-p1-g": {
    "tag": "After the event",
@@ -6188,8 +6200,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable health consultation day has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
   },
   "occ-medical-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the booking instructions, your attention goes first to how the different parts connect with each other."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last free clinic event, the first thing that comes to mind is what would have happened if you'd been there yourself."
   },
   "occ-medical-sn-p2-g": {
    "tag": "Hearing an introduction",
@@ -6197,15 +6209,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-medical-sn-p3-g": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the waiting-area poster to a colleague who has just joined the team, you tend to start with the theme the material revolves around."
+   "text": "Introducing past years' health lectures to a colleague who just arrived, you like to first talk about what each event had in common, then give examples."
   },
   "occ-medical-sn-p4-g": {
    "tag": "Learning an approach",
    "text": "Watching a familiar colleague demonstrate how they go about organizing reader letters, you first wonder where else this approach could be applied."
   },
   "occ-medical-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new consultation record, the information spelled out item by item is what catches your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last department exchange session, the first thing you remember is something you heard said there."
   },
   "occ-medical-sn-m2-g": {
    "tag": "Looking back",
@@ -6220,36 +6232,36 @@ window.MBTI_I18N['en'] = {
    "text": "A colleague on your team has revised the event briefing. You first check how one particular detail was changed."
   },
   "occ-medical-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the reading club session, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a reading group with has been criticized, and wants both to vent and to hear advice. You'd rather first help him think through how to handle it, then talk about feelings."
   },
   "occ-medical-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the service introduction. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Picking one",
+   "text": "Both service introductions could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing the one that fits the requirements better."
   },
   "occ-medical-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of designing the promotional page, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of designing the publicity page, and they're equally capable. Rather than who wants to try it more, you care more about the rotation order agreed beforehand."
   },
   "occ-medical-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the health exhibition, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the health expo, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You lean toward choosing the day with the lower venue cost."
   },
   "occ-medical-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the science explainer graphic you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing a popular-science infographic with suggests a different approach. You'd rather first hear what concerns he has about the original approach, then compare how well the two methods work."
   },
   "occ-medical-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of writing the visitor tips, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of writing the visitor tips, rather than who works faster, you care more about whose heart the task suits better."
   },
   "occ-medical-tf-m3-g": {
    "tag": "Dividing up the work",
-   "text": "The health talk needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "text": "Preparing a health lecture, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You care more about everyone being able to do what they want to do."
   },
   "occ-medical-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of preparing the illustrations for the talk but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend confides in you",
+   "text": "The illustrations an old friend drew for a lecture weren't used. He wants both to vent and to hear advice. You'd rather first talk with him about where it hurts most, then think of solutions."
   },
   "occ-medical-jp-p1-g": {
    "tag": "Scheduling",
@@ -6284,8 +6296,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be organizing reader letters, and any day works. You'd rather leave the exact timing to decide on the day."
   },
   "occ-medical-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the booking instructions meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a health consultation day is already decided, and your partner prefers a different one. You still think you chose well."
   },
   "occ-medical-ao-p2-g": {
    "tag": "Choice made",
@@ -6304,16 +6316,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the community open day has been adopted. Once you're back, you reconsider whether there might have been a better option."
   },
   "occ-medical-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the consultation record, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to set up the consultation desk, and your longtime partner casually mentions a different approach. You start reconsidering whether you chose right."
   },
   "occ-medical-ao-m3-g": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about designing the promotional page, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
   },
   "occ-medical-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the reading club session. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "After it ends",
+   "text": "You said a few words at a reading group, and the response on site was good. Back home, you still wonder whether phrasing it differently would have been better."
   },
   "occ-medical-hc-p1-g": {
    "tag": "Saying thanks",
@@ -6321,7 +6333,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-medical-hc-p2-g": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of writing the visitor tips this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "text": "A partner you've worked with for a year was in charge of writing the visitor tips this time. You really like how it turned out, and when you praise him, you let him hear how much you appreciate the care he put in."
   },
   "occ-medical-hc-p3-g": {
    "tag": "Seeing a familiar face",
@@ -6344,8 +6356,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with organizing the free clinic photos. To show you care, you set a cup of hot tea by their hand."
   },
   "occ-medical-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: organizing the free clinic photos. You tend to affirm them with a brief “nice work.”"
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of organizing the free clinic photos this time and did an excellent job. You admire him inside, but you tend to be more reserved when you praise him."
   },
   "occ-edu-ei-p1-g": {
    "tag": "After the event",
@@ -6380,8 +6392,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable reading club session has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
   },
   "occ-edu-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the class notes, your attention goes first to how the different parts connect with each other."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last academic lecture, the first thing that comes to mind is what would have happened if you'd been there yourself."
   },
   "occ-edu-sn-p2-g": {
    "tag": "Hearing an introduction",
@@ -6389,15 +6401,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-edu-sn-p3-g": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the learning feedback to a colleague who has just joined the team, you tend to start with the theme the material revolves around."
+   "text": "Introducing past years' open classes to a colleague who just arrived, you like to first talk about what each event had in common, then give examples."
   },
   "occ-edu-sn-p4-g": {
    "tag": "Learning an approach",
    "text": "Watching a familiar colleague demonstrate how they go about organizing the bibliography, you first wonder where else this approach could be applied."
   },
   "occ-edu-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new courseware, the information spelled out item by item is what catches your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last teaching sharing session, the first thing you remember is something you heard said there."
   },
   "occ-edu-sn-m2-g": {
    "tag": "Looking back",
@@ -6412,36 +6424,36 @@ window.MBTI_I18N['en'] = {
    "text": "A colleague on your team has revised the book report. You first check how one particular detail was changed."
   },
   "occ-edu-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the research topic exchange session, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a research-topic exchange session with has been criticized, and wants both to vent and to hear advice. You'd rather first help him think through how to handle it, then talk about feelings."
   },
   "occ-edu-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the course schedule. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Picking one",
+   "text": "Both class schedules could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing the one that fits the requirements better."
   },
   "occ-edu-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of making review cards, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of making review cards, and they're equally capable. Rather than who wants to try it more, you care more about the rotation order agreed beforehand."
   },
   "occ-edu-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the results showcase, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the results showcase, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You lean toward choosing the day with the lower venue cost."
   },
   "occ-edu-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the experiment record you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing experiment records with suggests a different approach. You'd rather first hear what concerns he has about the original approach, then compare how well the two methods work."
   },
   "occ-edu-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of categorizing the anonymous questions, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of categorizing anonymous questions, rather than who works faster, you care more about whose heart the task suits better."
   },
   "occ-edu-tf-m3-g": {
    "tag": "Dividing up the work",
-   "text": "The open class needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "text": "Preparing an open class, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You care more about everyone being able to do what they want to do."
   },
   "occ-edu-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of choosing the illustrations but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend confides in you",
+   "text": "The illustrations an old friend chose for a textbook were sent back. He wants both to vent and to hear advice. You'd rather first talk with him about where it hurts most, then think of solutions."
   },
   "occ-edu-jp-p1-g": {
    "tag": "Scheduling",
@@ -6476,8 +6488,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be organizing the bibliography, and any day works. You'd rather leave the exact timing to decide on the day."
   },
   "occ-edu-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the class notes meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a reading group is already decided, and your partner prefers a different one. You still think you chose well."
   },
   "occ-edu-ao-p2-g": {
    "tag": "Choice made",
@@ -6496,16 +6508,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the new-term meet-and-greet has been adopted. Once you're back, you reconsider whether there might have been a better option."
   },
   "occ-edu-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the courseware, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to design a classroom game, and your longtime partner casually mentions a different approach. You start reconsidering whether you chose right."
   },
   "occ-edu-ao-m3-g": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about making review cards, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
   },
   "occ-edu-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the research topic exchange session. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "After it ends",
+   "text": "You said a few words at a research-topic exchange session, and the response on site was good. Back home, you still wonder whether phrasing it differently would have been better."
   },
   "occ-edu-hc-p1-g": {
    "tag": "Saying thanks",
@@ -6513,7 +6525,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-edu-hc-p2-g": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of categorizing the anonymous questions this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "text": "A partner you've worked with for a year was in charge of categorizing anonymous questions this time. You really like how it turned out, and when you praise him, you let him hear how much you appreciate the care he put in."
   },
   "occ-edu-hc-p3-g": {
    "tag": "Seeing a familiar face",
@@ -6536,8 +6548,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with setting up the reading corner. To show you care, you set a cup of hot tea by their hand."
   },
   "occ-edu-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: setting up the reading corner. You tend to affirm them with a brief “nice work.”"
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of setting up the reading corner this time and did an excellent job. You admire him inside, but you tend to be more reserved when you praise him."
   },
   "occ-public-ei-p1-g": {
    "tag": "After the event",
@@ -6572,8 +6584,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable service consultation day has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
   },
   "occ-public-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the meeting minutes, your attention goes first to how the different parts connect with each other."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last volunteers' meetup, the first thing that comes to mind is what would have happened if you'd been there yourself."
   },
   "occ-public-sn-p2-g": {
    "tag": "Hearing an introduction",
@@ -6581,15 +6593,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-public-sn-p3-g": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the public feedback form to a colleague who has just joined the team, you tend to start with the theme the material revolves around."
+   "text": "Introducing past years' community forums to a colleague who just arrived, you like to first talk about what each event had in common, then give examples."
   },
   "occ-public-sn-p4-g": {
    "tag": "Learning an approach",
    "text": "Watching a familiar colleague demonstrate how they go about making the directional signs, you first wonder where else this approach could be applied."
   },
   "occ-public-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new service notice, the information spelled out item by item is what catches your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last work training session, the first thing you remember is something you heard said there."
   },
   "occ-public-sn-m2-g": {
    "tag": "Looking back",
@@ -6604,36 +6616,36 @@ window.MBTI_I18N['en'] = {
    "text": "A colleague on your team has revised the sample application form. You first check how one particular detail was changed."
   },
   "occ-public-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the department exchange session, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a department exchange session with has been criticized, and wants both to vent and to hear advice. You'd rather first help him think through how to handle it, then talk about feelings."
   },
   "occ-public-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the work briefing. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Picking one",
+   "text": "Both work briefs could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing the one that fits the requirements better."
   },
   "occ-public-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of choosing the promotional images, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of choosing publicity images, and they're equally capable. Rather than who wants to try it more, you care more about the rotation order agreed beforehand."
   },
   "occ-public-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the culture exhibition, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the culture expo, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You lean toward choosing the day with the lower venue cost."
   },
   "occ-public-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the draft announcement you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing a public notice draft with suggests a different approach. You'd rather first hear what concerns he has about the original approach, then compare how well the two methods work."
   },
   "occ-public-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of organizing the public materials, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of organizing public materials, rather than who works faster, you care more about whose heart the task suits better."
   },
   "occ-public-tf-m3-g": {
    "tag": "Dividing up the work",
-   "text": "The community forum needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "text": "Preparing a community forum, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You care more about everyone being able to do what they want to do."
   },
   "occ-public-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of designing the event flyer but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend confides in you",
+   "text": "The event flyer an old friend designed wasn't used. He wants both to vent and to hear advice. You'd rather first talk with him about where it hurts most, then think of solutions."
   },
   "occ-public-jp-p1-g": {
    "tag": "Scheduling",
@@ -6668,8 +6680,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be making the directional signs, and any day works. You'd rather leave the exact timing to decide on the day."
   },
   "occ-public-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the meeting minutes meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a public-services consultation day is already decided, and your partner prefers a different one. You still think you chose well."
   },
   "occ-public-ao-p2-g": {
    "tag": "Choice made",
@@ -6688,16 +6700,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the policy briefing has been adopted. Once you're back, you reconsider whether there might have been a better option."
   },
   "occ-public-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the service notice, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to set up the public-services consultation area, and your longtime partner casually mentions a different approach. You start reconsidering whether you chose right."
   },
   "occ-public-ao-m3-g": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about choosing the promotional images, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
   },
   "occ-public-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the department exchange session. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "After it ends",
+   "text": "You said a few words at a department exchange session, and the response on site was good. Back home, you still wonder whether phrasing it differently would have been better."
   },
   "occ-public-hc-p1-g": {
    "tag": "Saying thanks",
@@ -6705,7 +6717,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-public-hc-p2-g": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of organizing the public materials this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "text": "A partner you've worked with for a year was in charge of organizing public materials this time. You really like how it turned out, and when you praise him, you let him hear how much you appreciate the care he put in."
   },
   "occ-public-hc-p3-g": {
    "tag": "Seeing a familiar face",
@@ -6728,8 +6740,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with updating the notice board. To show you care, you set a cup of hot tea by their hand."
   },
   "occ-public-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: updating the notice board. You tend to affirm them with a brief “nice work.”"
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of updating the notice board this time and did an excellent job. You admire him inside, but you tend to be more reserved when you praise him."
   },
   "occ-biz-ei-p1-g": {
    "tag": "After the event",
@@ -6764,8 +6776,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable small market fair has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
   },
   "occ-biz-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the client messages, your attention goes first to how the different parts connect with each other."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last new product trial session, the first thing that comes to mind is what would have happened if you'd been there yourself."
   },
   "occ-biz-sn-p2-g": {
    "tag": "Hearing an introduction",
@@ -6773,15 +6785,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-biz-sn-p3-g": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the sales record to a colleague who has just joined the team, you tend to start with the theme the material revolves around."
+   "text": "Introducing past years' store open days to a colleague who just arrived, you like to first talk about what each event had in common, then give examples."
   },
   "occ-biz-sn-p4-g": {
    "tag": "Learning an approach",
    "text": "Watching a familiar colleague demonstrate how they go about organizing customer suggestions, you first wonder where else this approach could be applied."
   },
   "occ-biz-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new product introduction, the information spelled out item by item is what catches your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last client meetup, the first thing you remember is something you heard said there."
   },
   "occ-biz-sn-m2-g": {
    "tag": "Looking back",
@@ -6796,36 +6808,36 @@ window.MBTI_I18N['en'] = {
    "text": "A colleague on your team has revised the partnership proposal. You first check how one particular detail was changed."
   },
   "occ-biz-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the startup sharing session, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a startup sharing session with has been criticized, and wants both to vent and to hear advice. You'd rather first help him think through how to handle it, then talk about feelings."
   },
   "occ-biz-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the flyer. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Picking one",
+   "text": "Both flyers could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing the one that fits the requirements better."
   },
   "occ-biz-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of preparing the trial samples, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of preparing trial-size samples, and they're equally capable. Rather than who wants to try it more, you care more about the rotation order agreed beforehand."
   },
   "occ-biz-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the trade fair, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the trade fair, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You lean toward choosing the day with the lower venue cost."
   },
   "occ-biz-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the fee list you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing an expense list with suggests a different approach. You'd rather first hear what concerns he has about the original approach, then compare how well the two methods work."
   },
   "occ-biz-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of designing the packaging, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of designing the packaging, rather than who works faster, you care more about whose heart the task suits better."
   },
   "occ-biz-tf-m3-g": {
    "tag": "Dividing up the work",
-   "text": "The store open day needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "text": "Preparing a store open day, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You care more about everyone being able to do what they want to do."
   },
   "occ-biz-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of choosing the display stands but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend confides in you",
+   "text": "The display rack an old friend picked turned out not to fit once it was delivered. He wants both to vent and to hear advice. You'd rather first talk with him about where it hurts most, then think of solutions."
   },
   "occ-biz-jp-p1-g": {
    "tag": "Scheduling",
@@ -6860,8 +6872,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be organizing customer suggestions, and any day works. You'd rather leave the exact timing to decide on the day."
   },
   "occ-biz-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the client messages meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a small market is already decided, and your partner prefers a different one. You still think you chose well."
   },
   "occ-biz-ao-p2-g": {
    "tag": "Choice made",
@@ -6880,16 +6892,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the loyal customer forum has been adopted. Once you're back, you reconsider whether there might have been a better option."
   },
   "occ-biz-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the product introduction, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to display the samples, and your longtime partner casually mentions a different approach. You start reconsidering whether you chose right."
   },
   "occ-biz-ao-m3-g": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about preparing the trial samples, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
   },
   "occ-biz-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the startup sharing session. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "After it ends",
+   "text": "You said a few words at a startup sharing session, and the response on site was good. Back home, you still wonder whether phrasing it differently would have been better."
   },
   "occ-biz-hc-p1-g": {
    "tag": "Saying thanks",
@@ -6897,7 +6909,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-biz-hc-p2-g": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of designing the packaging this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "text": "A partner you've worked with for a year was in charge of designing the packaging this time. You really like how it turned out, and when you praise him, you let him hear how much you appreciate the care he put in."
   },
   "occ-biz-hc-p3-g": {
    "tag": "Seeing a familiar face",
@@ -6920,8 +6932,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with dressing the shop window. To show you care, you set a cup of hot tea by their hand."
   },
   "occ-biz-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: dressing the shop window. You tend to affirm them with a brief “nice work.”"
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of setting up the shop window this time and did an excellent job. You admire him inside, but you tend to be more reserved when you praise him."
   },
   "occ-media-ei-p1-g": {
    "tag": "After the event",
@@ -6956,8 +6968,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable fashion exhibition has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
   },
   "occ-media-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the interview record, your attention goes first to how the different parts connect with each other."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last readers' meetup, the first thing that comes to mind is what would have happened if you'd been there yourself."
   },
   "occ-media-sn-p2-g": {
    "tag": "Hearing an introduction",
@@ -6965,15 +6977,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-media-sn-p3-g": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the reader letters to a colleague who has just joined the team, you tend to start with the theme the material revolves around."
+   "text": "Introducing past years' photography exhibitions to a colleague who just arrived, you like to first talk about what each event had in common, then give examples."
   },
   "occ-media-sn-p4-g": {
    "tag": "Learning an approach",
    "text": "Watching a familiar colleague demonstrate how they go about designing the cover, you first wonder where else this approach could be applied."
   },
   "occ-media-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new program synopsis, the information spelled out item by item is what catches your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last work screening, the first thing you remember is something you heard said there."
   },
   "occ-media-sn-m2-g": {
    "tag": "Looking back",
@@ -6988,36 +7000,36 @@ window.MBTI_I18N['en'] = {
    "text": "A colleague on your team has revised the poster sketch. You first check how one particular detail was changed."
   },
   "occ-media-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the new book launch, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a new book launch with has been criticized, and wants both to vent and to hear advice. You'd rather first help him think through how to handle it, then talk about feelings."
   },
   "occ-media-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the column plan. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Picking one",
+   "text": "Both column plans could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing the one that fits the requirements better."
   },
   "occ-media-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of making the trailer, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of making the trailer, and they're equally capable. Rather than who wants to try it more, you care more about the rotation order agreed beforehand."
   },
   "occ-media-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the media exchange session, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the media exchange session, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You lean toward choosing the day with the lower venue cost."
   },
   "occ-media-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the sample photos you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing photography proofs with suggests a different approach. You'd rather first hear what concerns he has about the original approach, then compare how well the two methods work."
   },
   "occ-media-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of filming behind-the-scenes footage, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of filming behind-the-scenes footage, rather than who works faster, you care more about whose heart the task suits better."
   },
   "occ-media-tf-m3-g": {
    "tag": "Dividing up the work",
-   "text": "The photography exhibition needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "text": "Preparing a photography exhibition, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You care more about everyone being able to do what they want to do."
   },
   "occ-media-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of choosing the closing visuals but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend confides in you",
+   "text": "The end credits an old friend carefully edited were cut. He wants both to vent and to hear advice. You'd rather first talk with him about where it hurts most, then think of solutions."
   },
   "occ-media-jp-p1-g": {
    "tag": "Scheduling",
@@ -7052,8 +7064,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be designing the cover, and any day works. You'd rather leave the exact timing to decide on the day."
   },
   "occ-media-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the interview record meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a fashion exhibition is already decided, and your partner prefers a different one. You still think you chose well."
   },
   "occ-media-ao-p2-g": {
    "tag": "Choice made",
@@ -7072,16 +7084,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the program screening session has been adopted. Once you're back, you reconsider whether there might have been a better option."
   },
   "occ-media-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the program synopsis, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to choose the opening music, and your longtime partner casually mentions a different approach. You start reconsidering whether you chose right."
   },
   "occ-media-ao-m3-g": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about making the trailer, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
   },
   "occ-media-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the new book launch. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "After it ends",
+   "text": "You said a few words at a new book launch, and the response on site was good. Back home, you still wonder whether phrasing it differently would have been better."
   },
   "occ-media-hc-p1-g": {
    "tag": "Saying thanks",
@@ -7089,7 +7101,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-media-hc-p2-g": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of filming behind-the-scenes footage this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "text": "A partner you've worked with for a year was in charge of filming behind-the-scenes footage this time. You really like how it turned out, and when you praise him, you let him hear how much you appreciate the care he put in."
   },
   "occ-media-hc-p3-g": {
    "tag": "Seeing a familiar face",
@@ -7112,8 +7124,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with writing the program introduction. To show you care, you set a cup of hot tea by their hand."
   },
   "occ-media-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: writing the program introduction. You tend to affirm them with a brief “nice work.”"
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of writing the program introduction this time and did an excellent job. You admire him inside, but you tend to be more reserved when you praise him."
   },
   "occ-ops-ei-p1-g": {
    "tag": "After the event",
@@ -7148,8 +7160,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable member meetup has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
   },
   "occ-ops-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the client feedback, your attention goes first to how the different parts connect with each other."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last new product experience session, the first thing that comes to mind is what would have happened if you'd been there yourself."
   },
   "occ-ops-sn-p2-g": {
    "tag": "Hearing an introduction",
@@ -7157,15 +7169,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-ops-sn-p3-g": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the registration form to a colleague who has just joined the team, you tend to start with the theme the material revolves around."
+   "text": "Introducing past years' offline promotional events to a colleague who just arrived, you like to first talk about what each event had in common, then give examples."
   },
   "occ-ops-sn-p4-g": {
    "tag": "Learning an approach",
    "text": "Watching a familiar colleague demonstrate how they go about writing the invitations, you first wonder where else this approach could be applied."
   },
   "occ-ops-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new weekly sales report, the information spelled out item by item is what catches your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last customer meetup, the first thing you remember is something you heard said there."
   },
   "occ-ops-sn-m2-g": {
    "tag": "Looking back",
@@ -7180,36 +7192,36 @@ window.MBTI_I18N['en'] = {
    "text": "A colleague on your team has revised the product catalog. You first check how one particular detail was changed."
   },
   "occ-ops-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the client appreciation event, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a client appreciation event with has been criticized, and wants both to vent and to hear advice. You'd rather first help him think through how to handle it, then talk about feelings."
   },
   "occ-ops-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the prize list. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Picking one",
+   "text": "Both prize lists could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing the one that fits the requirements better."
   },
   "occ-ops-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of organizing user suggestions, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of organizing user suggestions, and they're equally capable. Rather than who wants to try it more, you care more about the rotation order agreed beforehand."
   },
   "occ-ops-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the marketing sharing session, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the marketing sharing session, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You lean toward choosing the day with the lower venue cost."
   },
   "occ-ops-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the promotional copy you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing promotional copy with suggests a different approach. You'd rather first hear what concerns he has about the original approach, then compare how well the two methods work."
   },
   "occ-ops-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of designing the admission tickets, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of designing the admission tickets, rather than who works faster, you care more about whose heart the task suits better."
   },
   "occ-ops-tf-m3-g": {
    "tag": "Dividing up the work",
-   "text": "The offline promotion event needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "text": "Preparing an offline promotional event, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You care more about everyone being able to do what they want to do."
   },
   "occ-ops-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of setting up the check-in desk but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend confides in you",
+   "text": "An old friend had set up the check-in desk as originally planned, then was suddenly asked to move it elsewhere. He wants both to vent and to hear advice. You'd rather first talk with him about where it hurts most, then think of solutions."
   },
   "occ-ops-jp-p1-g": {
    "tag": "Scheduling",
@@ -7244,8 +7256,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be writing the invitations, and any day works. You'd rather leave the exact timing to decide on the day."
   },
   "occ-ops-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the client feedback meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a members' exchange session is already decided, and your partner prefers a different one. You still think you chose well."
   },
   "occ-ops-ao-p2-g": {
    "tag": "Choice made",
@@ -7264,16 +7276,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the store open day has been adopted. Once you're back, you reconsider whether there might have been a better option."
   },
   "occ-ops-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the weekly sales report, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to shoot the promotional photos, and your longtime partner casually mentions a different approach. You start reconsidering whether you chose right."
   },
   "occ-ops-ao-m3-g": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about organizing user suggestions, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
   },
   "occ-ops-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the client appreciation event. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "After it ends",
+   "text": "You said a few words at a client appreciation event, and the response on site was good. Back home, you still wonder whether phrasing it differently would have been better."
   },
   "occ-ops-hc-p1-g": {
    "tag": "Saying thanks",
@@ -7281,7 +7293,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-ops-hc-p2-g": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of designing the admission tickets this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "text": "A partner you've worked with for a year was in charge of designing the admission tickets this time. You really like how it turned out, and when you praise him, you let him hear how much you appreciate the care he put in."
   },
   "occ-ops-hc-p3-g": {
    "tag": "Seeing a familiar face",
@@ -7304,8 +7316,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with designing the souvenirs. To show you care, you set a cup of hot tea by their hand."
   },
   "occ-ops-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: designing the souvenirs. You tend to affirm them with a brief “nice work.”"
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of designing the souvenirs this time and did an excellent job. You admire him inside, but you tend to be more reserved when you praise him."
   },
   "occ-eng-ei-p1-g": {
    "tag": "After the event",
@@ -7340,8 +7352,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable construction experience sharing session has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
   },
   "occ-eng-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the product description, your attention goes first to how the different parts connect with each other."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last design exchange session, the first thing that comes to mind is what would have happened if you'd been there yourself."
   },
   "occ-eng-sn-p2-g": {
    "tag": "Hearing an introduction",
@@ -7349,15 +7361,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-eng-sn-p3-g": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the venue floor plan to a colleague who has just joined the team, you tend to start with the theme the material revolves around."
+   "text": "Introducing past years' sample showcases to a colleague who just arrived, you like to first talk about what each event had in common, then give examples."
   },
   "occ-eng-sn-p4-g": {
    "tag": "Learning an approach",
    "text": "Watching a familiar colleague demonstrate how they go about organizing the tour route, you first wonder where else this approach could be applied."
   },
   "occ-eng-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new materials list, the information spelled out item by item is what catches your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last factory open day, the first thing you remember is something you heard said there."
   },
   "occ-eng-sn-m2-g": {
    "tag": "Looking back",
@@ -7372,36 +7384,36 @@ window.MBTI_I18N['en'] = {
    "text": "A colleague on your team has revised the sample photos. You first check how one particular detail was changed."
   },
   "occ-eng-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the project briefing, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a project briefing with has been criticized, and wants both to vent and to hear advice. You'd rather first help him think through how to handle it, then talk about feelings."
   },
   "occ-eng-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the project timeline. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Picking one",
+   "text": "Both project progress charts could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing the one that fits the requirements better."
   },
   "occ-eng-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of choosing the exhibits, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of choosing exhibits, and they're equally capable. Rather than who wants to try it more, you care more about the rotation order agreed beforehand."
   },
   "occ-eng-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the equipment demo, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the equipment demonstration, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You lean toward choosing the day with the lower venue cost."
   },
   "occ-eng-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the equipment introduction you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing equipment introductions with suggests a different approach. You'd rather first hear what concerns he has about the original approach, then compare how well the two methods work."
   },
   "occ-eng-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of making the diagram, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of making diagrams, rather than who works faster, you care more about whose heart the task suits better."
   },
   "occ-eng-tf-m3-g": {
    "tag": "Dividing up the work",
-   "text": "The sample showcase needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "text": "Preparing a sample showcase, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You care more about everyone being able to do what they want to do."
   },
   "occ-eng-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of organizing the project photos but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend confides in you",
+   "text": "The project photos an old friend had organized can't be found. He wants both to vent and to hear advice. You'd rather first talk with him about where it hurts most, then think of solutions."
   },
   "occ-eng-jp-p1-g": {
    "tag": "Scheduling",
@@ -7436,8 +7448,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be organizing the tour route, and any day works. You'd rather leave the exact timing to decide on the day."
   },
   "occ-eng-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the product description meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a construction experience sharing session is already decided, and your partner prefers a different one. You still think you chose well."
   },
   "occ-eng-ao-p2-g": {
    "tag": "Choice made",
@@ -7456,16 +7468,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the newcomer training has been adopted. Once you're back, you reconsider whether there might have been a better option."
   },
   "occ-eng-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the materials list, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to lay out the sample area, and your longtime partner casually mentions a different approach. You start reconsidering whether you chose right."
   },
   "occ-eng-ao-m3-g": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about choosing the exhibits, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
   },
   "occ-eng-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the project briefing. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "After it ends",
+   "text": "You said a few words at a project briefing, and the response on site was good. Back home, you still wonder whether phrasing it differently would have been better."
   },
   "occ-eng-hc-p1-g": {
    "tag": "Saying thanks",
@@ -7473,7 +7485,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-eng-hc-p2-g": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of making the diagram this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "text": "A partner you've worked with for a year was in charge of making diagrams this time. You really like how it turned out, and when you praise him, you let him hear how much you appreciate the care he put in."
   },
   "occ-eng-hc-p3-g": {
    "tag": "Seeing a familiar face",
@@ -7496,8 +7508,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with designing the booth. To show you care, you set a cup of hot tea by their hand."
   },
   "occ-eng-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: designing the booth. You tend to affirm them with a brief “nice work.”"
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of designing the exhibition booth this time and did an excellent job. You admire him inside, but you tend to be more reserved when you praise him."
   },
   "occ-service-ei-p1-g": {
    "tag": "After the event",
@@ -7532,8 +7544,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable hotel open day has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
   },
   "occ-service-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the guest messages, your attention goes first to how the different parts connect with each other."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last travelers' forum, the first thing that comes to mind is what would have happened if you'd been there yourself."
   },
   "occ-service-sn-p2-g": {
    "tag": "Hearing an introduction",
@@ -7541,15 +7553,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-service-sn-p3-g": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the booking instructions to a colleague who has just joined the team, you tend to start with the theme the material revolves around."
+   "text": "Introducing past years' service training sessions to a colleague who just arrived, you like to first talk about what each event had in common, then give examples."
   },
   "occ-service-sn-p4-g": {
    "tag": "Learning an approach",
    "text": "Watching a familiar colleague demonstrate how they go about updating the welcome cards, you first wonder where else this approach could be applied."
   },
   "occ-service-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new reception record, the information spelled out item by item is what catches your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last newcomers' exchange session, the first thing you remember is something you heard said there."
   },
   "occ-service-sn-m2-g": {
    "tag": "Looking back",
@@ -7564,36 +7576,36 @@ window.MBTI_I18N['en'] = {
    "text": "A colleague on your team has revised the venue diagram. You first check how one particular detail was changed."
   },
   "occ-service-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the travel promotion event, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a tourism promotion event with has been criticized, and wants both to vent and to hear advice. You'd rather first help him think through how to handle it, then talk about feelings."
   },
   "occ-service-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the facilities introduction. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Picking one",
+   "text": "Both facility introductions could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing the one that fits the requirements better."
   },
   "occ-service-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of preparing the souvenirs, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of preparing souvenirs, and they're equally capable. Rather than who wants to try it more, you care more about the rotation order agreed beforehand."
   },
   "occ-service-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the service experience day, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the service experience day, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You lean toward choosing the day with the lower venue cost."
   },
   "occ-service-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the event schedule you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing an event schedule with suggests a different approach. You'd rather first hear what concerns he has about the original approach, then compare how well the two methods work."
   },
   "occ-service-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of designing the directional signs, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of designing directional signs, rather than who works faster, you care more about whose heart the task suits better."
   },
   "occ-service-tf-m3-g": {
    "tag": "Dividing up the work",
-   "text": "The service training needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "text": "Preparing service training, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You care more about everyone being able to do what they want to do."
   },
   "occ-service-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of making the tour handbook but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend confides in you",
+   "text": "The tour handbook an old friend made was sent back. He wants both to vent and to hear advice. You'd rather first talk with him about where it hurts most, then think of solutions."
   },
   "occ-service-jp-p1-g": {
    "tag": "Scheduling",
@@ -7628,8 +7640,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be updating the welcome cards, and any day works. You'd rather leave the exact timing to decide on the day."
   },
   "occ-service-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the guest messages meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a hotel open day is already decided, and your partner prefers a different one. You still think you chose well."
   },
   "occ-service-ao-p2-g": {
    "tag": "Choice made",
@@ -7648,16 +7660,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the business sharing session has been adopted. Once you're back, you reconsider whether there might have been a better option."
   },
   "occ-service-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the reception record, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to set up the reception desk, and your longtime partner casually mentions a different approach. You start reconsidering whether you chose right."
   },
   "occ-service-ao-m3-g": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about preparing the souvenirs, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
   },
   "occ-service-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the travel promotion event. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "After it ends",
+   "text": "You said a few words at a tourism promotion event, and the response on site was good. Back home, you still wonder whether phrasing it differently would have been better."
   },
   "occ-service-hc-p1-g": {
    "tag": "Saying thanks",
@@ -7665,7 +7677,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-service-hc-p2-g": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of designing the directional signs this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "text": "A partner you've worked with for a year was in charge of designing directional signs this time. You really like how it turned out, and when you praise him, you let him hear how much you appreciate the care he put in."
   },
   "occ-service-hc-p3-g": {
    "tag": "Seeing a familiar face",
@@ -7688,8 +7700,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with organizing the hotel photos. To show you care, you set a cup of hot tea by their hand."
   },
   "occ-service-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: organizing the hotel photos. You tend to affirm them with a brief “nice work.”"
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of organizing hotel photos this time and did an excellent job. You admire him inside, but you tend to be more reserved when you praise him."
   },
   "occ-fitness-ei-p1-g": {
    "tag": "After the event",
@@ -7724,8 +7736,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable fitness talk has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
   },
   "occ-fitness-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the member feedback, your attention goes first to how the different parts connect with each other."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last new class showcase, the first thing that comes to mind is what would have happened if you'd been there yourself."
   },
   "occ-fitness-sn-p2-g": {
    "tag": "Hearing an introduction",
@@ -7733,15 +7745,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-fitness-sn-p3-g": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the course schedule to a colleague who has just joined the team, you tend to start with the theme the material revolves around."
+   "text": "Introducing past years' members' experience days to a colleague who just arrived, you like to first talk about what each event had in common, then give examples."
   },
   "occ-fitness-sn-p4-g": {
    "tag": "Learning an approach",
    "text": "Watching a familiar colleague demonstrate how they go about organizing member suggestions, you first wonder where else this approach could be applied."
   },
   "occ-fitness-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new venue diagram, the information spelled out item by item is what catches your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last training sharing session, the first thing you remember is something you heard said there."
   },
   "occ-fitness-sn-m2-g": {
    "tag": "Looking back",
@@ -7756,36 +7768,36 @@ window.MBTI_I18N['en'] = {
    "text": "A colleague on your team has revised the registration guide. You first check how one particular detail was changed."
   },
   "occ-fitness-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the sports meet, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a sports meet with has been criticized, and wants both to vent and to hear advice. You'd rather first help him think through how to handle it, then talk about feelings."
   },
   "occ-fitness-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a colleague on your team have to pick between two versions of the event record. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Picking one",
+   "text": "Both activity records could work: one fits the requirements set in advance better, and the other is more popular with colleagues. You lean toward choosing the one that fits the requirements better."
   },
   "occ-fitness-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar colleagues both want to be in charge of choosing the warm-up music, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Whose turn it is",
+   "text": "Two colleagues both want to be in charge of choosing warm-up music, and they're equally capable. Rather than who wants to try it more, you care more about the rotation order agreed beforehand."
   },
   "occ-fitness-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the venue open day, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the venue open day, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You lean toward choosing the day with the lower venue cost."
   },
   "occ-fitness-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A colleague you've worked with for a year has objections to the training log you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing training logs with suggests a different approach. You'd rather first hear what concerns he has about the original approach, then compare how well the two methods work."
   },
   "occ-fitness-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of making the venue map, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of making a venue map, rather than who works faster, you care more about whose heart the task suits better."
   },
   "occ-fitness-tf-m3-g": {
    "tag": "Dividing up the work",
-   "text": "The member experience day needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "text": "Preparing a members' experience day, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You care more about everyone being able to do what they want to do."
   },
   "occ-fitness-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A colleague you've worked with for six months says they were in charge of preparing the souvenirs but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend confides in you",
+   "text": "The souvenirs an old friend ordered for the competition arrived late. He wants both to vent and to hear advice. You'd rather first talk with him about where it hurts most, then think of solutions."
   },
   "occ-fitness-jp-p1-g": {
    "tag": "Scheduling",
@@ -7820,8 +7832,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be organizing member suggestions, and any day works. You'd rather leave the exact timing to decide on the day."
   },
   "occ-fitness-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the member feedback meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a fitness lecture is already decided, and your partner prefers a different one. You still think you chose well."
   },
   "occ-fitness-ao-p2-g": {
    "tag": "Choice made",
@@ -7840,16 +7852,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the member meetup has been adopted. Once you're back, you reconsider whether there might have been a better option."
   },
   "occ-fitness-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the venue diagram, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to shoot the course introduction video, and your longtime partner casually mentions a different approach. You start reconsidering whether you chose right."
   },
   "occ-fitness-ao-m3-g": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about choosing the warm-up music, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
   },
   "occ-fitness-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the sports meet. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "After it ends",
+   "text": "You said a few words at a sports meet, and the response on site was good. Back home, you still wonder whether phrasing it differently would have been better."
   },
   "occ-fitness-hc-p1-g": {
    "tag": "Saying thanks",
@@ -7857,7 +7869,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-fitness-hc-p2-g": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of making the venue map this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "text": "A partner you've worked with for a year was in charge of making a venue map this time. You really like how it turned out, and when you praise him, you let him hear how much you appreciate the care he put in."
   },
   "occ-fitness-hc-p3-g": {
    "tag": "Seeing a familiar face",
@@ -7880,8 +7892,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with designing the event invitations. To show you care, you set a cup of hot tea by their hand."
   },
   "occ-fitness-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A colleague who just joined the team completed a task on their own for the first time: designing the event invitations. You tend to affirm them with a brief “nice work.”"
+   "tag": "Expressing approval",
+   "text": "A new colleague was in charge of designing the event invitations this time and did an excellent job. You admire him inside, but you tend to be more reserved when you praise him."
   },
   "occ-student-ei-p1-g": {
    "tag": "After the event",
@@ -7916,8 +7928,8 @@ window.MBTI_I18N['en'] = {
    "text": "An enjoyable reading exchange session has just ended, and there's half an hour before you head home. You'd rather take a slow walk on your own to recharge."
   },
   "occ-student-sn-p1-g": {
-   "tag": "Reading material",
-   "text": "The first time you look at the internship report, your attention goes first to how the different parts connect with each other."
+   "tag": "Event photos",
+   "text": "Seeing a set of photos from the last course showcase, the first thing that comes to mind is what would have happened if you'd been there yourself."
   },
   "occ-student-sn-p2-g": {
    "tag": "Hearing an introduction",
@@ -7925,15 +7937,15 @@ window.MBTI_I18N['en'] = {
   },
   "occ-student-sn-p3-g": {
    "tag": "Sharing what you've seen",
-   "text": "When introducing the class presentation draft to a classmate who has just joined the team, you tend to start with the theme the material revolves around."
+   "text": "Introducing past years' club recruitment drives to a classmate who just arrived, you like to first talk about what each event had in common, then give examples."
   },
   "occ-student-sn-p4-g": {
    "tag": "Learning an approach",
    "text": "Watching a familiar classmate demonstrate how they go about organizing the review materials, you first wonder where else this approach could be applied."
   },
   "occ-student-sn-m1-g": {
-   "tag": "Reading order",
-   "text": "When you get a new reading reflection, the information spelled out item by item is what catches your attention first."
+   "tag": "Remembering the scene",
+   "text": "Thinking back to the last class sharing session, the first thing you remember is something you heard said there."
   },
   "occ-student-sn-m2-g": {
    "tag": "Looking back",
@@ -7948,36 +7960,36 @@ window.MBTI_I18N['en'] = {
    "text": "A classmate on your team has revised the event plan. You first check how one particular detail was changed."
   },
   "occ-student-tf-p1-g": {
-   "tag": "Getting feedback",
-   "text": "A partner you've worked with for six months got a bad review after running the welcome event for newcomers, and wants both to vent and to hear advice. You first ask which part of it the feedback was actually about."
+   "tag": "A friend asks for help",
+   "text": "An old friend you organized a new-student welcome event with has been criticized, and wants both to vent and to hear advice. You'd rather first help him think through how to handle it, then talk about feelings."
   },
   "occ-student-tf-p2-g": {
-   "tag": "Choosing a version",
-   "text": "You and a classmate on your team have to pick between two versions of the course selection guide. When you disagree, you first look at which version better meets the standards you agreed on."
+   "tag": "Picking one",
+   "text": "Both course-selection guides could work: one fits the requirements set in advance better, and the other is more popular with classmates. You lean toward choosing the one that fits the requirements better."
   },
   "occ-student-tf-p3-g": {
-   "tag": "Assigning tasks",
-   "text": "Two familiar classmates both want to be in charge of writing the recruitment introduction, and they're equally experienced. You tend to decide by the assignment rules you agreed on in advance."
+   "tag": "Whose turn it is",
+   "text": "Two classmates both want to be in charge of writing the club recruitment introduction, and they're equally capable. Rather than who wants to try it more, you care more about the rotation order agreed beforehand."
   },
   "occ-student-tf-p4-g": {
-   "tag": "Changing the date",
-   "text": "There are two possible dates for the graduation exhibition, and everyone can make either. You suggest prioritizing whichever day has the lower venue cost."
+   "tag": "Setting a date",
+   "text": "There are two possible dates for the graduation exhibition, and everyone can make both. The venue is cheaper on one day, and everyone prefers the other. You lean toward choosing the day with the lower venue cost."
   },
   "occ-student-tf-m1-g": {
-   "tag": "Discussing feedback",
-   "text": "A classmate you've worked with for a year has objections to the survey record you put together. You want to hear first what concerns they have about working together this time."
+   "tag": "A difference of opinion",
+   "text": "A longtime partner you're organizing survey records with suggests a different approach. You'd rather first hear what concerns he has about the original approach, then compare how well the two methods work."
   },
   "occ-student-tf-m2-g": {
-   "tag": "Helping someone choose",
-   "text": "A partner you've worked with for a year has two ways of making the campus map, both taking the same amount of time. When you give advice, you first ask which one they feel more in tune with."
+   "tag": "Dividing up the work",
+   "text": "Both people on the team can finish the task on time. When arranging who is in charge of making a campus map, rather than who works faster, you care more about whose heart the task suits better."
   },
   "occ-student-tf-m3-g": {
    "tag": "Dividing up the work",
-   "text": "The club recruitment drive needs a reshuffle of responsibilities, and several plans would work in time. You first consider which part each of your teammates would most like to take on."
+   "text": "Preparing club recruitment, dividing the work by everyone's preferences will take half a day longer, and there's enough time. You care more about everyone being able to do what they want to do."
   },
   "occ-student-tf-m4-g": {
-   "tag": "Responding to a partner",
-   "text": "A classmate you've worked with for six months says they were in charge of preparing the performance props but got no recognition, and wants both to vent and to hear advice. You first ask what part of it disappoints them most."
+   "tag": "A friend confides in you",
+   "text": "The props an old friend made for the performance weren't used. He wants both to vent and to hear advice. You'd rather first talk with him about where it hurts most, then think of solutions."
   },
   "occ-student-jp-p1-g": {
    "tag": "Scheduling",
@@ -8012,8 +8024,8 @@ window.MBTI_I18N['en'] = {
    "text": "This week you'll be organizing the review materials, and any day works. You'd rather leave the exact timing to decide on the day."
   },
   "occ-student-ao-p1-g": {
-   "tag": "Version chosen",
-   "text": "Both versions of the internship report meet the requirements. Once you've picked one, you happily move on to something else."
+   "tag": "Choosing a venue",
+   "text": "The venue you picked for a reading exchange session is already decided, and your partner prefers a different one. You still think you chose well."
   },
   "occ-student-ao-p2-g": {
    "tag": "Choice made",
@@ -8032,16 +8044,16 @@ window.MBTI_I18N['en'] = {
    "text": "The suggestion you made at the campus market fair has been adopted. Once you're back, you reconsider whether there might have been a better option."
   },
   "occ-student-ao-m2-g": {
-   "tag": "Version settled",
-   "text": "You've picked a version of the reading reflection, and the deadline is still a while off. You want to compare them from scratch once more before you feel at ease."
+   "tag": "Hearing opinions",
+   "text": "You've just decided how to shoot the club introduction video, and your longtime partner casually mentions a different approach. You start reconsidering whether you chose right."
   },
   "occ-student-ao-m3-g": {
    "tag": "Choosing a method",
    "text": "After deciding how to go about writing the recruitment introduction, even with no new information, you still want to hear your partner's opinion once more before you feel settled."
   },
   "occ-student-ao-m4-g": {
-   "tag": "Theme chosen",
-   "text": "You've settled on a theme for the welcome event for newcomers. By the next day, you still want to weigh the pros and cons of the two options once more."
+   "tag": "After it ends",
+   "text": "You said a few words at a new-student welcome event, and the response on site was good. Back home, you still wonder whether phrasing it differently would have been better."
   },
   "occ-student-hc-p1-g": {
    "tag": "Saying thanks",
@@ -8049,7 +8061,7 @@ window.MBTI_I18N['en'] = {
   },
   "occ-student-hc-p2-g": {
    "tag": "Expressing appreciation",
-   "text": "A partner you've worked with for a year was in charge of making the campus map this time, and you really appreciate the care they put in. When giving feedback, you prefer to say directly, “I really love how you did this.”"
+   "text": "A partner you've worked with for a year was in charge of making a campus map this time. You really like how it turned out, and when you praise him, you let him hear how much you appreciate the care he put in."
   },
   "occ-student-hc-p3-g": {
    "tag": "Seeing a familiar face",
@@ -8072,8 +8084,8 @@ window.MBTI_I18N['en'] = {
    "text": "A teammate of two years spent a busy day helping you with organizing the event photos. To show you care, you set a cup of hot tea by their hand."
   },
   "occ-student-hc-m4-g": {
-   "tag": "Task completed",
-   "text": "A classmate who just joined the team completed a task on their own for the first time: organizing the event photos. You tend to affirm them with a brief “nice work.”"
+   "tag": "Expressing approval",
+   "text": "A new classmate was in charge of organizing event photos this time and did an excellent job. You admire him inside, but you tend to be more reserved when you praise him."
   },
   "role-top-ei-p1": {
    "tag": "Opening on Blued",
@@ -8148,8 +8160,8 @@ window.MBTI_I18N['en'] = {
    "text": "A guy you've hooked up with twice on Blued wants to film a sex video; you say no, and he accepts it. You feel the matter has been made clear."
   },
   "role-top-ao-m1": {
-   "tag": "That pause",
-   "text": "Before sleeping together for the first time, he heard about your size and paused for a few seconds before replying. Back home, you're still guessing what he was thinking at that moment."
+   "tag": "Expectations before meeting",
+   "text": "The first time you sleep with a guy you've been chatting with on Blued for two weeks, he says your size is smaller than he expected. A few days later, you still keep thinking back to that comment."
   },
   "role-top-ao-m2": {
    "tag": "Was it really too fast?",
@@ -8352,8 +8364,8 @@ window.MBTI_I18N['en'] = {
    "text": "The guy you arranged to switch with used photos from years ago. You decide to end the meeting, and back home you still stand by your judgment at the time."
   },
   "role-ver-ao-m3": {
-   "tag": "Sizes compared",
-   "text": "After switching for the first time, he says, “Our sizes are pretty different, huh.” You keep mulling over whether he was just making conversation or was a bit disappointed in you."
+   "tag": "Size compared",
+   "text": "After your first time taking turns topping and bottoming, he says straight out that your size didn't meet his expectations. Back home, you keep wondering whether you exaggerated your size beforehand."
   },
   "role-ver-hc-p3": {
    "tag": "Awkward prep",
@@ -8432,12 +8444,12 @@ window.MBTI_I18N['en'] = {
    "text": "In bed with your boyfriend you run into the awkwardness of not having cleaned up properly, and it's been dealt with. Hearing him say “it's fine,” you feel the matter is behind you."
   },
   "role-bot-ao-p2": {
-   "tag": "Not today",
-   "text": "A top you arranged to meet from Blued suddenly wants you to switch, and you say you only want to bottom today; he accepts it. You're quite satisfied with your answer at the time."
+   "tag": "Switching roles on the spot",
+   "text": "A top you hooked up with through Blued suddenly wants you to switch roles; you say you only want to bottom today, and he accepts. You're quite happy with how you answered at the time."
   },
   "role-bot-ao-m1": {
-   "tag": "His “not bad”",
-   "text": "After your first hookup ends, he says, “Not bad.” On the way home, you keep guessing whether he was dissatisfied with your performance."
+   "tag": "His verdict afterwards",
+   "text": "After your first hookup, the guy says straight out that it wasn't as compatible as he'd imagined. Back home, you keep replaying how the night went, wondering what you didn't do well."
   },
   "role-bot-ao-m2": {
    "tag": "Always online",
@@ -8496,8 +8508,8 @@ window.MBTI_I18N['en'] = {
    "text": "A top you've chatted with on Blued for three days says if you don't send nudes, he won't meet. You refuse, he blocks you, and you still feel what you said just now was appropriate."
   },
   "role-bot-ao-m3": {
-   "tag": "That “looser” comment",
-   "text": "A top you've hooked up with twice says you're “looser than last time” this time. He says he didn't mean anything by it, but back home you're still mulling over whether he was dissatisfied."
+   "tag": "Compared with last time",
+   "text": "A top you've hooked up with twice says you felt looser this time and he liked how it felt last time better. A few days later, you still keep thinking back to that comparison."
   },
   "role-bot-hc-p3": {
    "tag": "Went silent after parting",
@@ -8884,8 +8896,8 @@ window.MBTI_I18N['en'] = {
    "text": "After your divorce, you arrange to meet your regular fuck buddy out of town, and either of two days works for the trip back. You like to wait until you've met to decide how many nights to stay."
   },
   "rel-divorced-ao-m2": {
-   "tag": "Pause after mentioning your divorce",
-   "text": "On a first date, you say you're divorced, and they pause for a moment before replying. Back home, you still mull over what those few seconds meant."
+   "tag": "Bringing up the divorce",
+   "text": "On your first date, you bring up on your own that you've been divorced, and he says he doesn't mind. Back home, you still wonder whether it would have been better to wait until you knew each other a bit better."
   },
   "rel-divorced-hc-m2": {
    "tag": "No sweet talk",
@@ -8964,8 +8976,8 @@ window.MBTI_I18N['en'] = {
    "text": "You earn more than your boyfriend, and you've agreed you'll cover a bit more of the room this time. After paying, you feel splitting it as you just discussed is most appropriate."
   },
   "fem-ao-m1": {
-   "tag": "The moment the lights went off",
-   "text": "Before sleeping with your boyfriend for the first time, you suggest turning off the lights, and he pauses for a moment. Afterward, you're still mulling over whether he minded your body."
+   "tag": "Suggesting turning the lights off",
+   "text": "Before sleeping with your boyfriend for the first time, you suggest turning the lights off, and he says he prefers them on. You agree to leave a small light on. Afterwards, you still wonder whether it was right to bring it up at the time."
   },
   "fem-ao-m2": {
    "tag": "No reply after hooking up",
@@ -9094,8 +9106,8 @@ window.MBTI_I18N['en'] = {
    "text": "Hearing that a community theater nearby is recruiting newcomers, you first imagine what new things you'd encounter if you joined."
   },
   "general.young.g003": {
-   "tag": "Disagreement over cooperation",
-   "text": "Two roommates you've known for six months both want to swap duty times. You first look at how to adjust things so everyone still gets the same number of shifts."
+   "tag": "Swapping shifts",
+   "text": "Two roommates want to swap their duty days. You first look at how many days of duty each person will have after the swap."
   },
   "general.young.g004": {
    "tag": "Scheduling",
@@ -9118,8 +9130,8 @@ window.MBTI_I18N['en'] = {
    "text": "Wanting to learn about a new course, you'd rather watch an actual demonstration first."
   },
   "general.young.g009": {
-   "tag": "Dividing chores in a shared flat",
-   "text": "Redividing the housework with two roommates you've known for a year, several approaches would work. You first listen to what each person cares about most."
+   "tag": "Sharing a flat",
+   "text": "Neither you nor your roommate likes washing dishes. You want to first hear which extra chore the other person is willing to take on in exchange."
   },
   "general.young.g010": {
    "tag": "Weekend destination",
@@ -9142,8 +9154,8 @@ window.MBTI_I18N['en'] = {
    "text": "Learning to edit a travel video, you first want to know why each step is arranged the way it is."
   },
   "general.young.g039": {
-   "tag": "Venting and advice",
-   "text": "A classmate you've known for two years lost an election and says they want both to vent and to hear opinions. Your first line is to ask which step they found hardest."
+   "tag": "Travel costs",
+   "text": "You're renting a car with several classmates, and one person only rides for one day. You argue the rental cost should be split according to how many days each person rode."
   },
   "general.young.g040": {
    "tag": "Packing for a move",
@@ -9166,8 +9178,8 @@ window.MBTI_I18N['en'] = {
    "text": "A friend introduces a shared flat, and you first want to know exactly what things are in the room."
   },
   "general.young.g045": {
-   "tag": "Asking for opinions",
-   "text": "A roommate you've known for two years has two learning opportunities and asks for your opinion. You first ask which one's atmosphere they like better."
+   "tag": "Changing dorms",
+   "text": "The new dorm is close to the classrooms, and the old dorm has roommates you get along with. You'd rather stay in the old dorm."
   },
   "general.young.g046": {
    "tag": "Break in between",
@@ -9190,8 +9202,8 @@ window.MBTI_I18N['en'] = {
    "text": "A new park has been built near your home, and you first think of how life in the neighborhood will change in the future."
   },
   "general.mature.g003": {
-   "tag": "Negotiating costs",
-   "text": "Three longtime neighbors want to jointly rent an activity space. Discussing the cost, you first calculate each person's share based on how long they'll use it."
+   "tag": "Renting a court",
+   "text": "Several old neighbors have rented a sports court together. You argue that whoever plays longer should pay a bit more."
   },
   "general.mature.g004": {
    "tag": "Arranging a holiday",
@@ -9214,8 +9226,8 @@ window.MBTI_I18N['en'] = {
    "text": "Learning about a new washing machine, you want to watch someone actually operate it first."
   },
   "general.mature.g009": {
-   "tag": "How to get together",
-   "text": "Discussing with friends you've known for ten years how to hold a get-together, you'd rather hear first what each person hopes for from this gathering."
+   "tag": "Old friends' get-together",
+   "text": "Having a meal with old friends, you want to go back to the old place you used to frequent, even if a new place is closer for everyone."
   },
   "general.mature.g010": {
    "tag": "Resting at home",
@@ -9238,8 +9250,8 @@ window.MBTI_I18N['en'] = {
    "text": "Coming across an old photo of your hometown, you first think of how that experience shaped who you are today."
   },
   "general.mature.g039": {
-   "tag": "Talking about change",
-   "text": "A friend you've known for ten years has changed jobs and wants both to talk about their worries and to hear advice. You first ask which specific thing is hardest to handle."
+   "tag": "Helping choose a shop",
+   "text": "An old friend wants to move his shop to a different location, and you first help him work out how much more the new shop would need to sell each day to cover the rent."
   },
   "general.mature.g040": {
    "tag": "Tidying at home",
@@ -9262,8 +9274,8 @@ window.MBTI_I18N['en'] = {
    "text": "Recalling a long trip from ten years ago, you first remember the details of a particular scene at the time."
   },
   "general.mature.g045": {
-   "tag": "Life choices",
-   "text": "A friend you've known for ten years wants to move to another city and asks your opinion. You first ask what ties they have to their current place."
+   "tag": "Moving away",
+   "text": "An old friend is hesitating over whether to move to another city. You want to first ask him, \"If you really left, what here would you miss most?\""
   },
   "general.mature.g046": {
    "tag": "Changing plans",
@@ -9286,8 +9298,8 @@ window.MBTI_I18N['en'] = {
    "text": "Hearing that a weekend market nearby is recruiting newcomers, you first imagine what new things you'd encounter if you joined."
   },
   "gay.young.q003": {
-   "tag": "Disagreement over cooperation",
-   "text": "Two teammates you've practiced ball with for six months both want to swap duty times. You first look at how to adjust things so everyone still gets the same number of shifts."
+   "tag": "Swapping shifts",
+   "text": "Two classmates want to swap their duty days. You first look at how many days of duty each person will have after the swap."
   },
   "gay.young.q004": {
    "tag": "Scheduling",
@@ -9310,8 +9322,8 @@ window.MBTI_I18N['en'] = {
    "text": "Wanting to learn about a new sport, you'd rather watch an actual demonstration first."
   },
   "gay.young.q009": {
-   "tag": "Dividing chores in a shared flat",
-   "text": "Redividing the housework with friends you've lived with for six months, several approaches would work. You first listen to what each person cares about most."
+   "tag": "Sharing a flat",
+   "text": "Neither you nor the friend you share with likes washing dishes. You want to first hear which extra chore the other person is willing to take on in exchange."
   },
   "gay.young.q010": {
    "tag": "Weekend destination",
@@ -9334,8 +9346,8 @@ window.MBTI_I18N['en'] = {
    "text": "Learning to cook a new dish, you first want to know why each step is arranged the way it is."
   },
   "gay.young.q039": {
-   "tag": "Venting and advice",
-   "text": "A close friend you've known for two years didn't pass an audition and says he wants both to vent and to hear opinions. Your first line is to ask which step he found hardest."
+   "tag": "Travel costs",
+   "text": "You're renting a car with several ball-game buddies, and one person only rides for one day. You argue the rental cost should be split according to how many days each person rode."
   },
   "gay.young.q040": {
    "tag": "Packing for a move",
@@ -9358,8 +9370,8 @@ window.MBTI_I18N['en'] = {
    "text": "A friend introduces a youth hostel, and you first want to know exactly what things are in the room."
   },
   "gay.young.q045": {
-   "tag": "Asking for opinions",
-   "text": "Your boyfriend of six months has two learning opportunities and asks for your opinion. You first ask which one's atmosphere he likes better."
+   "tag": "Changing dorms",
+   "text": "The new dorm is close to the classrooms, and your best friend lives in the old dorm. You'd rather stay in the old dorm."
   },
   "gay.young.q046": {
    "tag": "Break in between",
@@ -9382,8 +9394,8 @@ window.MBTI_I18N['en'] = {
    "text": "A new activity center has appeared near your home, and you first think of how life in the neighborhood will change in the future."
   },
   "gay.mature.q003": {
-   "tag": "Negotiating costs",
-   "text": "Several friends you've known for years want to jointly rent an activity space. Discussing the cost, you first calculate each person's share based on how long they'll use it."
+   "tag": "Renting a court",
+   "text": "Several old classmates have rented a sports court together. You argue that whoever plays longer should pay a bit more."
   },
   "gay.mature.q004": {
    "tag": "Arranging a holiday",
@@ -9406,8 +9418,8 @@ window.MBTI_I18N['en'] = {
    "text": "Learning about a new coffee machine, you want to watch someone actually operate it first."
   },
   "gay.mature.q009": {
-   "tag": "How to get together",
-   "text": "Discussing with old classmates you've known for years how to hold a get-together, you'd rather hear first what each person hopes for from this gathering."
+   "tag": "Old friends' get-together",
+   "text": "Having a meal with old classmates, you want to go back to the old place you used to frequent, even if a new place is closer for everyone."
   },
   "gay.mature.q010": {
    "tag": "Resting at home",
@@ -9430,8 +9442,8 @@ window.MBTI_I18N['en'] = {
    "text": "Coming across a group photo from your student days, you first think of how that experience shaped who you are today."
   },
   "gay.mature.q039": {
-   "tag": "Talking about change",
-   "text": "An old classmate you've known for ten years has moved house and wants both to talk about his worries and to hear advice. You first ask which specific thing is hardest to handle."
+   "tag": "Helping choose a shop",
+   "text": "An old classmate wants to move his shop to a different location, and you first help him work out how much more the new shop would need to sell each day to cover the rent."
   },
   "gay.mature.q040": {
    "tag": "Tidying at home",
@@ -9454,8 +9466,8 @@ window.MBTI_I18N['en'] = {
    "text": "Recalling a gathering from ten years ago, you first remember the details of a particular scene at the time."
   },
   "gay.mature.q045": {
-   "tag": "Life choices",
-   "text": "Your boyfriend of many years wants to move to another city and asks your opinion. You first ask what ties he has to his current place."
+   "tag": "Moving away",
+   "text": "Your boyfriend is hesitating over whether to move to another city. You want to first ask him, \"If you really left, what here would you miss most?\""
   },
   "gay.mature.q046": {
    "tag": "Changing plans",
@@ -9473,434 +9485,434 @@ window.MBTI_I18N['en'] = {
  "tiebreakers": {
   "tb_g_ei_1": {
    "tag": "After a get-together",
-   "prompt": "You've spent a pleasant half day with three old friends, and there's still an hour left in the evening. Which kind of break would recharge you more?",
+   "prompt": "You've spent a pleasant half day with three old friends, and everyone still has an hour free. Which kind of break would recharge you more?",
    "optionA": {
-    "title": "Stay a little longer",
-    "desc": "Have tea and chat with them a while longer."
+    "title": "Keep hanging out",
+    "desc": "Stay with everyone a while longer."
    },
    "optionB": {
-    "title": "A walk on your own",
-    "desc": "Take a stroll by yourself along the paths nearby."
+    "title": "Rest on your own",
+    "desc": "Keep some time for yourself."
    }
   },
   "tb_g_ei_2": {
    "tag": "Coming up with an idea",
-   "prompt": "Two old classmates ask you to brainstorm a theme for a get-together. Which approach helps you come up with ideas more easily?",
+   "prompt": "Two old classmates invite you to come up with a theme for a get-together together. How do you come up with ideas more easily?",
    "optionA": {
-    "title": "Talk it through together",
-    "desc": "Build on each other's ideas as you talk."
+    "title": "Think while chatting",
+    "desc": "Start chatting first, and build on what others say."
    },
    "optionB": {
-    "title": "Think first, then talk",
-    "desc": "Turn it over in your head for a few minutes, then share."
+    "title": "Think first, then chat",
+    "desc": "Think it over on your own first, then discuss with everyone."
    }
   },
   "tb_g_ei_3": {
-   "tag": "Halfway through an activity",
-   "prompt": "You've spent the morning in a crafts class, and there's a ten-minute break. How do you unwind?",
+   "tag": "Midway through an activity",
+   "prompt": "You've finished half a day of a crafts class, and classmates you know well are there too. During the break, how do you relax more?",
    "optionA": {
-    "title": "Chat with your neighbor",
-    "desc": "Talk with the neighbor you just met about what you made."
+    "title": "Find someone to chat with",
+    "desc": "Chat casually with classmates about something."
    },
    "optionB": {
-    "title": "Take a quiet moment",
-    "desc": "Sit by the window and quietly look over your work."
+    "title": "Take a break by yourself",
+    "desc": "Be quiet on your own for a while."
    }
   },
   "tb_g_sn_1": {
-   "tag": "Hearing someone's story",
-   "prompt": "An old friend is telling you about moving house for the first time. What do you want to hear more about first?",
+   "tag": "Hearing about an experience",
+   "prompt": "An old friend is telling you about moving house for the first time. What are you more curious about?",
    "optionA": {
-    "title": "What it meant",
-    "desc": "How the move went on to change his life."
+    "title": "The changes afterwards",
+    "desc": "What changes the move brought to his life."
    },
    "optionB": {
     "title": "The scene at the time",
-    "desc": "What he saw when he first opened the door to his new home."
+    "desc": "What specifically happened on moving day."
    }
   },
   "tb_g_sn_2": {
-   "tag": "How you learn",
-   "prompt": "Someone is teaching you a pastry you've never made. Where would you rather start?",
+   "tag": "How to learn",
+   "prompt": "An old friend is teaching you to make soft, fluffy bread. What do you want to understand first?",
    "optionA": {
-    "title": "Understand the principle",
-    "desc": "First hear why the dough turns out so light and fluffy."
+    "title": "The principle first",
+    "desc": "Why the bread turns out soft and fluffy."
    },
    "optionB": {
-    "title": "Watch how it's done",
-    "desc": "First watch the whole process, from mixing the dough to taking it out of the oven."
+    "title": "The method first",
+    "desc": "How each step goes, from kneading the dough to baking it."
    }
   },
   "tb_g_sn_3": {
    "tag": "A photograph",
-   "prompt": "You see a photo of an old neighborhood. What holds your attention first?",
+   "prompt": "Seeing a photo of an old street, what draws you in more easily?",
    "optionA": {
-    "title": "The possible stories",
-    "desc": "What life might have been like for the people who lived there."
+    "title": "Imagined lives",
+    "desc": "How you guess the people who lived there back then went about their days."
    },
    "optionB": {
-    "title": "The visible details",
-    "desc": "The sign in front of the old shop and the color of the walls."
+    "title": "The details before your eyes",
+    "desc": "The streetscape and shops visible in the photo."
    }
   },
   "tb_g_tf_1": {
-   "tag": "Missing out on a job",
-   "prompt": "A close friend of three years has just been turned down after an interview and says, “I need to vent, and I'd like some advice too.” You'll hear him out — which of these would you rather say first?",
+   "tag": "Job-hunting setbacks",
+   "prompt": "A good friend you've known for three years keeps hitting walls looking for work, and wants both to vent and to hear advice. You're willing to do both with him; which would you do first?",
    "optionA": {
-    "title": "Find where it went wrong",
-    "desc": "“Let's walk through it together — which part felt roughest?”"
+    "title": "Think of solutions first",
+    "desc": "Think together with him about how to adjust his next job search."
    },
    "optionB": {
-    "title": "Acknowledge how he feels",
-    "desc": "“After all that preparation, hearing the result must feel pretty deflating, huh?”"
+    "title": "Talk about feelings first",
+    "desc": "Hear him talk about what has been hardest for him these past days."
    }
   },
   "tb_g_tf_2": {
-   "tag": "Dividing up time",
-   "prompt": "Two roommates you've known for a year both want the living room this weekend to host friends, and both can shift their plans. What would you suggest discussing first?",
+   "tag": "A request to reschedule",
+   "prompt": "Four old classmates have agreed to meet once a month, and this time it's your turn to set the time. One person suddenly has to work overtime; rescheduling would let all four come, but the other two would have to adjust their arrangements. What do you value more?",
    "optionA": {
-    "title": "The rule for taking turns",
-    "desc": "First check whose turn it is based on last time's rotation."
+    "title": "Keep the original plan",
+    "desc": "Everyone arranged things around the original time, so as few people as possible should have to change their plans."
    },
    "optionB": {
-    "title": "What each person needs",
-    "desc": "First hear what that time slot means to each of them."
+    "title": "Get everyone together if possible",
+    "desc": "It's rare to get together, so the friend working overtime should be able to join if at all possible."
    }
   },
   "tb_g_tf_3": {
-   "tag": "Choosing where to go",
-   "prompt": "You and a friend of five years are picking a travel destination. You like both places and they cost the same. Which reason wins you over?",
+   "tag": "A farewell gift",
+   "prompt": "A colleague you've worked with for three years is leaving. Two gifts cost the same, and he'd like both. What do you value more when choosing a gift?",
    "optionA": {
-    "title": "Better timing",
-    "desc": "Less time on the road means an extra half day to enjoy."
+    "title": "Practicality",
+    "desc": "Something he'll use often in the future."
    },
    "optionB": {
-    "title": "Special meaning",
-    "desc": "It's a place you've always wanted to make memories together."
+    "title": "Sentimental value",
+    "desc": "Something that will remind him of the days working together."
    }
   },
   "tb_g_jp_1": {
-   "tag": "Plans to meet up",
-   "prompt": "You and a close friend of three years have plans to go out on Saturday, and you're both free. How do you prefer to arrange it?",
+   "tag": "Agreeing to meet",
+   "prompt": "You've arranged to go out on Saturday with a good friend you've known for three years, and nowhere you might go needs a reservation. When do you like to decide where to go?",
    "optionA": {
     "title": "Decide in advance",
-    "desc": "Settle on where to go first by Friday."
+    "desc": "Talk it over before heading out."
    },
    "optionB": {
-    "title": "Decide on the day",
-    "desc": "Meet up Saturday and see where you feel like going."
+    "title": "Decide when you meet",
+    "desc": "See what mood you're both in after you meet up."
    }
   },
   "tb_g_jp_2": {
-   "tag": "Tidying your room",
-   "prompt": "You have a free afternoon to tidy your room, with plenty of time. How do you prefer to start?",
+   "tag": "Tidying a room",
+   "prompt": "You have an afternoon to tidy your room, with plenty of time. How do you prefer to arrange the order?",
    "optionA": {
-    "title": "Plan the steps first",
-    "desc": "Work out the order before you start."
+    "title": "Plan the order first",
+    "desc": "Before starting, decide what to tidy first and what next."
    },
    "optionB": {
-    "title": "Start and see",
-    "desc": "Tidy one spot first, then see what naturally comes next."
+    "title": "Decide as you go",
+    "desc": "Do one spot first, then see what feels handy to do next."
    }
   },
   "tb_g_jp_3": {
    "tag": "Free time",
-   "prompt": "You have half of tomorrow to yourself, and several pastimes you enjoy. How would you rather spend it?",
+   "prompt": "Tomorrow you have half a day to yourself, and nothing you want to do needs preparing in advance. How do you prefer to arrange it?",
    "optionA": {
-    "title": "Plan ahead",
-    "desc": "Decide tonight what you'll mainly do tomorrow."
+    "title": "Arrange it in advance",
+    "desc": "Decide today what you'll mainly do tomorrow."
    },
    "optionB": {
-    "title": "Keep your options open",
-    "desc": "Wait until you wake up tomorrow and pick whatever appeals."
+    "title": "Leave it until tomorrow",
+    "desc": "Decide tomorrow based on your mood."
    }
   },
   "tb_g_ao_1": {
-   "tag": "Choosing a gift",
-   "prompt": "You've picked a gift for an old friend and there's still time before you pay. Both options work — which mood is closer to yours?",
+   "tag": "Having picked a gift",
+   "prompt": "Buying a gift for an old friend, both options would suit him. You've already chosen one; before paying, which feeling is closer to yours?",
    "optionA": {
-    "title": "Done deciding",
-    "desc": "I already feel good about the one I just chose."
+    "title": "Already at ease",
+    "desc": "You trust you picked something suitable."
    },
    "optionB": {
-    "title": "One more look",
-    "desc": "Comparing the two once more would put my mind at ease."
+    "title": "Still want to compare",
+    "desc": "Comparing the two once more would put you more at ease."
    }
   },
   "tb_g_ao_2": {
-   "tag": "A conversation just now",
-   "prompt": "You've just explained to a casual coworker why you need to swap shifts, and he said he understands. Which state are you more likely in next?",
+   "tag": "The conversation just now",
+   "prompt": "You explained to a casual colleague why you need to swap shifts, and he said he understands. Afterwards, how do you feel about what you just said?",
    "optionA": {
-    "title": "Settled and moving on",
-    "desc": "You feel you explained it well, and your mind moves to the next thing."
+    "title": "It felt right",
+    "desc": "You feel you got your meaning across, and your mind is at ease."
    },
    "optionB": {
-    "title": "Replaying it",
-    "desc": "You run through your wording again in your head."
+    "title": "Still a bit unsure",
+    "desc": "You're still wondering whether phrasing it differently would have been better."
    }
   },
   "tb_g_ao_3": {
-   "tag": "Choosing a plan",
-   "prompt": "You've picked your travel route and no new information has come in. Which approach puts you more at ease?",
+   "tag": "Having settled on a plan",
+   "prompt": "Both roads would get you there on time. You've just chosen one, and the old friend traveling with you says the other one is nice too. How do you see your choice?",
    "optionA": {
-    "title": "Stick with your call",
-    "desc": "Follow the route you chose."
+    "title": "Still confident",
+    "desc": "You still feel you chose well."
    },
    "optionB": {
-    "title": "Check once more",
-    "desc": "Pull up the other route for one more look before setting off."
+    "title": "A bit shaken",
+    "desc": "You start to feel the other one might have been better."
    }
   },
   "tb_g_hc_1": {
-   "tag": "Saying thank you",
-   "prompt": "A neighbor who just moved in caught a cardboard box that was about to fall for you. Which thank-you sounds more like you?",
+   "tag": "Expressing thanks",
+   "prompt": "A neighbor who just moved in helped you steady a box that was about to topple over. You're very grateful; how do you usually thank someone more naturally?",
    "optionA": {
-    "title": "Say how you feel",
-    "desc": "“Thank you so much — you just took a huge weight off my mind!”"
+    "title": "Express it warmly",
+    "desc": "Let the other person clearly feel your gratitude."
    },
    "optionB": {
-    "title": "Keep it brief",
-    "desc": "Smile and say, “Thanks for the help.”"
+    "title": "Express it reservedly",
+    "desc": "Express your thanks in a tone much like your usual one."
    }
   },
   "tb_g_hc_2": {
    "tag": "Welcoming an old friend",
-   "prompt": "A close friend you haven't seen in a year has just come out of the station. How do you show how happy you are to see him?",
+   "prompt": "A good friend you haven't seen in a year comes to see you, and you're very happy. When you meet, how obvious is your happiness?",
    "optionA": {
-    "title": "Greet him warmly",
-    "desc": "Smile and say, “Finally! I've missed you so much!”"
+    "title": "Obvious at a glance",
+    "desc": "Your excitement shows as soon as you meet."
    },
    "optionB": {
-    "title": "Welcome him quietly",
-    "desc": "Smile, take his bag, and say, “Come on, let's go home.”"
+    "title": "Fairly reserved",
+    "desc": "You're happy inside, but it shows much the same as usual."
    }
   },
   "tb_g_hc_3": {
-   "tag": "Celebrating a breakthrough",
-   "prompt": "A coworker on your team for the past six months has just solved a tough problem on his own for the first time, and you're happy for him. How do you congratulate him?",
+   "tag": "Congratulating progress",
+   "prompt": "A colleague you've been on the same team with for six months has finally solved a tough problem, and you're happy for him. How do you tend to congratulate him?",
    "optionA": {
-    "title": "Show your joy",
-    "desc": "“That's amazing! I'm genuinely thrilled for you!”"
+    "title": "Warm congratulations",
+    "desc": "Let him hear that you're excited too."
    },
    "optionB": {
-    "title": "Affirm him plainly",
-    "desc": "“You did a really great job on this one,” with a smile."
+    "title": "Calm congratulations",
+    "desc": "Express your approval in your everyday conversational tone."
    }
   },
   "tb_q_ei_1": {
    "tag": "After a date",
-   "prompt": "You've had a lovely day with your boyfriend of six months. There's half an hour before you head back — which kind of break recharges you more?",
+   "prompt": "You've had a pleasant day out with a few old friends. In the evening nobody has plans; how would you recharge more?",
    "optionA": {
-    "title": "Keep chatting",
-    "desc": "Sit a little longer and talk about the fun moments from today."
+    "title": "Keep hanging out",
+    "desc": "Stay with your friends a while longer."
    },
    "optionB": {
-    "title": "Unwind alone",
-    "desc": "Walk part of the way home quietly on your own."
+    "title": "Time alone",
+    "desc": "Rest quietly on your own for a while."
    }
   },
   "tb_q_ei_2": {
    "tag": "Trip ideas",
-   "prompt": "You and two friends you've known for three years are planning a short trip. How do you find inspiration more easily?",
+   "prompt": "You're discussing with two friends you've known for three years where to go this weekend. How do you come up with good ideas more easily?",
    "optionA": {
-    "title": "Bounce ideas around",
-    "desc": "Listen to each other's ideas and keep building as you talk."
+    "title": "Think while chatting",
+    "desc": "Ideas come to you as you chat with them."
    },
    "optionB": {
-    "title": "Think alone first",
-    "desc": "Each think it over for a while, then share."
+    "title": "Think first, then chat",
+    "desc": "Turn it over on your own first, then talk it through with them."
    }
   },
   "tb_q_ei_3": {
-   "tag": "A weekend activity",
-   "prompt": "You've spent the morning at a ball-game get-together with friends. How do you prefer to spend the lunch break to relax?",
+   "tag": "Weekend activity",
+   "prompt": "You've played ball all morning with ball-game buddies you know well. At lunch break, how do you relax more?",
    "optionA": {
-    "title": "Eat with teammates",
-    "desc": "Chat over lunch with a few familiar teammates."
+    "title": "Rest together",
+    "desc": "Stay with your teammates and chat casually."
    },
    "optionB": {
-    "title": "Eat on your own",
-    "desc": "Find a quiet spot and eat slowly."
+    "title": "Rest on your own",
+    "desc": "Keep some time alone for yourself."
    }
   },
   "tb_q_sn_1": {
-   "tag": "Remembering how you met",
-   "prompt": "You're talking with your boyfriend of a year about when you first met. What comes to mind first?",
+   "tag": "Remembering your first meeting",
+   "prompt": "Chatting with a good friend you've known for five years about when you first met, where do your thoughts more easily wander?",
    "optionA": {
-    "title": "What the meeting meant",
-    "desc": "How it changed your life afterward."
+    "title": "What came after",
+    "desc": "Thinking about how that meeting influenced your later lives."
    },
    "optionB": {
-    "title": "The scene itself",
-    "desc": "What he was wearing and what the surroundings looked like."
+    "title": "Details of that day",
+    "desc": "Remembering the specific details you saw or heard at the time."
    }
   },
   "tb_q_sn_2": {
-   "tag": "A first visit",
-   "prompt": "You're visiting a newly opened photography exhibition. What do you most want to learn first?",
+   "tag": "Seeing them for the first time",
+   "prompt": "Seeing a set of travel photos for the first time, what are you more curious about?",
    "optionA": {
-    "title": "The idea behind the work",
-    "desc": "What story the whole series is trying to tell."
+    "title": "The overall story",
+    "desc": "What the photographer wants to say through this set of photos."
    },
    "optionB": {
-    "title": "The details of a shot",
-    "desc": "Where one particular photo was taken."
+    "title": "The scene itself",
+    "desc": "What these places looked like at the time."
    }
   },
   "tb_q_sn_3": {
    "tag": "Learning something new",
-   "prompt": "An old friend invites you to learn a new drink. Which introduction appeals to you more?",
+   "prompt": "An old friend is teaching you to mix a new drink. What do you want to hear first?",
    "optionA": {
-    "title": "Why the flavors work",
-    "desc": "Why these flavors pair well together."
+    "title": "The pairing principle",
+    "desc": "Why these flavors work together."
    },
    "optionB": {
-    "title": "The actual steps",
-    "desc": "Exactly which ingredients to use, and in what order."
+    "title": "The specific method",
+    "desc": "What ingredients to use and in what order to add them."
    }
   },
   "tb_q_tf_1": {
-   "tag": "After an audition",
-   "prompt": "A close friend of three years didn't pass an audition and wants to vent and hear how to improve. You'll listen carefully — which of these do you say first?",
+   "tag": "Missing the last bus",
+   "prompt": "A good friend you've known for five years missed the last bus and has already sat down in the station waiting room; he's in no rush. He wants both to vent and to hear advice. What would you do first?",
    "optionA": {
-    "title": "Pinpoint the problem",
-    "desc": "“Let's think it through — which part was hardest to pull off?”"
+    "title": "Find solutions first",
+    "desc": "Help him see what other ways there are to get home."
    },
    "optionB": {
-    "title": "Name the feeling",
-    "desc": "“After practicing for so long, this result must feel pretty discouraging, huh?”"
+    "title": "Talk about his mood first",
+    "desc": "Hear him talk about the frustration of rushing all the way and still missing it."
    }
   },
   "tb_q_tf_2": {
-   "tag": "A date spot",
-   "prompt": "You and your boyfriend of a year are choosing where to meet this weekend. You like both places and the budgets are similar — what matters more to you?",
+   "tag": "Two restaurants",
+   "prompt": "It's your anniversary with your boyfriend of one year. The two places are similar in price and taste, and the place where you had your first date is half an hour farther away. What do you value more?",
    "optionA": {
-    "title": "A fair trip for both",
-    "desc": "Your travel times there and back are more evenly matched."
+    "title": "Easy travel",
+    "desc": "Less time on the road, so you can spend more time together."
    },
    "optionB": {
     "title": "Shared memories",
-    "desc": "The place holds special meaning for the two of you."
+    "desc": "Going back to where you had your first date makes it more meaningful."
    }
   },
   "tb_q_tf_3": {
-   "tag": "Reworking chores",
-   "prompt": "You and a roommate of six months both want to swap household chores. What would you rather ask first?",
+   "tag": "Splitting housework",
+   "prompt": "You and the roommate you've lived with for a year can both cook and wash dishes. Splitting by preference would leave one person busy ten extra minutes a day. What do you value more?",
    "optionA": {
-    "title": "How the workload compares",
-    "desc": "“How much time does each of us spend?”"
+    "title": "Equal time",
+    "desc": "Keep the time both of you spend as equal as possible."
    },
    "optionB": {
-    "title": "How everyone feels",
-    "desc": "“Which chore is the most unpleasant for you?”"
+    "title": "Suits your hearts",
+    "desc": "Let both of you do the chores you like as much as possible."
    }
   },
   "tb_q_jp_1": {
    "tag": "Holiday plans",
-   "prompt": "You and your boyfriend of a year both have a full day off. When do you prefer to decide where to go?",
+   "prompt": "You and your boyfriend of one year are both on holiday, and nowhere you might go needs a reservation. When would deciding where to go suit you better?",
    "optionA": {
-    "title": "Decide the day before",
-    "desc": "Settle on where you want to go together the night before."
+    "title": "Decide in advance",
+    "desc": "Choose together before the holiday starts."
    },
    "optionB": {
-    "title": "Decide on the day",
-    "desc": "Meet up the next day and see what you're in the mood for."
+    "title": "Decide on the spot",
+    "desc": "See how you feel on the day of the holiday."
    }
   },
   "tb_q_jp_2": {
-   "tag": "Preparing a dinner",
-   "prompt": "Three old friends are coming over for dinner this weekend, and all the ingredients are ready. How do you like to cook?",
+   "tag": "Preparing a get-together meal",
+   "prompt": "Three old friends are coming to your home for a meal; the ingredients are ready and there's enough time. How do you like to arrange the order of cooking?",
    "optionA": {
-    "title": "Plan the order first",
-    "desc": "Arrange the sequence of dishes before you start cooking."
+    "title": "Have it in mind first",
+    "desc": "Before turning on the stove, decide the order of the dishes."
    },
    "optionB": {
-    "title": "Play it by ear",
-    "desc": "Finish one dish, then decide what to make next."
+    "title": "See as you cook",
+    "desc": "Finish one dish, then decide on the next."
    }
   },
   "tb_q_jp_3": {
    "tag": "Browsing a market",
-   "prompt": "You've made plans to browse a market with a friend you met a month ago, and there's time to cover several sections. How do you prefer to browse?",
+   "prompt": "You're browsing a market with a friend you've known for a month, with enough time to cover all the sections. How do you like to walk it?",
    "optionA": {
-    "title": "Check the map first",
-    "desc": "Plan your route when you arrive."
+    "title": "Choose a route first",
+    "desc": "Decide the rough order as you enter."
    },
    "optionB": {
-    "title": "Choose as you go",
-    "desc": "Pick a direction at each intersection."
+    "title": "Choose as you browse",
+    "desc": "Head first to wherever looks interesting."
    }
   },
   "tb_q_ao_1": {
    "tag": "Sending an invitation",
-   "prompt": "You invited a guy you've known for six months to see an exhibition, and he said yes. Which mood is closer to yours afterward?",
+   "prompt": "You message a guy you've known for six months inviting him to an exhibition, and he says yes. What do you still think about that invitation you just sent?",
    "optionA": {
-    "title": "Happy with your choice",
-    "desc": "You feel the invitation was worded well and turn back to what you were doing."
+    "title": "It was well said",
+    "desc": "You feel what you said just now was natural, and your mind is at ease."
    },
    "optionB": {
-    "title": "Replaying the wording",
-    "desc": "You wonder whether phrasing it differently would have sounded more natural."
+    "title": "Thinking it over again",
+    "desc": "You're still wondering whether phrasing it differently would have sounded more natural."
    }
   },
   "tb_q_ao_2": {
    "tag": "Two photos",
-   "prompt": "You've chosen one of two group photos you like to print. Which feeling sounds more like you?",
+   "prompt": "You like both group photos and have already settled on one to print. Before ordering, which feeling is closer to yours?",
    "optionA": {
-    "title": "This is the one",
-    "desc": "You trust your choice and can go straight to printing."
+    "title": "Already at ease",
+    "desc": "You trust your eye and feel you've chosen well."
    },
    "optionB": {
-    "title": "One more look",
-    "desc": "Before printing, you want to see the two side by side once more."
+    "title": "Still want to compare",
+    "desc": "Looking at both photos once more would give you more confidence."
    }
   },
   "tb_q_ao_3": {
-   "tag": "Booking a place to stay",
-   "prompt": "You and your boyfriend of two years have booked a place to stay on a trip, and you're both happy with it. What would you rather do?",
+   "tag": "Having booked a place to stay",
+   "prompt": "You and your boyfriend of two years have chosen a hotel, and you're both happy with it. A friend says another one is great too. How do you see the choice you just made?",
    "optionA": {
-    "title": "Prepare based on the choice",
-    "desc": "Trust the choice and move on to preparing other things."
+    "title": "Still happy with it",
+    "desc": "You still feel the one you originally chose suits you well."
    },
    "optionB": {
-    "title": "Look back and compare",
-    "desc": "Take another look at what drew you to the other place."
+    "title": "A bit shaken",
+    "desc": "You start wondering whether the other one might be better."
    }
   },
   "tb_q_hc_1": {
    "tag": "A reunion greeting",
-   "prompt": "You're meeting an old friend at the station after six months apart. What's your more natural greeting?",
+   "prompt": "You meet an old friend you haven't seen in six months at the station, and you're very happy. When you greet him, how obvious is that happiness?",
    "optionA": {
-    "title": "Say it directly",
-    "desc": "“I'm so happy to see you — I've really missed you!”"
+    "title": "Shows directly",
+    "desc": "He can tell at once how happy you are."
    },
    "optionB": {
-    "title": "Keep it understated",
-    "desc": "Smile, pat him on the shoulder, and say, “Long time no see.”"
+    "title": "Fairly reserved",
+    "desc": "You're happy inside, but your greeting is much the same as usual."
    }
   },
   "tb_q_hc_2": {
    "tag": "Receiving care",
-   "prompt": "Your boyfriend of a year saved you a dinner you love. Which thank-you sounds more like you?",
+   "prompt": "Your boyfriend of one year has left you a dinner you love, and you're very touched. When you express your thanks, which way is closer to yours?",
    "optionA": {
-    "title": "Say you're touched",
-    "desc": "“I'm so happy — you remembered this is my favorite!”"
+    "title": "Express it directly",
+    "desc": "Say that feeling of being touched out loud, clearly."
    },
    "optionB": {
-    "title": "Thank him softly",
-    "desc": "Smile and say, “Thank you, that was sweet of you.”"
+    "title": "Express it reservedly",
+    "desc": "Tuck that feeling into everyday words when you thank him."
    }
   },
   "tb_q_hc_3": {
    "tag": "Happy for him",
-   "prompt": "A ball-game friend you've known for two years has finally won his first match, and you're happy for him. How do you express it, more like yourself?",
+   "prompt": "A ball-game buddy you've known for two years has finally won his first match, and you're happy for him. How is congratulating him more natural for you?",
    "optionA": {
-    "title": "Celebrate enthusiastically",
-    "desc": "Say excitedly, “That's amazing! I'm happy right along with you!”"
+    "title": "Warm congratulations",
+    "desc": "Show the same excitement as his."
    },
    "optionB": {
-    "title": "Keep it short",
-    "desc": "Smile, high-five him, and say, “Great game.”"
+    "title": "Calm congratulations",
+    "desc": "Express your congratulations in your everyday conversational tone."
    }
   }
  },
