@@ -52,10 +52,10 @@ window.MBTI_TIEBREAKERS = {
     ],
     TF: [
       {
-        id: 'tb_g_tf_1', dim: 'TF', tag: '周末换班',
-        prompt: '你和两个室友轮流打扫。有人想把这周换到下周。两种换法都行，你更赞成哪种？',
-        optionA: { pole: 1, title: '次数相同', desc: '换完后，每个人这个月都打扫两次。' },
-        optionB: { pole: -1, title: '各取所需', desc: '让这周最忙的人少做一次，下个月再补。' },
+        id: 'tb_g_tf_1', dim: 'TF', tag: '面试落选',
+        prompt: '认识三年的好友面试落选了，说想诉诉苦，也想听建议。你听完，会先说哪句？',
+        optionA: { pole: 1, title: '一起找办法', desc: '“咱俩把没答好的那道题捋一捋，看看下次怎么答？”' },
+        optionB: { pole: -1, title: '说说心情', desc: '“准备了这么久，听到结果很失落吧？”' },
       },
       {
         id: 'tb_g_tf_2', dim: 'TF', tag: '选照片',
@@ -175,10 +175,10 @@ window.MBTI_TIEBREAKERS = {
     ],
     TF: [
       {
-        id: 'tb_q_tf_1', dim: 'TF', tag: '分车费',
-        prompt: '四个老朋友打车回家，有人只坐了一半路程。大家说两种分法都能接受，你会选哪种？',
-        optionA: { pole: 1, title: '按路程算', desc: '按每个人实际坐的路程分。' },
-        optionB: { pole: -1, title: '照顾习惯', desc: '沿用大家一直习惯的平分法，朋友间更自在。' },
+        id: 'tb_q_tf_1', dim: 'TF', tag: '错过末班车',
+        prompt: '相识五年的好友刚错过末班车，人在车站休息室。他不赶时间，想诉苦也想听建议。你先说哪句？',
+        optionA: { pole: 1, title: '一起找办法', desc: '“咱俩查查拼车和打车，看看怎么回去方便？”' },
+        optionB: { pole: -1, title: '说说心情', desc: '“赶了一路还是没赶上，挺窝火吧？”' },
       },
       {
         id: 'tb_q_tf_2', dim: 'TF', tag: '两家餐馆',
