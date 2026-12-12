@@ -3183,6 +3183,7 @@
   function renderHistory() {
     const list = loadHistory();
     els.historyEmpty.classList.toggle('hidden', list.length > 0);
+    els.clearHistoryBtn.classList.toggle('hidden', list.length === 0);
     els.historyList.innerHTML = '';
     const lang = (window.MBTI_I18N && window.MBTI_I18N.getLang) ? window.MBTI_I18N.getLang() : 'zh-CN';
     list.forEach((entry) => {
