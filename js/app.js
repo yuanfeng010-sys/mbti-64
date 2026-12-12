@@ -31,10 +31,8 @@
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
   // The eight translation packs still use the original scenarios. Update with the packs.
-  const ZH_EDITION = 'zh-scenes-2';
+  const ZH_EDITION = 'zh-scenes-3';
   function savedEdition(saved) {
-    // Only adult scenarios changed between the first and second Chinese drafts.
-    if (saved.edition === 'zh-scenes-1' && saved.adultOn === false) return ZH_EDITION;
     return saved.edition || 'v285';
   }
   function questionEdition() {
@@ -258,6 +256,8 @@
     calibrationBanner: $('calibrationBanner'),
     dimensionsList: $('dimensionsList'),
     balancedNote: $('balancedNote'),
+    tfReview: $('tfReview'),
+    tfReviewBody: $('tfReviewBody'),
     resultSuffixChip: $('resultSuffixChip'),
     resultSuffixDesc: $('resultSuffixDesc'),
     resultSuffixAdvice: $('resultSuffixAdvice'),
@@ -541,6 +541,7 @@
 
   function switchView(nextView) {
     els.appShell.dataset.from = state.view;
+    if (nextView !== 'result') resetTfReview();
     state.view = nextView;
     els.appShell.classList.toggle('wide-mode', nextView === 'result');
     Object.entries(els.views).forEach(([key, node]) => {
@@ -1204,7 +1205,7 @@
         els.likertSelectedLabel.textContent = t('已选：${found.label}', { 'found.label': t(found.label) });
         els.likertSelectedLabel.classList.add('active');
       } else {
-        els.likertSelectedLabel.textContent = t('选一个最像你的程度');
+        els.likertSelectedLabel.textContent = isSimplifiedChinese() ? '这句话有多像平时的你？' : t('选一个最像你的程度');
         els.likertSelectedLabel.classList.remove('active');
       }
 
@@ -1506,6 +1507,8 @@
     if (!res) return;
 
     renderLocalComparison(res);
+    resetTfReview();
+    els.tfReview.hidden = !canReviewTf(res);
     const base = PROFILES.types[res.baseType];
     const group = PROFILES.groups[base.group];
     const suffixObj = PROFILES.suffixes[res.suffix];
@@ -3158,6 +3161,54 @@
   }
 
   // Comparison stays in this browser. A different form may contribute to any change.
+  // Only the live paper has trustworthy item-level answers. Never reconstruct a
+  // shared or historical result from the last set of questions in memory.
+  function canReviewTf(res) {
+    return res && !state.isSharedView && !res.fromHistory && isSimplifiedChinese() &&
+      state.edition === ZH_EDITION && state.questions.length === Number(res.mode);
+  }
+
+  function resetTfReview() {
+    els.tfReview.open = false;
+    els.tfReview.hidden = true;
+    els.tfReviewBody.textContent = '';
+  }
+
+  function renderTfReview() {
+    const body = els.tfReviewBody;
+    body.textContent = '';
+    if (!els.tfReview.open || state.view !== 'result' || !canReviewTf(state.result)) return;
+    const { totals, prelimPct, maxPossible } = computeBaseDimStats();
+    const followUps = state.tieBreakerQueue.filter((q) => q.dim === 'TF');
+    const percent = (tPct) => tPct >= 50 ? 'T ' + tPct + '%' : 'F ' + (100 - tPct) + '%';
+    const points = (n) => n === 0 ? '两边都不加分' : (n > 0 ? 'T +' : 'F +') + Math.abs(n);
+    const add = (tag, value) => {
+      const el = document.createElement(tag);
+      el.textContent = value;
+      body.appendChild(el);
+    };
+    const initial = totals.TF === 0 ? '两边持平' : percent(prelimPct.TF);
+    add('strong', '主测 ' + initial + (followUps.length ? ' → 追问后 ' + percent(state.result.scores.T) : '（没有追问）'));
+    add('p', '先帮朋友找办法，也可以很关心他。这里看你做决定时更看重什么。H/C 的表达方式题不计入 T/F。');
+    add('p', '下方是每题的分数。两边相抵后再换算成倾向百分比，分数不能直接当成百分比相加。明细只在本次结果页可见。');
+    // Use the same per-item weight as computeResult. Match by pole, never by screen order.
+    const weight = maxPossible.TF * 0.16;
+    followUps.forEach((q, i) => {
+      const pick = state.tbAnswers[q.id];
+      const choice = q.optionA.pole === pick ? q.optionA : q.optionB;
+      add('h3', 'T/F 追问 ' + (i + 1) + ' · ' + points(pick * weight));
+      add('p', q.prompt);
+      add('p', '你选了“' + choice.title + '”');
+    });
+    state.questions.forEach((q, i) => {
+      if (q.dim !== 'TF') return;
+      const value = state.answers[q.id];
+      const answer = LIKERT_OPTIONS.find((opt) => opt.value === value);
+      add('h3', '第 ' + (i + 1) + ' 题 · ' + answer.label + ' · ' + points(value * q.dir));
+      add('p', q.text);
+    });
+  }
+
   function renderLocalComparison(res) {
     const note = $('localComparison');
     note.hidden = true;
@@ -3505,6 +3556,7 @@
 
   // ==================== EVENT BINDINGS ====================
   function bindEvents() {
+    els.tfReview.addEventListener('toggle', renderTfReview);
     // Explicit OLED Pure Black vs Highlight Light theme switches
     document.querySelectorAll('.theme-chip').forEach((btn) => {
       btn.addEventListener('click', () => {
