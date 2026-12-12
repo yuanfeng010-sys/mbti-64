@@ -30,6 +30,11 @@
   const STATS_RESULTS_URL = '/shudong/api/stats/results';
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
+  // The eight translation packs still use the original scenarios. Update with the packs.
+  const ZH_EDITION = 'zh-scenes-1';
+  function questionEdition() {
+    return isSimplifiedChinese() ? ZH_EDITION : 'v285';
+  }
   const ASSET_V = document.currentScript ? new URL(document.currentScript.src).search : '';
   const ARTICLES_URL = 'data/articles.js' + ASSET_V;
   const TYPEDEEP_URL = 'data/type-deep.js' + ASSET_V;
@@ -113,6 +118,7 @@
     questions: [],
     currentIndex: 0,
     answers: {},
+    edition: null,
     lastStageId: 1,
     isAdvancing: false,
     navigationTimer: null,
@@ -1027,6 +1033,7 @@
         adultOn: state.adultOn,
         agePref: state.agePref,
         nickname: state.nickname,
+        edition: state.edition,
         questionIds: state.questions.map((q) => q.id),
         currentIndex: state.currentIndex,
         answers: state.answers,
@@ -1054,6 +1061,9 @@
       if (answeredCount > 0 && answeredCount <= total) {
         const modeLabel = saved.persona === 'gay' ? t('Gay 彩蛋版') : t('常规版');
         els.resumeText.textContent = t('未完成进度（${modeLabel} · ${answeredCount}/${total} 题）', { 'modeLabel': modeLabel, 'answeredCount': answeredCount, 'total': total });
+        if (isSimplifiedChinese() && saved.edition !== ZH_EDITION) {
+          els.resumeText.textContent += ' · 题目已更新，继续会沿用旧答案。建议重新开始。';
+        }
         els.resumeBanner.classList.remove('hidden');
       }
     } catch (e) {}
@@ -1071,6 +1081,7 @@
     try { sessionStorage.removeItem(RESULT_COUNTED_KEY); } catch (e) {}
 
     cancelMove();
+    state.edition = resumeData ? (resumeData.edition || 'v285') : questionEdition();
     state.tbFirstPositive = resumeData && typeof resumeData.tbFirstPositive === 'boolean'
       ? resumeData.tbFirstPositive : Math.random() < 0.5;
     if (resumeData) {
@@ -1219,6 +1230,7 @@
   function handleSelectAnswer(opt) {
     if (state.isAdvancing || state.view !== 'quiz') return;
     const q = state.questions[state.currentIndex];
+    if (state.edition !== questionEdition()) state.edition = 'mixed';
     state.answers[q.id] = opt.value;
     saveProgress();
 
@@ -1429,6 +1441,7 @@
   function handleTieBreakerPick(pole) {
     if (state.isTbAdvancing || state.view !== 'tiebreaker') return;
     const item = state.tieBreakerQueue[state.tbIndex];
+    if (state.edition !== questionEdition()) state.edition = 'mixed';
     state.tbAnswers[item.id] = pole;
     saveProgress();
     const [first, second] = displayedChoices(item);
@@ -3113,7 +3126,7 @@
       const list = loadHistory();
       list.unshift({
         ts: Date.now(),
-        edition: 'zh-scenes-1',
+        edition: state.edition,
         fullCode: res.fullCode,
         baseType: res.baseType,
         suffix: res.suffix,
@@ -3146,8 +3159,8 @@
     note.textContent = '';
     if (!isSimplifiedChinese() || state.isSharedView || res.fromHistory) return;
     const list = loadHistory();
-    if (!list.length || list[0].fullCode !== res.fullCode) return;
-    const previous = list.slice(1).find((item) => item.edition === 'zh-scenes-1' && item.scores &&
+    if (!list.length || list[0].fullCode !== res.fullCode || list[0].edition !== ZH_EDITION) return;
+    const previous = list.slice(1).find((item) => item.edition === ZH_EDITION && item.scores &&
       item.persona === res.persona && item.mode === res.mode && item.ageId === res.ageId && item.occId === res.occId);
     if (!previous) return;
     const changes = ['E', 'N', 'T', 'J', 'A', 'H'].map((pole) => ({
