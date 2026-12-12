@@ -37,7 +37,7 @@
       }
     })();
   </script>
-  <script defer src="/js/i18n.js?v=2.8.8"></script>
+  <script defer src="/js/i18n.js?v=2.8.9"></script>
   <style>
     :root {
       color-scheme: light dark;
@@ -577,6 +577,8 @@
     }
 
     .safety-note {
+      flex: 1 1 250px;
+      line-height: 1.55;
       font-size: 12px;
       color: var(--ink-3);
       display: inline-flex;
@@ -1007,7 +1009,27 @@
       display: none !important;
     }
 
-    /* Native Apple Modal Dialogs */
+    /* Old webviews may treat dialog as an ordinary inline element. */
+    dialog:not([open]) { display: none; }
+    body.legacy-modal { overflow: hidden; }
+    .legacy-shade {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      z-index: 1000;
+      background: rgba(18, 14, 11, 0.55);
+    }
+    .modal-dialog.legacy-dialog[open] {
+      display: block;
+      position: fixed;
+      top: 50%; left: 50%; right: auto; bottom: auto;
+      margin: 0;
+      transform: translate(-50%, -50%);
+      max-height: calc(100vh - 32px);
+      max-width: calc(100vw - 32px);
+      z-index: 1001;
+      animation: none;
+    }
+
     dialog:modal {
       overscroll-behavior: contain;
     }
@@ -1171,7 +1193,7 @@
         </span>
       </div>
       <h1 class="hero-title">把没说出口的话，安心交给树洞</h1>
-      <p class="hero-desc">无需登录，完全匿名。无论是测完人格后的小感悟、深夜翻涌的心事，还是想送给陌生人的一句加油，这里都会温柔接住。</p>
+      <p class="hero-desc">无需登录，可用化名。留言和回复会公开展示，请勿填写个人联系方式。</p>
     </header>
 
     <!-- Composer Card -->
@@ -1186,7 +1208,6 @@
             id="nicknameInput"
             class="nickname-input"
             type="text"
-            maxlength="20"
             autocomplete="off"
             placeholder="比如：晚风、INFP小狗、或者留空直接匿名"
           />
@@ -1216,7 +1237,6 @@
             <textarea
               id="contentInput"
               class="content-textarea"
-              maxlength="500"
               required
               placeholder="此刻脑海里正在想些什么？放心写下来吧……"
             ></textarea>
@@ -1225,7 +1245,7 @@
         </div>
 
         <div class="composer-footer">
-          <span class="safety-note">🔒 匿名投递 · 不记录真实身份</span>
+          <span class="safety-note">为限制发帖频率和避免重复点赞，服务器会随记录保留由 IP 地址生成的网络标识。</span>
           <button id="submitBtn" type="submit" class="submit-btn">投递进树洞</button>
         </div>
       </form>
@@ -1278,8 +1298,8 @@
   <!-- Native Admin Delete Modal -->
   <dialog id="deleteDialog" class="modal-dialog" closedby="any" aria-labelledby="deleteTitle">
     <form id="deleteForm" class="modal-body" novalidate>
-      <h2 id="deleteTitle" class="modal-title">管理员删帖确认</h2>
-      <p class="modal-desc">此操作将永久删除该条树洞留言，请输入管理员口令验证身份。</p>
+      <h2 id="deleteTitle" class="modal-title">管理员隐藏留言</h2>
+      <p class="modal-desc">这条留言及其回复将不再公开显示，原记录仍保留在数据库中。请输入管理员口令。</p>
       <input
         id="adminKeyInput"
         class="nickname-input"
@@ -1291,7 +1311,7 @@
       <p id="deleteError" class="modal-error hidden"></p>
       <div class="modal-actions">
         <button id="cancelDeleteBtn" type="button" class="modal-btn">取消</button>
-        <button id="confirmDeleteBtn" type="submit" class="modal-btn modal-btn-danger">确认删除</button>
+        <button id="confirmDeleteBtn" type="submit" class="modal-btn modal-btn-danger">确认隐藏</button>
       </div>
     </form>
   </dialog>
@@ -1299,6 +1319,28 @@
   <script>
     (function () {
       'use strict';
+
+      // The page still works in Chinese when the shared script fails to load.
+      function t(key, vars) {
+        if (window.MBTI_I18N && window.MBTI_I18N.t) return window.MBTI_I18N.t(key, vars);
+        return vars ? key.replace(/\$\{n\}/g, String(vars.n)) : key;
+      }
+
+      function displayName(record) {
+        var nickname = (record.nickname || '').trim();
+        // Older APIs returned the literal Chinese default even for a blank name.
+        if (!nickname || record.anonymous || (record.anonymous == null && nickname === '匿名')) return t('匿名');
+        return nickname;
+      }
+
+      function sendError(res, data, isReply) {
+        if (res.status === 429 && data.error) {
+          return isReply ? t('回得太快了，歇 30 秒再说') : t('发得太快了，歇一分钟再说');
+        }
+        if (res.status === 404 && isReply) return t('这条留言已经不在了');
+        if (data.error === '内容里有不让发的东西，换个说法吧') return t('内容里有不让发的东西，换个说法吧');
+        return isReply ? t('回复失败，请稍后再试') : t('投递失败，请稍后再试');
+      }
 
       var PAGE_SIZE = 20;
       var VALID_MOODS = {
@@ -1318,6 +1360,8 @@
         theme: document.documentElement.dataset.theme || 'light',
         selectedMood: '',
         messages: [],
+        cards: new Map(),
+        feedRevision: 0,
         total: null,
         lastId: 0,
         hasMore: false,
@@ -1449,32 +1493,26 @@
         var authorGroup = document.createElement('div');
         authorGroup.className = 'msg-author-group';
 
-        var rawNick = (msg.nickname || '').trim();
-        var displayNick = rawNick.length > 0 ? rawNick : t('匿名');
-
         var avatar = document.createElement('span');
         avatar.className = 'msg-avatar';
         avatar.setAttribute('aria-hidden', 'true');
-        avatar.textContent = Array.from(displayNick)[0] || t('匿');
 
         var nickEl = document.createElement('span');
         nickEl.className = 'msg-nickname';
-        nickEl.textContent = displayNick;
 
         authorGroup.appendChild(avatar);
         authorGroup.appendChild(nickEl);
 
+        var moodEl;
         if (msg.mood && Object.prototype.hasOwnProperty.call(VALID_MOODS, msg.mood)) {
-          var moodEl = document.createElement('span');
+          moodEl = document.createElement('span');
           moodEl.className = 'msg-mood-tag';
           moodEl.dataset.mood = msg.mood;
-          moodEl.textContent = VALID_MOODS[msg.mood] + ' ' + window.MBTI_I18N.mood(msg.mood);
           authorGroup.appendChild(moodEl);
         }
 
         var timeEl = document.createElement('time');
         timeEl.className = 'msg-time';
-        timeEl.textContent = formatTime(msg.created_at);
 
         top.appendChild(authorGroup);
         top.appendChild(timeEl);
@@ -1492,7 +1530,6 @@
         var likeBtn = document.createElement('button');
         likeBtn.type = 'button';
         likeBtn.className = isLiked ? 'action-btn like-btn liked' : 'action-btn like-btn';
-        likeBtn.setAttribute('aria-label', t('给这条留言点赞'));
 
         var heartSpan = document.createElement('span');
         heartSpan.className = 'like-heart';
@@ -1513,7 +1550,7 @@
         var replyBtn = document.createElement('button');
         replyBtn.type = 'button';
         replyBtn.className = 'action-btn reply-btn';
-        replyBtn.setAttribute('aria-label', t('查看或写回复'));
+        replyBtn.setAttribute('aria-expanded', 'false');
 
         var replyIcon = document.createElement('span');
         replyIcon.setAttribute('aria-hidden', 'true');
@@ -1521,7 +1558,6 @@
 
         var replyCountSpan = document.createElement('span');
         replyCountSpan.className = 'reply-count';
-        replyCountSpan.textContent = t('回复（${n}）', { n: typeof msg.reply_count === 'number' ? msg.reply_count : 0 });
 
         replyBtn.appendChild(replyIcon);
         replyBtn.appendChild(replyCountSpan);
@@ -1538,7 +1574,6 @@
         var reportBtn = document.createElement('button');
         reportBtn.type = 'button';
         reportBtn.className = isReported ? 'action-btn report-btn reported' : 'action-btn report-btn';
-        reportBtn.textContent = isReported ? t('已举报') : t('举报');
         reportBtn.disabled = isReported;
         reportBtn.addEventListener('click', function () {
           openReportDialog(msg.id, reportBtn);
@@ -1547,8 +1582,6 @@
         var deleteBtn = document.createElement('button');
         deleteBtn.type = 'button';
         deleteBtn.className = 'action-btn delete-btn';
-        deleteBtn.textContent = t('删除');
-        deleteBtn.setAttribute('aria-label', t('管理员删除这条留言'));
         deleteBtn.addEventListener('click', function () {
           openDeleteDialog(msg.id);
         });
@@ -1573,20 +1606,14 @@
         var replyNickInput = document.createElement('input');
         replyNickInput.type = 'text';
         replyNickInput.className = 'nickname-input reply-nick-input';
-        replyNickInput.maxLength = 20;
         replyNickInput.autocomplete = 'off';
-        replyNickInput.placeholder = t('化名（选填，不填为匿名）');
-        replyNickInput.setAttribute('aria-label', t('回复化名（选填）'));
 
         var replyTextareaWrap = document.createElement('div');
         replyTextareaWrap.className = 'textarea-wrap';
 
         var replyTextarea = document.createElement('textarea');
         replyTextarea.className = 'content-textarea reply-textarea';
-        replyTextarea.maxLength = 500;
         replyTextarea.required = true;
-        replyTextarea.placeholder = t('写一句回应的话……');
-        replyTextarea.setAttribute('aria-label', t('回复内容'));
 
         var replyCounter = document.createElement('span');
         replyCounter.className = 'char-counter';
@@ -1601,7 +1628,6 @@
         var replySubmitBtn = document.createElement('button');
         replySubmitBtn.type = 'submit';
         replySubmitBtn.className = 'reply-submit';
-        replySubmitBtn.textContent = t('发送回复');
 
         replyFooter.appendChild(replySubmitBtn);
 
@@ -1614,6 +1640,8 @@
 
         var replyPanel = {
           msg: msg,
+          button: replyBtn,
+          replies: [],
           open: false,
           loaded: false,
           loading: false,
@@ -1626,6 +1654,41 @@
           submitEl: replySubmitBtn,
           countEl: replyCountSpan,
         };
+
+        // Update only translated labels. Never replace a user's in-progress form
+        // or the open panel when changing language or refreshing the same card.
+        function updateLabels() {
+          nickEl.textContent = displayName(msg);
+          avatar.textContent = Array.from(nickEl.textContent)[0] || t('匿');
+          if (moodEl) moodEl.textContent = VALID_MOODS[msg.mood] + ' ' + t(msg.mood);
+          timeEl.textContent = formatTime(msg.created_at);
+          likeBtn.setAttribute('aria-label', t('给这条留言点赞'));
+          replyBtn.setAttribute('aria-label', t('查看或写回复'));
+          setReplyCount(replyPanel, msg.reply_count || 0);
+          reportBtn.textContent = state.reportedIds.has(msg.id) ? t('已举报') : t('举报');
+          deleteBtn.textContent = t('管理');
+          deleteBtn.setAttribute('aria-label', t('管理员隐藏这条留言'));
+          replyNickInput.placeholder = t('化名（选填，不填为匿名）');
+          replyNickInput.setAttribute('aria-label', t('回复化名（选填）'));
+          replyTextarea.placeholder = t('写一句回应的话……');
+          replyTextarea.setAttribute('aria-label', t('回复内容'));
+          replySubmitBtn.textContent = replyPanel.submitting ? t('发送中…') : t('发送回复');
+          if (replyPanel.loaded || replyPanel.replies.length) renderReplyList(replyPanel, replyPanel.replies);
+        }
+        updateLabels();
+        state.cards.set(msg.id, {
+          element: li, msg: msg, updateLabels: updateLabels,
+          refresh: function (latest) {
+            msg.likes = Math.max(msg.likes || 0, latest.likes || 0);
+            if (likeBtn.dataset.busy !== '1') likeCountSpan.textContent = String(msg.likes);
+            if (latest.reply_count > msg.reply_count) {
+              setReplyCount(replyPanel, latest.reply_count);
+              replyPanel.loaded = false;
+              if (replyPanel.open) fetchReplies(replyPanel);
+            }
+            timeEl.textContent = formatTime(msg.created_at);
+          }
+        });
 
         replyBtn.addEventListener('click', function () {
           toggleReplies(replyPanel);
@@ -1662,22 +1725,10 @@
       }
 
       // ==================== API Calls (Strict Relative Paths) ====================
-      async function fetchStats() {
-        try {
-          var res = await fetch('api/stats', { cache: 'no-store' });
-          if (!res.ok) return;
-          var data = await res.json();
-          if (data && typeof data.total === 'number') {
-            updateTotalDisplay(data.total);
-          }
-        } catch (e) {
-          // Silently ignore if stats temporarily unavailable; messages call also provides total
-        }
-      }
-
       async function fetchMessages(beforeId, append) {
         if (state.loading) return;
         state.loading = true;
+        var revision = state.feedRevision;
 
         if (append) {
           els.loadMoreBtn.disabled = true;
@@ -1693,25 +1744,35 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           var data = await res.json();
 
+          // An in-flight read may predate a successful post or hide.
+          if (revision !== state.feedRevision) return;
           var list = Array.isArray(data.messages) ? data.messages : [];
           if (typeof data.total === 'number') {
             updateTotalDisplay(data.total);
           }
 
+          var previousCards = state.cards;
           if (!append) {
             state.messages = [];
+            state.cards = new Map();
             state.lastId = 0;
-            els.messagesList.replaceChildren();
+            els.messagesList.textContent = '';
           }
 
-          var existingIds = new Set(state.messages.map(function (m) { return m.id; }));
           var frag = document.createDocumentFragment();
 
           list.forEach(function (msg) {
-            if (!existingIds.has(msg.id)) {
-              state.messages.push(msg);
-              existingIds.add(msg.id);
-              frag.appendChild(buildMessageCard(msg, false));
+            if (!state.cards.has(msg.id)) {
+              var card = previousCards.get(msg.id);
+              if (card) {
+                card.refresh(msg);
+                state.cards.set(msg.id, card);
+                state.messages.push(card.msg);
+                frag.appendChild(card.element);
+              } else {
+                state.messages.push(msg);
+                frag.appendChild(buildMessageCard(msg, false));
+              }
             }
           });
           els.messagesList.appendChild(frag);
@@ -1719,7 +1780,8 @@
           if (list.length > 0) {
             state.lastId = list[list.length - 1].id;
           }
-          state.hasMore = list.length >= PAGE_SIZE && (state.total === null || state.messages.length < state.total);
+          state.hasMore = typeof data.has_more === 'boolean' ? data.has_more :
+            list.length >= PAGE_SIZE && (state.total === null || state.messages.length < state.total);
 
           els.loadingSkeleton.classList.add('hidden');
           syncEmptyAndPagination();
@@ -1736,6 +1798,7 @@
           state.loading = false;
           els.loadMoreBtn.disabled = false;
           els.loadMoreBtn.textContent = t('加载更多心事');
+          if (revision !== state.feedRevision) fetchMessages(beforeId, append);
         }
       }
 
@@ -1777,30 +1840,27 @@
           var data = await res.json().catch(function () { return {}; });
 
           if (!res.ok || !data.ok || !data.message) {
-            showToast(data.error || t('投递失败，请稍后再试'), 'error');
+            showToast(sendError(res, data, false), 'error');
             return;
           }
 
           var created = data.message;
-          state.messages.unshift(created);
-          if (state.messages.length === 1) {
-            state.lastId = created.id;
+          state.feedRevision++;
+          if (!state.cards.has(created.id)) {
+            state.messages.unshift(created);
+            if (state.messages.length === 1) state.lastId = created.id;
+            if (typeof state.total === 'number') updateTotalDisplay(state.total + 1);
+            var card = buildMessageCard(created, true);
+            els.messagesList.insertBefore(card, els.messagesList.firstChild);
+            syncEmptyAndPagination();
+            if (state.total === null && !state.loading) fetchMessages(0, false);
           }
-          if (typeof state.total === 'number') {
-            updateTotalDisplay(state.total + 1);
-          } else {
-            fetchStats();
-          }
-
-          var card = buildMessageCard(created, true);
-          els.messagesList.insertBefore(card, els.messagesList.firstChild);
-          syncEmptyAndPagination();
 
           // Clear content and reset mood selection after posting
-          els.contentInput.value = '';
-          state.selectedMood = '';
+          if (els.contentInput.value.trim() === content) els.contentInput.value = '';
+          if (state.selectedMood === (payload.mood || '')) state.selectedMood = '';
           els.moodGroup.querySelectorAll('.mood-btn').forEach(function (b) {
-            b.setAttribute('aria-checked', 'false');
+            b.setAttribute('aria-checked', String(b.dataset.mood === state.selectedMood));
           });
           updateCharCounter();
           showToast(t('心事已安放进树洞 ✨'), 'ok');
@@ -1866,8 +1926,7 @@
 
         var nick = document.createElement('span');
         nick.className = 'reply-nick';
-        var rawNick = (reply.nickname || '').trim();
-        nick.textContent = rawNick.length > 0 ? rawNick : t('匿名');
+        nick.textContent = displayName(reply);
 
         var timeEl = document.createElement('span');
         timeEl.className = 'reply-time';
@@ -1886,7 +1945,7 @@
       }
 
       function renderReplyList(panel, replies) {
-        panel.listEl.replaceChildren();
+        panel.listEl.textContent = '';
         if (!replies || replies.length === 0) {
           var empty = document.createElement('p');
           empty.className = 'reply-empty';
@@ -1906,9 +1965,18 @@
         panel.countEl.textContent = t('回复（${n}）', { n: n });
       }
 
-      async function fetchReplies(panel, force) {
-        if (panel.loading) return;
-        if (panel.loaded && !force) return;
+      // Replies have immutable ids. A GET begun before a successful
+      // POST must neither erase the new reply nor insert it a second time.
+      function mergeReplies(panel, replies) {
+        var byId = new Map();
+        panel.replies.concat(replies).forEach(function (r) { byId.set(r.id, r); });
+        panel.replies = Array.from(byId.values()).sort(function (a, b) { return a.id - b.id; });
+        renderReplyList(panel, panel.replies);
+        setReplyCount(panel, Math.max(panel.msg.reply_count, panel.replies.length));
+      }
+
+      async function fetchReplies(panel) {
+        if (panel.loading || panel.loaded) return;
         panel.loading = true;
         try {
           var res = await fetch('api/messages/' + encodeURIComponent(String(panel.msg.id)) + '/replies', { cache: 'no-store' });
@@ -1917,14 +1985,14 @@
             showToast(t('这条留言已经不在了'), 'error');
             panel.wrap.classList.add('hidden');
             panel.open = false;
+            panel.button.setAttribute('aria-expanded', 'false');
             return;
           }
           if (!res.ok || !Array.isArray(data.replies)) {
             throw new Error(data.error || 'load failed');
           }
-          panel.loaded = true;
-          renderReplyList(panel, data.replies);
-          setReplyCount(panel, data.replies.length);
+          mergeReplies(panel, data.replies);
+          panel.loaded = panel.replies.length >= panel.msg.reply_count;
         } catch (err) {
           showToast(t('回复加载失败，请稍后重试'), 'error');
         } finally {
@@ -1935,9 +2003,8 @@
       function toggleReplies(panel) {
         panel.open = !panel.open;
         panel.wrap.classList.toggle('hidden', !panel.open);
-        if (panel.open) {
-          fetchReplies(panel, false);
-        }
+        panel.button.setAttribute('aria-expanded', String(panel.open));
+        if (panel.open) fetchReplies(panel);
       }
 
       async function handleReplySubmit(e, panel) {
@@ -1964,6 +2031,7 @@
         var payload = { content: content };
         if (nickname) payload.nickname = nickname;
 
+        var countBeforePost = panel.msg.reply_count;
         panel.submitting = true;
         panel.submitEl.disabled = true;
         panel.submitEl.textContent = t('发送中…');
@@ -1975,14 +2043,18 @@
             body: JSON.stringify(payload),
           });
           var data = await res.json().catch(function () { return {}; });
-          if (!res.ok || !data.ok) {
-            showToast(data.error || t('回复失败，请稍后再试'), 'error');
+          if (!res.ok || !data.ok || !data.reply) {
+            showToast(sendError(res, data, true), 'error');
             return;
           }
-          panel.textEl.value = '';
-          panel.nickEl.value = '';
+          if (panel.textEl.value.trim() === content) panel.textEl.value = '';
+          if (panel.nickEl.value.trim() === nickname) panel.nickEl.value = '';
           updateReplyCounter(panel);
-          await fetchReplies(panel, true);
+          if (!panel.replies.some(function (r) { return r.id === data.reply.id; })) {
+            setReplyCount(panel, Math.max(panel.msg.reply_count, countBeforePost + 1));
+          }
+          mergeReplies(panel, [data.reply]);
+          if (!panel.loaded) fetchReplies(panel);
           showToast(t('回复已送达'), 'ok');
         } catch (err) {
           showToast(t('网络开小差了，请稍后再试'), 'error');
@@ -1997,6 +2069,7 @@
       var activeReportBtn = null;
 
       function openReportDialog(msgId, btn) {
+        if (els.confirmReportBtn.disabled) return;
         state.pendingReportId = msgId;
         activeReportBtn = btn;
         els.reportDialog.showModal();
@@ -2035,6 +2108,7 @@
 
       // ==================== Admin Delete Flow ====================
       function openDeleteDialog(msgId) {
+        if (els.confirmDeleteBtn.disabled) return;
         state.pendingDeleteId = msgId;
         els.adminKeyInput.value = '';
         els.deleteError.textContent = '';
@@ -2045,6 +2119,7 @@
 
       async function confirmAdminDelete(e) {
         e.preventDefault();
+        if (els.confirmDeleteBtn.disabled) return;
         var id = state.pendingDeleteId;
         var key = els.adminKeyInput.value.trim();
         els.adminKeyInput.value = '';
@@ -2070,43 +2145,39 @@
           var data = await res.json().catch(function () { return {}; });
 
           if (res.status === 403) {
-            els.deleteError.textContent = data.error || t('管理员口令不正确，无法删除');
+            els.deleteError.textContent = t('管理员口令不正确，无法隐藏');
             els.deleteError.classList.remove('hidden');
             els.adminKeyInput.select();
             return;
           }
-          if (!res.ok || data.error) {
-            els.deleteError.textContent = data.error || t('删除失败，请稍后重试');
+          if (!res.ok || !data.ok) {
+            els.deleteError.textContent = t('隐藏失败，请稍后重试');
             els.deleteError.classList.remove('hidden');
             return;
           }
 
           els.deleteDialog.close();
+          state.feedRevision++;
+          var wasVisible = state.cards.delete(id);
           state.messages = state.messages.filter(function (m) { return m.id !== id; });
           state.lastId = state.messages.length ? state.messages[state.messages.length - 1].id : 0;
-          var card = Array.from(els.messagesList.children).find(function (el) {
-            return el.dataset && el.dataset.id === String(id);
-          });
+          var card = els.messagesList.querySelector('[data-id="' + id + '"]');
           if (card) {
             card.classList.add('removing');
-            setTimeout(function () {
-              card.remove();
-              syncEmptyAndPagination();
-            }, 220);
-          } else {
-            syncEmptyAndPagination();
+            setTimeout(function () { card.remove(); }, 220);
           }
-
-          if (typeof state.total === 'number') {
+          syncEmptyAndPagination();
+          if (!state.messages.length && state.hasMore) fetchMessages(0, false);
+          if (wasVisible && typeof state.total === 'number') {
             updateTotalDisplay(state.total - 1);
           }
-          showToast(t('该条留言已删除'), 'ok');
+          showToast(t('该条留言及回复已隐藏'), 'ok');
         } catch (err) {
           els.deleteError.textContent = t('网络请求异常，请稍后重试');
           els.deleteError.classList.remove('hidden');
         } finally {
           els.confirmDeleteBtn.disabled = false;
-          els.confirmDeleteBtn.textContent = t('确认删除');
+          els.confirmDeleteBtn.textContent = t('确认隐藏');
         }
       }
 
@@ -2131,9 +2202,67 @@
         });
       }
 
+      // Native showModal/close and HTMLDialogElement can be absent independently.
+      function setupLegacyDialogs() {
+        var dialogs = [els.reportDialog, els.deleteDialog];
+        if (dialogs.every(function (d) { return typeof d.showModal === 'function' && typeof d.close === 'function'; })) return;
+        var shade = document.createElement('div');
+        shade.className = 'legacy-shade hidden';
+        document.body.appendChild(shade);
+        var active, previous;
+        function controls() {
+          return active.querySelectorAll('input:not(:disabled),button:not(:disabled)');
+        }
+        dialogs.forEach(function (d) {
+          d.classList.add('legacy-dialog');
+          d.setAttribute('role', 'dialog');
+          d.setAttribute('aria-modal', 'true');
+          d.tabIndex = -1;
+          d.showModal = function () {
+            if (active) return;
+            previous = document.activeElement;
+            active = d;
+            d.setAttribute('open', '');
+            shade.classList.remove('hidden');
+            document.body.classList.add('legacy-modal');
+            (controls()[0] || d).focus();
+          };
+          d.close = function () {
+            if (active !== d) return;
+            active = null;
+            d.removeAttribute('open');
+            shade.classList.add('hidden');
+            document.body.classList.remove('legacy-modal');
+            if (previous && previous.isConnected) previous.focus();
+            d.dispatchEvent(new Event('close'));
+          };
+          d.addEventListener('submit', function (e) {
+            if (e.target.getAttribute('method') === 'dialog') {
+              e.preventDefault();
+              d.close();
+            }
+          });
+        });
+        shade.addEventListener('click', function () { if (active) active.close(); });
+        document.addEventListener('keydown', function (e) {
+          if (!active) return;
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            active.close();
+          } else if (e.key === 'Tab') {
+            var items = controls();
+            var index = Array.prototype.indexOf.call(items, document.activeElement);
+            if (index < 0 || (e.shiftKey ? index === 0 : index === items.length - 1)) {
+              e.preventDefault();
+              (items[e.shiftKey ? items.length - 1 : 0] || active).focus();
+            }
+          }
+        });
+      }
+
       // Safari fallback for <dialog closedby="any">
       function setupDialogLightDismissFallback() {
-        if ('closedBy' in HTMLDialogElement.prototype) return;
+        if (window.HTMLDialogElement && 'closedBy' in window.HTMLDialogElement.prototype) return;
         var isOutside = function (e, dialog) {
           var r = dialog.getBoundingClientRect();
           return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
@@ -2141,10 +2270,10 @@
         document.querySelectorAll('dialog[closedby="any"]').forEach(function (dialog) {
           var pressedOutside = false;
           dialog.addEventListener('pointerdown', function (e) {
-            pressedOutside = isOutside(e, dialog);
+            pressedOutside = e.target === dialog && isOutside(e, dialog);
           });
           dialog.addEventListener('pointerup', function (e) {
-            if (pressedOutside && isOutside(e, dialog)) dialog.close();
+            if (pressedOutside && e.target === dialog && isOutside(e, dialog)) dialog.close();
           });
         });
       }
@@ -2154,13 +2283,15 @@
         if (window.MBTI_I18N && window.MBTI_I18N.init) {
           try { await window.MBTI_I18N.init(); } catch (e) {}
           window.MBTI_I18N.onChange(function () {
-            fetchStats();
-            fetchMessages(0, false);
+            state.cards.forEach(function (card) { card.updateLabels(); });
+            applyTheme(state.theme);
           });
         }
         applyTheme(state.theme);
         setupMoodSelector();
+        setupLegacyDialogs();
         setupDialogLightDismissFallback();
+        els.deleteDialog.addEventListener('close', function () { els.adminKeyInput.value = ''; });
         updateCharCounter();
 
         els.themeToggleBtn.addEventListener('click', function () {
@@ -2173,7 +2304,6 @@
         els.postForm.addEventListener('submit', handlePostSubmit);
 
         els.refreshBtn.addEventListener('click', function () {
-          fetchStats();
           fetchMessages(0, false);
         });
 
@@ -2188,7 +2318,6 @@
         });
 
         // Initial load
-        fetchStats();
         fetchMessages(0, false);
       }
 

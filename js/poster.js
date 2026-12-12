@@ -87,6 +87,48 @@ window.MBTI_POSTER = (function () {
     return lines;
   }
 
+  // Reduce the font before using canvas's horizontal fitting for very long labels.
+  function drawLabel(ctx, text, x, y, width, weight, size) {
+    ctx.font = `${weight} ${size}px ${FONT}`;
+    const measured = ctx.measureText(text).width;
+    if (measured > width) {
+      const smaller = Math.max(18, Math.floor(size * width / measured));
+      ctx.font = `${weight} ${smaller}px ${FONT}`;
+    }
+    ctx.fillText(text, x, y, width);
+  }
+
+  // Give the CTA its own row. French and other long translations can need two lines.
+  function drawFooter(ctx, { config, code, cta, ink, muted, accent, fill, border }) {
+    const y = H - 172;
+    const width = W - 152;
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(76, y);
+    ctx.lineTo(W - 76, y);
+    ctx.stroke();
+
+    ctx.font = `700 22px ${FONT}`;
+    const pill = Math.min(width / 2, ctx.measureText(code).width + 44);
+    const left = W - 76 - pill;
+    roundRectPath(ctx, left, y + 18, pill, 54, 27);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = accent;
+    ctx.textAlign = 'center';
+    drawLabel(ctx, code, left + pill / 2, y + 45, pill - 44, 700, 22);
+
+    ctx.fillStyle = ink;
+    ctx.textAlign = 'left';
+    drawLabel(ctx, t(config.posterWatermark || t('MBTI 64 · 人格实验室')), 76, y + 45, width - pill - 22, 700, 28);
+    ctx.fillStyle = muted;
+    ctx.font = `500 20px ${FONT}`;
+    const lines = clampLines(wrapChineseText(ctx, cta, width), 2);
+    lines.forEach((line, i) => ctx.fillText(line.trim(), 76, y + 92 + i * 25, width));
+  }
+
   function drawBackdrop(ctx, { isDark, isGay, groupGlow }) {
     // True OLED Pure Black (#000000) or Crisp Highlight White (#FFFFFF)
     ctx.fillStyle = isDark ? '#000000' : '#FFFFFF';
@@ -133,6 +175,7 @@ window.MBTI_POSTER = (function () {
 
   // ==================== 单人 64 型杂志高清海报 ====================
   async function renderPoster({ result, plan, posterTheme, config, profiles }) {
+    if (!result || result.illustrative || !result.scores) throw new Error('A scored result is required');
     const canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
@@ -171,12 +214,12 @@ window.MBTI_POSTER = (function () {
     ctx.fillStyle = ink1;
     ctx.font = `700 26px ${FONT}`;
     ctx.textAlign = 'left';
-    ctx.fillText(config.brandName || 'MBTI 64', 128, 107);
+    ctx.fillText(config.brandName || 'MBTI 64', 128, 107, 124);
 
     ctx.fillStyle = ink3;
     ctx.font = `600 21px ${FONT}`;
     ctx.textAlign = 'right';
-    ctx.fillText(isGay ? `✨ PLAN B EDITION · ${group.en}` : `${group.name} · ${group.en}`, W - 76, 107);
+    ctx.fillText(isGay ? `✨ PLAN B EDITION · ${group.en}` : `${group.name} · ${group.en}`, W - 76, 107, W - 372);
 
     // Hero Pedestal + Breaking-Out 3D Character
     const pedW = 540, pedH = 400, pedX = (W - pedW) / 2, pedY = 286;
@@ -219,19 +262,28 @@ window.MBTI_POSTER = (function () {
     const nickPrefix = result.nickname ? `${result.nickname} · ` : '';
     ctx.fillStyle = isDark ? group.accent : group.accentLight;
     ctx.font = `700 35px ${FONT}`;
-    ctx.fillText(`${nickPrefix}${base.name} · ${suffixCopy.badge}`, W / 2, 838, W - 150);
+    const title = `${nickPrefix}${base.name} · ${suffixCopy.badge}`;
+    const splitTitle = ctx.measureText(title).width > W - 152;
+    if (splitTitle) {
+      drawLabel(ctx, nickPrefix + base.name, W / 2, 833, W - 152, 700, 32);
+      drawLabel(ctx, suffixCopy.badge, W / 2, 870, W - 152, 650, 26);
+    } else {
+      ctx.fillText(title, W / 2, 838);
+    }
 
     ctx.fillStyle = ink2;
-    ctx.font = `500 27px ${FONT}`;
-    ctx.fillText(copy.tagline, W / 2, 892, W - 150);
+    drawLabel(ctx, copy.tagline, W / 2, splitTitle ? 905 : 892, W - 152, 500, splitTitle ? 24 : 27);
 
     // Keyword Pills
     ctx.font = `600 22px ${FONT}`;
-    const pillPadX = 24, pillH = 46, pillGap = 14;
-    const pills = copy.keywords.map((kw) => {
-      const txt = `# ${kw}`;
-      return { txt, w: ctx.measureText(txt).width + pillPadX * 2 };
-    });
+    const pillPadX = 18, pillH = 46, pillGap = 14;
+    const labels = copy.keywords.map((kw) => `# ${kw}`);
+    const space = W - 152 - labels.length * pillPadX * 2 - (labels.length - 1) * pillGap;
+    const textWidth = () => labels.reduce((sum, txt) => sum + ctx.measureText(txt).width, 0);
+    const natural = textWidth();
+    if (natural > space) ctx.font = `600 ${Math.max(18, Math.floor(22 * space / natural))}px ${FONT}`;
+    const ratio = Math.min(1, space / Math.max(1, textWidth()));
+    const pills = labels.map(txt => ({ txt, w: ctx.measureText(txt).width * ratio + pillPadX * 2 }));
     const totalPillsW = pills.reduce((sum, p) => sum + p.w, 0) + pillGap * (pills.length - 1);
     let currPillX = (W - totalPillsW) / 2;
     pills.forEach((p) => {
@@ -242,14 +294,14 @@ window.MBTI_POSTER = (function () {
       ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.fillStyle = ink1;
-      ctx.fillText(p.txt, currPillX + p.w / 2, 956);
+      ctx.fillText(p.txt, currPillX + p.w / 2, 956, p.w - pillPadX * 2);
       currPillX += p.w + pillGap;
     });
 
     // Editorial Quote
     const qX = 76, qY = 1010, qW = W - 152;
     ctx.font = `550 27px ${FONT}`;
-    const qLines = wrapChineseText(ctx, `“${copy.quote}”`, qW - 88);
+    const qLines = clampLines(wrapChineseText(ctx, `“${copy.quote}”`, qW - 88), 4);
     const qH = Math.max(108, 48 + qLines.length * 40);
     roundRectPath(ctx, qX, qY, qW, qH, 32);
     ctx.fillStyle = cardFill;
@@ -260,7 +312,7 @@ window.MBTI_POSTER = (function () {
 
     ctx.fillStyle = ink1;
     const qStartY = qY + (qH - (qLines.length - 1) * 40) / 2;
-    qLines.forEach((line, idx) => ctx.fillText(line, W / 2, qStartY + idx * 40));
+    qLines.forEach((line, idx) => ctx.fillText(line, W / 2, qStartY + idx * 40, qW - 88));
 
     // Six-Dimension Energy Bars
     const dX = 76, dY = qY + qH + 26, dW = W - 152, dH = 472;
@@ -271,16 +323,19 @@ window.MBTI_POSTER = (function () {
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
+    const modeText = result.mode === '60' ? t('快速 60 题版') : t('完整 120 题版');
+    const meta = result.mode ? t('${modeText} · 7 级量表', { 'modeText': modeText }) : '';
+    const heading = t('六维能量分布');
+    ctx.font = `700 28px ${FONT}`;
+    const headingWidth = ctx.measureText(heading).width;
+    ctx.font = `600 21px ${FONT}`;
+    const stackHeader = headingWidth + ctx.measureText(meta).width + 24 > dW - 76;
     ctx.textAlign = 'left';
     ctx.fillStyle = ink1;
-    ctx.font = `700 28px ${FONT}`;
-    ctx.fillText(t('六维能量分布'), dX + 38, dY + 46);
-
-    ctx.textAlign = 'right';
+    drawLabel(ctx, heading, dX + 38, dY + (stackHeader ? 30 : 46), dW - 76, 700, 28);
+    ctx.textAlign = stackHeader ? 'left' : 'right';
     ctx.fillStyle = ink3;
-    ctx.font = `600 21px ${FONT}`;
-    const modeText = result.mode === '60' ? t('快速 60 题版') : t('精准 120 题版');
-    ctx.fillText(t('${modeText} · 7 级量表', { 'modeText': modeText }), dX + dW - 38, dY + 46);
+    drawLabel(ctx, meta, stackHeader ? dX + 38 : dX + dW - 38, dY + (stackHeader ? 62 : 46), dW - 76, 600, 21);
 
     const bars = [
       { left: t('E 外向'), right: t('内向 I'), leftPct: result.scores.E, color: '#38bdf8' },
@@ -299,21 +354,21 @@ window.MBTI_POSTER = (function () {
       ctx.font = `${leftDom ? '700' : '500'} 22px ${FONT}`;
       ctx.fillStyle = leftDom ? ink1 : ink3;
       ctx.textAlign = 'left';
-      ctx.fillText(`${b.left}  ${b.leftPct}%`, barTrackX, rowY);
+      ctx.fillText(`${b.left}  ${b.leftPct}%`, barTrackX, rowY, barTrackW / 2 - 8);
 
       ctx.font = `${!leftDom ? '700' : '500'} 22px ${FONT}`;
       ctx.fillStyle = !leftDom ? ink1 : ink3;
       ctx.textAlign = 'right';
-      ctx.fillText(`${rightPct}%  ${b.right}`, barTrackX + barTrackW, rowY);
+      ctx.fillText(`${rightPct}%  ${b.right}`, barTrackX + barTrackW, rowY, barTrackW / 2 - 8);
 
       const ty = rowY + 19;
       roundRectPath(ctx, barTrackX, ty, barTrackW, barTrackH, 7);
       ctx.fillStyle = isDark ? 'rgba(255, 255, 255, 0.09)' : 'rgba(10, 10, 15, 0.08)';
       ctx.fill();
 
-      const fillW = Math.max(14, (Math.abs(b.leftPct - 50) / 100) * barTrackW);
+      const fillW = b.leftPct / 100 * barTrackW;
       const midX = barTrackX + barTrackW / 2;
-      roundRectPath(ctx, leftDom ? midX - fillW : midX, ty, fillW, barTrackH, 7);
+      roundRectPath(ctx, barTrackX, ty, fillW, barTrackH, 7);
       ctx.fillStyle = b.color;
       ctx.fill();
 
@@ -321,39 +376,12 @@ window.MBTI_POSTER = (function () {
       ctx.fillRect(midX - 1.5, ty, 3, barTrackH);
     });
 
-    // Footer + Personal Referral Code Badge
-    const fY = H - 182;
-    ctx.strokeStyle = cardBorder;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(76, fY);
-    ctx.lineTo(W - 76, fY);
-    ctx.stroke();
-
-    ctx.textAlign = 'left';
-    ctx.fillStyle = ink1;
-    ctx.font = `700 28px ${FONT}`;
-    ctx.fillText(t(config.posterWatermark || t('MBTI 64 · 人格实验室')), 76, fY + 52);
-
-    ctx.fillStyle = ink3;
-    ctx.font = `500 20px ${FONT}`;
-    ctx.fillText(t(config.posterCtaText || t('测测你的 64 面真实人格')), 76, fY + 94);
-
-    // Personal Referral Code Pill on Right
-    const refText = t('推荐码  ${result.myRefCode || result.fullCode}', { 'result.myRefCode || result.fullCode': result.myRefCode || result.fullCode });
-    ctx.font = `700 22px ${FONT}`;
-    const rw = ctx.measureText(refText).width + 44;
-    const rx = W - 76 - rw;
-    roundRectPath(ctx, rx, fY + 38, rw, 54, 27);
-    ctx.fillStyle = cardFill;
-    ctx.fill();
-    ctx.strokeStyle = cardBorder;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    ctx.fillStyle = isDark ? group.accent : group.accentLight;
-    ctx.textAlign = 'center';
-    ctx.fillText(refText, rx + rw / 2, fY + 66);
+    drawFooter(ctx, {
+      config, ink: ink1, muted: ink3, accent: isDark ? group.accent : group.accentLight,
+      fill: cardFill, border: cardBorder,
+      code: t('推荐码  ${result.myRefCode || result.fullCode}', { 'result.myRefCode || result.fullCode': result.myRefCode || result.fullCode }),
+      cta: t(config.posterCtaText || t('测测你的 64 面真实人格')),
+    });
 
     return canvas.toDataURL('image/png');
   }
@@ -361,8 +389,8 @@ window.MBTI_POSTER = (function () {
   function clampLines(lines, maxLines) {
     if (lines.length <= maxLines) return lines;
     const out = lines.slice(0, maxLines);
-    const last = out[maxLines - 1];
-    out[maxLines - 1] = last.length > 2 ? `${last.slice(0, -1)}…` : `${last}…`;
+    const last = Array.from(out[maxLines - 1].trimEnd());
+    out[maxLines - 1] = (last.length > 2 ? last.slice(0, -1) : last).join('') + '…';
     return out;
   }
 
@@ -415,12 +443,12 @@ window.MBTI_POSTER = (function () {
 
     ctx.fillStyle = ink1;
     ctx.textAlign = 'center';
-    ctx.fillText(badgeTxt, 76 + badgeW / 2, 107);
+    drawLabel(ctx, badgeTxt, 76 + badgeW / 2, 107, badgeW - 44, 700, 24);
 
     ctx.fillStyle = ink3;
     ctx.font = `600 20px ${FONT}`;
     ctx.textAlign = 'right';
-    ctx.fillText(isGay && modeMeta.id === 'lover' ? '✨ PLAN B SOUL MATCH' : (modeMeta.posterEn || 'SOUL COMPATIBILITY ARCHIVE'), W - 76, 107);
+    ctx.fillText(isGay && modeMeta.id === 'lover' ? '✨ PLAN B SOUL MATCH' : (modeMeta.posterEn || 'SOUL COMPATIBILITY ARCHIVE'), W - 76, 107, W - 176 - badgeW);
 
     // Side-by-Side Breaking-Out 3D Character Pedestals
     const pedW = 410, pedH = 316, pedY = 232;
@@ -455,8 +483,7 @@ window.MBTI_POSTER = (function () {
       ctx.font = `800 40px ${FONT}`;
       ctx.fillText(side.code, side.x + pedW / 2, pedY + pedH + 48);
       ctx.fillStyle = ink2;
-      ctx.font = `600 24px ${FONT}`;
-      ctx.fillText(side.name, side.x + pedW / 2, pedY + pedH + 88);
+      drawLabel(ctx, side.name, side.x + pedW / 2, pedY + pedH + 88, pedW - 12, 600, 24);
     }
 
     // Center "×" Glow Badge
@@ -483,8 +510,7 @@ window.MBTI_POSTER = (function () {
     ctx.fillText(`${compat.totalScore}%`, W / 2, scoreY);
 
     ctx.fillStyle = ink1;
-    ctx.font = `700 35px ${FONT}`;
-    ctx.fillText(compat.tierTitle, W / 2, scoreY + 82);
+    drawLabel(ctx, compat.tierTitle, W / 2, scoreY + 82, W - 152, 700, 35);
 
     // 4-Mode Score Comparison Strip
     const modesDef = [
@@ -507,9 +533,8 @@ window.MBTI_POSTER = (function () {
       ctx.stroke();
 
       ctx.textAlign = 'center';
-      ctx.font = `${active ? '750' : '600'} 21px ${FONT}`;
       ctx.fillStyle = active ? ink1 : ink2;
-      ctx.fillText(`${m.icon} ${m.label} ${sc}%`, px + pillW / 2, stripY + stripH / 2 + 1);
+      drawLabel(ctx, `${m.icon} ${m.label} ${sc}%`, px + pillW / 2, stripY + stripH / 2 + 1, pillW - 24, active ? 750 : 600, 21);
     });
 
     // 4 Compatibility Sub-Score Bars Card
@@ -525,8 +550,7 @@ window.MBTI_POSTER = (function () {
       const y = sY + 48 + i * 64;
       ctx.textAlign = 'left';
       ctx.fillStyle = ink1;
-      ctx.font = `650 23px ${FONT}`;
-      ctx.fillText(sub.label, sX + 36, y);
+      drawLabel(ctx, sub.label, sX + 36, y, sW - 156, 650, 23);
 
       ctx.textAlign = 'right';
       ctx.fillStyle = sub.color;
@@ -561,7 +585,7 @@ window.MBTI_POSTER = (function () {
     ctx.fillStyle = ink1;
     const vLines = clampLines(wrapChineseText(ctx, compat.verdict || '', textMaxW), 3);
     vLines.forEach((l) => {
-      ctx.fillText(l, vX + 40, curY);
+      ctx.fillText(l, vX + 40, curY, textMaxW);
       curY += 34;
     });
 
@@ -581,7 +605,7 @@ window.MBTI_POSTER = (function () {
       ctx.fillStyle = isDark ? '#6ee7b7' : '#047857';
       const stLines = clampLines(wrapChineseText(ctx, `✨ ${compat.strengths[0]}`, textMaxW), 2);
       stLines.forEach((l) => {
-        ctx.fillText(l, vX + 40, curY);
+        ctx.fillText(l, vX + 40, curY, textMaxW);
         curY += 31;
       });
       curY += 10;
@@ -593,7 +617,7 @@ window.MBTI_POSTER = (function () {
       ctx.fillStyle = isDark ? '#fcd34d' : '#b45309';
       const wkLines = clampLines(wrapChineseText(ctx, `⚠️ ${compat.weaknesses[0]}`, textMaxW), 2);
       wkLines.forEach((l) => {
-        ctx.fillText(l, vX + 40, curY);
+        ctx.fillText(l, vX + 40, curY, textMaxW);
         curY += 31;
       });
       curY += 10;
@@ -606,44 +630,18 @@ window.MBTI_POSTER = (function () {
       const tipLines = clampLines(wrapChineseText(ctx, compat.datingTip, textMaxW), 2);
       tipLines.forEach((l) => {
         if (curY <= vY + vH - 22) {
-          ctx.fillText(l, vX + 40, curY);
+          ctx.fillText(l, vX + 40, curY, textMaxW);
           curY += 31;
         }
       });
     }
 
-    // Footer
-    const fY = H - 172;
-    ctx.strokeStyle = cardBorder;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(76, fY);
-    ctx.lineTo(W - 76, fY);
-    ctx.stroke();
-
-    ctx.textAlign = 'left';
-    ctx.fillStyle = ink1;
-    ctx.font = `700 28px ${FONT}`;
-    ctx.fillText(t(config.posterWatermark || t('MBTI 64 · 人格实验室')), 76, fY + 50);
-
-    ctx.fillStyle = ink3;
-    ctx.font = `500 20px ${FONT}`;
-    ctx.fillText(t(config.dualPosterCtaText || t('输入推荐码测测你们的 64 型灵魂契合度')), 76, fY + 90);
-
-    const codeLabel = t('我的码 ${me.myRefCode}', { 'me.myRefCode': me.myRefCode });
-    ctx.font = `700 22px ${FONT}`;
-    const cw = ctx.measureText(codeLabel).width + 42;
-    const cx = W - 76 - cw;
-    roundRectPath(ctx, cx, fY + 38, cw, 52, 26);
-    ctx.fillStyle = cardFill;
-    ctx.fill();
-    ctx.strokeStyle = cardBorder;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    ctx.fillStyle = isDark ? group.accent : group.accentLight;
-    ctx.textAlign = 'center';
-    ctx.fillText(codeLabel, cx + cw / 2, fY + 65);
+    drawFooter(ctx, {
+      config, ink: ink1, muted: ink3, accent: isDark ? group.accent : group.accentLight,
+      fill: cardFill, border: cardBorder,
+      code: t('我的码 ${me.myRefCode}', { 'me.myRefCode': me.myRefCode }),
+      cta: t(config.dualPosterCtaText || t('输入推荐码测测你们的 64 型灵魂契合度')),
+    });
 
     return canvas.toDataURL('image/png');
   }

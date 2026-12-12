@@ -1,10 +1,11 @@
-// MBTI 64 i18n — English (en). Source language: zh-CN. v2.8.8 sync.
+// MBTI 64 i18n — English (en). Source language: zh-CN. v2.8.9 sync.
 window.MBTI_I18N = window.MBTI_I18N || {};
 window.MBTI_I18N['en'] = {
  "meta": {
   "code": "en",
   "name": "English",
-  "nativeName": "English"
+  "nativeName": "English",
+  "questionEdition": "zh-scenes-4"
  },
  "ui": {
   "你的角色（选填 · 只存本机，不上传）": "Your role (optional · stored only on this device, never uploaded)",
@@ -790,7 +791,7 @@ window.MBTI_I18N['en'] = {
   "完整 120 题版": "Full 120-question version",
   "完整推荐码能读出题库模式、年龄段和职业。完整链接还会带上六维结果和已填昵称。海报可能展示双方信息，发送前请看预览。": "A complete referral code reveals the question-bank mode, age group, and field. A complete link also carries the six-dimension results and any nickname entered. The poster may show both people's details, so check the preview before sending.",
   "完整测试": "Full test",
-  "居中": "Centered",
+  "居中": "Neutral",
   "已复制分型和测试首页": "Type and test homepage copied",
   "已选完整测试 · 120 题": "Full test selected · 120 questions",
   "年龄段": "Age group",
@@ -836,7 +837,19 @@ window.MBTI_I18N['en'] = {
   "先帮朋友找办法，也可以很关心他。这里看你做决定时更看重什么。H/C 的表达方式题不计入 T/F。": "Helping a friend find a solution first can also mean you care about him a lot. What matters here is what you value more when making a decision. H/C expression-style questions don't count toward T/F.",
   "哪些回答影响了我的 T/F？": "Which answers influenced my T/F?",
   "这句话有多像平时的你？": "How much does this sound like the usual you?",
-  "（没有追问）": "(No follow-up)"
+  "（没有追问）": "(No follow-up)",
+  "主测结束后，最多还有 18 道补充题。": "Up to 18 follow-up questions may appear after the main test.",
+  "各组搭档的职场契合分数相同。": "All pairs have the same work compatibility score.",
+  "同一网络出口每 60 秒最多计一次，共用网络可能少计。统计为近似完成次数。": "We count at most one completion per public IP address every 60 seconds. Shared networks may be undercounted, so totals are approximate.",
+  "已有未完成的测试。确定放弃原进度并开始新测试吗？取消后可回首页继续答题。": "Discard your unfinished test and start a new one? Cancel to keep your progress and resume from the homepage.",
+  "有 ${dims} 个维度的选择比较接近。再看 ${count} 个场景，选更像你的回应。": "Your answers were close on ${dims} dimension(s). Choose what feels most like you in ${count} more scenarios.",
+  "确定清空本机的测试记录吗？未完成的进度和个人偏好会保留。": "Clear test history on this device? Unfinished tests and preferences will be kept.",
+  "确定清除未完成的答题进度吗？": "Discard the unfinished test and its answers?",
+  "确定移除全部团队成员吗？": "Remove all team members?",
+  "这份报告没有完整的六维分数，仅显示分型。": "The six scores are incomplete. Only the type is shown.",
+  "这条记录没有保存年龄偏好。": "No age preference was saved for this test.",
+  "逐题答案仅存本机。": "Your individual answers stay on this device.",
+  "团队共 ${total} 人，${group}人数并列最多，各有 ${n} 人。${decide}，${mood}。${coverage}${spot}。": "In this team of ${total}, ${group} tie for the largest group with ${n} each. ${decide}, ${mood}. ${coverage}${spot}."
  },
  "questions": {
   "g001": {
@@ -10676,7 +10689,20 @@ window.MBTI_I18N['en'] = {
    "请先输入管理员口令": "Please enter the admin passcode first",
    "管理员口令不正确，无法删除": "Incorrect admin passcode — couldn't delete",
    "验证中…": "Verifying…",
-   "MBTI 64型稀有程度排名：INFJ 1.5% 最稀有，ISFJ 13.8% 最常见": "MBTI 64-Type Rarity Ranking: INFJ is the rarest at 1.5%, ISFJ the most common at 13.8%"
+   "MBTI 64型稀有程度排名：INFJ 1.5% 最稀有，ISFJ 13.8% 最常见": "MBTI 64-Type Rarity Ranking: INFJ is the rarest at 1.5%, ISFJ the most common at 13.8%",
+   "无需登录，可用化名。留言和回复会公开展示，请勿填写个人联系方式。": "No sign-in needed. You can use a nickname. Posts and replies are public, so please leave out personal contact details.",
+   "为限制发帖频率和避免重复点赞，服务器会随记录保留由 IP 地址生成的网络标识。": "To limit posting frequency and prevent duplicate likes, the server stores a network identifier derived from your IP address with each record.",
+   "管理": "Manage",
+   "管理员隐藏这条留言": "Hide this post as an administrator",
+   "管理员隐藏留言": "Hide post as administrator",
+   "这条留言及其回复将不再公开显示，原记录仍保留在数据库中。请输入管理员口令。": "This post and its replies will be hidden from public view. The records will remain in the database. Enter the administrator passcode.",
+   "确认隐藏": "Hide post",
+   "该条留言及回复已隐藏": "Post and replies hidden",
+   "隐藏失败，请稍后重试": "Couldn’t hide the post. Please try again later.",
+   "管理员口令不正确，无法隐藏": "Incorrect administrator passcode. The post is still visible.",
+   "发得太快了，歇一分钟再说": "Please wait a minute between posts.",
+   "回得太快了，歇 30 秒再说": "Please wait 30 seconds between replies.",
+   "内容里有不让发的东西，换个说法吧": "This contains words that can’t be posted. Please rephrase."
   },
   "moods": {
    "开心": "Happy",

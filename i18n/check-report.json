@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12T06:47:07.081Z",
+  "generated": "2026-12-12T09:44:25.076Z",
   "languages": {
     "zh-TW": {
       "parseable": true,
@@ -12,12 +12,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 830,
-        "treeholeUi": 107
+        "ui": 842,
+        "treeholeUi": 120
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
+      "suffixDiffs": [],
+      "suffixRestoreDiffs": [],
       "pole": {
         "setLangReturned": "zh-TW",
         "poleOk": true,
@@ -36,12 +38,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 830,
-        "treeholeUi": 107
+        "ui": 842,
+        "treeholeUi": 120
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
+      "suffixDiffs": [],
+      "suffixRestoreDiffs": [],
       "pole": {
         "setLangReturned": "ja",
         "poleOk": true,
@@ -60,12 +64,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 830,
-        "treeholeUi": 107
+        "ui": 842,
+        "treeholeUi": 120
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
+      "suffixDiffs": [],
+      "suffixRestoreDiffs": [],
       "pole": {
         "setLangReturned": "ko",
         "poleOk": true,
@@ -84,12 +90,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 830,
-        "treeholeUi": 107
+        "ui": 842,
+        "treeholeUi": 120
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
+      "suffixDiffs": [],
+      "suffixRestoreDiffs": [],
       "pole": {
         "setLangReturned": "en",
         "poleOk": true,
@@ -108,12 +116,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 830,
-        "treeholeUi": 107
+        "ui": 842,
+        "treeholeUi": 120
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
+      "suffixDiffs": [],
+      "suffixRestoreDiffs": [],
       "pole": {
         "setLangReturned": "fr",
         "poleOk": true,
@@ -132,12 +142,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 830,
-        "treeholeUi": 107
+        "ui": 842,
+        "treeholeUi": 120
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
+      "suffixDiffs": [],
+      "suffixRestoreDiffs": [],
       "pole": {
         "setLangReturned": "de",
         "poleOk": true,
@@ -156,12 +168,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 830,
-        "treeholeUi": 107
+        "ui": 842,
+        "treeholeUi": 120
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
+      "suffixDiffs": [],
+      "suffixRestoreDiffs": [],
       "pole": {
         "setLangReturned": "pt",
         "poleOk": true,
@@ -180,12 +194,14 @@
         "suffixes": 4,
         "groups": 4,
         "moods": 6,
-        "ui": 830,
-        "treeholeUi": 107
+        "ui": 842,
+        "treeholeUi": 120
       },
       "missingUnionUi": [],
       "missingUnionTreehole": [],
       "placeholderMismatches": [],
+      "suffixDiffs": [],
+      "suffixRestoreDiffs": [],
       "pole": {
         "setLangReturned": "es",
         "poleOk": true,
@@ -195,8 +211,8 @@
     }
   },
   "union": {
-    "ui": 830,
-    "treehole": 107
+    "ui": 842,
+    "treehole": 120
   },
   "runtimeMissing": {
     "main": [],
@@ -209,7 +225,7 @@
     "problems": []
   },
   "adultPacks": {
-    "packs": 8,
+    "packs": 9,
     "questions": 252,
     "problems": []
   },

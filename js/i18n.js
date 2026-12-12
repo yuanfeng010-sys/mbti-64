@@ -345,8 +345,13 @@
           if (!suf || !tr) return;
           applyString(suf, 'short', tr.short);
           applyString(suf, 'label', tr.label);
-          applyProfileMode(suf.normal, tr.normal);
-          applyProfileMode(suf.gay, tr.gay);
+          // Subtype copy has its own fields, separate from a base type's portrait.
+          ['normal', 'gay'].forEach(function (mode) {
+            if (!suf[mode] || !tr[mode]) return;
+            ['badge', 'desc', 'advice'].forEach(function (field) {
+              applyString(suf[mode], field, tr[mode][field]);
+            });
+          });
         });
       }
       if (data.profiles.types && pf.types) {

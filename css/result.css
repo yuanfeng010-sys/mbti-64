@@ -491,7 +491,7 @@ body[data-persona="gay"] .result-pedestal {
   border-color: transparent;
 }
 
-/* AI Matchmaker Share-to-Unlock Card */
+/* Optional match suggestions */
 .mm-content-wrap { position: relative; border-radius: 20px; overflow: hidden; }
 .mm-inner { transition: opacity 0.45s var(--ease-out); }
 .mm-inner.locked {
@@ -671,3 +671,8 @@ body[data-persona="gay"] .result-pedestal {
 #tfReview summary { cursor: pointer; padding: 12px 0; color: var(--action); font-weight: 600; }
 #tfReviewBody p { margin: 5px 0; color: var(--ink-2); }
 #tfReviewBody h3 { font-size: 14px; margin: 13px 0 0; padding-top: 10px; border-top: 1px solid var(--surface-card-border); }
+
+.dim-followup { grid-column: 1 / -1; font-size: 12px; line-height: 1.45; color: var(--ink-3); }
+.share-privacy { overflow-wrap: anywhere; }
+#copyTypeOnly, #unlockMatchmakerBtn { white-space: normal; height: auto; padding: 12px; line-height: 1.4; }
+#dimensionsList:empty { display: none; }

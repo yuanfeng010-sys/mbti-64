@@ -307,7 +307,10 @@ window.MBTI_MATCHMAKER = (function () {
     const otOcc = getOccMeta(other.occId, config);
     const meAge = getAgeMeta(me.ageId, config);
     const otAge = getAgeMeta(other.ageId, config);
-    const careerRule = CAREER_MATCH[meOcc.rhythm] || CAREER_MATCH.flexible;
+    // Pair scores must not depend on which friend opened the invitation.
+    // A recommendation in either direction counts as one complementary pair.
+    const meRule = CAREER_MATCH[meOcc.rhythm] || CAREER_MATCH.flexible;
+    const otRule = CAREER_MATCH[otOcc.rhythm] || CAREER_MATCH.flexible;
 
     return {
       mePair,
@@ -328,7 +331,7 @@ window.MBTI_MATCHMAKER = (function () {
       crossGay: (me.persona === 'gay') !== (other.persona === 'gay'),
       meOcc,
       otOcc,
-      careerComplement: careerRule.bestOccs.includes(otOcc.id),
+      careerComplement: meRule.bestOccs.includes(otOcc.id) || otRule.bestOccs.includes(meOcc.id),
       sameOcc: meOcc.id === otOcc.id && meOcc.id !== 'other',
       ageDiff: Math.abs(meAge.code - otAge.code),
       meAge,

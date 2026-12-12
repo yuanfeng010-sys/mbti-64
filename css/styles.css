@@ -1721,8 +1721,6 @@ dialog::backdrop {
   --muted-pane: #f5f7f9;
   --ink-3: #505b6b;
 }
-:root:not([lang="zh-CN"]) .local-note,
-:root:not([lang="zh-CN"]) #occHelp,
 #tbDimBadge[hidden] { display: none; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
 #view-landing .brand-dot { color: var(--action); }
@@ -1813,13 +1811,11 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--action); ou
 
 #extraProfile > summary { padding: 13px 0; color: var(--ink-2); cursor: pointer; font-size: 14px; }
 #extraProfile .form-group { margin-bottom: 14px; }
-:root:not([lang="zh-CN"]) #extraProfile > summary { display: none; }
 #profileDialog .dialog-sheet { scroll-padding-bottom: 92px; }
 #profileDialog .profile-form-body { min-width: 0; }
 #profileDialog .form-group { min-width: 0; }
 #profileDialog .dialog-footer { flex: none; }
 
-:root:not([lang="zh-CN"]) .share-privacy { display: none; }
 .share-privacy { margin: 12px 0; line-height: 1.6; }
 #copyTypeOnly { width: 100%; min-height: 48px; margin-bottom: 8px; border: 1px solid var(--action); background: var(--selection); color: var(--action); }
 .history-item { flex-wrap: wrap; }

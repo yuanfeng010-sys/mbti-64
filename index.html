@@ -42,23 +42,23 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="css/styles.css?v=2.8.8" />
-  <script defer src="config.js?v=2.8.8"></script>
-  <script defer src="data/questions-general.js?v=2.8.8"></script>
-  <script defer src="data/questions-gay.js?v=2.8.8"></script>
-  <script defer src="data/questions-extra-general.js?v=2.8.8"></script>
-  <script defer src="data/questions-extra-gay.js?v=2.8.8"></script>
-  <script defer src="data/questions-occupation.js?v=2.8.8"></script>
-  <script defer src="data/questions-role.js?v=2.8.8"></script>
-  <script defer src="data/questions-relstatus.js?v=2.8.8"></script>
-  <script defer src="data/questions-female.js?v=2.8.8"></script>
-  <script defer src="data/questions-male.js?v=2.8.8"></script>
-  <script defer src="data/questions-age-packs.js?v=2.8.8"></script>
-  <script defer src="data/tiebreakers.js?v=2.8.8"></script>
-  <script defer src="data/profiles.js?v=2.8.8"></script>
-  <script defer src="js/i18n.js?v=2.8.8"></script>
-  <script defer src="js/matchmaker.js?v=2.8.8"></script>
-  <script defer src="js/app.js?v=2.8.8"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2.8.9" />
+  <script defer src="config.js?v=2.8.9"></script>
+  <script defer src="data/questions-general.js?v=2.8.9"></script>
+  <script defer src="data/questions-gay.js?v=2.8.9"></script>
+  <script defer src="data/questions-extra-general.js?v=2.8.9"></script>
+  <script defer src="data/questions-extra-gay.js?v=2.8.9"></script>
+  <script defer src="data/questions-occupation.js?v=2.8.9"></script>
+  <script defer src="data/questions-role.js?v=2.8.9"></script>
+  <script defer src="data/questions-relstatus.js?v=2.8.9"></script>
+  <script defer src="data/questions-female.js?v=2.8.9"></script>
+  <script defer src="data/questions-male.js?v=2.8.9"></script>
+  <script defer src="data/questions-age-packs.js?v=2.8.9"></script>
+  <script defer src="data/tiebreakers.js?v=2.8.9"></script>
+  <script defer src="data/profiles.js?v=2.8.9"></script>
+  <script defer src="js/i18n.js?v=2.8.9"></script>
+  <script defer src="js/matchmaker.js?v=2.8.9"></script>
+  <script defer src="js/app.js?v=2.8.9"></script>
 </head>
 <body class="paused">
   <!-- Content-Layer Ambient Aurora Canvas (over True OLED #000000 / Crisp #FFFFFF) -->
@@ -272,7 +272,7 @@
         </div>
 
         <!-- Clean Secondary Row: Referral Code Entry + 18+ Note -->
-        <p class="local-note" lang="zh-CN">逐题答案仅存本机，完成后只提交分型计数。</p>
+        <p class="local-note" id="storageNote">逐题答案仅存本机，完成后只提交分型计数。</p>
         <div class="landing-sub-row">
           <button id="openRefCodeLandingBtn" type="button" class="text-action-btn">
             <span>好友推荐码</span>
@@ -671,7 +671,7 @@
           <h2 id="refBoxTitle" class="card-title">💌 你的专属推荐码 · 测好友与你有多配</h2>
           <button id="enterFriendCodeFromResultBtn" type="button" class="mini-link-btn">输入好友推荐码</button>
         </div>
-        <div class="share-privacy" lang="zh-CN">
+        <div class="share-privacy">
           <button type="button" id="copyTypeOnly" class="secondary-action-btn">只复制分型和测试首页</button>
           <p class="card-body-text">完整推荐码能读出题库模式、年龄段和职业。完整链接还会带上六维结果和已填昵称。海报可能展示双方信息，发送前请看预览。</p>
         </div>
@@ -685,7 +685,7 @@
         </div>
       </section>
 
-      <!-- AI Matchmaker Report (Bonus Feature — Share to Unlock Smoothly!) -->
+      <!-- Optional matching suggestions -->
       <section id="matchmakerCard" class="result-card matchmaker-card" aria-labelledby="mmHeading">
         <div class="card-section-head">
           <h2 id="mmHeading" class="card-title">💘 专属红娘 · 理想伴侣深度匹配</h2>
@@ -697,7 +697,7 @@
             <p class="mm-stage-line" id="mmStageLine"></p>
 
             <h3 class="mm-subhead">Top 3 宿命天菜 64 型推荐</h3>
-            <p class="card-body-text share-privacy" lang="zh-CN">推荐顺序来自预设配对表，分数只供聊天参考，不代表关系成功率。</p>
+            <p class="card-body-text share-privacy">推荐顺序来自预设配对表，分数只供聊天参考，不代表关系成功率。</p>
             <div id="mmTopMatches" class="mm-top-grid"></div>
 
             <div class="mm-info-grid">
@@ -720,14 +720,14 @@
             </div>
           </div>
 
-          <!-- Liquid Glass Share-to-Unlock Veil (Bonus Matchmaker only; core MBTI is 100% open!) -->
+          <!-- Reveal suggestions on demand -->
           <div id="mmLockVeil" class="mm-lock-veil">
             <div class="mm-lock-box">
               <span class="mm-lock-pill">🎁 免费进阶彩蛋</span>
-              <h3 id="matchHeading" class="mm-lock-title">分享给 1 位好友 · 立即解锁红娘报告</h3>
-              <p id="matchIntro" class="mm-lock-desc">综合你的人格、职业节奏、年龄段与 64 型心态，揭晓 Top 3 理想天菜、适配职业圈与感情避雷指南</p>
+              <h3 id="matchHeading" class="mm-lock-title">看看你和哪些类型更合拍</h3>
+              <p id="matchIntro" class="mm-lock-desc">按预设规则给出三个交流话题。无需先分享。</p>
               <button id="unlockMatchmakerBtn" type="button" class="cta-primary-btn mm-unlock-btn">
-                <span id="matchButtonLabel">🔗 一键复制邀请发给好友 · 立即解锁</span>
+                <span id="matchButtonLabel">查看匹配建议</span>
               </button>
             </div>
           </div>
@@ -768,7 +768,7 @@
       </div>
 
       <!-- Sticky Floating Liquid Glass Bottom Action Bar -->
-      <div class="result-floating-dock">
+      <div class="result-floating-dock" id="posterDock">
         <button id="generatePosterBtn" type="button" class="cta-primary-btn poster-cta-btn">
           <span>生成分享海报</span>
         </button>
@@ -876,12 +876,12 @@
       <section class="page-card" aria-labelledby="researchMethodHeading">
         <h2 id="researchMethodHeading" class="page-card-title">我们的数据从哪来</h2>
         <p class="page-card-text">本站的测试题来自 2064 道题的题库，每次测试随机抽取，答完还有追问帮你分清模棱两可的维度。</p>
-        <p class="page-card-text">匿名计数只在你测完时发送你的分型代码（如 INTJ-AH），不发送任何个人信息。</p>
-        <p class="page-card-text">同一设备 60 秒内只计一次，防止重复刷数。</p>
+        <p id="counterInfo" class="page-card-text">逐题答案仅存本机，完成后只提交分型计数。</p>
+        <p id="counterLimit" class="page-card-text">同一网络出口每 60 秒最多计一次，共用网络可能少计。统计为近似完成次数。</p>
         <p class="page-card-text">排名只排 16 个基本型：64 个分型没有单独的人口数据，绝不把某个型的占比除以 4 当作分型占比。</p>
       </section>
 
-      <section class="page-card" aria-labelledby="researchLiveHeading">
+      <section id="liveStatsCard" class="page-card" aria-labelledby="researchLiveHeading">
         <h2 id="researchLiveHeading" class="page-card-title">站内匿名结果</h2>
         <p id="researchLiveCount" class="research-live-count">加载中…</p>
         <p class="page-card-text">数据攒够之后，这里会画出第一版本站真实 64 型分布图。</p>
@@ -973,7 +973,7 @@
         <p class="page-card-title">先选一个类型，报告会出现在这里</p>
         <p class="page-card-text">报告按付费产品的标准写：每一型都写实、写透，不是凑数的占位页。类型只是倾向，不是判决——眼前这个人如果和报告不一样，请相信眼前这个人。</p>
       </div>
-      <div id="practReport" class="pract-report" hidden></div>
+      <div id="practReport" class="pract-report hidden"></div>
       <div class="history-actions">
         <button id="copyPractReportBtn" type="button" class="liquid-glass secondary-action-btn" disabled>复制报告</button>
       </div>
@@ -1024,7 +1024,7 @@
         <p class="page-card-title">先加至少 2 位成员，评估才会算出来</p>
         <p class="page-card-text">加的人越多，看得越清楚：分布、盲区、冲突、互补，都是从你加进来的真实成员算出来的，不是写好的套话。</p>
       </div>
-      <div id="teamResults" class="team-results" hidden>
+      <div id="teamResults" class="team-results hidden">
         <section class="page-card" aria-labelledby="teamPortraitHeading">
           <h2 id="teamPortraitHeading" class="page-card-title">这个集体的自画像</h2>
           <p id="teamPortrait" class="page-card-text"></p>
@@ -1065,6 +1065,7 @@
         <div>
           <h1 id="profileDialogTitle" class="dialog-title">开始前，选一下适合你的场景</h1>
           <p class="dialog-sub">仅限年满 18 岁的用户。按实际情况选择，选填项可跳过。</p>
+          <p class="dialog-sub">主测结束后，最多还有 18 道补充题。</p>
         </div>
         <form method="dialog">
           <button type="submit" class="dialog-close-btn" aria-label="关闭档案设置">✕</button>
@@ -1083,7 +1084,7 @@
             <span id="selectedOccDisplay">✨ 其他行业 / 暂不透露</span>
             <span class="picker-arrow">切换 ▾</span>
           </button>
-          <p id="occHelp" class="form-hint" lang="zh-CN">保留“其他行业”可答通用题。选具体行业后，四成题目会换成工作或学习场景。</p>
+          <p id="occHelp" class="form-hint">保留“其他行业”可答通用题。选具体行业后，四成题目会换成工作或学习场景。</p>
         </div>
 
         <div class="form-group">

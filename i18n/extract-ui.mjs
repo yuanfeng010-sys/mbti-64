@@ -257,8 +257,8 @@ function main() {
   // must be present whole.
   const full = [
     '未完成进度（${modeLabel} · ${answeredCount}/${total} 题）',
-    '🎯 精准定型完成：已针对 ${res.tbDims.map((d) => d.split(\'\').join(\'/\')).join(\'、\')} 边缘维度完成 ${res.tbCount} 题二选一决胜校准',
-    '⚖️ 说明：你在 ${detectedBal.map((s) => s.dim.split(\'\').join(\'/\')).join(\'、\')} 维度呈现罕见的「平衡双修」特质——代表你在不同工作与生活场景里可以灵活切换两面，并非测不准。',
+    '有 ${dims} 个维度的选择比较接近。再看 ${count} 个场景，选更像你的回应。',
+    '${a} 与 ${b} 最合拍（职场契合 ${score} 分）${reason}。',
     '已切换「${state.persona === \'male\' ? \'男\' : \'女\'}」· Plan A 经典版',
   ];
   for (const f of full) {

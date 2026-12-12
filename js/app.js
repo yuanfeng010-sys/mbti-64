@@ -30,7 +30,10 @@
   const STATS_RESULTS_URL = '/shudong/api/stats/results';
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
-  // The eight translation packs still use the original scenarios. Update with the packs.
+  // Use a question revision per pack, independently of the interface language.
+  const INVITE_KEY = 'mbti64_tab_invite_v1';
+  const TREEHOLE_ENABLED = CONFIG && CONFIG.treeholeEnabled !== false && (!window.location || window.location.protocol !== 'file:');
+  const CLOSE_SCORE = 57;
   const ZH_EDITION = 'zh-scenes-4';
   function savedEdition(saved) {
     // Only the twelve non-tech occupation packs changed since draft 3.
@@ -40,7 +43,9 @@
     return saved.edition || 'v285';
   }
   function questionEdition() {
-    return isSimplifiedChinese() ? ZH_EDITION : 'v285';
+    const lang = currentLangCode();
+    const pack = window.MBTI_I18N && window.MBTI_I18N[lang];
+    return lang === 'zh-CN' ? ZH_EDITION : (pack && pack.meta && pack.meta.questionEdition) || 'v285';
   }
   const ASSET_V = document.currentScript ? new URL(document.currentScript.src).search : '';
   const ARTICLES_URL = 'data/articles.js' + ASSET_V;
@@ -109,7 +114,7 @@
     persona: 'male',
     role: null, // Gay 版角色：'top' | 'versatile' | 'bottom' | null（只存本机，不上传）
     relStatus: null, // 通用版情感状态：'single' | 'dating' | 'married' | 'divorced' | null（只存本机）
-    adultOn: true, // 18+ 成人话题开关，默认开启；关闭时成人配额为 0
+    adultOn: false, // New profiles opt in. Saved preferences and old papers retain their setting.
     mode: '120',
     ageId: '25-34',
     occId: 'other', // 未主动选职业时使用通用场景，已保存的偏好优先。
@@ -126,6 +131,7 @@
     currentIndex: 0,
     answers: {},
     edition: null,
+    paperId: null,
     lastStageId: 1,
     isAdvancing: false,
     navigationTimer: null,
@@ -143,6 +149,7 @@
     isSharedView: false,
     mmUnlocked: false,
     relationMode: 'lover', // 'lover' | 'crush' | 'friend' | 'work'
+    draftRelation: 'lover',
     dualCompat: null,
     posterMode: 'single', // 'single' | 'dual'
     posterTheme: 'dark',
@@ -803,7 +810,7 @@
       });
     }
 
-    // 18+ 成人话题开关（默认开启；关闭后成人配额为 0，深度剖析照常展示）
+    // 关闭成人话题后，成人题配额为 0，深度剖析照常展示。
     if (els.adultToggleGrid) {
       els.adultToggleGrid.innerHTML = '';
       [['开启', true], ['关闭', false]].forEach(([label, val]) => {
@@ -824,7 +831,7 @@
     if (group && group.children[focusIndex]) group.children[focusIndex].focus({ preventScroll: true });
     if (!els.profileDialog.open) {
       els.nicknameInput.value = state.nickname || '';
-      $('extraProfile').open = !isSimplifiedChinese() || !!(state.nickname || state.role || state.relStatus || state.agePref !== 'any');
+      $('extraProfile').open = !!(state.nickname || state.role || state.relStatus || state.agePref !== 'any');
       els.profileDialog.querySelector('.dialog-sheet').scrollTop = 0;
     }
   }
@@ -1031,9 +1038,44 @@
     els.tbCard.classList.remove('anim-out');
   }
 
+  function readProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      return saved && Object.keys(saved.answers || {}).length ? saved : null;
+    } catch (e) { return null; }
+  }
+
+  // Other people's details stay in this tab, separate from our own saved answers.
+  // A pending invitation is attached to the next paper that is started or resumed.
+  function rememberInvite(paperId = null) {
+    try {
+      const ref = state.referrer;
+      if (!ref) { sessionStorage.removeItem(INVITE_KEY); return; }
+      sessionStorage.setItem(INVITE_KEY, JSON.stringify({
+        paperId, code: ref.code, nickname: ref.nickname,
+        scores: scoreString(ref), relation: state.relationMode,
+      }));
+    } catch (e) {}
+  }
+
+  function restoreInvite(saved) {
+    if (state.referrer) return;
+    try {
+      const item = JSON.parse(sessionStorage.getItem(INVITE_KEY));
+      if (!item || (item.paperId && (!saved || saved.paperId !== item.paperId))) return;
+      const ref = MM.decodeReferralCode(item.code, CONFIG, item.nickname);
+      if (!ref) return;
+      const scores = readScores(item.scores, ref.fullCode);
+      if (scores) ref.scores = scores;
+      state.referrer = ref;
+      if (MM.RELATION_MODES.some((m) => m.id === item.relation)) state.relationMode = item.relation;
+    } catch (e) {}
+  }
+
   function saveProgress() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        paperId: state.paperId,
         persona: state.persona,
         mode: state.mode,
         ageId: state.ageId,
@@ -1051,10 +1093,12 @@
         tbFirstPositive: state.tbFirstPositive,
         updatedAt: Date.now(),
       }));
+      rememberInvite(state.paperId);
     } catch (e) {}
   }
 
   function clearProgress() {
+    try { sessionStorage.removeItem(INVITE_KEY); } catch (e) {}
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (e) {}
@@ -1063,16 +1107,16 @@
 
   function checkSavedProgress() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const saved = JSON.parse(raw);
+      els.resumeBanner.classList.add('hidden');
+      const saved = readProgress();
+      if (!saved) return;
       const answeredCount = Object.keys(saved.answers || {}).length;
       const total = saved.mode === '60' ? 60 : 120;
       if (answeredCount > 0 && answeredCount <= total) {
         const modeLabel = saved.persona === 'gay' ? t('Gay 彩蛋版') : t('常规版');
         els.resumeText.textContent = t('未完成进度（${modeLabel} · ${answeredCount}/${total} 题）', { 'modeLabel': modeLabel, 'answeredCount': answeredCount, 'total': total });
-        if (isSimplifiedChinese() && savedEdition(saved) !== ZH_EDITION) {
-          els.resumeText.textContent += ' · 题目已更新，继续会沿用旧答案。建议重新开始。';
+        if (savedEdition(saved) !== questionEdition()) {
+          els.resumeText.textContent += t(' · 题目已更新，继续会沿用旧答案。建议重新开始。');
         }
         els.resumeBanner.classList.remove('hidden');
       }
@@ -1091,6 +1135,8 @@
     try { sessionStorage.removeItem(RESULT_COUNTED_KEY); } catch (e) {}
 
     cancelMove();
+    if (resumeData) restoreInvite(resumeData);
+    state.paperId = (resumeData && resumeData.paperId) || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
     state.edition = resumeData ? savedEdition(resumeData) : questionEdition();
     state.tbFirstPositive = resumeData && typeof resumeData.tbFirstPositive === 'boolean'
       ? resumeData.tbFirstPositive : Math.random() < 0.5;
@@ -1118,9 +1164,10 @@
       state.questions = buildQuestionSet(state.persona, state.mode, state.ageId, null, state.occId, state.role, state.relStatus, state.adultOn);
       state.answers = {};
       state.currentIndex = 0;
-      clearProgress();
+      // Replace a previous paper atomically with the first saved answer, never on opening.
     }
 
+    rememberInvite(resumeData ? state.paperId : null);
     state.lastStageId = getStageInfo(state.currentIndex, state.questions.length).id;
     renderMilestones();
     if (resumeData && state.questions.every((q) => state.answers[q.id] !== undefined)) {
@@ -1297,7 +1344,7 @@
   }
 
   function computeResult() {
-    const { dims, totals, maxPossible } = computeBaseDimStats();
+    const { dims, totals, maxPossible, prelimPct } = computeBaseDimStats();
 
     // 融合「强制二选一」决胜追问得分（每道二选一施加决定性权重，3 道奇数题绝不抵消回 50%）
     const tbSums = {};
@@ -1320,7 +1367,7 @@
       const finalPct = scoreToPct(combinedTotal, combinedMax, tbSums[d] * 0.01);
       pctPos[d] = finalPct;
       const dominantPct = Math.max(finalPct, 100 - finalPct);
-      if (dominantPct <= 57) {
+      if (dominantPct <= CLOSE_SCORE) {
         balancedDims.push(d);
       }
     });
@@ -1340,6 +1387,7 @@
       nickname: state.nickname,
       tbCount: state.tieBreakerQueue.length,
       tbDims: state.ambiguousDims.slice(),
+      prelimPct: Object.fromEntries(dims.map(d => [d, totals[d] === 0 ? 50 : prelimPct[d]])),
       balancedDims,
       scores: {
         E: pctPos.EI, I: 100 - pctPos.EI,
@@ -1354,7 +1402,7 @@
     return res;
   }
 
-  function finishQuiz(savedPicks = {}) {
+  function finishQuiz(savedPicks = state.tbAnswers) {
     const gap = state.questions.findIndex((q) => state.answers[q.id] === undefined);
     if (gap !== -1) {
       state.currentIndex = gap;
@@ -1387,10 +1435,6 @@
         }
         saveProgress();
 
-        const dimLabels = ambiguous.map((d) => d.split('').join('/')).join(MBTI_I18N.listSep());
-        els.tbIntroText.textContent = isSimplifiedChinese()
-          ? `有 ${ambiguous.length} 个维度的选择比较接近。再看 ${queue.length} 个场景，选更像你的回应。`
-          : t('检测到 ${dimLabels} 共 ${ambiguous.length} 个维度接近 50% 边缘带！接下来只需完成 ${queue.length} 道「强制二选一」情境题，即可彻底消除模糊、精准锁定你的人格。', { 'dimLabels': dimLabels, 'ambiguous.length': ambiguous.length, 'queue.length': queue.length });
         switchView('tiebreaker');
         renderTieBreaker();
         if (!isSimplifiedChinese()) showToast(t('🎯 触发 ${queue.length} 题边缘维度定型校准', { 'queue.length': queue.length }), '#34d399');
@@ -1415,6 +1459,9 @@
     const item = state.tieBreakerQueue[state.tbIndex];
     const total = state.tieBreakerQueue.length;
     if (!item) return;
+    els.tbIntroText.textContent = t('有 ${dims} 个维度的选择比较接近。再看 ${count} 个场景，选更像你的回应。', {
+      dims: state.ambiguousDims.length, count: total,
+    });
 
     const updateDOM = () => {
       els.tbCounter.textContent = `${state.tbIndex + 1} / ${total}`;
@@ -1462,8 +1509,10 @@
     state.isTbAdvancing = true;
     scheduleMove(() => {
       state.isTbAdvancing = false;
-      if (state.tbIndex < state.tieBreakerQueue.length - 1) {
-        state.tbIndex += 1;
+      // A revised main answer can add an earlier dimension ahead of saved picks.
+      const next = state.tieBreakerQueue.findIndex(({ id }) => !state.tbAnswers[id]);
+      if (next !== -1) {
+        state.tbIndex = next;
         renderTieBreaker(true);
       } else {
         finalizeAndShowResult();
@@ -1474,7 +1523,7 @@
   // 匿名结果计数：每次测完只发分型代码（如 INFP-OH），不带任何个人信息；
   // 失败静默丢弃，绝不影响结果页；同一次测试只计一次（重测会重新计数）。
   function recordResultCount(code) {
-    if (!code || !/^[EI][NS][TF][JP]-[AO][HC]$/.test(code)) return;
+    if (!TREEHOLE_ENABLED || !code || !/^[EI][NS][TF][JP]-[AO][HC]$/.test(code)) return;
     try {
       if (sessionStorage.getItem(RESULT_COUNTED_KEY)) return;
       sessionStorage.setItem(RESULT_COUNTED_KEY, '1');
@@ -1490,8 +1539,8 @@
   }
 
   function finalizeAndShowResult() {
-    clearProgress();
     state.result = computeResult();
+    clearProgress();
     saveHistoryEntry(state.result);
     recordResultCount(state.result.fullCode);
     state.resultPlanOverride = null;
@@ -1539,9 +1588,12 @@
     els.resultSuffixChip.title = suffixCopy.badge;
     els.resultTagline.textContent = copy.tagline;
     els.resultQuote.textContent = `“${copy.quote}”`;
-    els.resultTestMeta.textContent = res.mode === '60' ? t('快速 60 题版') : t('完整 120 题版');
+    els.resultTestMeta.textContent = res.illustrative || !res.mode ? '' : res.mode === '60' ? t('快速 60 题版') : t('完整 120 题版');
+    $('posterDock').classList.toggle('hidden', !!res.illustrative);
+    els.shareDouyinBtn.classList.toggle('hidden', !!res.illustrative);
 
     // Age + Occupation chips
+    els.resultProfileChips.classList.toggle('hidden', !!res.incompleteProfile);
     els.resultProfileChips.innerHTML = `
       <span class="meta-chip">${t(ageObj.label)}</span>
       <span class="meta-chip">${occObj.icon} ${t(occObj.label)}</span>
@@ -1556,22 +1608,12 @@
       els.resultKeywords.appendChild(chip);
     });
 
-    // 6-Dimension Energy Bars + Calibration Status & Balanced Badges
-    if (res.tbCount && res.tbCount > 0) {
-      els.calibrationBanner.textContent = t("🎯 精准定型完成：已针对 ${res.tbDims.map((d) => d.split('').join('/')).join('、')} 边缘维度完成 ${res.tbCount} 题二选一决胜校准", { "res.tbDims.map((d) => d.split('').join('/')).join('、')": res.tbDims.map((d) => d.split('').join('/')).join(MBTI_I18N.listSep()), 'res.tbCount': res.tbCount });
-    } else {
-      els.calibrationBanner.textContent = t('✦ 高置信一次定型：你的 6 个人格维度倾向非常清晰明确');
-    }
-
-    if (isSimplifiedChinese()) {
-      els.calibrationBanner.textContent = (res.tbCount ? '含 ' + res.tbCount + ' 道补充题。' : '') +
-        '百分比表示这次作答的倾向强度，不代表准确率或人群排名。';
-    }
-
-    if (res.illustrative && isSimplifiedChinese()) {
-      els.calibrationBanner.textContent = '链接没有完整分数。下面各维度是示意值，不能当作原始测试结果。';
-    }
-    const barSpecs = [
+    // Scores are absent for incomplete legacy links. Never invent percentages.
+    const countLabel = res.tbCount ? t('含 ') + res.tbCount + t(' 道补充题。') + ' ' : '';
+    els.calibrationBanner.textContent = res.illustrative
+      ? t('这份报告没有完整的六维分数，仅显示分型。')
+      : countLabel + t('百分比表示这次作答的倾向强度，不代表准确率或人群排名。');
+    const barSpecs = !res.scores ? [] : [
       { dim: 'EI', left: t('E 外向'), right: t('内向 I'), leftPct: res.scores.E, color: '#38bdf8' },
       { dim: 'SN', left: t('N 直觉'), right: t('实感 S'), leftPct: res.scores.N, color: '#a78bfa' },
       { dim: 'TF', left: t('T 思考'), right: t('情感 F'), leftPct: res.scores.T, color: '#34d399' },
@@ -1597,16 +1639,23 @@
           <div class="dim-bar-midline"></div>
         </div>
       `;
+      if (res.prelimPct && res.tbDims && res.tbDims.includes(spec.dim)) {
+        const initial = res.prelimPct[spec.dim];
+        const pair = spec.dim === 'SN' ? 'NS' : spec.dim;
+        const label = pct => pct === 50 ? t('两边持平') :
+          (pct > 50 ? pair[0] : pair[1]) + ' ' + Math.max(pct, 100 - pct) + '%';
+        const detail = document.createElement('div');
+        detail.className = 'dim-followup';
+        detail.textContent = t('主测 ') + label(initial) + t(' → 追问后 ') + label(spec.leftPct);
+        row.appendChild(detail);
+      }
       els.dimensionsList.appendChild(row);
     });
 
-    const detectedBal = barSpecs.filter((s) => balancedSet.has(s.dim) || Math.max(s.leftPct, 100 - s.leftPct) <= 56);
+    const detectedBal = barSpecs.filter((s) => balancedSet.has(s.dim) || Math.max(s.leftPct, 100 - s.leftPct) <= CLOSE_SCORE);
     if (detectedBal.length > 0) {
-      els.balancedNote.textContent = t("⚖️ 说明：你在 ${detectedBal.map((s) => s.dim.split('').join('/')).join('、')} 维度呈现罕见的「平衡双修」特质——代表你在不同工作与生活场景里可以灵活切换两面，并非测不准。", { "detectedBal.map((s) => s.dim.split('').join('/')).join('、')": detectedBal.map((s) => s.dim.split('').join('/')).join(MBTI_I18N.listSep()) });
-      if (isSimplifiedChinese()) {
-        const near = detectedBal.map((spec) => spec.dim.split('').join('/')).join('、');
-        els.balancedNote.textContent = near + ' 两侧接近。换个场景或过段时间再测，字母可能变化。';
-      }
+      const near = detectedBal.map((spec) => spec.dim.split('').join('/')).join(MBTI_I18N.listSep());
+      els.balancedNote.textContent = near + t(' 两侧接近。换个场景或过段时间再测，字母可能变化。');
       els.balancedNote.classList.remove('hidden');
     } else {
       els.balancedNote.classList.add('hidden');
@@ -1636,8 +1685,9 @@
     // Render Dual Compatibility Card if Referrer Exists
     renderDualCompatibilitySection();
 
-    // Render AI Matchmaker Report (Share-to-Unlock bonus card)
-    renderMatchmakerSection();
+    // A type-only link has no basis for personal career or age suggestions.
+    $('matchmakerCard').classList.toggle('hidden', !!res.incompleteProfile);
+    if (!res.incompleteProfile) renderMatchmakerSection();
 
     // Render Type Deep Archive (quote + careers + 4-mode relations + figures)
     renderResultTypeDeep();
@@ -1656,7 +1706,7 @@
       btn.type = 'button';
       btn.className = 'rel-pick-btn';
       btn.setAttribute('role', 'radio');
-      btn.setAttribute('aria-checked', String(state.relationMode === mode.id));
+      btn.setAttribute('aria-checked', String(state.draftRelation === mode.id));
       btn.style.setProperty('--pick-accent', mode.accent);
       const iconSpan = document.createElement('span');
       iconSpan.setAttribute('aria-hidden', 'true');
@@ -1666,7 +1716,7 @@
       btn.appendChild(iconSpan);
       btn.appendChild(textSpan);
       btn.addEventListener('click', () => {
-        state.relationMode = mode.id;
+        state.draftRelation = mode.id;
         els.refRelGrid.querySelectorAll('.rel-pick-btn').forEach((b, idx) => {
           b.setAttribute('aria-checked', String(MM.RELATION_MODES[idx].id === mode.id));
         });
@@ -1881,15 +1931,9 @@
 
   function renderMatchmakerSection() {
     const res = state.result;
-    if (isSimplifiedChinese()) {
-      $('matchHeading').textContent = '看看你和哪些类型更合拍';
-      $('matchIntro').textContent = '按预设规则给出三个交流话题。无需先分享。';
-      $('matchButtonLabel').textContent = '查看匹配建议';
-    } else {
-      $('matchHeading').textContent = t('分享给 1 位好友 · 立即解锁红娘报告');
-      $('matchIntro').textContent = t('综合你的人格、职业节奏、年龄段与 64 型心态，揭晓 Top 3 理想天菜、适配职业圈与感情避雷指南');
-      $('matchButtonLabel').textContent = t('🔗 一键复制邀请发给好友 · 立即解锁');
-    }
+    $('matchHeading').textContent = t('看看你和哪些类型更合拍');
+    $('matchIntro').textContent = t('按预设规则给出三个交流话题。无需先分享。');
+    $('matchButtonLabel').textContent = t('查看匹配建议');
     const report = MM.buildMatchmakerReport(res, CONFIG, PROFILES);
     const activePlan = getActivePlan();
 
@@ -1909,11 +1953,12 @@
       <span class="mm-career-chip">${c.icon} ${t(c.label.split(' / ')[0])}</span>
     `).join('');
     els.mmCareerReason.textContent = report.careerReason;
-    els.mmIdealAge.textContent = report.idealAgeText;
+    els.mmIdealAge.textContent = !res.agePref ? t('这条记录没有保存年龄偏好。') : report.idealAgeText;
     els.mmMindsetTip.innerHTML = report.mindsetTip.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
     els.mmCautionText.textContent = t('代表类型 ${report.cautionType}（${report.cautionName}）：${report.cautionReason}', { 'report.cautionType': report.cautionType, 'report.cautionName': report.cautionName, 'report.cautionReason': report.cautionReason });
 
     els.mmInnerContent.classList.toggle('locked', !state.mmUnlocked);
+    els.mmInnerContent.setAttribute('aria-hidden', String(!state.mmUnlocked));
     els.mmLockVeil.classList.toggle('unlocked', state.mmUnlocked);
     els.unlockMatchmakerBtn.disabled = state.mmUnlocked;
     els.mmLockVeil.setAttribute('aria-hidden', String(state.mmUnlocked));
@@ -1926,35 +1971,55 @@
     return window.location.origin + window.location.pathname;
   }
 
+  const SCORE_PAIRS = ['EI', 'NS', 'TF', 'JP', 'AO', 'HC'];
+  function readScores(raw, code) {
+    if (typeof raw !== 'string' || !/^\d{1,2}(?:-\d{1,2}){5}$/.test(raw)) return null;
+    const values = raw.split('-').map(Number);
+    const letters = (code || '').replace('-', '');
+    const scores = {};
+    for (const [i, pair] of SCORE_PAIRS.entries()) {
+      const value = values[i];
+      if (value < 1 || value > 99 || (letters[i] && value !== 50 && pair[value > 50 ? 0 : 1] !== letters[i])) return null;
+      scores[pair[0]] = value;
+      scores[pair[1]] = 100 - value;
+    }
+    return scores;
+  }
+
+  function scoreString(res) {
+    return !res || res.illustrative || !res.scores ? '' : SCORE_PAIRS.map(pair => res.scores[pair[0]]).join('-');
+  }
+
   function buildInviteUrl() {
     const res = state.result;
-    const rs = [res.scores.E, res.scores.N, res.scores.T, res.scores.J, res.scores.A, res.scores.H].join('-');
-    const params = new URLSearchParams({ ref: res.myRefCode, rs, rel: state.relationMode });
+    const params = new URLSearchParams({ ref: res.myRefCode, rel: state.relationMode });
+    const scores = scoreString(res);
+    if (scores) params.set('rs', scores);
     if (res.nickname) params.set('rn', res.nickname);
     return `${getBaseUrl()}#${params.toString()}`;
   }
 
   function buildShareResultUrl() {
     const res = state.result;
-    const s = [res.scores.E, res.scores.N, res.scores.T, res.scores.J, res.scores.A, res.scores.H].join('-');
-    const params = new URLSearchParams({
-      r: res.fullCode,
-      p: res.persona,
-      m: res.mode,
-      a: res.ageId,
-      o: res.occId,
-      s,
-    });
+    const params = new URLSearchParams({ r: res.fullCode });
+    if (!res.incompleteProfile) {
+      params.set('p', res.persona);
+      params.set('a', res.ageId);
+      params.set('o', res.occId);
+    }
+    if (res.mode && !res.illustrative) params.set('m', res.mode);
+    const scores = scoreString(res);
+    if (scores) params.set('s', scores);
     if (res.nickname) params.set('n', res.nickname);
     return `${getBaseUrl()}#${params.toString()}`;
   }
 
-  async function copyInviteBundle(unlockAfter = false) {
+  async function copyInviteBundle() {
     const res = state.result;
     const base = PROFILES.types[res.baseType];
     const url = buildInviteUrl();
     const who = res.nickname ? t('我是 ${res.nickname}，', { 'res.nickname': res.nickname }) : '';
-    const msg = t('${who}刚测出我的 MBTI 64 型是 ${res.fullCode}（${base.name}）✨ 推荐码：${res.myRefCode}，点开测测你和我有多配 👉 ${url}', { 'who': who, 'res.fullCode': res.fullCode, 'base.name': base.name, 'res.myRefCode': res.myRefCode, 'url': url });
+    const msg = state.isSharedView ? `${res.fullCode} · ${res.myRefCode} · ${url}` : t('${who}刚测出我的 MBTI 64 型是 ${res.fullCode}（${base.name}）✨ 推荐码：${res.myRefCode}，点开测测你和我有多配 👉 ${url}', { 'who': who, 'res.fullCode': res.fullCode, 'base.name': base.name, 'res.myRefCode': res.myRefCode, 'url': url });
 
     try {
       await navigator.clipboard.writeText(msg);
@@ -1963,13 +2028,6 @@
       window.prompt(t('请长按复制'), msg);
     }
 
-    if (unlockAfter && !state.mmUnlocked) {
-      setTimeout(() => {
-        state.mmUnlocked = true;
-        renderMatchmakerSection();
-        showToast(t('✨ 专属红娘天菜报告已全部解锁！'), '#f472b6');
-      }, 650);
-    }
   }
 
   // ==================== ONE-CLICK SHARE (RESULT PAGE) ====================
@@ -1979,13 +2037,15 @@
   // which lists WeChat/Douyin as targets) or the poster PNG download.
   function buildShareText() {
     const res = state.result;
+    if (state.isSharedView) return `${res.fullCode} · ${buildShareResultUrl()}`;
     const base = PROFILES.types[res.baseType];
     const who = res.nickname ? t('我是 ${res.nickname}，', { 'res.nickname': res.nickname }) : '';
     return t('${who}刚测出我的 MBTI 64 型是 ${res.fullCode}（${base.name}）✨ 点开测测你是哪型 👉 ${buildShareResultUrl()}', { 'who': who, 'res.fullCode': res.fullCode, 'base.name': base.name, 'buildShareResultUrl()': buildShareResultUrl() });
   }
 
   function shareToWeibo() {
-    const url = `https://service.weibo.com/share/share.php?url=${encodeURIComponent(buildShareResultUrl())}&title=${encodeURIComponent(buildShareText())}`;
+    const shareUrl = buildShareResultUrl();
+    const url = `https://service.weibo.com/share/share.php?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(buildShareText().replace(shareUrl, '').trim())}`;
     window.open(url, '_blank', 'noopener');
   }
 
@@ -2008,7 +2068,7 @@
     const url = buildShareResultUrl();
     if (navigator.share) {
       try {
-        await navigator.share({ title: t('我的 MBTI 64 型结果'), text, url });
+        await navigator.share({ title: t('我的 MBTI 64 型结果'), text: text.replace(url, '').trim(), url });
         return;
       } catch (e) {
         if (e && e.name === 'AbortError') return;
@@ -2041,7 +2101,7 @@
       try {
         const file = dataUrlToFile(els.posterPreviewImg.src, filename);
         if (!navigator.canShare({ files: [file] })) throw new Error('File sharing unavailable');
-        await navigator.share({ files: [file], title: t('我的 MBTI 64 型海报'), text: buildShareText() });
+        await navigator.share({ files: [file], title: els.posterDialogTitle.textContent });
         return;
       } catch (e) {
         if (e && e.name === 'AbortError') return;
@@ -2057,6 +2117,19 @@
     return hash.has('r') || hash.has('ref') ? hash : new URLSearchParams(window.location.search);
   }
 
+  // Consume invitation parameters once. Keep unrelated query keys and anchors intact.
+  function clearShareAddress() {
+    try {
+      const url = new URL(window.location.href);
+      const hash = new URLSearchParams(url.hash.slice(1));
+      if (hash.has('r') || hash.has('ref')) url.hash = '';
+      if (url.searchParams.has('r') || url.searchParams.has('ref')) {
+        for (const key of ['r','p','m','a','o','s','n','ref','rs','rel','rn']) url.searchParams.delete(key);
+      }
+      if (url.href !== window.location.href) window.history.replaceState({}, '', url.href);
+    } catch (e) {}
+  }
+
   function parseInitialUrl() {
     const params = readShareParams();
 
@@ -2069,18 +2142,11 @@
     if (refParam) {
       const decoded = MM.decodeReferralCode(refParam, CONFIG, params.get('rn') || '');
       if (decoded) {
-        const rawRs = (params.get('rs') || '').split('-').map((n) => parseInt(n, 10));
-        if (rawRs.length === 6 && rawRs.every((n) => !Number.isNaN(n) && n >= 1 && n <= 99)) {
-          decoded.scores = {
-            E: rawRs[0], I: 100 - rawRs[0],
-            N: rawRs[1], S: 100 - rawRs[1],
-            T: rawRs[2], F: 100 - rawRs[2],
-            J: rawRs[3], P: 100 - rawRs[3],
-            A: rawRs[4], O: 100 - rawRs[4],
-            H: rawRs[5], C: 100 - rawRs[5],
-          };
-        }
+        const scores = readScores(params.get('rs'), decoded.fullCode);
+        if (scores) decoded.scores = scores;
         state.referrer = decoded;
+        rememberInvite();
+        if (!params.has('r')) clearShareAddress();
         if (decoded.persona === 'gay') {
           state.persona = 'gay';
         }
@@ -2093,33 +2159,27 @@
       const [baseType, suffix] = r.split('-');
       const p = params.get('p');
       const persona = p === 'gay' || p === 'female' ? p : 'male';
-      const mode = params.get('m') === '60' ? '60' : '120';
+      const mode = ['60', '120'].includes(params.get('m')) ? params.get('m') : null;
       const ageId = CONFIG.ageGroups.some((g) => g.id === params.get('a')) ? params.get('a') : '25-34';
       const occId = CONFIG.occupations.some((o) => o.id === params.get('o')) ? params.get('o') : 'other';
       const nickname = (params.get('n') || '').slice(0, 8);
-      const rawS = (params.get('s') || '').split('-').map((n) => parseInt(n, 10));
-      const valid = rawS.length === 6 && rawS.every((n) => !Number.isNaN(n) && n >= 1 && n <= 99);
-
-      const e = valid ? rawS[0] : (baseType[0] === 'E' ? 72 : 28);
-      const n = valid ? rawS[1] : (baseType[1] === 'N' ? 76 : 24);
-      const t = valid ? rawS[2] : (baseType[2] === 'T' ? 68 : 32);
-      const j = valid ? rawS[3] : (baseType[3] === 'J' ? 70 : 30);
-      const a = valid ? rawS[4] : (suffix[0] === 'A' ? 71 : 29);
-      const h = valid ? rawS[5] : (suffix[1] === 'H' ? 74 : 26);
+      const scores = readScores(params.get('s'), r);
+      const incompleteProfile = !['male', 'female', 'gay'].includes(p) ||
+        ageId !== params.get('a') || occId !== params.get('o');
 
       state.persona = persona;
-      state.mode = mode;
+      if (mode) state.mode = mode;
       // Keep the visitor’s saved profile separate from the sender’s result.
       state.isSharedView = true;
       state.result = {
-        baseType, suffix, fullCode: r, persona, mode, ageId, occId, illustrative: !valid, agePref: 'any', nickname,
-        scores: { E: e, I: 100 - e, N: n, S: 100 - n, T: t, F: 100 - t, J: j, P: 100 - j, A: a, O: 100 - a, H: h, C: 100 - h },
+        baseType, suffix, fullCode: r, persona, mode, ageId, occId, illustrative: !scores, incompleteProfile, agePref: null, nickname, scores,
       };
-      state.result.myRefCode = MM.encodeReferralCode(state.result, CONFIG);
+      state.result.myRefCode = incompleteProfile ? r : MM.encodeReferralCode(state.result, CONFIG);
       renderResultScreen();
       switchView('result');
       return true;
     }
+    restoreInvite(readProgress());
     return false;
   }
 
@@ -2179,7 +2239,7 @@
   }
 
   async function openPosterModal(posterMode = 'single') {
-    if (!state.result) return;
+    if (!state.result || (posterMode === 'single' && state.result.illustrative)) return;
     state.posterMode = posterMode;
     state.posterTheme = state.theme;
     els.posterDialogTitle.textContent = posterMode === 'dual' ? t('双人同框契合度海报') : t('你的 64 型杂志海报');
@@ -2395,6 +2455,8 @@
   }
 
   function goLanding() {
+    if (state.isSharedView) clearShareAddress();
+    state.isSharedView = false;
     switchView('landing');
     checkSavedProgress();
     renderPersonaAndMode();
@@ -2774,22 +2836,19 @@
   }
 
   function renderTeamForm() {
-    if (!els.teamTypeSelect.options.length) {
-      Object.keys(PROFILES.types).forEach((code) => {
+    function populate(select, options) {
+      const previous = select.value;
+      select.textContent = '';
+      for (const [key, label] of options) {
         const opt = document.createElement('option');
-        opt.value = code;
-        opt.textContent = `${code} · ${PROFILES.types[code].name}`;
-        els.teamTypeSelect.appendChild(opt);
-      });
+        opt.value = key;
+        opt.textContent = `${key} · ${label}`;
+        select.appendChild(opt);
+      }
+      if (previous && options.some(([key]) => key === previous)) select.value = previous;
     }
-    if (!els.teamSuffixSelect.options.length) {
-      Object.keys(PROFILES.suffixes).forEach((suf) => {
-        const opt = document.createElement('option');
-        opt.value = suf;
-        opt.textContent = `${suf} · ${PROFILES.suffixes[suf].short}`;
-        els.teamSuffixSelect.appendChild(opt);
-      });
-    }
+    populate(els.teamTypeSelect, Object.entries(PROFILES.types).map(([key, item]) => [key, item.name]));
+    populate(els.teamSuffixSelect, Object.entries(PROFILES.suffixes).map(([key, item]) => [key, item.short]));
   }
 
   function addTeamMember() {
@@ -2877,8 +2936,10 @@
       }
       pairs.sort((x, y) => y.score - x.score);
     }
-    const bestPairs = pairs.slice(0, 2);
-    const worstPairs = pairs.length ? pairs.slice(-2).reverse() : [];
+    // A single pair (or a tied field) has nothing to rank against.
+    const ranked = pairs.length > 1 && pairs[0].score !== pairs[pairs.length - 1].score;
+    const bestPairs = ranked ? pairs.filter(p => p.score === pairs[0].score).slice(0, 2) : [];
+    const worstPairs = ranked ? pairs.filter(p => p.score === pairs[pairs.length - 1].score && p.score <= 82).slice(0, 2) : [];
 
     const pairReasonShared = (codeA, codeB) => {
       const reads = [];
@@ -2898,21 +2959,31 @@
     };
 
     const pairLines = [];
+    if (!ranked && pairs.length) {
+      const p = pairs[0];
+      if (pairs.length === 1) {
+        const details = [pairReasonShared(p.a.code, p.b.code), pairReasonDiff(p.a.code, p.b.code)].filter(Boolean);
+        pairLines.push(`${p.a.nick} × ${p.b.nick} · ${p.score}/100`);
+        if (details.length) pairLines.push(details.join(MBTI_I18N.listSep()));
+      } else {
+        pairLines.push(t('各组搭档的职场契合分数相同。') + ' ' + p.score + '/100');
+      }
+    }
     bestPairs.forEach((p) => {
       const reason = pairReasonShared(p.a.code.slice(0, 4), p.b.code.slice(0, 4));
       pairLines.push(t('${a} 与 ${b} 最合拍（职场契合 ${score} 分）${reason}。', {
         a: p.a.nick, b: p.b.nick, score: p.score, reason: reason ? `：${reason}` : '',
       }));
     });
-    if (worstPairs.length && worstPairs[0].score <= 82) {
+    if (worstPairs.length) {
       worstPairs.forEach((p) => {
         const reason = pairReasonDiff(p.a.code.slice(0, 4), p.b.code.slice(0, 4));
         pairLines.push(t('${a} 与 ${b} 最容易较劲（职场契合 ${score} 分）${reason}，磨合时先从这里入手。', {
           a: p.a.nick, b: p.b.nick, score: p.score, reason: reason ? `：${reason}` : '',
         }));
       });
-    } else if (pairs.length) {
-      pairLines.push(t('这个团队里没有特别容易较劲的搭配，最低的一组也有 ${score} 分。', { score: worstPairs[0].score }));
+    } else if (ranked) {
+      pairLines.push(t('这个团队里没有特别容易较劲的搭配，最低的一组也有 ${score} 分。', { score: pairs[pairs.length - 1].score }));
     }
 
     const groupRole = {
@@ -2932,21 +3003,25 @@
       let line = t('${nick}（${code}）：团队里的${group}，${role}。', {
         nick: m.nick, code: m.code, group: PROFILES.groups[group].name, role: groupRole[group],
       });
-      if (best) {
+      if (best && ranked) {
         line += t('和 ${other} 最合拍（职场契合 ${score} 分）。', { other: best.other.nick, score: best.score });
       }
       return line;
     });
 
-    const portrait = t('这是一个以${group}为主（${n}/${total}）的团队，${decide}，${mood}。${coverage}${spot}。', {
-      group: PROFILES.groups[topGroup].name, n: groupCount[topGroup], total,
+    const leaders = groupsPresent.filter(g => groupCount[g] === groupCount[topGroup]);
+    const summaryFields = {
+      group: leaders.map(g => PROFILES.groups[g].name).join(MBTI_I18N.listSep()), n: groupCount[topGroup], total,
       decide: aCount > oCount ? t('做决定偏果断') : aCount < oCount ? t('做决定偏谨慎') : t('果断与纠结各占一半'),
-      mood: hCount >= cCount ? t('氛围偏暖') : t('氛围偏冷'),
+      mood: hCount === cCount ? 'H / C = 1∶1' : hCount > cCount ? t('氛围偏暖') : t('氛围偏冷'),
       coverage: groupsPresent.length === 4
         ? t('四个组都在，视角比较全。')
         : t('有 ${n} 个组不在场，视角上有空缺。', { n: 4 - groupsPresent.length }),
       spot: noBlindSpot ? '' : t('最需要补的一块：${spot}', { spot: blindSpots[0].split(/[：:]/)[0] }),
-    });
+    };
+    const portrait = leaders.length > 1
+      ? t('团队共 ${total} 人，${group}人数并列最多，各有 ${n} 人。${decide}，${mood}。${coverage}${spot}。', summaryFields)
+      : t('这是一个以${group}为主（${n}/${total}）的团队，${decide}，${mood}。${coverage}${spot}。', summaryFields);
 
     return {
       total, groupCount, typeCount, groupsPresent, distinctTypes,
@@ -3067,7 +3142,7 @@
     loadResultStyles();
     switchView('research');
     renderResearchTables();
-    fetchResearchCount();
+    if (TREEHOLE_ENABLED) fetchResearchCount();
   }
 
   function renderRankTable(container, rows) {
@@ -3146,22 +3221,16 @@
         mode: res.mode,
         ageId: res.ageId,
         occId: res.occId,
+        agePref: res.agePref,
+        tbCount: res.tbCount,
+        tbDims: res.tbDims,
+        balancedDims: res.balancedDims,
+        prelimPct: res.prelimPct,
         nickname: res.nickname || '',
         scores: { ...res.scores },
       });
       localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, HISTORY_MAX)));
     } catch (e) {}
-  }
-
-  function fallbackScores(baseType, suffix) {
-    return {
-      E: baseType[0] === 'E' ? 72 : 28, I: baseType[0] === 'E' ? 28 : 72,
-      N: baseType[1] === 'N' ? 76 : 24, S: baseType[1] === 'N' ? 24 : 76,
-      T: baseType[2] === 'T' ? 68 : 32, F: baseType[2] === 'T' ? 32 : 68,
-      J: baseType[3] === 'J' ? 70 : 30, P: baseType[3] === 'J' ? 30 : 70,
-      A: suffix[0] === 'A' ? 71 : 29, O: suffix[0] === 'A' ? 29 : 71,
-      H: suffix[1] === 'H' ? 74 : 26, C: suffix[1] === 'H' ? 26 : 74,
-    };
   }
 
   // Comparison stays in this browser. A different form may contribute to any change.
@@ -3235,6 +3304,7 @@
   }
 
   function openHistory() {
+    if (state.isSharedView) clearShareAddress();
     loadResultStyles();
     switchView('history');
     renderHistory();
@@ -3286,9 +3356,10 @@
     state.persona = entry.persona || 'male';
     state.mode = entry.mode || '120';
     state.ageId = entry.ageId || '25-34';
-    state.occId = entry.occId || 'tech';
+    state.occId = entry.occId || 'other';
     state.nickname = entry.nickname || '';
     state.isSharedView = false;
+    const scores = readScores(scoreString(entry), entry.fullCode);
     state.result = {
       baseType: entry.baseType,
       suffix: entry.suffix,
@@ -3297,11 +3368,15 @@
       mode: state.mode,
       ageId: state.ageId,
       occId: state.occId,
-      agePref: 'any',
+      agePref: entry.agePref || null,
       nickname: state.nickname,
       fromHistory: true,
-      illustrative: !entry.scores,
-      scores: entry.scores || fallbackScores(entry.baseType, entry.suffix),
+      illustrative: !scores,
+      scores,
+      tbCount: entry.tbCount || 0,
+      tbDims: entry.tbDims || [],
+      balancedDims: entry.balancedDims || [],
+      prelimPct: entry.prelimPct || null,
     };
     state.result.myRefCode = MM.encodeReferralCode(state.result, CONFIG);
     state.resultPlanOverride = null;
@@ -3544,7 +3619,7 @@
   }
 
   function setupDialogLightDismissFallback() {
-    if ('closedBy' in HTMLDialogElement.prototype) return;
+    if (typeof HTMLDialogElement === 'undefined' || 'closedBy' in HTMLDialogElement.prototype) return;
     const outside = (e, dialog) => {
       const r = dialog.getBoundingClientRect();
       return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
@@ -3643,11 +3718,12 @@
     });
 
     els.confirmStartQuizBtn.addEventListener('click', () => {
+      if (readProgress() && !window.confirm(t('已有未完成的测试。确定放弃原进度并开始新测试吗？取消后可回首页继续答题。'))) return;
       state.nickname = els.nicknameInput.value.trim().slice(0, 8);
-      saveProfilePrefs();
       try {
         $('paperError').hidden = true;
         startQuiz(null);
+        saveProfilePrefs();
         els.profileDialog.close();
       } catch (e) {
         $('paperError').hidden = false;
@@ -3667,12 +3743,15 @@
       }
     });
     els.resumeDiscardBtn.addEventListener('click', () => {
+      if (!window.confirm(t('确定清除未完成的答题进度吗？'))) return;
       clearProgress();
+      if (state.referrer) rememberInvite();
       showToast(t('已清除未完成进度'), '#94a3b8');
     });
 
     // Referral Code Modal (accessible from both Landing & Result!)
     const openRefDialog = () => {
+      state.draftRelation = state.relationMode;
       els.refCodeInput.value = state.referrer ? state.referrer.code : '';
       els.refNicknameInput.value = state.referrer ? (state.referrer.nickname || '') : '';
       els.refErrorText.classList.add('hidden');
@@ -3689,7 +3768,12 @@
         els.refErrorText.classList.remove('hidden');
         return;
       }
+      if (state.referrer && state.referrer.code === decoded.code && state.referrer.scores) {
+        decoded.scores = state.referrer.scores;
+      }
       state.referrer = decoded;
+      state.relationMode = state.draftRelation;
+      if (state.view === 'landing') rememberInvite();
       els.refCodeDialog.close();
       renderReferrerBanner();
       if (state.view === 'result' && state.result) {
@@ -3703,6 +3787,9 @@
 
     els.clearReferrerBtn.addEventListener('click', () => {
       state.referrer = null;
+      state.relationMode = 'lover';
+      rememberInvite();
+      clearShareAddress();
       renderReferrerBanner();
       showToast(t('已移除好友推荐绑定'), '#94a3b8');
     });
@@ -3710,8 +3797,7 @@
     // Quiz Nav
     els.quizBackHomeBtn.addEventListener('click', () => {
       cancelMove();
-      switchView('landing');
-      checkSavedProgress();
+      goLanding();
     });
     els.prevQuestionBtn.addEventListener('click', () => {
       if (state.isTbAdvancing || state.isAdvancing) return;
@@ -3733,36 +3819,21 @@
     });
 
     // Result Screen Controls
-    els.resultHomeBtn.addEventListener('click', () => {
-      if (state.isSharedView && window.history.replaceState) {
-        window.history.replaceState({}, '', window.location.pathname);
-        state.isSharedView = false;
-      }
-      switchView('landing');
-      checkSavedProgress();
-      renderPersonaAndMode();
-      renderCarousel(false);
-      renderReferrerBanner();
-    });
+    els.resultHomeBtn.addEventListener('click', goLanding);
 
-    els.takeOwnTestBtn.addEventListener('click', () => {
-      if (window.history.replaceState) {
-        window.history.replaceState({}, '', window.location.pathname);
-      }
-      // Make the shared result person automatically the referrer (with their exact 6 scores!) when friend clicks "我也测一次"!
-      if (state.result) {
-        const refObj = MM.decodeReferralCode(state.result.myRefCode, CONFIG, state.result.nickname || '');
-        if (refObj) {
-          refObj.scores = { ...state.result.scores };
-          state.referrer = refObj;
+    function takeOwnTest() {
+      const res = state.result;
+      if (res) {
+        const ref = MM.decodeReferralCode(res.myRefCode, CONFIG, res.nickname || '');
+        if (ref) {
+          if (res.scores && !res.illustrative) ref.scores = { ...res.scores };
+          state.referrer = ref;
+          rememberInvite();
         }
       }
-      state.isSharedView = false;
-      switchView('landing');
-      renderPersonaAndMode();
-      renderCarousel(false);
-      renderReferrerBanner();
-    });
+      goLanding();
+    }
+    els.takeOwnTestBtn.addEventListener('click', takeOwnTest);
 
     els.switchSkinBtn.addEventListener('click', () => {
       const curr = getActivePlan();
@@ -3772,6 +3843,7 @@
     });
 
     els.retakeTestBtn.addEventListener('click', () => {
+      if (state.isSharedView) return takeOwnTest();
       renderProfileDialogUI();
       if (!els.profileDialog.open) els.profileDialog.showModal();
     });
@@ -3785,9 +3857,8 @@
       }
     });
 
-    els.copyInviteLinkBtn.addEventListener('click', () => copyInviteBundle(true));
+    els.copyInviteLinkBtn.addEventListener('click', copyInviteBundle);
     els.unlockMatchmakerBtn.addEventListener('click', () => {
-      if (!isSimplifiedChinese()) return copyInviteBundle(true);
       state.mmUnlocked = true;
       renderMatchmakerSection();
       els.mmTopMatches.scrollIntoView({ block: 'nearest' });
@@ -3899,6 +3970,7 @@
       if (els.articleNextBtn.dataset.targetId) openArticle(els.articleNextBtn.dataset.targetId);
     });
     els.clearHistoryBtn.addEventListener('click', () => {
+      if (!window.confirm(t('确定清空本机的测试记录吗？未完成的进度和个人偏好会保留。'))) return;
       try { localStorage.removeItem(HISTORY_KEY); } catch (e) {}
       renderHistory();
       showToast(t('已清空测试记录'), '#94a3b8');
@@ -3942,6 +4014,7 @@
       if (text) copyText(text, t('团队小结已复制'));
     });
     els.clearTeamBtn.addEventListener('click', () => {
+      if (!state.team.length || !window.confirm(t('确定移除全部团队成员吗？'))) return;
       state.team = [];
       saveTeam();
       renderTeam();
@@ -3978,19 +4051,23 @@
   }
 
   function rerenderCurrentView() {
+    if (!TREEHOLE_ENABLED) $('storageNote').textContent = t('逐题答案仅存本机。');
     if (els.refCodeDialog && els.refCodeDialog.open) renderRefRelationPicker();
     if (state.view === 'quiz') {
       refreshQuestionTexts();
       if (!state.isAdvancing) renderQuestion();
     }
-    else if (state.view === 'tiebreaker') { renderTieBreaker(); }
+    else if (state.view === 'tiebreaker') {
+      refreshQuestionTexts();
+      if (!state.isTbAdvancing) renderTieBreaker();
+    }
     else if (state.view === 'result' && state.result) { renderResultScreen(); }
     else if (state.view === 'articles') { renderArticlesList(); }
     else if (state.view === 'article') { renderArticleDetail(); }
     else if (state.view === 'research') { renderResearchTables(); }
     else if (state.view === 'history') { renderHistory(); }
     else if (state.view === 'practitioner') { renderPractPicker(); renderPractReport(); }
-    else if (state.view === 'team') { renderTeam(); }
+    else if (state.view === 'team') { renderTeamForm(); renderTeam(); }
     else if (state.view === 'landing') {
       renderPersonaAndMode();
       renderCarousel(false);
@@ -4025,6 +4102,12 @@
       });
     }
     els.brandTitleText.textContent = CONFIG.brandName;
+    if (!TREEHOLE_ENABLED) {
+      for (const id of ['openTreeholeBtn', 'goTreeholeBtn', 'liveStatsCard', 'counterInfo', 'counterLimit']) {
+        $(id).classList.add('hidden');
+      }
+      $('storageNote').textContent = t('逐题答案仅存本机。');
+    }
     syncTitle();
 
     // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 2064+ pool engine

@@ -9,6 +9,7 @@ window.MBTI_CONFIG = {
   posterCtaText: '长按保存或截图分享 · 测测你的 64 面真实人格',
   dualPosterCtaText: '输入推荐码测测你和 TA 的 64 型灵魂契合度',
   shareUrl: '',
+  treeholeEnabled: true, // 纯静态部署没有 /shudong/ 后端时改为 false，同时关闭统计。
 
   copy: {
     normalHeroTitle: '探索你的 64 面真实人格',

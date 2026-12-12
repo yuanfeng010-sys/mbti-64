@@ -33,7 +33,7 @@ class BoardTests(unittest.TestCase):
         c = http.client.HTTPConnection(*self.server.server_address, timeout=5)
         try:
             c.request("GET" if data is None else "POST", "/api/" + path,
-                      json.dumps(data) if data is not None else None,
+                      json.dumps(data, ensure_ascii=False).encode("utf-8") if data is not None else None,
                       {"X-Real-IP": client, "Content-Type": "application/json"})
             r = c.getresponse()
             body = json.loads(r.read())
@@ -65,6 +65,44 @@ class BoardTests(unittest.TestCase):
         self.api("admin/delete", {"id": 1, "key": board.ADMIN_KEY})
         self.assertEqual(self.api("stats")["total"], 0)
         self.api("messages/1/replies", expected=404)
+        conn = board.db()
+        try:
+            self.assertEqual(tuple(conn.execute("SELECT hidden,content FROM messages").fetchone()),
+                             (1, "雨后散步"))
+            self.assertEqual(conn.execute("SELECT content FROM replies").fetchone()[0], "风景真好")
+        finally:
+            conn.close()
+
+    def test_unicode_lengths_and_default_nicknames(self):
+        message = self.api("messages", {"content": "😃" * 499 + "尾"})["message"]
+        self.assertEqual(len(message["content"]), board.MAX_CONTENT)
+        self.assertTrue(message["anonymous"])
+        self.assertFalse(self.api("messages/1/replies", {"nickname": "匿名",
+                             "content": "😊" * 500})["reply"]["anonymous"])
+        self.assertTrue(self.api("messages/1/replies", {"content": "你好"},
+                                 "192.0.2.2")["reply"]["anonymous"])
+        self.assertFalse(self.api("messages", {"nickname": "😊" * 20,
+                              "content": "你好"}, "192.0.2.2")["message"]["anonymous"])
+        for path in ("messages", "messages/1/replies"):
+            self.api(path, {"content": "😃" * 501}, expected=400)
+            self.api(path, {"nickname": "😊" * 21, "content": "你好"}, expected=400)
+
+    def test_cursor_after_a_previous_page_changes(self):
+        # One older record remains even when the updated total equals the
+        # number the client has already seen, because one note was hidden.
+        size = board.PAGE_SIZE
+        for i in range(1, 2 * size + 2):
+            self.api("messages", {"content": str(i)}, f"192.0.2.{i}")
+        first = self.api("messages")
+        self.assertEqual(len(first["messages"]), size)
+        self.assertTrue(first["has_more"])
+        self.api("admin/delete", {"id": first["messages"][0]["id"], "key": board.ADMIN_KEY})
+        second = self.api("messages?before=" + str(first["messages"][-1]["id"]))
+        self.assertEqual(second["total"], 2 * size)
+        self.assertTrue(second["has_more"])
+        last = self.api("messages?before=" + str(second["messages"][-1]["id"]))
+        self.assertEqual([msg["id"] for msg in last["messages"]], [1])
+        self.assertFalse(last["has_more"])
 
     def test_aggregate(self):
         self.api("stats/result", {"code": "INFJ-OH"})
@@ -72,6 +110,7 @@ class BoardTests(unittest.TestCase):
         self.api("stats/result", {"code": "INTJ-AC"}, "192.0.2.2")
         summary = self.api("stats/results")
         self.assertEqual((len(summary["counts"]), summary["total"]), (64, 2))
+        self.assertEqual(summary["total"], sum(summary["counts"].values()))
 
     def test_input_contract(self):
         self.api("messages", [], expected=400)

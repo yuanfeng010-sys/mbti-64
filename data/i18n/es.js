@@ -1,10 +1,11 @@
-// MBTI 64 i18n — Español (es). Source language: zh-CN. v2.8.8 sync.
+// MBTI 64 i18n — Español (es). Source language: zh-CN. v2.8.9 sync.
 window.MBTI_I18N = window.MBTI_I18N || {};
 window.MBTI_I18N['es'] = {
  "meta": {
   "code": "es",
   "name": "Español",
-  "nativeName": "Español"
+  "nativeName": "Español",
+  "questionEdition": "zh-scenes-4"
  },
  "ui": {
   "你的角色（选填 · 只存本机，不上传）": "Tu rol (opcional · se guarda solo en tu dispositivo, no se sube)",
@@ -790,7 +791,7 @@ window.MBTI_I18N['es'] = {
   "完整 120 题版": "Versión completa de 120 preguntas",
   "完整推荐码能读出题库模式、年龄段和职业。完整链接还会带上六维结果和已填昵称。海报可能展示双方信息，发送前请看预览。": "El código de recomendación completo permite leer el modo del banco de preguntas, el grupo de edad y la profesión. El enlace completo también incluirá tu resultado en seis dimensiones y el apodo que hayas escrito. El póster puede mostrar información de ambas personas; revisa la vista previa antes de enviarlo.",
   "完整测试": "Test completo",
-  "居中": "Centrado",
+  "居中": "Neutral",
   "已复制分型和测试首页": "Tipo y página principal del test copiados",
   "已选完整测试 · 120 题": "Test completo seleccionado · 120 preguntas",
   "年龄段": "Grupo de edad",
@@ -836,7 +837,19 @@ window.MBTI_I18N['es'] = {
   "先帮朋友找办法，也可以很关心他。这里看你做决定时更看重什么。H/C 的表达方式题不计入 T/F。": "Ayudar primero a un amigo a buscar una solución también puede ser una forma de preocuparte mucho por él. Aquí se mira qué valoras más al tomar decisiones. Las preguntas de H/C sobre la forma de expresarte no cuentan para T/F.",
   "哪些回答影响了我的 T/F？": "¿Qué respuestas influyeron en mi T/F?",
   "这句话有多像平时的你？": "¿Cuánto se parece esta frase a ti en tu día a día?",
-  "（没有追问）": "(Sin pregunta de seguimiento)"
+  "（没有追问）": "(Sin pregunta de seguimiento)",
+  "主测结束后，最多还有 18 道补充题。": "Al final del test puede haber hasta 18 preguntas adicionales.",
+  "各组搭档的职场契合分数相同。": "Todas las parejas tienen la misma puntuación de compatibilidad laboral.",
+  "同一网络出口每 60 秒最多计一次，共用网络可能少计。统计为近似完成次数。": "Se cuenta como máximo un test por IP pública cada 60 segundos. El total es aproximado porque en redes compartidas pueden quedar pruebas sin contar.",
+  "已有未完成的测试。确定放弃原进度并开始新测试吗？取消后可回首页继续答题。": "¿Descartar el test pendiente y empezar otro? Cancela para conservar tu progreso y continuar desde el inicio.",
+  "有 ${dims} 个维度的选择比较接近。再看 ${count} 个场景，选更像你的回应。": "Tus respuestas quedaron cerca del centro en ${dims} dimensiones. Elige cómo reaccionarías en ${count} situaciones más.",
+  "确定清空本机的测试记录吗？未完成的进度和个人偏好会保留。": "¿Borrar el historial de este dispositivo? Se conservarán las pruebas en curso y las preferencias.",
+  "确定清除未完成的答题进度吗？": "¿Descartar el test pendiente y sus respuestas?",
+  "确定移除全部团队成员吗？": "¿Eliminar a todos los miembros del equipo?",
+  "这份报告没有完整的六维分数，仅显示分型。": "Faltan puntuaciones de las seis dimensiones. Solo se muestra el tipo.",
+  "这条记录没有保存年龄偏好。": "No se guardó una preferencia de edad para este test.",
+  "逐题答案仅存本机。": "Tus respuestas se guardan solo en este dispositivo.",
+  "团队共 ${total} 人，${group}人数并列最多，各有 ${n} 人。${decide}，${mood}。${coverage}${spot}。": "En el equipo de ${total} personas, los grupos ${group} empatan en primer lugar con ${n} cada uno. ${decide}, ${mood}. ${coverage}${spot}."
  },
  "questions": {
   "g001": {
@@ -10676,7 +10689,20 @@ window.MBTI_I18N['es'] = {
    "💬 想说": "💬 Quiero hablar",
    "🔒 匿名投递 · 不记录真实身份": "🔒 Envío anónimo · No se registra tu identidad real",
    "返回": "Volver",
-   "回复": "Responder"
+   "回复": "Responder",
+   "无需登录，可用化名。留言和回复会公开展示，请勿填写个人联系方式。": "Puedes usar un apodo sin iniciar sesión. Los mensajes y las respuestas son públicos. No incluyas datos personales de contacto.",
+   "为限制发帖频率和避免重复点赞，服务器会随记录保留由 IP 地址生成的网络标识。": "Para limitar la frecuencia de publicación y evitar «Me gusta» duplicados, el servidor guarda con cada registro un identificador de red derivado de tu dirección IP.",
+   "管理": "Gestionar",
+   "管理员隐藏这条留言": "Ocultar este mensaje como administrador",
+   "管理员隐藏留言": "Ocultar mensaje como administrador",
+   "这条留言及其回复将不再公开显示，原记录仍保留在数据库中。请输入管理员口令。": "Este mensaje y sus respuestas dejarán de ser públicos. Los registros se conservarán en la base de datos. Introduce la clave de administrador.",
+   "确认隐藏": "Ocultar",
+   "该条留言及回复已隐藏": "Se han ocultado el mensaje y sus respuestas",
+   "隐藏失败，请稍后重试": "No se pudo ocultar el mensaje. Inténtalo de nuevo más tarde.",
+   "管理员口令不正确，无法隐藏": "La clave de administrador es incorrecta. El mensaje sigue visible.",
+   "发得太快了，歇一分钟再说": "Espera un minuto entre publicaciones.",
+   "回得太快了，歇 30 秒再说": "Espera 30 segundos entre respuestas.",
+   "内容里有不让发的东西，换个说法吧": "El texto contiene términos no permitidos. Prueba a reformularlo."
   },
   "moods": {
    "开心": "Feliz",

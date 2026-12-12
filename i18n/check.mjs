@@ -7,7 +7,8 @@
 //   + 1248 occupation-pack + 108 role-pack + 96 relstatus-pack + 24 female-pack + 24 male-pack),
 //   agePacks=96, tiebreakers=36
 //   (each with non-empty tag + prompt + optionA/B title/desc), dimNames=6,
-//   types=16, suffixes=4, groups=4, moods=6.
+//   types=16, suffixes=4, groups=4, moods=6. Verify each suffix's actual
+//   runtime fields against its language pack and the restored originals.
 // - Union rule: the union of `ui` keys (and of `treehole.ui` keys) across
 //   parseable language files is the authority. A language missing any
 //   union key FAILS; extra keys are NOT an error.
@@ -20,7 +21,7 @@
 //   q60/adult) must be identical to the source file, and must be restored
 //   after switching back to zh-CN. The loader never reads pole from a
 //   translation file (ko.js copies it; the other seven do not).
-// - Unparseable language files (ko.js is truncated) FAIL that language
+// - Unparseable language files FAIL that language
 //   but do not crash the checker.
 // Writes full detail to i18n/check-report.json and prints a summary.
 import fs from 'node:fs';
@@ -345,6 +346,25 @@ function scoringDiff(sb, snap) {
   return diffs;
 }
 
+function suffixDiff(actual, expected) {
+  const diffs = [];
+  for (const code of ['AC', 'AH', 'OC', 'OH']) {
+    const check = (obj, source, field, name) => {
+      const value = source?.[field];
+      if (typeof value !== 'string' || !value.trim() || obj?.[field] !== value) {
+        diffs.push(code + '.' + name + field);
+      }
+    };
+    for (const key of ['short', 'label']) check(actual?.[code], expected?.[code], key, '');
+    for (const mode of ['normal', 'gay']) {
+      for (const key of ['badge', 'desc', 'advice']) {
+        check(actual?.[code]?.[mode], expected?.[code]?.[mode], key, mode + '.');
+      }
+    }
+  }
+  return diffs;
+}
+
 // ---------------------------------------------------------------- main
 async function main() {
   const report = {
@@ -368,7 +388,7 @@ async function main() {
   for (const msg of occProblems) fail('occupation', msg);
   const adultProblems = validateAdultPacks(sbA);
   report.adultPacks = {
-    packs: ROLE_KEYS.length + REL_KEYS.length + 1,
+    packs: ROLE_KEYS.length + REL_KEYS.length + 2,
     questions: adultPackQuestions(sbA).length,
     problems: adultProblems,
   };
@@ -530,10 +550,13 @@ async function main() {
       `window.MBTI_I18N.setLang('${lang}')`, ctxB,
     );
     const entry = report.languages[lang];
+    if (got !== lang) fail(lang, 'loader returned ' + got);
     for (const { q } of originals) {
-      const expected = sbB.MBTI_I18N[lang].questions[q.id];
-      if (q.text !== expected.text || q.tag !== expected.tag) fail(lang, 'overlay missing: ' + q.id);
+      const expected = parsed[lang]?.questions?.[q.id];
+      if (!expected || q.text !== expected.text || q.tag !== expected.tag) fail(lang, 'overlay missing: ' + q.id);
     }
+    entry.suffixDiffs = suffixDiff(sbB.MBTI_PROFILES.suffixes, parsed[lang]?.profiles?.suffixes);
+    if (entry.suffixDiffs.length) fail(lang, 'missing subtype overlay: ' + entry.suffixDiffs.join(', '));
     const pr = { setLangReturned: got, poleOk: true, restoredOk: true, diffs: [] };
     diff = scoringDiff(sbB, snap);
     if (diff.length) {
@@ -543,6 +566,8 @@ async function main() {
     }
     // Switch back to zh-CN and verify the restore.
     await vm.runInContext(`window.MBTI_I18N.setLang('zh-CN')`, ctxB);
+    entry.suffixRestoreDiffs = suffixDiff(sbB.MBTI_PROFILES.suffixes, sbA.MBTI_PROFILES.suffixes);
+    if (entry.suffixRestoreDiffs.length) fail(lang, 'subtype not restored: ' + entry.suffixRestoreDiffs.join(', '));
     diff = scoringDiff(sbB, snap);
     if (diff.length) {
       pr.restoredOk = false;
@@ -582,11 +607,7 @@ async function main() {
     const c = e.counts;
     const miss = (e.missingUnionUi.length + e.missingUnionTreehole.length);
     const pole = e.pole;
-    const status = (miss === 0 && e.placeholderMismatches.length === 0
-      && pole && pole.poleOk && pole.restoredOk
-      && c.questions === 2064 && c.agePacks === 96 && c.tiebreakers === 36
-      && c.dimNames === 6 && c.types === 16 && c.suffixes === 4
-      && c.groups === 4 && c.moods === 6) ? 'PASS' : 'FAIL';
+    const status = failures.some(f => f.lang === lang) ? 'FAIL' : 'PASS';
     console.log('[' + lang + '] ' + status
       + ' q=' + c.questions + ' ap=' + c.agePacks + ' tb=' + c.tiebreakers
       + ' dim=' + c.dimNames + ' types=' + c.types + ' suf=' + c.suffixes
@@ -594,6 +615,7 @@ async function main() {
       + ' ui=' + c.ui + ' th=' + c.treeholeUi
       + ' missingUnion=' + miss
       + ' phBad=' + e.placeholderMismatches.length
+      + ' subtype=' + (e.suffixDiffs.length || e.suffixRestoreDiffs.length ? 'BAD' : 'OK')
       + ' pole=' + (pole && pole.poleOk && pole.restoredOk ? 'OK' : 'BAD')
       + ' setLang->' + (pole ? pole.setLangReturned : '?'));
     if (e.missingUnionUi.length) {

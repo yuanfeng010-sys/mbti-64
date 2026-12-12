@@ -117,6 +117,7 @@ def public_msg(row):
     return {
         "id": row["id"],
         "nickname": row["nickname"] or "匿名",
+        "anonymous": not row["nickname"],
         "content": row["content"],
         "mood": row["mood"],
         "likes": row["likes"],
@@ -130,6 +131,7 @@ def public_reply(row):
         "id": row["id"],
         "message_id": row["message_id"],
         "nickname": row["nickname"] or "匿名",
+        "anonymous": not row["nickname"],
         "content": row["content"],
         "created_at": row["created_at"],
     }
@@ -201,9 +203,12 @@ class Handler(BaseHTTPRequestHandler):
                 before = valid_id(q.get("before", ["0"])[0])
             except ValueError:
                 before = 0
-            limit = PAGE_SIZE
+            # Whether another page exists depends on the cursor, not on how
+            # many notes were visible when the client loaded previous pages.
+            limit = PAGE_SIZE + 1
             conn = db()
             try:
+                conn.execute("BEGIN")
                 if before > 0:
                     rows = conn.execute(
                         "SELECT m.*, (SELECT COUNT(*) FROM replies "
@@ -220,7 +225,8 @@ class Handler(BaseHTTPRequestHandler):
                     "SELECT COUNT(*) FROM messages WHERE hidden=0").fetchone()[0]
             finally:
                 conn.close()
-            self.send_json({"messages": [public_msg(r) for r in rows],
+            self.send_json({"messages": [public_msg(r) for r in rows[:PAGE_SIZE]],
+                            "has_more": len(rows) > PAGE_SIZE,
                             "total": total})
             return
         if u.path.startswith("/api/messages/") and u.path.endswith("/replies"):
@@ -249,14 +255,12 @@ class Handler(BaseHTTPRequestHandler):
             conn = db()
             try:
                 rows = conn.execute("SELECT code, count FROM results").fetchall()
-                total = conn.execute(
-                    "SELECT COALESCE(SUM(count),0) FROM results").fetchone()[0]
             finally:
                 conn.close()
             counts = {c: 0 for c in sorted(VALID_RESULT_CODES)}
             for r in rows:
                 counts[r["code"]] = r["count"]
-            self.send_json({"total": total, "counts": counts})
+            self.send_json({"total": sum(counts.values()), "counts": counts})
             return
         if u.path == "/api/stats":
             conn = db()
