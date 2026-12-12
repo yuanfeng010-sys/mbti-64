@@ -1725,7 +1725,7 @@ window.MBTI_I18N['es'] = {
   },
   "q102": {
    "tag": "Dar ánimos",
-   "text": "Tu pareja de baile, con la que llevas medio año practicando, está a punto de salir a actuar. Al darle ánimos, usas un tono en el que se note tu entusiasmo."
+   "text": "Tu compañero de entrenamiento, con el que llevas medio año practicando deporte de pelota, está a punto de salir a jugar. Al darle ánimos, usas un tono en el que se note tu entusiasmo."
   },
   "q103": {
    "tag": "Durante el viaje",

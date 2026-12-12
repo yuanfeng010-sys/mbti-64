@@ -1725,7 +1725,7 @@ window.MBTI_I18N['fr'] = {
   },
   "q102": {
    "tag": "Encourager",
-   "text": "Ton partenaire de danse depuis six mois s'apprête à entrer en scène. Pour l'encourager, tu prends un ton où s'entend ton excitation."
+   "text": "Ton partenaire d'entraînement depuis six mois s'apprête à entrer sur le terrain. Pour l'encourager, tu prends un ton où s'entend ton excitation."
   },
   "q103": {
    "tag": "En voyage",

@@ -1725,7 +1725,7 @@ window.MBTI_I18N['pt'] = {
   },
   "q102": {
    "tag": "Dando um incentivo",
-   "text": "Seu parceiro de dança de seis meses está prestes a entrar em cena. Ao torcer por ele, você usa um tom que deixa sua empolgação clara."
+   "text": "Seu parceiro de treino de seis meses está prestes a entrar em quadra. Ao torcer por ele, você usa um tom que deixa sua empolgação clara."
   },
   "q103": {
    "tag": "Durante a viagem",

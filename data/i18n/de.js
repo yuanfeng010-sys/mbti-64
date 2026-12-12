@@ -1725,7 +1725,7 @@ window.MBTI_I18N['de'] = {
   },
   "q102": {
    "tag": "Anfeuern",
-   "text": "Dein Tanzpartner, mit dem du seit einem halben Jahr trainierst, steht kurz vor seinem Auftritt. Beim Anfeuern hört man deine Begeisterung in deiner Stimme."
+   "text": "Dein Trainingspartner, mit dem du seit einem halben Jahr Ballspiele trainierst, steht kurz vor seinem Einsatz. Beim Anfeuern hört man deine Begeisterung in deiner Stimme."
   },
   "q103": {
    "tag": "Unterwegs",

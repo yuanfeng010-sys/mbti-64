@@ -1725,7 +1725,7 @@ window.MBTI_I18N['en'] = {
   },
   "q102": {
    "tag": "A word of encouragement",
-   "text": "A dance partner you've practiced with for six months is about to go on. When you cheer him on, you use a tone that lets him hear your excitement."
+   "text": "A partner you've been practicing ball sports with for six months is about to play. When you cheer him on, you use a tone that lets him hear your excitement."
   },
   "q103": {
    "tag": "On a trip",
