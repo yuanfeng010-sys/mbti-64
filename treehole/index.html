@@ -2047,6 +2047,7 @@
         e.preventDefault();
         var id = state.pendingDeleteId;
         var key = els.adminKeyInput.value.trim();
+        els.adminKeyInput.value = '';
         if (id === null || id === undefined) return;
 
         if (!key) {

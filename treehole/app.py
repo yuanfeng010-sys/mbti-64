@@ -5,9 +5,12 @@
 数据：SQLite，默认 /var/lib/treehole/messages.db（可用 TREEHOLE_DB 改）。
 管理：删帖需要 TREEHOLE_ADMIN_KEY（systemd 里配），调 POST /api/admin/delete。
 统计：MBTI 结果页测完后匿名发 POST /api/stats/result {code}，只计分型代码，
-不记 IP、不记个人信息；GET /api/stats/results 读 64 型计数（全 0 也返回）。
+匿名计数表只存分型，冷却表暂存带密钥的网络标识；GET /api/stats/results 读 64 型计数（全 0 也返回）。
 """
 import hashlib
+import hmac
+import ipaddress
+import re
 import json
 import os
 import sqlite3
@@ -17,6 +20,8 @@ from urllib.parse import urlparse, parse_qs
 
 DB_PATH = os.environ.get("TREEHOLE_DB", "/var/lib/treehole/messages.db")
 ADMIN_KEY = os.environ.get("TREEHOLE_ADMIN_KEY", "")
+TRUST_PROXY = os.environ.get("TREEHOLE_TRUST_PROXY") == "1"
+SALT = os.environ.get("TREEHOLE_SALT", "").encode("utf-8")
 LISTEN_HOST = os.environ.get("TREEHOLE_HOST", "127.0.0.1")
 LISTEN_PORT = int(os.environ.get("TREEHOLE_PORT", "8899"))
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,9 +43,18 @@ BLOCKED = ["加微信", "加微", "vx:", "VX:", "微信号", "QQ:", "qq:", "兼�
            "日赚", "月入过万", "博彩", "赌博", "办证", "发票", "贷款", "套现"]
 
 
-def db():
+def db(write=False):
     conn = sqlite3.connect(DB_PATH, timeout=10)
     conn.row_factory = sqlite3.Row
+    if write:
+        # Check and update cooldowns using one SQLite writer transaction.
+        conn.execute("BEGIN IMMEDIATE")
+    return conn
+
+
+def init_db():
+    conn = db()
+    conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("""CREATE TABLE IF NOT EXISTS messages (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nickname TEXT NOT NULL DEFAULT '',
@@ -69,14 +83,34 @@ def db():
     conn.execute("""CREATE TABLE IF NOT EXISTS result_cooldown (
         ip_hash TEXT PRIMARY KEY,
         created_at INTEGER NOT NULL)""")
+    conn.execute("CREATE INDEX IF NOT EXISTS msg_by_client ON messages(ip_hash,id)")
+    conn.execute("CREATE INDEX IF NOT EXISTS reply_by_client ON replies(ip_hash,id)")
+    conn.execute("CREATE INDEX IF NOT EXISTS reply_by_msg ON replies(message_id,id)")
+    conn.execute("CREATE INDEX IF NOT EXISTS msg_feed ON messages(hidden,id)")
+    conn.execute("CREATE INDEX IF NOT EXISTS result_expiry ON result_cooldown(created_at)")
     conn.commit()
-    return conn
+    conn.close()
 
 
 def ip_hash(handler):
-    ip = handler.client_address[0]
-    salt = os.environ.get("TREEHOLE_SALT", "treehole")
-    return hashlib.sha256((salt + "|" + ip).encode()).hexdigest()[:16]
+    peer = ipaddress.ip_address(handler.client_address[0])
+    # Only an explicitly enabled, loopback-only proxy can provide the address.
+    if TRUST_PROXY and peer.is_loopback:
+        peer = ipaddress.ip_address(handler.headers.get("X-Real-IP", ""))
+    return hmac.new(SALT, peer.packed, hashlib.sha256).hexdigest()[:32]
+
+
+def valid_id(value):
+    if isinstance(value, bool) or not isinstance(value, (str, int)):
+        raise ValueError("invalid id")
+    if not re.fullmatch(r"[1-9][0-9]{0,18}", str(value)) or int(value) >= 2**63:
+        raise ValueError("invalid id")
+    return int(value)
+
+
+def authorized(value):
+    return (bool(ADMIN_KEY) and ADMIN_KEY != "__ADMIN_KEY__" and isinstance(value, str)
+            and hmac.compare_digest(value.encode("utf-8"), ADMIN_KEY.encode("utf-8")))
 
 
 def public_msg(row):
@@ -103,6 +137,7 @@ def public_reply(row):
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+    timeout = 12
 
     def log_message(self, *args):
         pass
@@ -112,22 +147,31 @@ class Handler(BaseHTTPRequestHandler):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
     def read_json(self):
-        try:
-            n = int(self.headers.get("Content-Length") or 0)
-        except ValueError:
-            n = 0
-        if n <= 0:
-            return {}  # 无 body 的 POST（如点赞/举报）视为合法空对象
-        if n > 8192:
+        if self.headers.get("Transfer-Encoding"):
             return None
         try:
-            return json.loads(self.rfile.read(n).decode("utf-8"))
-        except Exception:
+            n = int(self.headers.get("Content-Length", "0"))
+            if n == 0:
+                return {}  # 点赞、举报允许空体
+            if not 0 < n <= 8192 or self.headers.get_content_type() != "application/json":
+                return None
+            data = json.loads(self.rfile.read(n).decode("utf-8"))
+            if not isinstance(data, dict):
+                return None
+            for field in ("nickname", "mood", "content", "code", "key"):
+                value = data.get(field, "")
+                if not isinstance(value, str) or "\x00" in value:
+                    return None
+                value.encode("utf-8")
+            return data
+        except (ValueError, UnicodeError, RecursionError):
             return None
 
     def serve_index(self):
@@ -140,6 +184,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Cache-Control", "no-cache, must-revalidate")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -153,7 +198,7 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == "/api/messages":
             q = parse_qs(u.query)
             try:
-                before = int(q.get("before", ["0"])[0])
+                before = valid_id(q.get("before", ["0"])[0])
             except ValueError:
                 before = 0
             limit = PAGE_SIZE
@@ -181,7 +226,7 @@ class Handler(BaseHTTPRequestHandler):
         if u.path.startswith("/api/messages/") and u.path.endswith("/replies"):
             parts = u.path.split("/")
             try:
-                mid = int(parts[3])
+                mid = valid_id(parts[3])
             except (IndexError, ValueError):
                 self.send_json({"error": "id 不对"}, 400)
                 return
@@ -225,9 +270,26 @@ class Handler(BaseHTTPRequestHandler):
         self.send_json({"error": "not found"}, 404)
 
     def do_POST(self):
+        try:
+            self.handle_write()
+        except sqlite3.OperationalError:
+            self.send_json({"error": "服务暂时繁忙，请稍后再试"}, 503)
+
+    def handle_write(self):
         u = urlparse(self.path)
+        if self.headers.get("Sec-Fetch-Site") == "cross-site":
+            self.close_connection = True
+            self.send_json({"error": "请在本站操作"}, 403)
+            return
+        try:
+            h = ip_hash(self)
+        except ValueError:
+            self.close_connection = True
+            self.send_json({"error": "代理配置异常"}, 503)
+            return
         data = self.read_json()
         if data is None:
+            self.close_connection = True
             self.send_json({"error": "请求体不对"}, 400)
             return
 
@@ -249,9 +311,8 @@ class Handler(BaseHTTPRequestHandler):
             if any(b in content for b in BLOCKED):
                 self.send_json({"error": "内容里有不让发的东西，换个说法吧"}, 400)
                 return
-            h = ip_hash(self)
             now = int(time.time())
-            conn = db()
+            conn = db(write=True)
             try:
                 last = conn.execute(
                     "SELECT created_at FROM messages WHERE ip_hash=? "
@@ -272,12 +333,11 @@ class Handler(BaseHTTPRequestHandler):
 
         if u.path.startswith("/api/messages/") and u.path.endswith("/like"):
             try:
-                mid = int(u.path.split("/")[3])
+                mid = valid_id(u.path.split("/")[3])
             except (IndexError, ValueError):
                 self.send_json({"error": "id 不对"}, 400)
                 return
-            h = ip_hash(self)
-            conn = db()
+            conn = db(write=True)
             try:
                 row = conn.execute(
                     "SELECT id, likes FROM messages WHERE id=? AND hidden=0",
@@ -303,13 +363,13 @@ class Handler(BaseHTTPRequestHandler):
 
         if u.path.startswith("/api/messages/") and u.path.endswith("/report"):
             try:
-                mid = int(u.path.split("/")[3])
+                mid = valid_id(u.path.split("/")[3])
             except (IndexError, ValueError):
                 self.send_json({"error": "id 不对"}, 400)
                 return
-            conn = db()
+            conn = db(write=True)
             try:
-                conn.execute("UPDATE messages SET flagged=1 WHERE id=?", (mid,))
+                conn.execute("UPDATE messages SET flagged=1 WHERE id=? AND hidden=0 AND flagged=0", (mid,))
                 conn.commit()
             finally:
                 conn.close()
@@ -318,15 +378,14 @@ class Handler(BaseHTTPRequestHandler):
 
         if u.path.startswith("/api/messages/") and u.path.endswith("/replies"):
             try:
-                mid = int(u.path.split("/")[3])
+                mid = valid_id(u.path.split("/")[3])
             except (IndexError, ValueError):
                 self.send_json({"error": "id 不对"}, 400)
                 return
             content = (data.get("content") or "").strip()
             nickname = (data.get("nickname") or "").strip()
-            h = ip_hash(self)
             now = int(time.time())
-            conn = db()
+            conn = db(write=True)
             try:
                 parent = conn.execute(
                     "SELECT id FROM messages WHERE id=? AND hidden=0",
@@ -371,9 +430,8 @@ class Handler(BaseHTTPRequestHandler):
             if code not in VALID_RESULT_CODES:
                 self.send_json({"error": "分型代码不对"}, 400)
                 return
-            h = ip_hash(self)
             now = int(time.time())
-            conn = db()
+            conn = db(write=True)
             try:
                 last = conn.execute(
                     "SELECT created_at FROM result_cooldown WHERE ip_hash=?",
@@ -381,6 +439,8 @@ class Handler(BaseHTTPRequestHandler):
                 if last and now - last["created_at"] < RESULT_COOLDOWN:
                     self.send_json({"error": "计得太快了"}, 429)
                     return
+                conn.execute(
+                    "DELETE FROM result_cooldown WHERE created_at<=?", (now - RESULT_COOLDOWN,))
                 conn.execute(
                     "INSERT INTO result_cooldown (ip_hash, created_at) VALUES (?,?) "
                     "ON CONFLICT(ip_hash) DO UPDATE SET created_at=excluded.created_at",
@@ -397,15 +457,15 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         if u.path == "/api/admin/delete":
-            if not ADMIN_KEY or data.get("key") != ADMIN_KEY:
+            if not authorized(data.get("key")):
                 self.send_json({"error": "口令不对"}, 403)
                 return
             try:
-                mid = int(data.get("id"))
+                mid = valid_id(data.get("id"))
             except (TypeError, ValueError):
                 self.send_json({"error": "id 不对"}, 400)
                 return
-            conn = db()
+            conn = db(write=True)
             try:
                 conn.execute("UPDATE messages SET hidden=1 WHERE id=?", (mid,))
                 conn.commit()
@@ -419,7 +479,11 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
-    db().close()
+    if not SALT or SALT in (b"treehole", b"treehole-64mbti"):
+        raise SystemExit("Set a private TREEHOLE_SALT before starting the service")
+    if TRUST_PROXY and not ipaddress.ip_address(LISTEN_HOST).is_loopback:
+        raise SystemExit("Trusted proxy mode requires a loopback listener")
+    init_db()
     srv = ThreadingHTTPServer((LISTEN_HOST, LISTEN_PORT), Handler)
     print(f"treehole listening on {LISTEN_HOST}:{LISTEN_PORT} db={DB_PATH}", flush=True)
     srv.serve_forever()
