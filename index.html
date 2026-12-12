@@ -57,12 +57,24 @@
   <script defer src="js/matchmaker.js?v=2.8.6"></script>
   <script defer src="js/app.js?v=2.8.6"></script>
 </head>
-<body>
+<body class="paused">
   <!-- Content-Layer Ambient Aurora Canvas (over True OLED #000000 / Crisp #FFFFFF) -->
   <div class="ambient-stage" aria-hidden="true">
     <div id="auroraPrimary" class="aurora-blob aurora-primary"></div>
     <div id="auroraSecondary" class="aurora-blob aurora-secondary"></div>
     <div id="auroraPrism" class="aurora-blob aurora-prism"></div>
+    <svg class="horizon" viewBox="0 0 500 95" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#384368"/><stop offset="1" stop-color="#101625"/></linearGradient>
+        <linearGradient id="dome"><stop stop-color="#343f67"/><stop offset=".65" stop-color="#161e38"/><stop offset="1" stop-color="#4d557a"/></linearGradient>
+      </defs>
+      <path fill="url(#ridge)" d="M0 29L28 14L85 47L108 43L186 74L258 64L312 47L355 51L403 32L463 44L500 21V95H0Z"/>
+      <path fill="#0b1022" d="M0 23L36 36L102 53L185 75L250 73L327 60L404 46L471 57L500 43V95H0Z"/>
+      <path fill="url(#dome)" d="M408 54V32H463V54ZM405 30A30 30 0 0 1 465 30Z"/>
+      <path d="M421 30Q423 2 435 1Q454 1 454 30M403 31H467" fill="none" stroke="#60698d"/>
+      <path d="M430 39V48M437 39V48M444 39V48" stroke="#ebd3c8" stroke-width="3"/>
+      <path fill="#070b15" d="M0 55L103 69L260 82L345 65L418 49L475 52L500 41V95H0Z"/>
+    </svg>
   </div>
 
   <!-- Dynamic Island Style Floating Toast -->
@@ -194,7 +206,7 @@
 
       <!-- Hero Typography -->
       <div class="hero-copy">
-        <h1 id="heroTitle" class="hero-title">测一测你的 64 型人格</h1>
+        <h1 id="heroTitle" class="hero-title">你的 64 型人格</h1>
         <p id="heroSubtitle" class="hero-subtitle">从日常选择，看你在六个维度上的偏好</p>
       </div>
 
@@ -302,6 +314,22 @@
 
       <div class="quiz-main">
         <article id="questionCard" class="question-card">
+          <svg class="quiz-symbol" aria-hidden="true" viewBox="0 0 280 142" fill="none">
+            <defs>
+              <linearGradient id="violet" x2="1" y2="1"><stop stop-color="#f1eaff"/><stop offset=".27" stop-color="#b39af0"/><stop offset=".78" stop-color="#785ab6"/><stop offset="1" stop-color="#c3b8f1"/></linearGradient>
+              <linearGradient id="jade" x2=".9" y2="1"><stop stop-color="#f4fffc"/><stop offset=".3" stop-color="#94e9d5"/><stop offset=".78" stop-color="#53a99d"/><stop offset="1" stop-color="#b8f6eb"/></linearGradient>
+            </defs>
+            <ellipse cx="140" cy="75" rx="128" ry="36" transform="rotate(-12 140 75)" stroke="currentColor" stroke-opacity=".6"/>
+            <g transform="translate(51 22) rotate(-10 58 35)">
+              <path d="M24 0H90Q112 0 112 22V52Q112 74 90 74H43L19 93L22 74Q0 72 0 51V22Q0 0 24 0Z" fill="url(#violet)" stroke="#d9ceff" stroke-width="1.5"/>
+              <g fill="#f1ebff"><circle cx="31" cy="37" r="6"/><circle cx="55" cy="37" r="6"/><circle cx="79" cy="37" r="6"/></g>
+            </g>
+            <g transform="translate(133 64) rotate(9 49 31)">
+              <path d="M18 0H77Q96 0 96 18V43Q96 61 79 61L82 76L61 62H18Q0 62 0 43V18Q0 0 18 0Z" fill="url(#jade)" stroke="#cefdf3" stroke-width="1.5"/>
+              <g fill="#edfffb"><circle cx="28" cy="31" r="5"/><circle cx="48" cy="31" r="5"/><circle cx="68" cy="31" r="5"/></g>
+            </g>
+            <path d="M202 13l2 8 6 2-6 2-2 8-2-8-6-2 6-2zM34 96l2 9 7 2-7 2-2 9-2-9-7-2 7-2z" fill="currentColor"/>
+          </svg>
           <div class="question-header">
             <span id="questionTag" class="question-tag" data-i18n-skip>职场协作</span>
             <span id="questionModeChip" class="question-mode-chip">25–34岁 · 精准版</span>
@@ -455,9 +483,6 @@
             <span id="resultEggBadge" class="result-egg-badge hidden">✨ Plan B 彩蛋</span>
           </div>
           <p id="resultNameLine" class="result-name-line" data-i18n-skip>竞选者 · 温柔甜心</p>
-          <p id="resultTagline" class="result-tagline" data-i18n-skip></p>
-          <div id="resultProfileChips" class="profile-meta-chips" data-i18n-skip></div>
-          <div id="resultKeywords" class="keyword-row" data-i18n-skip></div>
         </div>
       </div>
 
@@ -552,8 +577,8 @@
             <span id="resultTestMeta" class="card-meta">120 题精准版</span>
           </div>
           <p id="localComparison" class="card-body-text" hidden></p>
-        <div id="calibrationBanner" class="calibration-banner"></div>
           <div id="dimensionsList" class="dims-list"></div>
+          <div id="calibrationBanner" class="calibration-banner"></div>
           <p id="balancedNote" class="balanced-note hidden"></p>
         </section>
 
@@ -577,6 +602,9 @@
           <h2 id="portraitHeading" class="card-title">完整人格深度侧写</h2>
           <span id="resultVibeChip" class="card-meta"></span>
         </div>
+          <p id="resultTagline" class="result-tagline" data-i18n-skip></p>
+          <div id="resultProfileChips" class="profile-meta-chips" data-i18n-skip></div>
+          <div id="resultKeywords" class="keyword-row" data-i18n-skip></div>
         <p id="resultSummary" class="card-body-text"></p>
 
         <div id="normalInsightsBlock" class="insights-grid">
@@ -735,7 +763,7 @@
       <!-- Sticky Floating Liquid Glass Bottom Action Bar -->
       <div class="result-floating-dock">
         <button id="generatePosterBtn" type="button" class="cta-primary-btn poster-cta-btn">
-          <span>✨ 生成我的杂志级高清长图海报</span>
+          <span>生成分享海报</span>
         </button>
       </div>
     </section>

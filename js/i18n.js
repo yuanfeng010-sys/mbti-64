@@ -487,6 +487,7 @@
   // Keep existing locale entries usable until translators replace a changed UI key.
   // A newly translated key always wins.
   var previousKeys = {
+    "生成分享海报": "✨ 生成我的杂志级高清长图海报",
     "完整测试": "精准测试",
     "轻松体验": "约 3 分钟 · 题库随机抽选",
     "多看一些场景": "约 7 分钟 · 2064+题库随机",

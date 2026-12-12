@@ -107,9 +107,6 @@
 
     view: 'landing',
     heroIdx: 0,
-    carouselPlaying: !reducedMotion.matches,
-    carouselHeld: false,
-    carouselTimer: null,
     heroTimer: null,
     toastTimer: null,
 
@@ -614,7 +611,7 @@
       els.personaHint.textContent = t('Plan A 经典版');
     }
     if (isSimplifiedChinese()) {
-      els.heroTitle.textContent = '测一测你的 64 型人格';
+      els.heroTitle.textContent = '你的 64 型人格';
       els.heroSubtitle.textContent = '从日常选择，看你在六个维度上的偏好';
       els.personaHint.textContent = state.persona === 'gay' ? 'Plan B' : 'Plan A';
     }
@@ -628,15 +625,11 @@
     state.heroIdx = ((state.heroIdx % len) + len) % len;
 
     const curr = list[state.heroIdx];
-    const prev = list[(state.heroIdx - 1 + len) % len];
-    const next = list[(state.heroIdx + 1) % len];
     const profile = PROFILES.types[curr.code];
 
     const apply = () => {
       els.heroAvatarImg.src = getAssetPath(plan, curr.code);
       els.heroAvatarImg.alt = `${curr.code} ${profile.name}`;
-      els.peekLeftImg.src = getAssetPath(plan, prev.code);
-      els.peekRightImg.src = getAssetPath(plan, next.code);
       els.heroCharCode.textContent = `${curr.code}-${curr.suffix}`;
       els.heroCharName.textContent = profile.name;
       els.heroCharTag.textContent = t(curr.tag);
@@ -665,7 +658,6 @@
         dot.addEventListener('click', () => {
           state.heroIdx = i;
           renderCarousel(true);
-          resetCarouselTimer();
         });
         els.carouselDots.appendChild(dot);
       }
@@ -674,63 +666,12 @@
     });
   }
 
-  function syncPlayback() {
-    document.body.classList.toggle('paused', !state.carouselPlaying);
-  }
-
-  // Move only the fixed light layer. Never cancel a gesture or write scrollTop.
-  function setupDepth() {
-    const layer = document.querySelector('.ambient-stage');
-    let pending = false;
-    const paint = () => {
-      pending = false;
-      const offset = Math.min(96, Math.max(0, window.scrollY) * 0.14);
-      layer.style.transform = reducedMotion.matches ? '' : `translate3d(0, ${-offset}px, 0)`;
-    };
-    const update = () => {
-      if (pending || reducedMotion.matches) return;
-      pending = true;
-      requestAnimationFrame(paint);
-    };
-    window.addEventListener('scroll', update, { passive: true });
-    const motionChanged = () => {
-      if (reducedMotion.matches) {
-        state.carouselPlaying = false;
-        resetCarouselTimer();
-        syncPlayback();
-      }
-      paint();
-    };
-    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', motionChanged);
-    else if (reducedMotion.addListener) reducedMotion.addListener(motionChanged);
-    paint();
-  }
-
-  function resetCarouselTimer() {
-    clearInterval(state.carouselTimer);
-    if (!state.carouselPlaying || state.carouselHeld) return;
-    state.carouselTimer = setInterval(() => {
-      if (state.view === 'landing' && !document.hidden && !els.galleryDialog.open) {
-        state.heroIdx += 1;
-        renderCarousel(true);
-      }
-    }, 3800);
-  }
-
-  // Carousel control: auto-rotation keeps running; pointer drag (touch or
-  // mouse) switches slides, and holding / hovering pauses it. No button.
+  // Manual by default: no background movement or carousel downloads.
   function setupCarouselSwipe() {
     let startX = 0;
     let deltaX = 0;
     let dragHeld = false;
-    let hoverHeld = false;
     let suppressClick = false;
-
-    const applyHold = () => {
-      state.carouselHeld = hoverHeld || dragHeld;
-      if (state.carouselHeld) clearInterval(state.carouselTimer);
-      else resetCarouselTimer();
-    };
 
     els.carouselStage.addEventListener('pointerdown', (e) => {
       if (e.button !== undefined && e.button !== 0) return;
@@ -738,8 +679,9 @@
       startX = e.clientX;
       deltaX = 0;
       dragHeld = true;
-      applyHold();
-      try { els.carouselStage.setPointerCapture(e.pointerId); } catch (_) {}
+      if (!e.target.closest('button')) {
+        try { els.carouselStage.setPointerCapture(e.pointerId); } catch (_) {}
+      }
     });
     els.carouselStage.addEventListener('pointermove', (e) => {
       if (!dragHeld) return;
@@ -755,21 +697,10 @@
         suppressClick = true;
         setTimeout(() => { suppressClick = false; }, 350);
       }
-      applyHold();
     };
     els.carouselStage.addEventListener('pointerup', endDrag);
     els.carouselStage.addEventListener('pointercancel', () => {
       dragHeld = false;
-      applyHold();
-    });
-    // Desktop mouse: hovering the stage stops the rotation; leaving resumes it.
-    els.carouselStage.addEventListener('mouseenter', () => {
-      hoverHeld = true;
-      applyHold();
-    });
-    els.carouselStage.addEventListener('mouseleave', () => {
-      hoverHeld = false;
-      applyHold();
     });
     els.carouselStage.addEventListener('click', (e) => {
       if (suppressClick) {
@@ -1579,7 +1510,8 @@
     els.switchSkinBtn.textContent = activePlan === 'planB' ? t('切回 Plan A') : t('试看 Plan B ✨');
 
     const nickPrefix = res.nickname ? `${res.nickname} · ` : '';
-    els.resultNameLine.textContent = `${nickPrefix}${base.name} · ${suffixCopy.badge}`;
+    els.resultNameLine.textContent = nickPrefix + base.name;
+    els.resultSuffixChip.title = suffixCopy.badge;
     els.resultTagline.textContent = copy.tagline;
     els.resultQuote.textContent = `“${copy.quote}”`;
     els.resultTestMeta.textContent = res.mode === '60' ? t('快速 60 题版') : t('完整 120 题版');
@@ -1627,22 +1559,16 @@
     barSpecs.forEach((spec) => {
       const rightPct = 100 - spec.leftPct;
       const leftDom = spec.leftPct >= 50;
-      const isBalanced = balancedSet.has(spec.dim) || Math.max(spec.leftPct, rightPct) <= 56;
-      const balPill = isBalanced ? t('<span class="dim-balanced-pill">⚖️ 平衡双修</span>') : '';
-      const fillWidth = Math.abs(spec.leftPct - 50);
-      const fillStyle = leftDom
-        ? `right: 50%; width: ${fillWidth}%; background: ${spec.color};`
-        : `left: 50%; width: ${fillWidth}%; background: ${spec.color};`;
-
+      // Width is the left pole's displayed percentage, not distance to 50.
       const row = document.createElement('div');
       row.className = 'dim-row';
       row.innerHTML = `
         <div class="dim-row-labels">
-          <span class="dim-side ${leftDom ? 'dominant' : ''}">${spec.left} <strong>${spec.leftPct}%</strong>${leftDom ? balPill : ''}</span>
-          <span class="dim-side ${!leftDom ? 'dominant' : ''}">${!leftDom ? balPill : ''}<strong>${rightPct}%</strong> ${spec.right}</span>
+          <span class="dim-side ${leftDom ? 'dominant' : ''}">${spec.left} <strong>${spec.leftPct}%</strong></span>
+          <span class="dim-side ${!leftDom ? 'dominant' : ''}"><strong>${rightPct}%</strong> ${spec.right}</span>
         </div>
         <div class="dim-bar-track">
-          <div class="dim-bar-fill${leftDom ? ' from-right' : ''}" style="${fillStyle}"></div>
+          <div class="dim-bar-fill" style="width: ${spec.leftPct}%"></div>
           <div class="dim-bar-midline"></div>
         </div>
       `;
@@ -1934,6 +1860,10 @@
       $('matchHeading').textContent = '看看你和哪些类型更合拍';
       $('matchIntro').textContent = '按预设规则给出三个交流话题。无需先分享。';
       $('matchButtonLabel').textContent = '查看匹配建议';
+    } else {
+      $('matchHeading').textContent = t('分享给 1 位好友 · 立即解锁红娘报告');
+      $('matchIntro').textContent = t('综合你的人格、职业节奏、年龄段与 64 型心态，揭晓 Top 3 理想天菜、适配职业圈与感情避雷指南');
+      $('matchButtonLabel').textContent = t('🔗 一键复制邀请发给好友 · 立即解锁');
     }
     const report = MM.buildMatchmakerReport(res, CONFIG, PROFILES);
     const activePlan = getActivePlan();
@@ -2445,7 +2375,6 @@
     renderPersonaAndMode();
     renderCarousel(false);
     renderReferrerBanner();
-    resetCarouselTimer();
   }
 
   // ---------- Articles ----------
@@ -3601,8 +3530,8 @@
     });
 
     // Carousel
-    els.peekLeftBtn.addEventListener('click', () => { state.heroIdx -= 1; renderCarousel(true); resetCarouselTimer(); });
-    els.peekRightBtn.addEventListener('click', () => { state.heroIdx += 1; renderCarousel(true); resetCarouselTimer(); });
+    els.peekLeftBtn.addEventListener('click', () => { state.heroIdx -= 1; renderCarousel(true); });
+    els.peekRightBtn.addEventListener('click', () => { state.heroIdx += 1; renderCarousel(true); });
 
     // Persona & Mode
     document.querySelectorAll('.seg-btn').forEach((btn) => {
@@ -3612,7 +3541,6 @@
         if (prevGay !== (state.persona === 'gay')) state.heroIdx = 0;
         renderPersonaAndMode();
         renderCarousel(true);
-        resetCarouselTimer();
         showToast(
           state.persona === 'gay' ? t('✨ 已解锁 Plan B 全男潮男图鉴与专属题库') : t("已切换「${state.persona === 'male' ? '男' : '女'}」· Plan A 经典版", { "state.persona === 'male' ? '男' : '女'": state.persona === 'male' ? t('男') : t('女') }),
           state.persona === 'gay' ? '#c084fc' : '#38bdf8'
@@ -3709,7 +3637,6 @@
       cancelMove();
       switchView('landing');
       checkSavedProgress();
-      resetCarouselTimer();
     });
     els.prevQuestionBtn.addEventListener('click', () => {
       if (state.isTbAdvancing || state.isAdvancing) return;
@@ -3741,7 +3668,6 @@
       renderPersonaAndMode();
       renderCarousel(false);
       renderReferrerBanner();
-      resetCarouselTimer();
     });
 
     els.takeOwnTestBtn.addEventListener('click', () => {
@@ -4009,7 +3935,6 @@
       try { await window.MBTI_I18N.init(); } catch (e) {}
       window.MBTI_I18N.onChange(function () {
         document.title = `${CONFIG.brandName} · ${t(CONFIG.copy.normalHeroTitle)}`;
-        syncPlayback();
         rerenderCurrentView();
         const requestedLang = currentLangCode();
         reloadLocalizedData().then(() => {
@@ -4021,8 +3946,6 @@
     }
     els.brandTitleText.textContent = CONFIG.brandName;
     document.title = `${CONFIG.brandName} · ${t(CONFIG.copy.normalHeroTitle)}`;
-    syncPlayback();
-    setupDepth();
 
     // Purge legacy v1/v2/v3 progress so old saves never collide with the randomized 2064+ pool engine
     try {
@@ -4048,7 +3971,6 @@
       renderCarousel(false);
       renderReferrerBanner();
       checkSavedProgress();
-      resetCarouselTimer();
     }
   }
 
