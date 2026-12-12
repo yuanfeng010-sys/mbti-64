@@ -106,7 +106,7 @@ window.MBTI_QUESTIONS_OCC = {
     // finance · 金融/咨询/法律
     finance: [
       { id: "occ-finance-ei-p1", dim: "EI", dir: 1, tag: "忙完以后", text: "你跟两个熟悉的同事刚忙完一天的客户接待。一起聊点轻松的事，能让你缓过劲来。" },
-      { id: "occ-finance-ei-p2", dim: "EI", dir: 1, tag: "想名字", text: "要给给新人的答疑小组起个名字。跟同事你一句我一句地聊，你更容易想到好名字。" },
+      { id: "occ-finance-ei-p2", dim: "EI", dir: 1, tag: "想名字", text: "要给新人的答疑小组起个名字。跟同事你一句我一句地聊，你更容易想到好名字。" },
       { id: "occ-finance-ei-p3", dim: "EI", dir: 1, tag: "休息十分钟", text: "案例讨论会中间休息十分钟。跟旁边熟悉的同事闲聊会让你更放松。" },
       { id: "occ-finance-ei-p4", dim: "EI", dir: 1, tag: "说说看", text: "同事问你怎么把一页收费表讲明白。你喜欢一边跟他讨论一边想。" },
       { id: "occ-finance-ei-m1", dim: "EI", dir: -1, tag: "午休", text: "一上午都在和同事一起核对一批收据，配合得很愉快。午休时你更想一个人待会儿。" },
@@ -771,7 +771,7 @@ window.MBTI_QUESTIONS_OCC = {
     // finance · 金融/咨询/法律
     finance: [
       { id: "occ-finance-ei-p1-g", dim: "EI", dir: 1, tag: "忙完以后", text: "你跟两个熟悉的同事刚忙完一天的客户接待。你更想和他们聊会儿天放松一下。" },
-      { id: "occ-finance-ei-p2-g", dim: "EI", dir: 1, tag: "想名字", text: "要给给新人的答疑小组起个名字。你喜欢跟搭档边聊边找灵感。" },
+      { id: "occ-finance-ei-p2-g", dim: "EI", dir: 1, tag: "想名字", text: "要给新人的答疑小组起个名字。你喜欢跟搭档边聊边找灵感。" },
       { id: "occ-finance-ei-p3-g", dim: "EI", dir: 1, tag: "休息十分钟", text: "案例讨论会中间休息十分钟。你觉得这时候跟熟人聊几句很解乏。" },
       { id: "occ-finance-ei-p4-g", dim: "EI", dir: 1, tag: "说说看", text: "同事问你怎么把一页收费表讲明白。跟他聊着聊着，你更容易理清自己的想法。" },
       { id: "occ-finance-ei-m1-g", dim: "EI", dir: -1, tag: "午休", text: "一上午都在和同事一起核对一批收据，配合得很愉快。午休时，你更愿意一个人安静地歇会儿。" },
