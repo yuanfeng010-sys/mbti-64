@@ -101,7 +101,7 @@ window.MBTI_QUESTIONS_RELSTATUS = {
     { id: "rel-divorced-sn-m2", dim: "SN", dir: -1, adult: true, tag: "各自住还是同居", text: "离婚两年后再次考虑同居。新对象问你最关心什么，你先想到的是两人现在具体的作息差别。" },
     { id: "rel-divorced-tf-m2", dim: "TF", dir: -1, adult: true, tag: "被拿来比较", text: "离婚后，新对象说不想再听你比较两段婚恋里的性生活。你第一句更想问“刚才哪句话让你觉得受伤了？”" },
     { id: "rel-divorced-jp-m2", dim: "JP", dir: -1, adult: true, tag: "久违的自由", text: "离婚后跟固定炮友约在外地见面，回程两天都方便。你喜欢等见了面再决定留几晚。" },
-    { id: "rel-divorced-ao-m2", dim: "AO", dir: -1, adult: true, tag: "婚史后的停顿", text: "第一次约会时，你说自己离过婚，对方停顿了一下才接话。回去后你还会琢磨那几秒是什么意思。" },
+    { id: "rel-divorced-ao-m2", dim: "AO", dir: -1, adult: true, tag: "说起离婚", text: "第一次约会时，你主动提起自己离过婚，对方说他不介意。回去后你还会想，是不是再熟一点说更合适。" },
     { id: "rel-divorced-hc-m2", dim: "HC", dir: -1, adult: true, tag: "不说情话", text: "离婚后第一次和新对象一起过夜，你挺喜欢对方。第二天你更习惯把这份心意放在一句简短的“下次见”里。" },
   ],
 };

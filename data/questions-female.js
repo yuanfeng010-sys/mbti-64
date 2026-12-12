@@ -18,7 +18,7 @@ window.MBTI_QUESTIONS_FEMALE = [
   { id: "fem-jp-m2", dim: "JP", dir: -1, adult: true, tag: "忘带套", text: "和男友开房才发现没带套，两人说好今晚不做。余下的时间，你更喜欢看当时的兴致再决定怎么过。" },
   { id: "fem-ao-p1", dim: "AO", dir: 1, adult: true, tag: "翻手机", text: "男友偷看了你和前任的聊天，你决定今晚先分开住。回家以后，你依然觉得这个决定适合自己。" },
   { id: "fem-ao-p2", dim: "AO", dir: 1, adult: true, tag: "谁出房费", text: "你收入比男友高，两人说好这次开房你多出一点。付完钱，你觉得就按刚才商量的分最合适。" },
-  { id: "fem-ao-m1", dim: "AO", dir: -1, adult: true, tag: "关灯那一刻", text: "第一次和男友上床前，你提议关灯，他停顿了一下。事后你还在琢磨他是不是介意你的身材。" },
+  { id: "fem-ao-m1", dim: "AO", dir: -1, adult: true, tag: "关灯的提议", text: "第一次和男友上床前，你提议关灯，他说更喜欢开灯。你们商量好留一盏小灯。事后你还会想自己当时提得合不合适。" },
   { id: "fem-ao-m2", dim: "AO", dir: -1, adult: true, tag: "约完不回", text: "第一次约炮后，那个男生看了消息没回。你会从头回想昨晚的经过，猜自己是不是哪里让他下头了。" },
   { id: "fem-hc-p1", dim: "HC", dir: 1, adult: true, tag: "他没硬起来", text: "男友开好房却一直硬不起来，两人决定休息。你想抱着他说“今晚能跟你待在一起我就挺开心”。" },
   { id: "fem-hc-p2", dim: "HC", dir: 1, adult: true, tag: "经期弄脏床单", text: "第一次在男友家过夜，姨妈把床单弄脏了，他拿来干净的换上。你想直接说出那一刻自己有多感动。" },
