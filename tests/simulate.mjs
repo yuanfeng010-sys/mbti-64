@@ -33,6 +33,35 @@ assert.equal(tb.length, 36);
 const ages = Object.entries(sb.MBTI_AGE_PACKS).flatMap(([bank, packs]) =>
   Object.entries(packs).flatMap(([pack, values]) => Object.keys(values).map(id => [bank, pack, id])));
 assert.equal(ages.length, 96);
+
+// The adult gate covers the question text as well as the adult flag. Check the
+// actual Chinese scenarios so a wholesale copy edit cannot erase these topics.
+const adultItems = items.filter(q => q.adult);
+assert.equal(adultItems.length, 328);
+const adultTopics = ['约炮', '小蓝', '无套', '尺寸', '私密照'];
+for (const [role, pack] of Object.entries(sb.MBTI_QUESTIONS_ROLE)) {
+  for (const word of adultTopics) {
+    assert(pack.some(q => q.adult && q.text.includes(word)), role + ' missing ' + word);
+  }
+}
+for (const pack of [sb.MBTI_QUESTIONS_MALE, sb.MBTI_QUESTIONS_FEMALE]) {
+  for (const word of ['约炮', '无套', '尺寸']) {
+    assert(pack.some(q => q.adult && q.text.includes(word)), 'missing ' + word);
+  }
+}
+// “尺寸” alone can also refer to shoes, furniture or luggage.
+const restrictedCopy = /约炮|小蓝|无套|私密照|炮友|装高潮|性幻想|性生活|开房/;
+for (const q of items.filter(q => !q.adult)) {
+  assert(!restrictedCopy.test(q.text + q.tag), 'adult copy outside gate: ' + q.id);
+}
+for (const [bank, pack, id] of ages) {
+  const q = sb.MBTI_AGE_PACKS[bank][pack][id];
+  assert(!restrictedCopy.test(q.text + q.tag), 'adult copy in age variant: ' + id);
+}
+for (const q of tb) {
+  assert(!restrictedCopy.test(JSON.stringify(q)), 'adult copy in follow-up: ' + q.id);
+}
+const seenAdult = new Set();
 // Snapshot from v2.8.5. Text and tags are editable, scoring keys are frozen.
 const fingerprint = createHash('sha256').update(JSON.stringify([
   items.map(q => [q.id, q.dim, q.dir, !!q.adult, q.q60]).sort(),
@@ -54,6 +83,14 @@ for (const persona of ['male', 'female', 'gay']) {
     const msg = JSON.stringify({ seed, persona, mode, age, occ, pack, adult });
     const scale = Number(mode) / 60;
     assert.equal(qs.length, +mode, msg);
+    for (const q of qs) {
+      if (!adult) assert(!restrictedCopy.test(q.text), msg + ' ' + q.id);
+      if (q.adult) seenAdult.add(q.id);
+      if (q.isRole) {
+        const groups = gay ? sb.MBTI_QUESTIONS_ROLE : sb.MBTI_QUESTIONS_RELSTATUS;
+        assert(groups[pack].some(r => r.id === q.id), msg + ' wrong pack: ' + q.id);
+      }
+    }
     assert.equal(new Set(ids).size, +mode, msg);
     assert.equal(qs.filter(q => q.adult).length, adult ? scale * 8 : 0, msg);
     assert.equal(qs.filter(q => q.isRole).length, pack && adult ? scale * 4 : 0, msg);
@@ -79,4 +116,5 @@ for (const persona of ['male', 'female', 'gay']) {
     n++;
   }
 }
+console.log('Adult coverage %d/%d, gate and Chinese topic checks passed', seenAdult.size, adultItems.length);
 console.log('PASS seed=%d: %d papers, 2064 ids, 96 age variants, 36 follow-ups; length/adult-positive: %s', seed, n, [...positive].join(', '));
