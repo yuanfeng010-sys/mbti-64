@@ -31,7 +31,12 @@
   const HISTORY_KEY = 'mbti64_history_v1';
   const HISTORY_MAX = 20;
   // The eight translation packs still use the original scenarios. Update with the packs.
-  const ZH_EDITION = 'zh-scenes-1';
+  const ZH_EDITION = 'zh-scenes-2';
+  function savedEdition(saved) {
+    // Only adult scenarios changed between the first and second Chinese drafts.
+    if (saved.edition === 'zh-scenes-1' && saved.adultOn === false) return ZH_EDITION;
+    return saved.edition || 'v285';
+  }
   function questionEdition() {
     return isSimplifiedChinese() ? ZH_EDITION : 'v285';
   }
@@ -1061,7 +1066,7 @@
       if (answeredCount > 0 && answeredCount <= total) {
         const modeLabel = saved.persona === 'gay' ? t('Gay 彩蛋版') : t('常规版');
         els.resumeText.textContent = t('未完成进度（${modeLabel} · ${answeredCount}/${total} 题）', { 'modeLabel': modeLabel, 'answeredCount': answeredCount, 'total': total });
-        if (isSimplifiedChinese() && saved.edition !== ZH_EDITION) {
+        if (isSimplifiedChinese() && savedEdition(saved) !== ZH_EDITION) {
           els.resumeText.textContent += ' · 题目已更新，继续会沿用旧答案。建议重新开始。';
         }
         els.resumeBanner.classList.remove('hidden');
@@ -1081,7 +1086,7 @@
     try { sessionStorage.removeItem(RESULT_COUNTED_KEY); } catch (e) {}
 
     cancelMove();
-    state.edition = resumeData ? (resumeData.edition || 'v285') : questionEdition();
+    state.edition = resumeData ? savedEdition(resumeData) : questionEdition();
     state.tbFirstPositive = resumeData && typeof resumeData.tbFirstPositive === 'boolean'
       ? resumeData.tbFirstPositive : Math.random() < 0.5;
     if (resumeData) {
