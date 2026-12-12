@@ -97,7 +97,8 @@
   function questionMap() {
     var map = {};
     ['MBTI_QUESTIONS_GENERAL', 'MBTI_QUESTIONS_GAY',
-     'MBTI_EXTRA_GENERAL', 'MBTI_EXTRA_GAY'].forEach(function (name) {
+     'MBTI_EXTRA_GENERAL', 'MBTI_EXTRA_GAY',
+     'MBTI_QUESTIONS_FEMALE', 'MBTI_QUESTIONS_MALE'].forEach(function (name) {
       var arr = window[name];
       if (Array.isArray(arr)) {
         arr.forEach(function (q) { if (q && q.id) map[q.id] = q; });
@@ -772,7 +773,9 @@
     return initPromise;
   }
 
+  var languageRequest = 0;
   function setLang(code) {
+    var request = ++languageRequest;
     if (!LANG_CODES[code]) code = 'zh-CN';
     if (code === current && (code === 'zh-CN' ? dict === null : dict !== null)) {
       syncLangMenus();
@@ -785,6 +788,7 @@
         restoreOriginals();
       } else {
         var data = await loadLangFile(code);
+        if (request !== languageRequest) return current;
         if (data) {
           dict = data;
           restoreOriginals();

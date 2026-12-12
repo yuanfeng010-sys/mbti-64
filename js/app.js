@@ -2359,13 +2359,15 @@
 
   // (Re)load the data files for the active language; used after a language switch.
   function reloadLocalizedData() {
-    return Promise.all([
-      loadArticlesData().catch(() => {}),
-      loadTypeDeepData().catch(() => {}),
-      loadServicesData().catch(() => {}),
-      loadRoleDeepData().catch(() => {}),
-      loadRelDeepData().catch(() => {}),
-    ]);
+    const work = [];
+    if (state.view === 'articles' || state.view === 'article') work.push(loadArticlesData());
+    if (state.view === 'practitioner' || state.view === 'team') work.push(loadServicesData());
+    if (state.view === 'result' || els.typeDetailDialog.open) work.push(loadTypeDeepData());
+    if (state.view === 'result' && !state.isSharedView) {
+      if (state.persona === 'gay' && state.role) work.push(loadRoleDeepData());
+      if (state.persona !== 'gay' && state.relStatus) work.push(loadRelDeepData());
+    }
+    return Promise.all(work.map((task) => task.catch(() => {})));
   }
 
   function goLanding() {
@@ -3821,7 +3823,9 @@
         document.title = `${CONFIG.brandName} · ${t(CONFIG.copy.normalHeroTitle)}`;
         syncPlayback();
         rerenderCurrentView();
+        const requestedLang = currentLangCode();
         reloadLocalizedData().then(() => {
+          if (requestedLang !== currentLangCode()) return;
           rerenderCurrentView();
           refreshOpenTypeDetail();
         });

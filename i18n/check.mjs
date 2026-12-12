@@ -517,6 +517,9 @@ async function main() {
   const { sandbox: sbB, ctx: ctxB } = makeLoaderContext();
   for (const f of [...SOURCE_FILES, 'js/i18n.js']) runIn(ctxB, f);
   const snap = snapshotScoring(sbB);
+  // Counts alone miss entries omitted from the runtime loader.
+  const originals = [...sbB.MBTI_QUESTIONS_FEMALE, ...sbB.MBTI_QUESTIONS_MALE]
+    .map(q => ({ q, text: q.text, tag: q.tag }));
   const poleResults = {};
   sbB.localStorage._s.mbti64_lang = 'zh-CN';
   await vm.runInContext('window.MBTI_I18N.init()', ctxB);
@@ -527,6 +530,10 @@ async function main() {
       `window.MBTI_I18N.setLang('${lang}')`, ctxB,
     );
     const entry = report.languages[lang];
+    for (const { q } of originals) {
+      const expected = sbB.MBTI_I18N[lang].questions[q.id];
+      if (q.text !== expected.text || q.tag !== expected.tag) fail(lang, 'overlay missing: ' + q.id);
+    }
     const pr = { setLangReturned: got, poleOk: true, restoredOk: true, diffs: [] };
     diff = scoringDiff(sbB, snap);
     if (diff.length) {
@@ -540,6 +547,9 @@ async function main() {
     if (diff.length) {
       pr.restoredOk = false;
       fail(lang, 'pole/scoring not restored after zh-CN: ' + diff.slice(0, 3).join(', '));
+    }
+    for (const { q, text, tag } of originals) {
+      if (q.text !== text || q.tag !== tag) fail(lang, 'original not restored: ' + q.id);
     }
     poleResults[lang] = pr;
     if (entry) entry.pole = pr;
